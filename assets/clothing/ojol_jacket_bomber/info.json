@@ -1,0 +1,9 @@
+{
+  "name": "ojol_jacket_bomber",
+  "title": "Ojol jacket, green bomber",
+  "category": "clothing",
+  "based_on": "body pattern from Microsoft Rocketbox Male_Adult_10 (MIT)",
+  "triangles": 38568,
+  "notes": "Uses the same skeleton as ojol_rider. No brand logos.",
+  "triangles_lod1": 10254
+}

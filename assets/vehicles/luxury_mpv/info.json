@@ -1,0 +1,44 @@
+{
+  "name": "luxury_mpv",
+  "title": "Luxury MPV",
+  "category": "vehicles",
+  "style": "premium passenger van, unbranded",
+  "size_m": {
+    "length": 4.995,
+    "width": 2.239,
+    "height": 1.969
+  },
+  "triangles": 199882,
+  "parts": [
+    "bodywork",
+    "cabin",
+    "wheel_left_front",
+    "wheel_left_rear",
+    "wheel_right_front",
+    "wheel_right_rear"
+  ],
+  "material": [
+    "brake_disc",
+    "brake_light_on",
+    "chrome",
+    "fabric",
+    "glass",
+    "glass_dark",
+    "led",
+    "mirror",
+    "orange",
+    "paint",
+    "plastic",
+    "plastic_smooth",
+    "plate",
+    "plate_text",
+    "red",
+    "rubber",
+    "screen",
+    "seat_leather",
+    "steel",
+    "steel_dark"
+  ],
+  "triangles_lod1": 69565,
+  "triangles_lod2": 23840
+}

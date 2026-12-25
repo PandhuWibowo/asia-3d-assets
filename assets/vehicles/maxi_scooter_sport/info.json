@@ -1,0 +1,46 @@
+{
+  "name": "maxi_scooter_sport",
+  "title": "Maxi scooter, sport",
+  "category": "vehicles",
+  "style": "155 cc class, unbranded",
+  "size_m": {
+    "length": 1.921,
+    "width": 0.821,
+    "height": 1.26
+  },
+  "triangles": 98426,
+  "parts": [
+    "bodywork",
+    "engine",
+    "steering",
+    "wheel_front",
+    "wheel_rear"
+  ],
+  "material": [
+    "brake_disc",
+    "brake_light_on",
+    "chrome",
+    "engine",
+    "glass",
+    "gold",
+    "grey",
+    "led",
+    "mirror",
+    "orange",
+    "paint",
+    "paint2",
+    "plastic",
+    "plastic_smooth",
+    "plate",
+    "plate_text",
+    "red",
+    "rim",
+    "rubber",
+    "screen",
+    "seat",
+    "steel",
+    "steel_dark"
+  ],
+  "triangles_lod1": 34282,
+  "triangles_lod2": 11704
+}

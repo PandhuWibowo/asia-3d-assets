@@ -1,0 +1,23 @@
+{
+  "name": "delivery_bag",
+  "title": "Food delivery bag",
+  "category": "gear",
+  "style": "fabric delivery box, unbranded",
+  "size_m": {
+    "length": 0.495,
+    "width": 0.452,
+    "height": 0.478
+  },
+  "triangles": 9500,
+  "parts": [
+    "delivery_bag"
+  ],
+  "material": [
+    "fabric_colored",
+    "plastic",
+    "reflective",
+    "steel"
+  ],
+  "triangles_lod1": 3324,
+  "triangles_lod2": 1132
+}

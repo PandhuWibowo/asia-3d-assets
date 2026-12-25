@@ -1,0 +1,26 @@
+{
+  "name": "ojol_helmet",
+  "title": "Ojol helmet",
+  "category": "gear",
+  "style": "open-face helmet, unbranded",
+  "size_m": {
+    "length": 0.299,
+    "width": 0.29,
+    "height": 0.355
+  },
+  "triangles": 23300,
+  "parts": [
+    "ojol_helmet",
+    "helmet_visor"
+  ],
+  "material": [
+    "glass_clear",
+    "paint",
+    "plastic",
+    "plastic_smooth",
+    "reflective",
+    "seat"
+  ],
+  "triangles_lod1": 8038,
+  "triangles_lod2": 2754
+}

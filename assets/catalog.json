@@ -1,0 +1,484 @@
+[
+  {
+    "name": "farmer",
+    "title": "Farmer",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Gardener_Male_01 (MIT)",
+    "triangles": 8686,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.21,
+      "run": 3.02,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body",
+      "conical_hat",
+      "towel"
+    ],
+    "eye_height_m": 1.517,
+    "folder": "assets/characters/farmer",
+    "files": {
+      "farmer.glb": 4949556
+    }
+  },
+  {
+    "name": "ojol_rider",
+    "title": "Ojol rider",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Male_Adult_10 (MIT)",
+    "triangles": 30032,
+    "motion": [
+      "idle",
+      "run",
+      "sit",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.24,
+      "run": 3.1,
+      "idle": 0.0,
+      "talk": 0.01,
+      "sit": 0
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body",
+      "helmet_visor_worn",
+      "ojol_helmet_worn"
+    ],
+    "eye_height_m": 1.558,
+    "folder": "assets/characters/ojol_rider",
+    "files": {
+      "ojol_rider.glb": 6051456,
+      "ojol_rider_no_jacket.glb": 5963100
+    }
+  },
+  {
+    "name": "shopkeeper",
+    "title": "Shopkeeper",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Female_Adult_14 (MIT)",
+    "triangles": 12188,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.26,
+      "run": 3.14,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body",
+      "apron",
+      "pocket",
+      "waist_strap",
+      "neck_strap"
+    ],
+    "eye_height_m": 1.456,
+    "folder": "assets/characters/shopkeeper",
+    "files": {
+      "shopkeeper.glb": 5643416
+    }
+  },
+  {
+    "name": "ojol_jacket_bomber",
+    "title": "Ojol jacket, green bomber",
+    "category": "clothing",
+    "based_on": "body pattern from Microsoft Rocketbox Male_Adult_10 (MIT)",
+    "triangles": 38568,
+    "notes": "Uses the same skeleton as ojol_rider. No brand logos.",
+    "triangles_lod1": 10254,
+    "folder": "assets/clothing/ojol_jacket_bomber",
+    "files": {
+      "ojol_jacket_bomber.glb": 2593436,
+      "ojol_jacket_bomber_lod1.glb": 1641032
+    }
+  },
+  {
+    "name": "ojol_jacket_chevron",
+    "title": "Ojol jacket, green chevron",
+    "category": "clothing",
+    "based_on": "body pattern from Microsoft Rocketbox Male_Adult_10 (MIT)",
+    "triangles": 38568,
+    "notes": "Uses the same skeleton as ojol_rider. No brand logos.",
+    "triangles_lod1": 10254,
+    "folder": "assets/clothing/ojol_jacket_chevron",
+    "files": {
+      "ojol_jacket_chevron.glb": 2557772,
+      "ojol_jacket_chevron_lod1.glb": 1605368
+    }
+  },
+  {
+    "name": "ojol_jacket_night",
+    "title": "Ojol jacket, black with white trim",
+    "category": "clothing",
+    "based_on": "body pattern from Microsoft Rocketbox Male_Adult_10 (MIT)",
+    "triangles": 38568,
+    "notes": "Uses the same skeleton as ojol_rider. No brand logos.",
+    "triangles_lod1": 10254,
+    "folder": "assets/clothing/ojol_jacket_night",
+    "files": {
+      "ojol_jacket_night.glb": 2568352,
+      "ojol_jacket_night_lod1.glb": 1615948
+    }
+  },
+  {
+    "name": "ojol_jacket_panel",
+    "title": "Ojol jacket, black with green panels",
+    "category": "clothing",
+    "based_on": "body pattern from Microsoft Rocketbox Male_Adult_10 (MIT)",
+    "triangles": 38568,
+    "notes": "Uses the same skeleton as ojol_rider. No brand logos.",
+    "triangles_lod1": 10254,
+    "folder": "assets/clothing/ojol_jacket_panel",
+    "files": {
+      "ojol_jacket_panel.glb": 2631004,
+      "ojol_jacket_panel_lod1.glb": 1678600
+    }
+  },
+  {
+    "name": "ojol_jacket_windbreaker",
+    "title": "Ojol jacket, windbreaker",
+    "category": "clothing",
+    "based_on": "body pattern from Microsoft Rocketbox Male_Adult_10 (MIT)",
+    "triangles": 38568,
+    "notes": "Uses the same skeleton as ojol_rider. No brand logos.",
+    "triangles_lod1": 10254,
+    "folder": "assets/clothing/ojol_jacket_windbreaker",
+    "files": {
+      "ojol_jacket_windbreaker.glb": 2466732,
+      "ojol_jacket_windbreaker_lod1.glb": 1514332
+    }
+  },
+  {
+    "name": "delivery_bag",
+    "title": "Food delivery bag",
+    "category": "gear",
+    "style": "fabric delivery box, unbranded",
+    "size_m": {
+      "length": 0.495,
+      "width": 0.452,
+      "height": 0.478
+    },
+    "triangles": 9500,
+    "parts": [
+      "delivery_bag"
+    ],
+    "material": [
+      "fabric_colored",
+      "plastic",
+      "reflective",
+      "steel"
+    ],
+    "triangles_lod1": 3324,
+    "triangles_lod2": 1132,
+    "folder": "assets/gear/delivery_bag",
+    "files": {
+      "delivery_bag.glb": 272480,
+      "delivery_bag_lod1.glb": 126868,
+      "delivery_bag_lod2.glb": 53100
+    }
+  },
+  {
+    "name": "ojol_helmet",
+    "title": "Ojol helmet",
+    "category": "gear",
+    "style": "open-face helmet, unbranded",
+    "size_m": {
+      "length": 0.299,
+      "width": 0.29,
+      "height": 0.355
+    },
+    "triangles": 23300,
+    "parts": [
+      "ojol_helmet",
+      "helmet_visor"
+    ],
+    "material": [
+      "glass_clear",
+      "paint",
+      "plastic",
+      "plastic_smooth",
+      "reflective",
+      "seat"
+    ],
+    "triangles_lod1": 8038,
+    "triangles_lod2": 2754,
+    "folder": "assets/gear/ojol_helmet",
+    "files": {
+      "ojol_helmet.glb": 1034548,
+      "ojol_helmet_lod1.glb": 249944,
+      "ojol_helmet_lod2.glb": 105108
+    }
+  },
+  {
+    "name": "luxury_mpv",
+    "title": "Luxury MPV",
+    "category": "vehicles",
+    "style": "premium passenger van, unbranded",
+    "size_m": {
+      "length": 4.995,
+      "width": 2.239,
+      "height": 1.969
+    },
+    "triangles": 199882,
+    "parts": [
+      "bodywork",
+      "cabin",
+      "wheel_left_front",
+      "wheel_left_rear",
+      "wheel_right_front",
+      "wheel_right_rear"
+    ],
+    "material": [
+      "brake_disc",
+      "brake_light_on",
+      "chrome",
+      "fabric",
+      "glass",
+      "glass_dark",
+      "led",
+      "mirror",
+      "orange",
+      "paint",
+      "plastic",
+      "plastic_smooth",
+      "plate",
+      "plate_text",
+      "red",
+      "rubber",
+      "screen",
+      "seat_leather",
+      "steel",
+      "steel_dark"
+    ],
+    "triangles_lod1": 69565,
+    "triangles_lod2": 23840,
+    "folder": "assets/vehicles/luxury_mpv",
+    "files": {
+      "luxury_mpv.glb": 6877932,
+      "luxury_mpv_lod1.glb": 2364912,
+      "luxury_mpv_lod2.glb": 1004604
+    }
+  },
+  {
+    "name": "maxi_scooter_elegant",
+    "title": "Maxi scooter, elegant",
+    "category": "vehicles",
+    "style": "160 cc class, unbranded",
+    "size_m": {
+      "length": 1.928,
+      "width": 0.821,
+      "height": 1.26
+    },
+    "triangles": 103170,
+    "parts": [
+      "bodywork",
+      "engine",
+      "steering",
+      "wheel_front",
+      "wheel_rear"
+    ],
+    "material": [
+      "brake_disc",
+      "chrome",
+      "engine",
+      "glass",
+      "grey",
+      "led",
+      "mirror",
+      "orange",
+      "paint",
+      "plastic",
+      "plastic_smooth",
+      "plate",
+      "plate_text",
+      "red",
+      "rim",
+      "rubber",
+      "screen",
+      "seat",
+      "steel",
+      "steel_dark"
+    ],
+    "triangles_lod1": 35914,
+    "triangles_lod2": 12259,
+    "folder": "assets/vehicles/maxi_scooter_elegant",
+    "files": {
+      "maxi_scooter_elegant.glb": 3398628,
+      "maxi_scooter_elegant_lod1.glb": 1320240,
+      "maxi_scooter_elegant_lod2.glb": 532504
+    }
+  },
+  {
+    "name": "maxi_scooter_sport",
+    "title": "Maxi scooter, sport",
+    "category": "vehicles",
+    "style": "155 cc class, unbranded",
+    "size_m": {
+      "length": 1.921,
+      "width": 0.821,
+      "height": 1.26
+    },
+    "triangles": 98426,
+    "parts": [
+      "bodywork",
+      "engine",
+      "steering",
+      "wheel_front",
+      "wheel_rear"
+    ],
+    "material": [
+      "brake_disc",
+      "brake_light_on",
+      "chrome",
+      "engine",
+      "glass",
+      "gold",
+      "grey",
+      "led",
+      "mirror",
+      "orange",
+      "paint",
+      "paint2",
+      "plastic",
+      "plastic_smooth",
+      "plate",
+      "plate_text",
+      "red",
+      "rim",
+      "rubber",
+      "screen",
+      "seat",
+      "steel",
+      "steel_dark"
+    ],
+    "triangles_lod1": 34282,
+    "triangles_lod2": 11704,
+    "folder": "assets/vehicles/maxi_scooter_sport",
+    "files": {
+      "maxi_scooter_sport.glb": 3233816,
+      "maxi_scooter_sport_lod1.glb": 1261232,
+      "maxi_scooter_sport_lod2.glb": 509040
+    }
+  },
+  {
+    "name": "underbone_motorcycle",
+    "title": "Underbone motorcycle",
+    "category": "vehicles",
+    "style": "125 cc class, unbranded",
+    "size_m": {
+      "length": 1.914,
+      "width": 0.745,
+      "height": 1.275
+    },
+    "triangles": 71810,
+    "parts": [
+      "bodywork",
+      "engine",
+      "steering",
+      "wheel_front",
+      "wheel_rear"
+    ],
+    "material": [
+      "brake_disc",
+      "chrome",
+      "engine",
+      "glass_lamp",
+      "led",
+      "mirror",
+      "orange",
+      "paint",
+      "paint2",
+      "plastic",
+      "plastic_smooth",
+      "plate",
+      "plate_text",
+      "red",
+      "rubber",
+      "screen",
+      "seat",
+      "steel",
+      "steel_dark"
+    ],
+    "triangles_lod1": 25042,
+    "triangles_lod2": 8556,
+    "folder": "assets/vehicles/underbone_motorcycle",
+    "files": {
+      "underbone_motorcycle.glb": 2511820,
+      "underbone_motorcycle_lod1.glb": 949360,
+      "underbone_motorcycle_lod2.glb": 397192
+    }
+  }
+]
