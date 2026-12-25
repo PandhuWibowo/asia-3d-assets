@@ -1,0 +1,41 @@
+{
+  "name": "ice_bsd",
+  "title": "Indonesia Convention Exhibition (ICE), BSD City",
+  "style": "ten exhibition halls under a rolling metal roof, opened in 2015",
+  "location": {
+    "lat": -6.300675,
+    "lon": 106.636917,
+    "heading_deg": 180
+  },
+  "category": "landmarks",
+  "triangles_lod2": 1668,
+  "triangles_lod1": 7181,
+  "triangles": 17286,
+  "size_m": {
+    "length": 703.0,
+    "width": 280.85,
+    "height": 21.0
+  },
+  "parts": [
+    "roof",
+    "lobby",
+    "struts",
+    "halls",
+    "end_canopies",
+    "flags",
+    "petals"
+  ],
+  "material": [
+    "cladding_grey",
+    "cladding_light",
+    "glass_blue",
+    "paint_white",
+    "roof_sheet",
+    "roof_slab",
+    "seat_red",
+    "sign_blue",
+    "sign_white",
+    "steel_dark",
+    "steel_white"
+  ]
+}

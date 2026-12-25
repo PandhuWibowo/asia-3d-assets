@@ -11,6 +11,7 @@ def studio(large, res=(1200, 800), resample=48):
     if FAST: res, resample = tuple(int(r * .63) for r in res), 20
     sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.samples = resample; sc.cycles.use_denoising = True
     try:
+        if os.environ.get("CPU"): raise RuntimeError("CPU=1")
         p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "METAL"; p.get_devices()
         for d in p.devices: d.use = d.type == "METAL"
         sc.cycles.device = "GPU"

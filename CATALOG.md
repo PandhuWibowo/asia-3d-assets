@@ -7,11 +7,21 @@
 |---|---|---|---|
 | <img src="assets/buildings/apartment_block/preview.png" width="220"> | Apartment block | 39,516 | [apartment_block.glb](assets/buildings/apartment_block/apartment_block.glb) (2.8 MB) |
 | <img src="assets/buildings/bubble_tea_stand/preview.png" width="220"> | Bubble tea stand | 5,136 | [bubble_tea_stand.glb](assets/buildings/bubble_tea_stand/bubble_tea_stand.glb) (0.3 MB) |
+| <img src="assets/buildings/cluster_gate/preview.png" width="220"> | Housing cluster gate | 1,630 | [cluster_gate.glb](assets/buildings/cluster_gate/cluster_gate.glb) (0.2 MB) |
+| <img src="assets/buildings/cluster_house/preview.png" width="220"> | Cluster house, two storeys | 407 | [cluster_house.glb](assets/buildings/cluster_house/cluster_house.glb) (0.2 MB) |
 | <img src="assets/buildings/coffee_kiosk/preview.png" width="220"> | Coffee kiosk | 4,686 | [coffee_kiosk.glb](assets/buildings/coffee_kiosk/coffee_kiosk.glb) (1.3 MB) |
+| <img src="assets/buildings/fore_coffee/preview.png" width="220"> | Coffee shop, Fore Coffee | 1,750 | [fore_coffee.glb](assets/buildings/fore_coffee/fore_coffee.glb) (0.2 MB) |
+| <img src="assets/buildings/foresta_loft_1/preview.png" width="220"> | Foresta Business Loft, phase 1 and 2 | 874 | [foresta_loft_1.glb](assets/buildings/foresta_loft_1/foresta_loft_1.glb) (0.2 MB) |
+| <img src="assets/buildings/foresta_loft_3/preview.png" width="220"> | Foresta Business Loft, phase 3 | 742 | [foresta_loft_3.glb](assets/buildings/foresta_loft_3/foresta_loft_3.glb) (0.2 MB) |
+| <img src="assets/buildings/foresta_loft_5/preview.png" width="220"> | Foresta Business Loft 5 | 1,465 | [foresta_loft_5.glb](assets/buildings/foresta_loft_5/foresta_loft_5.glb) (0.2 MB) |
+| <img src="assets/buildings/foresta_loft_6/preview.png" width="220"> | Foresta Business Loft 6 | 820 | [foresta_loft_6.glb](assets/buildings/foresta_loft_6/foresta_loft_6.glb) (0.2 MB) |
+| <img src="assets/buildings/foresta_loft_7/preview.png" width="220"> | Foresta Business Loft 7 | 826 | [foresta_loft_7.glb](assets/buildings/foresta_loft_7/foresta_loft_7.glb) (0.2 MB) |
+| <img src="assets/buildings/foresta_loft_signature/preview.png" width="220"> | Foresta Business Loft Signature | 1,050 | [foresta_loft_signature.glb](assets/buildings/foresta_loft_signature/foresta_loft_signature.glb) (0.2 MB) |
 | <img src="assets/buildings/fuel_station/preview.png" width="220"> | Fuel station | 3,974 | [fuel_station.glb](assets/buildings/fuel_station/fuel_station.glb) (0.5 MB) |
 | <img src="assets/buildings/guard_post/preview.png" width="220"> | Night-watch post (pos ronda) | 1,304 | [guard_post.glb](assets/buildings/guard_post/guard_post.glb) (2.4 MB) |
 | <img src="assets/buildings/joglo/preview.png" width="220"> | Joglo pavilion | 1,776 | [joglo.glb](assets/buildings/joglo/joglo.glb) (2.1 MB) |
 | <img src="assets/buildings/kampung_house/preview.png" width="220"> | Village house | 2,014 | [kampung_house.glb](assets/buildings/kampung_house/kampung_house.glb) (2.1 MB) |
+| <img src="assets/buildings/kopi_tuku/preview.png" width="220"> | Neighbourhood coffee shop, Kopi Tuku | 1,064 | [kopi_tuku.glb](assets/buildings/kopi_tuku/kopi_tuku.glb) (0.2 MB) |
 | <img src="assets/buildings/market_stall/preview.png" width="220"> | Market stall | 23,984 | [market_stall.glb](assets/buildings/market_stall/market_stall.glb) (2.0 MB) |
 | <img src="assets/buildings/minimarket/preview.png" width="220"> | Convenience store | 65,982 | [minimarket.glb](assets/buildings/minimarket/minimarket.glb) (3.1 MB) |
 | <img src="assets/buildings/shophouse/preview.png" width="220"> | Shophouse (ruko) | 4,192 | [shophouse.glb](assets/buildings/shophouse/shophouse.glb) (1.8 MB) |
@@ -96,6 +106,22 @@
 | <img src="assets/heads/head_woman_03/preview.png" width="220"> | Woman, South Asian, 30s | 19,004 | [head_woman_03.glb](assets/heads/head_woman_03/head_woman_03.glb) (7.3 MB) |
 | <img src="assets/heads/head_woman_04/preview.png" width="220"> | Woman, Southeast Asian, 60s | 19,004 | [head_woman_04.glb](assets/heads/head_woman_04/head_woman_04.glb) (7.6 MB) |
 
+## Landmarks
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/landmarks/aeon_mall_bsd/preview.png" width="220"> | AEON Mall BSD City, Tangerang | 3,624 | [aeon_mall_bsd.glb](assets/landmarks/aeon_mall_bsd/aeon_mall_bsd.glb) (0.4 MB) |
+| <img src="assets/landmarks/ampera_bridge/preview.png" width="220"> | Ampera Bridge, Palembang | 35,924 | [ampera_bridge.glb](assets/landmarks/ampera_bridge/ampera_bridge.glb) (2.6 MB) |
+| <img src="assets/landmarks/epicon_bsd/preview.png" width="220"> | The Epicon (formerly Froggy Edutography), BSD City | 13,243 | [epicon_bsd.glb](assets/landmarks/epicon_bsd/epicon_bsd.glb) (1.0 MB) |
+| <img src="assets/landmarks/gbk_stadium/preview.png" width="220"> | Gelora Bung Karno main stadium, Jakarta | 36,592 | [gbk_stadium.glb](assets/landmarks/gbk_stadium/gbk_stadium.glb) (2.7 MB) |
+| <img src="assets/landmarks/gedung_sate/preview.png" width="220"> | Gedung Sate, Bandung | 38,734 | [gedung_sate.glb](assets/landmarks/gedung_sate/gedung_sate.glb) (2.7 MB) |
+| <img src="assets/landmarks/green_office_park_bsd/preview.png" width="220"> | BSD Green Office Park with Sinarmas Land Plaza | 24,765 | [green_office_park_bsd.glb](assets/landmarks/green_office_park_bsd/green_office_park_bsd.glb) (1.8 MB) |
+| <img src="assets/landmarks/ice_bsd/preview.png" width="220"> | Indonesia Convention Exhibition (ICE), BSD City | 17,286 | [ice_bsd.glb](assets/landmarks/ice_bsd/ice_bsd.glb) (1.3 MB) |
+| <img src="assets/landmarks/istiqlal_mosque/preview.png" width="220"> | Istiqlal Mosque, Jakarta | 36,266 | [istiqlal_mosque.glb](assets/landmarks/istiqlal_mosque/istiqlal_mosque.glb) (2.7 MB) |
+| <img src="assets/landmarks/monas/preview.png" width="220"> | National Monument (Monas), Jakarta | 10,422 | [monas.glb](assets/landmarks/monas/monas.glb) (0.8 MB) |
+| <img src="assets/landmarks/pondok_indah_mall/preview.png" width="220"> | Pondok Indah Mall 1, 2, and 3, Jakarta | 29,249 | [pondok_indah_mall.glb](assets/landmarks/pondok_indah_mall/pondok_indah_mall.glb) (2.0 MB) |
+| <img src="assets/landmarks/the_breeze_bsd/preview.png" width="220"> | The Breeze, BSD City, Tangerang | 39,337 | [the_breeze_bsd.glb](assets/landmarks/the_breeze_bsd/the_breeze_bsd.glb) (2.9 MB) |
+
 ## Nature
 
 | | Name | Triangles | File |
@@ -126,6 +152,13 @@
 | <img src="assets/products/store_shelf/preview.png" width="220"> | Stocked shop shelf | 28,322 | [store_shelf.glb](assets/products/store_shelf/store_shelf.glb) (1.4 MB) |
 | <img src="assets/products/tea_bottle/preview.png" width="220"> | Jasmine tea bottle | 2,026 | [tea_bottle.glb](assets/products/tea_bottle/tea_bottle.glb) (0.1 MB) |
 | <img src="assets/products/water_gallon/preview.png" width="220"> | 19-litre water gallon | 1,946 | [water_gallon.glb](assets/products/water_gallon/water_gallon.glb) (0.1 MB) |
+
+## Street
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/street/pedestrian_bridge/preview.png" width="220"> | Pedestrian bridge (JPO) | 5,380 | [pedestrian_bridge.glb](assets/street/pedestrian_bridge/pedestrian_bridge.glb) (0.5 MB) |
+| <img src="assets/street/traffic_light/preview.png" width="220"> | Traffic light with countdown timer | 842 | [traffic_light.glb](assets/street/traffic_light/traffic_light.glb) (0.1 MB) |
 
 ## Vehicles
 

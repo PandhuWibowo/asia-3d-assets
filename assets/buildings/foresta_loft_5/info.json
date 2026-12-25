@@ -1,0 +1,34 @@
+{
+  "name": "foresta_loft_5",
+  "title": "Foresta Business Loft 5",
+  "style": "tan stone with white window bays",
+  "category": "buildings",
+  "triangles_lod2": 934,
+  "triangles_lod1": 1305,
+  "triangles": 1465,
+  "size_m": {
+    "length": 18.16,
+    "width": 8.5,
+    "height": 22.7
+  },
+  "parts": [
+    "plinth",
+    "body",
+    "windows",
+    "lobby",
+    "facade",
+    "roof"
+  ],
+  "material": [
+    "cladding_grey",
+    "cladding_light",
+    "concrete",
+    "gold_trim",
+    "hedge",
+    "paving_grey",
+    "steel_dark",
+    "steel_white",
+    "stone_tan",
+    "window_glass"
+  ]
+}

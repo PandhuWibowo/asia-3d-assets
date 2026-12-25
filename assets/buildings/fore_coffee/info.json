@@ -1,0 +1,36 @@
+{
+  "name": "fore_coffee",
+  "title": "Coffee shop, Fore Coffee",
+  "style": "glass shopfront with a green fascia; plain lettering, not the brand's logo",
+  "trademark": "Fore Coffee is a trademark of its owner; this is an unofficial model",
+  "category": "buildings",
+  "triangles_lod2": 366,
+  "triangles_lod1": 942,
+  "triangles": 1750,
+  "size_m": {
+    "length": 11.0,
+    "width": 11.2,
+    "height": 4.6
+  },
+  "parts": [
+    "ground",
+    "walls",
+    "frame",
+    "fascia",
+    "sign",
+    "counter",
+    "seating",
+    "planters"
+  ],
+  "material": [
+    "glass_blue",
+    "hedge",
+    "paint_green",
+    "paint_white",
+    "paving_grey",
+    "roof_slab",
+    "sign_white",
+    "steel_dark",
+    "wood_warm"
+  ]
+}
