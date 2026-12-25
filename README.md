@@ -1,6 +1,6 @@
 # Asia 3D Assets
 
-Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, people in Indonesian traditional clothing and work uniforms, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, eleven Indonesian landmarks, street furniture, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
+Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, people in Indonesian traditional clothing and work uniforms, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, eleven Indonesian landmarks, a full shopping mall you can walk through, street furniture, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
 
 ![Village scene](docs/village.png)
 
@@ -32,11 +32,11 @@ assets/
   hair/           hairstyles that fit the heads
   buildings/      houses, stalls, a mosque, a gate, a shophouse, and city towers
   nature/         trees, plants, rice from seedling to sheaf, water, boulders, and a volcano
-  landmarks/      Monas, Gedung Sate, Istiqlal Mosque, Ampera Bridge, GBK stadium, three Greater Jakarta malls, and three sites in BSD City
+  landmarks/      Monas, Gedung Sate, Istiqlal Mosque, Ampera Bridge, GBK stadium, three Greater Jakarta malls, the grounds of one of them, and three sites in BSD City
+  interiors/      four floors of AEON Mall BSD City, a furnished office room, floors, glass walls, and office equipment
   street/         a traffic light and a pedestrian bridge
   products/       groceries and phones, most of invented brands, and a stocked shelf
   furniture/      tables, chairs, a filing cabinet, and a mirror
-  interior/       floors, glass walls, office equipment, and a furnished office room
   gear/           helmet and delivery bag
   catalog.json    machine-readable list of every asset
 docs/             pictures for this page
@@ -89,7 +89,7 @@ Work uniforms: `civil_servant_man`, `civil_servant_woman`, `soldier`, `police_of
 
 ## Furniture, interiors, and water
 
-![Office room](assets/interior/office_room/preview_2.png)
+![Office room](assets/interiors/office_room/preview_2.png)
 
 - `office_room` is a furnished 8 x 6 m room in one mesh. Its walls and ceiling only have an inside, so with backface culling on you can look in from outside. The ceiling lamps glow but are not light sources; add your own lights.
 - The `floor_*` slabs repeat without a visible join. Each has a colour, normal, and roughness texture you can also use on your own floor.
@@ -112,7 +112,8 @@ Work uniforms: `civil_servant_man`, `civil_servant_woman`, `soldier`, `police_of
 | `ampera_bridge` | 27 x 768 x 63 | 35,924 / 14,548 / 2,220 |
 | `gbk_stadium` | 268 x 320 x 33 | 36,592 / 11,368 / 2,670 |
 | `pondok_indah_mall` | 441 x 674 x 121 | 29,249 / 18,633 / 8,279 |
-| `aeon_mall_bsd` | 287 x 234 x 30 | 3,624 / 2,116 / 1,328 |
+| `aeon_mall_bsd` | 322 x 303 x 39 | 130,481 / 31,413 / 5,420 |
+| `aeon_mall_bsd_grounds` | 378 x 364 x 10 | 197,265 / 53,575 / 10,999 |
 | `the_breeze_bsd` | 432 x 359 x 32 | 39,337 / 8,837 / 3,337 |
 | `epicon_bsd` | 52 x 43 x 68 | 13,243 / 7,747 / 3,565 |
 | `green_office_park_bsd` | 268 x 243 x 29 | 24,765 / 9,276 / 4,244 |
@@ -126,6 +127,29 @@ Work uniforms: `civil_servant_man`, `civil_servant_woman`, `soldier`, `police_of
 - `green_office_park_bsd` has a detailed Sinarmas Land Plaza, plus Green Office Park 1 and Grha Unilever with plain facades. The other buildings in the park belong to `the_breeze_bsd`, and the two line up on a map.
 - `ice_bsd` follows the mapped outline of the ten halls. The roof heights are an estimate.
 - The Ampera Bridge origin is at water level. Its piers continue 4 m below that.
+
+## AEON Mall BSD City, inside and out
+
+![Main Atrium](assets/interiors/aeon_mall_bsd_gf/preview_2.png)
+
+Six assets make up one place. They share the same origin and `location`, so load them at the same point.
+
+| Asset | What it holds | Triangles, full / `_lod1` / `_lod2` |
+|---|---|---|
+| `landmarks/aeon_mall_bsd` | facades, roofs, the round cafe building, the loading dock, and two parking buildings with cars and solar roofs | in the table above |
+| `landmarks/aeon_mall_bsd_grounds` | parking lot, Sakura Park, five parking gates, covered walk, motorcycle parking, ring road, trees, and hedges | in the table above |
+| `interiors/aeon_mall_bsd_gf` | supermarket, Food Culture, restaurants, active sports, and the event floor of the Main Atrium | 577,067 / 248,718 / 48,919 |
+| `interiors/aeon_mall_bsd_1f` | department store, trendy fashion, and AEON Hall | 591,724 / 238,664 / 43,372 |
+| `interiors/aeon_mall_bsd_2f` | Kids' World, casual fashion, books, and home goods | 566,687 / 252,275 / 44,102 |
+| `interiors/aeon_mall_bsd_3f` | Food Carnival, Ramen Village, a ten-screen cinema, electronics, and a game centre | 444,917 / 197,494 / 42,941 |
+
+- Raise each floor by `floor_level_m` in its `info.json`. Hide `landmarks/aeon_mall_bsd` while you show the floors, because its walls are solid.
+- Each floor has a part named `ceiling`. Hide it for a view from above.
+- **From published plans:** the shape of the floors, the atriums and escalators, and the places of the supermarket, department store, Food Culture, Food Carnival, Ramen Village, and the ten cinema halls follow the floor maps that AEON released in 2015.
+- **From OpenStreetMap:** the outlines of the mall and parking buildings, roads, lanes of the parking lot, paths of Sakura Park, gates, and small roofs.
+- **From aerial photos of 2015 to 2024:** facades, roofs, signs, car park trees, and hedges.
+- **Estimates:** floor heights and roof heights, the position of each single tree, bay, and car, the split of the smaller shops, the layout of the solar roofs, the rear facades, and everything inside the shops. Tenants change, so apart from the areas named above the shops carry invented names.
+- The floors and the two outside models store normals in 8 bits, and the floors store positions in 16 bits (`KHR_mesh_quantization`). Check that your loader supports it.
 
 ## Street furniture
 
@@ -171,7 +195,7 @@ The shops and groceries use brands invented for this project. They look at home 
 
 The names were checked with a web search, not with a trademark search, so check them yourself before using one as a real brand. The barcodes are only decoration.
 
-Four assets do show the names of real businesses, because they represent real places: `kopi_tuku`, `fore_coffee`, `aeon_mall_bsd`, and `pondok_indah_mall`. They use plain lettering, not the companies' logos. The names and trademarks belong to their owners, CC BY 4.0 gives no right to use them, and these models are unofficial. Remove or replace the `sign` parts if you need a neutral version. The same applies to the BSD City buildings, which are named after real places but carry no signs.
+Some assets do show the names of real businesses, because they represent real places: `kopi_tuku`, `fore_coffee`, `pondok_indah_mall`, and everything that starts with `aeon_mall_bsd`, which also carries the XXI sign of its cinema. They use plain lettering, not the companies' logos. The names and trademarks belong to their owners, CC BY 4.0 gives no right to use them, and these models are unofficial. Remove or replace the lettering if you need a neutral version. The same applies to the BSD City buildings, which are named after real places but carry no signs.
 
 Shapes and colours follow styles that are common on Indonesian streets. The jackets, vehicles, and characters carry no company logos or brand names, the number plates are made up, and the project is not affiliated with any company.
 

@@ -120,27 +120,32 @@
 | <img src="assets/heads/head_woman_03/preview.png" width="220"> | Woman, South Asian, 30s | 19,004 | [head_woman_03.glb](assets/heads/head_woman_03/head_woman_03.glb) (7.3 MB) |
 | <img src="assets/heads/head_woman_04/preview.png" width="220"> | Woman, Southeast Asian, 60s | 19,004 | [head_woman_04.glb](assets/heads/head_woman_04/head_woman_04.glb) (7.6 MB) |
 
-## Interior
+## Interiors
 
 | | Name | Triangles | File |
 |---|---|---|---|
-| <img src="assets/interior/desktop_computer/preview.png" width="220"> | Desktop computer | 4,452 | [desktop_computer.glb](assets/interior/desktop_computer/desktop_computer.glb) (0.2 MB) |
-| <img src="assets/interior/floor_carpet/preview.png" width="220"> | Office carpet floor | 10 | [floor_carpet.glb](assets/interior/floor_carpet/floor_carpet.glb) (1.1 MB) |
-| <img src="assets/interior/floor_cement_tile/preview.png" width="220"> | Patterned cement tile floor | 10 | [floor_cement_tile.glb](assets/interior/floor_cement_tile/floor_cement_tile.glb) (0.6 MB) |
-| <img src="assets/interior/floor_ceramic/preview.png" width="220"> | Ceramic tile floor | 10 | [floor_ceramic.glb](assets/interior/floor_ceramic/floor_ceramic.glb) (0.4 MB) |
-| <img src="assets/interior/floor_parquet/preview.png" width="220"> | Parquet floor | 10 | [floor_parquet.glb](assets/interior/floor_parquet/floor_parquet.glb) (0.6 MB) |
-| <img src="assets/interior/floor_terrazzo/preview.png" width="220"> | Terrazzo floor | 10 | [floor_terrazzo.glb](assets/interior/floor_terrazzo/floor_terrazzo.glb) (0.6 MB) |
-| <img src="assets/interior/glass_door/preview.png" width="220"> | Glass door | 1,448 | [glass_door.glb](assets/interior/glass_door/glass_door.glb) (0.0 MB) |
-| <img src="assets/interior/glass_partition/preview.png" width="220"> | Glass partition | 88 | [glass_partition.glb](assets/interior/glass_partition/glass_partition.glb) (0.0 MB) |
-| <img src="assets/interior/office_room/preview.png" width="220"> | Office room | 143,412 | [office_room.glb](assets/interior/office_room/office_room.glb) (5.3 MB) |
-| <img src="assets/interior/potted_plant/preview.png" width="220"> | Potted plant | 848 | [potted_plant.glb](assets/interior/potted_plant/potted_plant.glb) (0.0 MB) |
-| <img src="assets/interior/water_dispenser/preview.png" width="220"> | Water dispenser | 5,218 | [water_dispenser.glb](assets/interior/water_dispenser/water_dispenser.glb) (0.2 MB) |
+| <img src="assets/interiors/aeon_mall_bsd_1f/preview.png" width="220"> | AEON Mall BSD City, first floor | 591,724 | [aeon_mall_bsd_1f.glb](assets/interiors/aeon_mall_bsd_1f/aeon_mall_bsd_1f.glb) (20.1 MB) |
+| <img src="assets/interiors/aeon_mall_bsd_2f/preview.png" width="220"> | AEON Mall BSD City, second floor | 566,687 | [aeon_mall_bsd_2f.glb](assets/interiors/aeon_mall_bsd_2f/aeon_mall_bsd_2f.glb) (18.8 MB) |
+| <img src="assets/interiors/aeon_mall_bsd_3f/preview.png" width="220"> | AEON Mall BSD City, third floor | 444,917 | [aeon_mall_bsd_3f.glb](assets/interiors/aeon_mall_bsd_3f/aeon_mall_bsd_3f.glb) (15.1 MB) |
+| <img src="assets/interiors/aeon_mall_bsd_gf/preview.png" width="220"> | AEON Mall BSD City, ground floor | 577,067 | [aeon_mall_bsd_gf.glb](assets/interiors/aeon_mall_bsd_gf/aeon_mall_bsd_gf.glb) (19.3 MB) |
+| <img src="assets/interiors/desktop_computer/preview.png" width="220"> | Desktop computer | 4,452 | [desktop_computer.glb](assets/interiors/desktop_computer/desktop_computer.glb) (0.2 MB) |
+| <img src="assets/interiors/floor_carpet/preview.png" width="220"> | Office carpet floor | 10 | [floor_carpet.glb](assets/interiors/floor_carpet/floor_carpet.glb) (1.1 MB) |
+| <img src="assets/interiors/floor_cement_tile/preview.png" width="220"> | Patterned cement tile floor | 10 | [floor_cement_tile.glb](assets/interiors/floor_cement_tile/floor_cement_tile.glb) (0.6 MB) |
+| <img src="assets/interiors/floor_ceramic/preview.png" width="220"> | Ceramic tile floor | 10 | [floor_ceramic.glb](assets/interiors/floor_ceramic/floor_ceramic.glb) (0.4 MB) |
+| <img src="assets/interiors/floor_parquet/preview.png" width="220"> | Parquet floor | 10 | [floor_parquet.glb](assets/interiors/floor_parquet/floor_parquet.glb) (0.6 MB) |
+| <img src="assets/interiors/floor_terrazzo/preview.png" width="220"> | Terrazzo floor | 10 | [floor_terrazzo.glb](assets/interiors/floor_terrazzo/floor_terrazzo.glb) (0.6 MB) |
+| <img src="assets/interiors/glass_door/preview.png" width="220"> | Glass door | 1,448 | [glass_door.glb](assets/interiors/glass_door/glass_door.glb) (0.0 MB) |
+| <img src="assets/interiors/glass_partition/preview.png" width="220"> | Glass partition | 88 | [glass_partition.glb](assets/interiors/glass_partition/glass_partition.glb) (0.0 MB) |
+| <img src="assets/interiors/office_room/preview.png" width="220"> | Office room | 143,412 | [office_room.glb](assets/interiors/office_room/office_room.glb) (5.3 MB) |
+| <img src="assets/interiors/potted_plant/preview.png" width="220"> | Potted plant | 848 | [potted_plant.glb](assets/interiors/potted_plant/potted_plant.glb) (0.0 MB) |
+| <img src="assets/interiors/water_dispenser/preview.png" width="220"> | Water dispenser | 5,218 | [water_dispenser.glb](assets/interiors/water_dispenser/water_dispenser.glb) (0.2 MB) |
 
 ## Landmarks
 
 | | Name | Triangles | File |
 |---|---|---|---|
-| <img src="assets/landmarks/aeon_mall_bsd/preview.png" width="220"> | AEON Mall BSD City, Tangerang | 3,624 | [aeon_mall_bsd.glb](assets/landmarks/aeon_mall_bsd/aeon_mall_bsd.glb) (0.4 MB) |
+| <img src="assets/landmarks/aeon_mall_bsd/preview.png" width="220"> | AEON Mall BSD City, Tangerang | 130,481 | [aeon_mall_bsd.glb](assets/landmarks/aeon_mall_bsd/aeon_mall_bsd.glb) (5.5 MB) |
+| <img src="assets/landmarks/aeon_mall_bsd_grounds/preview.png" width="220"> | Grounds of AEON Mall BSD City, Tangerang | 197,265 | [aeon_mall_bsd_grounds.glb](assets/landmarks/aeon_mall_bsd_grounds/aeon_mall_bsd_grounds.glb) (7.6 MB) |
 | <img src="assets/landmarks/ampera_bridge/preview.png" width="220"> | Ampera Bridge, Palembang | 35,924 | [ampera_bridge.glb](assets/landmarks/ampera_bridge/ampera_bridge.glb) (2.6 MB) |
 | <img src="assets/landmarks/epicon_bsd/preview.png" width="220"> | The Epicon (formerly Froggy Edutography), BSD City | 13,243 | [epicon_bsd.glb](assets/landmarks/epicon_bsd/epicon_bsd.glb) (1.0 MB) |
 | <img src="assets/landmarks/gbk_stadium/preview.png" width="220"> | Gelora Bung Karno main stadium, Jakarta | 36,592 | [gbk_stadium.glb](assets/landmarks/gbk_stadium/gbk_stadium.glb) (2.7 MB) |
