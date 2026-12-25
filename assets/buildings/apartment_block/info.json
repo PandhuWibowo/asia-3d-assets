@@ -1,0 +1,30 @@
+{
+  "name": "apartment_block",
+  "category": "buildings",
+  "title": "Apartment block",
+  "size_m": {
+    "length": 16.2,
+    "width": 24.0,
+    "height": 43.6
+  },
+  "triangles": 39516,
+  "triangles_lod1": 34928,
+  "triangles_lod2": 16772,
+  "parts": [
+    "apartment_block"
+  ],
+  "material": [
+    "concrete",
+    "metal_dark",
+    "window_glass",
+    "wall",
+    "frame_white",
+    "wall_b",
+    "white_plastic",
+    "tarp_blue",
+    "cloth_red",
+    "wall_white",
+    "tank_orange",
+    "metal"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "boulders",
+  "category": "nature",
+  "title": "Boulders",
+  "size_m": {
+    "length": 2.32,
+    "width": 3.81,
+    "height": 1.31
+  },
+  "triangles": 30720,
+  "triangles_lod1": 1920,
+  "triangles_lod2": 480,
+  "parts": [
+    "boulders"
+  ],
+  "material": [
+    "rock"
+  ]
+}

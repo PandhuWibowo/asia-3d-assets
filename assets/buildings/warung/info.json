@@ -1,0 +1,34 @@
+{
+  "name": "warung",
+  "category": "buildings",
+  "title": "Food stall (warung)",
+  "size_m": {
+    "length": 4.15,
+    "width": 4.3,
+    "height": 2.98
+  },
+  "triangles": 3092,
+  "triangles_lod1": 1822,
+  "triangles_lod2": 312,
+  "parts": [
+    "warung"
+  ],
+  "material": [
+    "concrete",
+    "planks_old",
+    "planks_warm",
+    "timber",
+    "roof_rusty",
+    "roof_metal",
+    "cloth_red",
+    "sign_text",
+    "frame",
+    "white_plastic",
+    "tank_orange",
+    "leaf_grass",
+    "window_glass",
+    "tarp_blue",
+    "metal_dark",
+    "bulb"
+  ]
+}

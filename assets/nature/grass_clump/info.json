@@ -1,0 +1,19 @@
+{
+  "name": "grass_clump",
+  "category": "nature",
+  "title": "Tall grass",
+  "size_m": {
+    "length": 1.37,
+    "width": 1.2,
+    "height": 0.75
+  },
+  "triangles": 2080,
+  "triangles_lod1": 780,
+  "triangles_lod2": 224,
+  "parts": [
+    "grass_clump"
+  ],
+  "material": [
+    "leaf_grass"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "banana_plant",
+  "category": "nature",
+  "title": "Banana plants",
+  "size_m": {
+    "length": 4.35,
+    "width": 4.71,
+    "height": 4.85
+  },
+  "triangles": 11044,
+  "triangles_lod1": 5156,
+  "triangles_lod2": 1556,
+  "parts": [
+    "banana_plant"
+  ],
+  "material": [
+    "banana_stem",
+    "leaf_banana",
+    "banana_fruit",
+    "banana_flower"
+  ]
+}

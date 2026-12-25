@@ -1,0 +1,26 @@
+{
+  "name": "tower_glass",
+  "category": "buildings",
+  "title": "Glass office tower",
+  "size_m": {
+    "length": 31.9,
+    "width": 37.0,
+    "height": 140.8
+  },
+  "triangles": 3148,
+  "triangles_lod1": 2616,
+  "triangles_lod2": 1332,
+  "parts": [
+    "tower_glass"
+  ],
+  "material": [
+    "glass_blue",
+    "metal_dark",
+    "aluminium",
+    "window_glass",
+    "metal",
+    "concrete",
+    "spandrel_blue",
+    "white_plastic"
+  ]
+}

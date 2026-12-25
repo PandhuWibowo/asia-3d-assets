@@ -1,0 +1,20 @@
+{
+  "name": "split_gate",
+  "category": "buildings",
+  "title": "Split gate (candi bentar)",
+  "size_m": {
+    "length": 2.2,
+    "width": 12.24,
+    "height": 6.97
+  },
+  "triangles": 1580,
+  "triangles_lod1": 1276,
+  "triangles_lod2": 988,
+  "parts": [
+    "split_gate"
+  ],
+  "material": [
+    "concrete",
+    "brick"
+  ]
+}

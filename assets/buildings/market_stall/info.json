@@ -1,0 +1,32 @@
+{
+  "name": "market_stall",
+  "category": "buildings",
+  "title": "Market stall",
+  "size_m": {
+    "length": 2.8,
+    "width": 3.3,
+    "height": 2.64
+  },
+  "triangles": 23984,
+  "triangles_lod1": 18450,
+  "triangles_lod2": 776,
+  "parts": [
+    "market_stall"
+  ],
+  "material": [
+    "bamboo",
+    "tarp_blue",
+    "tarp_orange",
+    "planks_old",
+    "planks_warm",
+    "timber",
+    "cloth_red",
+    "leaf_grass",
+    "tank_orange",
+    "banana_fruit",
+    "banana_flower",
+    "coconut",
+    "metal_dark",
+    "bulb"
+  ]
+}

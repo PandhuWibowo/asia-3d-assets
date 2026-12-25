@@ -1,0 +1,19 @@
+{
+  "name": "rice_plants",
+  "category": "nature",
+  "title": "Rice plants",
+  "size_m": {
+    "length": 1.77,
+    "width": 1.72,
+    "height": 0.98
+  },
+  "triangles": 300,
+  "triangles_lod1": 200,
+  "triangles_lod2": 72,
+  "parts": [
+    "rice_plants"
+  ],
+  "material": [
+    "rice_ripe"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "rain_tree",
+  "category": "nature",
+  "title": "Rain tree",
+  "size_m": {
+    "length": 12.47,
+    "width": 11.69,
+    "height": 8.97
+  },
+  "triangles": 13812,
+  "triangles_lod1": 5044,
+  "triangles_lod2": 2604,
+  "parts": [
+    "rain_tree"
+  ],
+  "material": [
+    "bark",
+    "leaf_fine"
+  ]
+}

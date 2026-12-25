@@ -1,0 +1,27 @@
+{
+  "name": "guard_post",
+  "category": "buildings",
+  "title": "Night-watch post (pos ronda)",
+  "size_m": {
+    "length": 3.38,
+    "width": 3.75,
+    "height": 3.81
+  },
+  "triangles": 1304,
+  "triangles_lod1": 1166,
+  "triangles_lod2": 576,
+  "parts": [
+    "guard_post"
+  ],
+  "material": [
+    "concrete",
+    "timber",
+    "planks_warm",
+    "bamboo",
+    "thatch",
+    "metal_dark",
+    "sign_board",
+    "sign_text",
+    "bulb"
+  ]
+}

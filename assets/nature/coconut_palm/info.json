@@ -1,0 +1,22 @@
+{
+  "name": "coconut_palm",
+  "category": "nature",
+  "title": "Coconut palm",
+  "size_m": {
+    "length": 6.9,
+    "width": 6.81,
+    "height": 11.51
+  },
+  "triangles": 13108,
+  "triangles_lod1": 6260,
+  "triangles_lod2": 3264,
+  "parts": [
+    "coconut_palm"
+  ],
+  "material": [
+    "palm_bark",
+    "banana_stem",
+    "leaf_palm",
+    "coconut"
+  ]
+}
