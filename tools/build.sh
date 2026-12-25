@@ -7,7 +7,9 @@
 # Characters and heads need the raw Rocketbox and BVH files: SOURCES=/path/to/sources (see CREDITS.md).
 cd "$(dirname "$0")/.." || exit 1
 BLENDER=${BLENDER:-blender}; ASSETS=${ASSETS:-$PWD/assets}; LOGS=$(mktemp -d)
-OBJECTS="maxi_scooter_sport maxi_scooter_elegant underbone_motorcycle luxury_mpv ojol_helmet delivery_bag"; CHARACTERS="ojol_rider farmer shopkeeper"
+TRADITIONAL="melayu_man batak_toba_man batak_toba_woman simalungun_man simalungun_woman minang_man minang_woman javanese_man javanese_woman balinese_man balinese_woman villager_man villager_woman"
+WORK="civil_servant_man civil_servant_woman soldier police_officer tax_officer doctor pilot"
+OBJECTS="maxi_scooter_sport maxi_scooter_elegant underbone_motorcycle luxury_mpv ojol_helmet delivery_bag"; CHARACTERS="ojol_rider farmer shopkeeper $TRADITIONAL $WORK"
 JACKETS="ojol_jacket_bomber ojol_jacket_panel ojol_jacket_chevron ojol_jacket_windbreaker ojol_jacket_night"
 BUILDINGS="kampung_house joglo shophouse warung market_stall small_mosque guard_post split_gate apartment_block tower_glass tower_ribbon tower_fins minimarket fuel_station coffee_kiosk bubble_tea_stand"
 NATURE="coconut_palm banana_plant bamboo_clump rain_tree mango_tree rice_plants grass_clump boulders rice_terrace volcano"

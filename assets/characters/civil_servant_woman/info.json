@@ -1,0 +1,43 @@
+{
+  "name": "civil_servant_woman",
+  "title": "Civil servant with hijab, khaki office uniform",
+  "category": "characters",
+  "based_on": "Microsoft Rocketbox Female_Adult_06 (MIT)",
+  "triangles": 6992,
+  "motion": [
+    "idle",
+    "run",
+    "talk",
+    "walk"
+  ],
+  "speed_m_per_s": {
+    "walk": 1.27,
+    "run": 3.18,
+    "idle": 0.0,
+    "talk": 0.01
+  },
+  "expressions": [
+    "smile",
+    "pout",
+    "angry",
+    "blink",
+    "brows",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "v_a",
+    "v_i",
+    "v_u",
+    "v_e",
+    "v_o",
+    "v_m",
+    "v_f",
+    "v_s",
+    "v_n"
+  ],
+  "parts": [
+    "Body"
+  ],
+  "eye_height_m": 1.469
+}

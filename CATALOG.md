@@ -26,9 +26,29 @@
 
 | | Name | Triangles | File |
 |---|---|---|---|
+| <img src="assets/characters/balinese_man/preview.png" width="220"> | Balinese man, udeng and poleng cloth | 43,104 | [balinese_man.glb](assets/characters/balinese_man/balinese_man.glb) (6.7 MB) |
+| <img src="assets/characters/balinese_woman/preview.png" width="220"> | Balinese woman, gold flower crown | 45,971 | [balinese_woman.glb](assets/characters/balinese_woman/balinese_woman.glb) (8.7 MB) |
+| <img src="assets/characters/batak_toba_man/preview.png" width="220"> | Batak Toba man, ulos and pointed cap | 35,400 | [batak_toba_man.glb](assets/characters/batak_toba_man/batak_toba_man.glb) (6.5 MB) |
+| <img src="assets/characters/batak_toba_woman/preview.png" width="220"> | Batak Toba woman, ulos and gold headband | 50,134 | [batak_toba_woman.glb](assets/characters/batak_toba_woman/batak_toba_woman.glb) (8.7 MB) |
+| <img src="assets/characters/civil_servant_man/preview.png" width="220"> | Civil servant, khaki office uniform | 28,768 | [civil_servant_man.glb](assets/characters/civil_servant_man/civil_servant_man.glb) (7.1 MB) |
+| <img src="assets/characters/civil_servant_woman/preview.png" width="220"> | Civil servant with hijab, khaki office uniform | 6,992 | [civil_servant_woman.glb](assets/characters/civil_servant_woman/civil_servant_woman.glb) (4.1 MB) |
+| <img src="assets/characters/doctor/preview.png" width="220"> | Doctor, white coat and stethoscope | 44,156 | [doctor.glb](assets/characters/doctor/doctor.glb) (9.2 MB) |
 | <img src="assets/characters/farmer/preview.png" width="220"> | Farmer | 8,686 | [farmer.glb](assets/characters/farmer/farmer.glb) (4.9 MB) |
+| <img src="assets/characters/javanese_man/preview.png" width="220"> | Javanese man, black jacket, parang batik, and blangkon | 36,486 | [javanese_man.glb](assets/characters/javanese_man/javanese_man.glb) (6.5 MB) |
+| <img src="assets/characters/javanese_woman/preview.png" width="220"> | Javanese woman, kutubaru kebaya and batik | 40,926 | [javanese_woman.glb](assets/characters/javanese_woman/javanese_woman.glb) (7.9 MB) |
+| <img src="assets/characters/melayu_man/preview.png" width="220"> | Malay man, teluk belanga and songket samping | 29,370 | [melayu_man.glb](assets/characters/melayu_man/melayu_man.glb) (5.7 MB) |
+| <img src="assets/characters/minang_man/preview.png" width="220"> | Minangkabau groom, embroidered jacket and saluak | 30,910 | [minang_man.glb](assets/characters/minang_man/minang_man.glb) (6.1 MB) |
+| <img src="assets/characters/minang_woman/preview.png" width="220"> | Minangkabau bride, suntiang crown | 56,531 | [minang_woman.glb](assets/characters/minang_woman/minang_woman.glb) (9.9 MB) |
 | <img src="assets/characters/ojol_rider/preview.png" width="220"> | Ojol rider | 30,032 | [ojol_rider.glb](assets/characters/ojol_rider/ojol_rider.glb) (6.1 MB) |
+| <img src="assets/characters/pilot/preview.png" width="220"> | Airline pilot, navy uniform and cap | 25,286 | [pilot.glb](assets/characters/pilot/pilot.glb) (5.5 MB) |
+| <img src="assets/characters/police_officer/preview.png" width="220"> | Police officer, daily service uniform | 25,006 | [police_officer.glb](assets/characters/police_officer/police_officer.glb) (5.9 MB) |
 | <img src="assets/characters/shopkeeper/preview.png" width="220"> | Shopkeeper | 12,188 | [shopkeeper.glb](assets/characters/shopkeeper/shopkeeper.glb) (5.6 MB) |
+| <img src="assets/characters/simalungun_man/preview.png" width="220"> | Simalungun man, gotong cap and hiou cloth | 34,490 | [simalungun_man.glb](assets/characters/simalungun_man/simalungun_man.glb) (6.5 MB) |
+| <img src="assets/characters/simalungun_woman/preview.png" width="220"> | Simalungun woman, kebaya and folded bulang | 46,309 | [simalungun_woman.glb](assets/characters/simalungun_woman/simalungun_woman.glb) (8.7 MB) |
+| <img src="assets/characters/soldier/preview.png" width="220"> | Soldier, camouflage field uniform | 23,598 | [soldier.glb](assets/characters/soldier/soldier.glb) (5.6 MB) |
+| <img src="assets/characters/tax_officer/preview.png" width="220"> | Tax officer, navy shirt and staff card | 29,136 | [tax_officer.glb](assets/characters/tax_officer/tax_officer.glb) (6.8 MB) |
+| <img src="assets/characters/villager_man/preview.png" width="220"> | Village man, lurik shirt and checked sarong | 32,988 | [villager_man.glb](assets/characters/villager_man/villager_man.glb) (6.3 MB) |
+| <img src="assets/characters/villager_woman/preview.png" width="220"> | Village woman, plain kebaya and carrying cloth | 40,420 | [villager_woman.glb](assets/characters/villager_woman/villager_woman.glb) (7.5 MB) |
 
 ## Clothing
 

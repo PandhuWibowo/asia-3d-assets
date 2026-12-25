@@ -1,0 +1,54 @@
+{
+  "name": "simalungun_woman",
+  "title": "Simalungun woman, kebaya and folded bulang",
+  "category": "characters",
+  "based_on": "Microsoft Rocketbox Female_Adult_03 (MIT)",
+  "triangles": 46309,
+  "motion": [
+    "idle",
+    "run",
+    "talk",
+    "walk"
+  ],
+  "speed_m_per_s": {
+    "walk": 1.26,
+    "run": 3.15,
+    "idle": 0.0,
+    "talk": 0.01
+  },
+  "expressions": [
+    "smile",
+    "pout",
+    "angry",
+    "blink",
+    "brows",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "v_a",
+    "v_i",
+    "v_u",
+    "v_e",
+    "v_o",
+    "v_m",
+    "v_f",
+    "v_s",
+    "v_n"
+  ],
+  "region": "North Sumatra",
+  "parts": [
+    "Body",
+    "Head",
+    "cloth_1",
+    "shoulder_cloth",
+    "fringe",
+    "hair",
+    "hair_bun",
+    "bulang",
+    "bulang_ends",
+    "bulang_tassels",
+    "necklace"
+  ],
+  "eye_height_m": 1.456
+}

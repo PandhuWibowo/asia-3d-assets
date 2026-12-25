@@ -11,6 +11,7 @@ PEOPLE = {
     "farmer": dict(title="Farmer", source="Gardener_Male_01", height=1.63, skin="#8f5c3a", face="Wood_Male_01", top="#6d7f8e", bottom="#4a4238", conical_hat=1, sarong=1, towel=1),
     "shopkeeper": dict(title="Shopkeeper", source="Female_Adult_14", height=1.57, skin="#aa744c", hair="#1d1613", face="Female_Adult_06", top="#d8cfbd", bottom="#33384a", bare=("top",), apron="#7a1f24"),
 }
+from people import DRESSED; PEOPLE.update(DRESSED)
 C = PEOPLE[name]; N = 2048; ASSETS = OUT; OUT = f"{ASSETS}/characters/{name}"; TMP = f"{SOURCES}/character_{name}"; os.makedirs(OUT, exist_ok=True); os.makedirs(TMP, exist_ok=True); IMAGES = {}
 DARKEN = .9  # sunlight in games is bright; skin and fabric colours are lowered slightly
 def hexa(h): return np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)])
@@ -145,9 +146,11 @@ def kawung(scale_by):
     e = np.minimum(np.hypot((dx - .25) / .19, dy / .105), np.hypot(dx / .105, (dy - .25) / .19)); return np.maximum(fine(-e, -1.06, -.94) * fine(e, .42, .54), np.maximum(fine(-e, -.24, -.12), fine(-np.hypot(cx, cy) / .045, -1.1, -.8)))
 MI = {j: next((i for i, m in enumerate(me.materials) if m.name.endswith(j)), -1) for j in ("head", "body", "opacity")}
 V, U = np.mgrid[0:2048, 0:2048] / 2048
-def write_action(c, m, j, na, sp):
+def write_action(c, m, j, na, sp, metal=None, gloss=None):
     """Colour, normal, and ORM (green = roughness) for a standard PBR material."""
-    one = np.ones((2048, 2048, 1)); save_image(np.concatenate([c, one], -1), j); q = na.copy(); q[..., 3] = 1; save_image(q, j + "_normal", 1024); L = lum(sp[..., :3]); m = np.clip(m, 0, 1); r = np.clip(.95 - L * .55, .45, .95) * (1 - m) + np.clip(.64 - L * .45, .40, .64) * m; save_image(np.stack([np.ones_like(r), r, np.zeros_like(r), np.ones_like(r)], -1), j + "_orm", 1024)
+    one = np.ones((2048, 2048, 1)); save_image(np.concatenate([c, one], -1), j); q = na.copy(); q[..., 3] = 1; save_image(q, j + "_normal", 1024); L = lum(sp[..., :3]); m = np.clip(m, 0, 1); r = np.clip(.95 - L * .55, .45, .95) * (1 - m) + np.clip(.64 - L * .45, .40, .64) * m; 
+    if metal is not None: r = np.clip(r - .25 * gloss - .4 * metal, .25, .95)
+    save_image(np.stack([np.ones_like(r), r, np.zeros_like(r) if metal is None else metal, np.ones_like(r)], -1), j + "_orm", 1024)
 def position_map(mi):
     """Body position (x, y, z) for every texture pixel."""
     R = 1024; A = np.zeros((R, R, 3), np.float32); ada = np.zeros((R, R), bool)
@@ -177,6 +180,7 @@ def decorate_jacket(c, G):
     for a, b in ((line - .022, line - .002), (np.full_like(z, .595 * h), np.full_like(z, .612 * h))): c = paint(c, torso & (z > a) & (z < b), "#e4e6e2")
     c = paint(c, G("arm_part") & (x > .343 * h) & (x < .36 * h), "#e4e6e2")
     return paint(c, (lettering("OJOL", (.105 - X[..., 0]) / .21, (z - .655 * h) / .085) > 0) & (y > 0) & torso, "#e4e6e2")
+exec(open(HERE + "/paint.py").read())
 def heads_():
     c = bare("head_color")[..., :3].astype(np.float64); na, sp = bare("head_normal"), bare("head_specular"); A = map_img(MI["head"])
     hat = C["source"] in ("Male_Adult_17", "Wood_Male_01"); mx, my = (.19, .285) if hat else (.263, .07); I = map_img(MI["head"], True)
@@ -222,28 +226,36 @@ def body_():
             c = colorize(c, m, C[j], 1.0, .85)
         if j in C.get("batik", {}): w, s = C["batik"][j]; c = c + (hexa(w) * (lum(c) / max(np.average(lum(c), weights=m), .02))[..., None].clip(.3, 1.5) - c) * (kawung(s) * m * .8)[..., None]
     if "jacket" in C: c = decorate_jacket(c, G)
+    if "paint" in C: c, metal, gloss = paint_clothes(c, G); write_action(c, skin_val * 0 if "face" in C else skin_val, "body_main", na, sp, metal, gloss); return
     print("parts body_main", {j: round(float(G(j).mean()), 3) for j, _ in KINDS}); write_action(c, skin_val, "body_main", na, sp)
+def neck_colour():
+    """Average skin colour at the neck of the attached head."""
+    m = HEAD.data; im = next(i for i in bpy.data.images if i.name == HEAD["skin_image"]); w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(h, w, 4); u = m.uv_layers[0].data; q = [tuple(u[l.index].uv) for l in m.loops if HEAD_P[l.vertex_index, 2] < -.05]; c = np.array([a[int(v % 1 * h) % h, int(x % 1 * w) % w, :3] for x, v in q]).mean(0); return "#" + "".join("%02x" % int(np.clip(x / DARKEN, 0, 1) * 255) for x in c)
 def hair_():
     a = bare("opacity_color")
     if a is None or MI["opacity"] < 0: return
     c = a[..., :3].astype(np.float64)
     if "hair" in C: m = (a[..., 3] > .02).astype(float); c = colorize(c, m, C["hair"], .92, .8)
-    if "fabric" in C and name == "tejo": m = (a[..., 3] > .02) * fine(lum(c), .45, .6); c = colorize(c, m, C["fabric"])
+    if "fabric" in C: m = (a[..., 3] > .02).astype(float); c = colorize(c, m, C["fabric"])
     save_image(np.concatenate([c, a[..., 3:]], -1), "strands", 1024, True)
 def pbr(k):
     m = bpy.data.materials.new(k); m.use_nodes = True; N_ = m.node_tree; b = N_.nodes["Principled BSDF"]; t = lambda n: N_.nodes.new("ShaderNodeTexImage"); a = t(0); a.image = IMAGES[k]; N_.links.new(a.outputs[0], b.inputs["Base Color"])
     if k == "strands": r = N_.nodes.new("ShaderNodeMath"); r.operation = "ROUND"; N_.links.new(a.outputs[1], r.inputs[0]); N_.links.new(r.outputs[0], b.inputs["Alpha"]); b.inputs["Roughness"].default_value = .55; return m
     q = t(0); q.image = IMAGES[k + "_normal"]; n = N_.nodes.new("ShaderNodeNormalMap"); N_.links.new(q.outputs[0], n.inputs[1]); N_.links.new(n.outputs[0], b.inputs["Normal"]); o_ = t(0); o_.image = IMAGES[k + "_orm"]; s_ = N_.nodes.new("ShaderNodeSeparateColor"); N_.links.new(o_.outputs[0], s_.inputs[0]); N_.links.new(s_.outputs[1], b.inputs["Roughness"]); N_.links.new(s_.outputs[2], b.inputs["Metallic"]); return m
-heads_(); body_(); hair_(); print("texture", round(time.time() - t0, 1))
+HEAD = None
+if "paint" in C and "face" in C:
+    exec(open(HERE + "/attach_head.py").read()); C["skin"] = neck_colour(); print("skin", C["skin"]); body_()
+else: heads_(); body_(); hair_()
+if 1: print("texture", round(time.time() - t0, 1))
 for j, k in (("head", "head_main"), ("body", "body_main"), ("opacity", "strands")):
-    if MI[j] >= 0: me.materials[MI[j]] = pbr(k)
+    if MI[j] >= 0 and k in IMAGES: me.materials[MI[j]] = pbr(k)
 
 # ---------- Expressions ----------
-o.shape_key_add(name="Basis")
-for e, d in delta.items(): k = o.shape_key_add(name=e, from_mix=False); k.value = 0; k.data.foreach_set("co", (P + d * f).astype(np.float32).ravel())
+if HEAD is None: o.shape_key_add(name="Basis")
+for e, d in (delta.items() if HEAD is None else ()): k = o.shape_key_add(name=e, from_mix=False); k.value = 0; k.data.foreach_set("co", (P + d * f).astype(np.float32).ravel())
 
 # ---------- Hats and glasses ----------
-objects_made = [rig, o]; kp = P[(main_part == 5)]; top = kp[:, 2].max(); middle_part = kp[kp[:, 2] > top - .16]; cy = (middle_part[:, 1].min() + middle_part[:, 1].max()) / 2; width = (middle_part[:, 0].max() - middle_part[:, 0].min()) / 2; inside = (middle_part[:, 1].max() - middle_part[:, 1].min()) / 2
+objects_made = [rig, o] + ([HEAD] if HEAD else []); kp = P[(main_part == 5)]; top = kp[:, 2].max(); middle_part = kp[kp[:, 2] > top - .16]; cy = (middle_part[:, 1].min() + middle_part[:, 1].max()) / 2; width = (middle_part[:, 0].max() - middle_part[:, 0].min()) / 2; inside = (middle_part[:, 1].max() - middle_part[:, 1].min()) / 2
 def plain_color(nm, w=None):
     m = bpy.data.materials.new(nm); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; h = w or {"conical_hat": "#b08a50"}.get(nm, "#333333"); b.inputs["Base Color"].default_value = (*(hexa(h) ** 2.2), 1); b.inputs["Roughness"].default_value = .8; return m
 def make(nm, bm):
@@ -273,6 +285,9 @@ if "glasses" in C:
     rod([(im["R"].x + .023 * np.sign(im["L"].x), y + .003, im["L"].z), (0, y - .001, im["L"].z + .004), (im["L"].x - .023 * np.sign(im["L"].x), y + .003, im["L"].z)]); make("glasses", bm)
 
 exec(open(HERE + "/outfit.py").read())
+if "wear" in C:
+    if HEAD: drop_old_head()
+    exec(open(HERE + "/garments.py").read())
 
 # ---------- Motion ----------
 me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); info = {"height": C["height"], "eyes": float(rig.data.bones["Bip01 LEye"].head_local.z), "speed": {}}
@@ -302,14 +317,17 @@ rig.animation_data.action = None; export_asset(OUT, name, objects_made)
 if "jacket" in C:
     # Version without the jacket, to pair with assets/clothing/ojol_jacket_*.
     saved_ = o.data; o.data = o.data.copy(); bm = bmesh.new(); bm.from_mesh(o.data); bm.faces.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[f for f, p in zip(bm.faces, saved_.polygons) if p.material_index == MI["body"] and votes[root_dir(lid[p.loop_start])] in (1, 4)], context="FACES"); bm.to_mesh(o.data); bm.free(); export_asset(OUT, name + "_no_jacket", objects_made); o.data = saved_
-json.dump(dict(name=name, title=C["title"], category="characters", based_on="Microsoft Rocketbox " + C["source"] + " (MIT)", triangles=tri(objects_made), motion=sorted(info["speed"]), speed_m_per_s={k: round(v, 2) for k, v in info["speed"].items()}, expressions=[k.name for k in o.data.shape_keys.key_blocks[1:]], parts=[x.name for x in objects_made if x.type == "MESH"], eye_height_m=round(info["eyes"], 3)), open(f"{OUT}/info.json", "w"), indent=2, ensure_ascii=False)
+json.dump(dict(name=name, title=C["title"], category="characters", based_on="Microsoft Rocketbox " + C["source"] + " (MIT)", triangles=tri(objects_made), motion=sorted(info["speed"]), speed_m_per_s={k: round(v, 2) for k, v in info["speed"].items()}, expressions=[k.name for k in (HEAD or o).data.shape_keys.key_blocks[1:]], **({"region": C["region"]} if "region" in C else {}), parts=[x.name for x in objects_made if x.type == "MESH"], eye_height_m=round(info["eyes"], 3)), open(f"{OUT}/info.json", "w"), indent=2, ensure_ascii=False)
 # ---------- Photos ----------
 import exporter as K_
 def portrait(folder, suffix, act, f0, target, spacing, direction):
     rig.animation_data.action = act
     if act and act.slots: rig.animation_data.action_slot = act.slots[0]
     bpy.context.scene.frame_set(f0); K_.photo(cam, f"{folder}/preview{suffix}.png", direction, target, spacing)
-cam = K_.studio(1.7, (800, 1000)); cam.data.lens = 85; h = C["height"]; A_ = bpy.data.actions
+cam = K_.studio(1.7, (800, 1000)); cam.data.lens = 85
+if "wear" in C: bpy.context.scene.render.engine = "BLENDER_EEVEE"; bpy.context.scene.eevee.taa_render_samples = 16 if os.environ.get("FAST") else 64
+h = C["height"]; A_ = bpy.data.actions
+if os.environ.get("FAST"): portrait(OUT, "", A_["idle"], 10, (0, 0, h * .53), 5.2, (28, 6)); portrait(OUT, "_1", A_["idle"], 10, (0, -.05, h * .90), 1.7, (22, 4)); portrait(OUT, "_3", A_["walk"], 8, (0, 0, h * .53), 5.2, (200, 5)); print("DONE", name, round(time.time() - t0, 1), "sec"); sys.exit()
 portrait(OUT, "", A_["idle"], 10, (0, 0, h * .53), 5.2, (28, 6)); portrait(OUT, "_1", A_["idle"], 10, (0, -.05, h * .90), 1.7, (22, 4)); portrait(OUT, "_2", A_["idle"], 10, (0, 0, h * .53), 5.2, (200, 8)); portrait(OUT, "_3", A_["walk"], 8, (0, 0, h * .53), 5.2, (75, 5))
 if "jacket" in C:
     # The jacket pieces are saved as pattern material for tools/clothing/jacket_pattern.py.

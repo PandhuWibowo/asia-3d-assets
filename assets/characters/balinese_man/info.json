@@ -1,0 +1,51 @@
+{
+  "name": "balinese_man",
+  "title": "Balinese man, udeng and poleng cloth",
+  "category": "characters",
+  "based_on": "Microsoft Rocketbox Male_Adult_08 (MIT)",
+  "triangles": 43104,
+  "motion": [
+    "idle",
+    "run",
+    "talk",
+    "walk"
+  ],
+  "speed_m_per_s": {
+    "walk": 1.25,
+    "run": 3.13,
+    "idle": 0.0,
+    "talk": 0.01
+  },
+  "expressions": [
+    "smile",
+    "pout",
+    "angry",
+    "blink",
+    "brows",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "v_a",
+    "v_i",
+    "v_u",
+    "v_e",
+    "v_o",
+    "v_m",
+    "v_f",
+    "v_s",
+    "v_n"
+  ],
+  "region": "Bali",
+  "parts": [
+    "Body",
+    "Head",
+    "cloth_1",
+    "cloth_2",
+    "belt",
+    "buckle",
+    "udeng",
+    "udeng_knot"
+  ],
+  "eye_height_m": 1.571
+}

@@ -594,6 +594,390 @@
     }
   },
   {
+    "name": "balinese_man",
+    "title": "Balinese man, udeng and poleng cloth",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Male_Adult_08 (MIT)",
+    "triangles": 43104,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.25,
+      "run": 3.13,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "Bali",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "cloth_2",
+      "belt",
+      "buckle",
+      "udeng",
+      "udeng_knot"
+    ],
+    "eye_height_m": 1.571,
+    "folder": "assets/characters/balinese_man",
+    "files": {
+      "balinese_man.glb": 6677344
+    }
+  },
+  {
+    "name": "balinese_woman",
+    "title": "Balinese woman, gold flower crown",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Female_Adult_03 (MIT)",
+    "triangles": 45971,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.27,
+      "run": 3.17,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "Bali",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "belt",
+      "buckle",
+      "hair",
+      "hair_bun",
+      "payas",
+      "payas_base",
+      "frangipani",
+      "payas_gems",
+      "necklace",
+      "bracelets"
+    ],
+    "eye_height_m": 1.465,
+    "folder": "assets/characters/balinese_woman",
+    "files": {
+      "balinese_woman.glb": 8705264
+    }
+  },
+  {
+    "name": "batak_toba_man",
+    "title": "Batak Toba man, ulos and pointed cap",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Business_Male_05 (MIT)",
+    "triangles": 35400,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.26,
+      "run": 3.15,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "North Sumatra",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "shoulder_cloth",
+      "fringe",
+      "belt",
+      "buckle",
+      "toba_cap"
+    ],
+    "eye_height_m": 1.582,
+    "folder": "assets/characters/batak_toba_man",
+    "files": {
+      "batak_toba_man.glb": 6512756
+    }
+  },
+  {
+    "name": "batak_toba_woman",
+    "title": "Batak Toba woman, ulos and gold headband",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Female_Adult_03 (MIT)",
+    "triangles": 50134,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.27,
+      "run": 3.17,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "North Sumatra",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "shoulder_cloth",
+      "fringe",
+      "belt",
+      "buckle",
+      "hair",
+      "hair_bun",
+      "headband",
+      "headband_gems",
+      "necklace",
+      "bracelets"
+    ],
+    "eye_height_m": 1.465,
+    "folder": "assets/characters/batak_toba_woman",
+    "files": {
+      "batak_toba_woman.glb": 8680440
+    }
+  },
+  {
+    "name": "civil_servant_man",
+    "title": "Civil servant, khaki office uniform",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Male_Adult_11 (MIT)",
+    "triangles": 28768,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.26,
+      "run": 3.15,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body",
+      "Head",
+      "Hair",
+      "belt",
+      "buckle",
+      "epaulettes",
+      "epaulette_metal",
+      "lanyard",
+      "id_card",
+      "pin"
+    ],
+    "eye_height_m": 1.582,
+    "folder": "assets/characters/civil_servant_man",
+    "files": {
+      "civil_servant_man.glb": 7092888
+    }
+  },
+  {
+    "name": "civil_servant_woman",
+    "title": "Civil servant with hijab, khaki office uniform",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Female_Adult_06 (MIT)",
+    "triangles": 6992,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.27,
+      "run": 3.18,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body"
+    ],
+    "eye_height_m": 1.469,
+    "folder": "assets/characters/civil_servant_woman",
+    "files": {
+      "civil_servant_woman.glb": 4126472
+    }
+  },
+  {
+    "name": "doctor",
+    "title": "Doctor, white coat and stethoscope",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Female_Adult_09 (MIT)",
+    "triangles": 44156,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.3,
+      "run": 3.24,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body",
+      "Head",
+      "Hair",
+      "stethoscope",
+      "stethoscope_metal"
+    ],
+    "eye_height_m": 1.496,
+    "folder": "assets/characters/doctor",
+    "files": {
+      "doctor.glb": 9202172
+    }
+  },
+  {
     "name": "farmer",
     "title": "Farmer",
     "category": "characters",
@@ -640,6 +1024,283 @@
     "folder": "assets/characters/farmer",
     "files": {
       "farmer.glb": 4949556
+    }
+  },
+  {
+    "name": "javanese_man",
+    "title": "Javanese man, black jacket, parang batik, and blangkon",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Male_Adult_15 (MIT)",
+    "triangles": 36486,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.24,
+      "run": 3.1,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "Yogyakarta",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "belt",
+      "buckle",
+      "keris",
+      "keris_gold",
+      "blangkon",
+      "blangkon_knob",
+      "blangkon_wings"
+    ],
+    "eye_height_m": 1.558,
+    "folder": "assets/characters/javanese_man",
+    "files": {
+      "javanese_man.glb": 6453312
+    }
+  },
+  {
+    "name": "javanese_woman",
+    "title": "Javanese woman, kutubaru kebaya and batik",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Female_Adult_03 (MIT)",
+    "triangles": 40926,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.25,
+      "run": 3.13,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "Central Java and Yogyakarta",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "hair",
+      "hair_bun",
+      "hair_pin",
+      "necklace"
+    ],
+    "eye_height_m": 1.446,
+    "folder": "assets/characters/javanese_woman",
+    "files": {
+      "javanese_woman.glb": 7875008
+    }
+  },
+  {
+    "name": "melayu_man",
+    "title": "Malay man, teluk belanga and songket samping",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Male_Adult_15 (MIT)",
+    "triangles": 29370,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.26,
+      "run": 3.14,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "Riau and the Malay coast",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "songkok"
+    ],
+    "eye_height_m": 1.577,
+    "folder": "assets/characters/melayu_man",
+    "files": {
+      "melayu_man.glb": 5682240
+    }
+  },
+  {
+    "name": "minang_man",
+    "title": "Minangkabau groom, embroidered jacket and saluak",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Male_Adult_15 (MIT)",
+    "triangles": 30910,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.26,
+      "run": 3.14,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "West Sumatra",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "belt",
+      "buckle",
+      "keris",
+      "keris_gold",
+      "saluak"
+    ],
+    "eye_height_m": 1.577,
+    "folder": "assets/characters/minang_man",
+    "files": {
+      "minang_man.glb": 6131096
+    }
+  },
+  {
+    "name": "minang_woman",
+    "title": "Minangkabau bride, suntiang crown",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Female_Adult_03 (MIT)",
+    "triangles": 56531,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.27,
+      "run": 3.17,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "West Sumatra",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "belt",
+      "buckle",
+      "hair",
+      "hair_bun",
+      "suntiang",
+      "suntiang_base",
+      "suntiang_pendants",
+      "suntiang_beads",
+      "necklace",
+      "bracelets"
+    ],
+    "eye_height_m": 1.465,
+    "folder": "assets/characters/minang_woman",
+    "files": {
+      "minang_woman.glb": 9905924
     }
   },
   {
@@ -695,6 +1356,118 @@
     }
   },
   {
+    "name": "pilot",
+    "title": "Airline pilot, navy uniform and cap",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Business_Male_05 (MIT)",
+    "triangles": 25286,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.31,
+      "run": 3.26,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body",
+      "Head",
+      "pin",
+      "cap_band",
+      "cap_crown",
+      "cap_visor",
+      "cap_cord",
+      "cap_badge"
+    ],
+    "eye_height_m": 1.638,
+    "folder": "assets/characters/pilot",
+    "files": {
+      "pilot.glb": 5498388
+    }
+  },
+  {
+    "name": "police_officer",
+    "title": "Police officer, daily service uniform",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Male_Adult_11 (MIT)",
+    "triangles": 25006,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.28,
+      "run": 3.19,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body",
+      "Head",
+      "belt",
+      "buckle",
+      "epaulettes",
+      "epaulette_metal",
+      "pin",
+      "cap_band",
+      "cap_crown",
+      "cap_visor",
+      "cap_cord",
+      "cap_badge"
+    ],
+    "eye_height_m": 1.6,
+    "folder": "assets/characters/police_officer",
+    "files": {
+      "police_officer.glb": 5857328
+    }
+  },
+  {
     "name": "shopkeeper",
     "title": "Shopkeeper",
     "category": "characters",
@@ -743,6 +1516,328 @@
     "folder": "assets/characters/shopkeeper",
     "files": {
       "shopkeeper.glb": 5643416
+    }
+  },
+  {
+    "name": "simalungun_man",
+    "title": "Simalungun man, gotong cap and hiou cloth",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Business_Male_05 (MIT)",
+    "triangles": 34490,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.28,
+      "run": 3.19,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "North Sumatra",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "shoulder_cloth",
+      "fringe",
+      "gotong",
+      "gotong_pin"
+    ],
+    "eye_height_m": 1.601,
+    "folder": "assets/characters/simalungun_man",
+    "files": {
+      "simalungun_man.glb": 6522740
+    }
+  },
+  {
+    "name": "simalungun_woman",
+    "title": "Simalungun woman, kebaya and folded bulang",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Female_Adult_03 (MIT)",
+    "triangles": 46309,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.26,
+      "run": 3.15,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "North Sumatra",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "shoulder_cloth",
+      "fringe",
+      "hair",
+      "hair_bun",
+      "bulang",
+      "bulang_ends",
+      "bulang_tassels",
+      "necklace"
+    ],
+    "eye_height_m": 1.456,
+    "folder": "assets/characters/simalungun_woman",
+    "files": {
+      "simalungun_woman.glb": 8655160
+    }
+  },
+  {
+    "name": "soldier",
+    "title": "Soldier, camouflage field uniform",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Male_Adult_08 (MIT)",
+    "triangles": 23598,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.27,
+      "run": 3.17,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body",
+      "Head",
+      "belt",
+      "buckle",
+      "beret",
+      "beret_band",
+      "cap_badge"
+    ],
+    "eye_height_m": 1.589,
+    "folder": "assets/characters/soldier",
+    "files": {
+      "soldier.glb": 5551036
+    }
+  },
+  {
+    "name": "tax_officer",
+    "title": "Tax officer, navy shirt and staff card",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Male_Adult_08 (MIT)",
+    "triangles": 29136,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.25,
+      "run": 3.13,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "parts": [
+      "Body",
+      "Head",
+      "Hair",
+      "belt",
+      "buckle",
+      "lanyard",
+      "id_card"
+    ],
+    "eye_height_m": 1.571,
+    "folder": "assets/characters/tax_officer",
+    "files": {
+      "tax_officer.glb": 6755008
+    }
+  },
+  {
+    "name": "villager_man",
+    "title": "Village man, lurik shirt and checked sarong",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Male_Adult_15 (MIT)",
+    "triangles": 32988,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.22,
+      "run": 3.05,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "Java",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "songkok"
+    ],
+    "eye_height_m": 1.531,
+    "folder": "assets/characters/villager_man",
+    "files": {
+      "villager_man.glb": 6345588
+    }
+  },
+  {
+    "name": "villager_woman",
+    "title": "Village woman, plain kebaya and carrying cloth",
+    "category": "characters",
+    "based_on": "Microsoft Rocketbox Female_Adult_03 (MIT)",
+    "triangles": 40420,
+    "motion": [
+      "idle",
+      "run",
+      "talk",
+      "walk"
+    ],
+    "speed_m_per_s": {
+      "walk": 1.25,
+      "run": 3.11,
+      "idle": 0.0,
+      "talk": 0.01
+    },
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "region": "Java",
+    "parts": [
+      "Body",
+      "Head",
+      "cloth_1",
+      "shoulder_cloth",
+      "hair",
+      "hair_bun"
+    ],
+    "eye_height_m": 1.437,
+    "folder": "assets/characters/villager_woman",
+    "files": {
+      "villager_woman.glb": 7549784
     }
   },
   {
