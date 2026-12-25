@@ -236,6 +236,243 @@
     }
   },
   {
+    "name": "foresta_loft_1",
+    "title": "Foresta Business Loft, phase 1 and 2",
+    "style": "white raking fins over dark glass",
+    "category": "buildings",
+    "triangles_lod2": 606,
+    "triangles_lod1": 806,
+    "triangles": 874,
+    "size_m": {
+      "length": 19.16,
+      "width": 8.16,
+      "height": 18.9
+    },
+    "parts": [
+      "plinth",
+      "body",
+      "windows",
+      "lobby",
+      "facade",
+      "roof"
+    ],
+    "material": [
+      "cladding_grey",
+      "cladding_light",
+      "concrete",
+      "hedge",
+      "paving_grey",
+      "steel_dark",
+      "steel_white",
+      "window_glass"
+    ],
+    "folder": "assets/buildings/foresta_loft_1",
+    "files": {
+      "foresta_loft_1.glb": 168676,
+      "foresta_loft_1_lod1.glb": 164288,
+      "foresta_loft_1_lod2.glb": 148840
+    }
+  },
+  {
+    "name": "foresta_loft_3",
+    "title": "Foresta Business Loft, phase 3",
+    "style": "grey portal with slim fins",
+    "category": "buildings",
+    "triangles_lod2": 564,
+    "triangles_lod1": 722,
+    "triangles": 742,
+    "size_m": {
+      "length": 19.16,
+      "width": 8.1,
+      "height": 18.9
+    },
+    "parts": [
+      "plinth",
+      "body",
+      "windows",
+      "lobby",
+      "facade",
+      "roof"
+    ],
+    "material": [
+      "cladding_grey",
+      "cladding_light",
+      "concrete",
+      "hedge",
+      "paving_grey",
+      "steel_dark",
+      "steel_white",
+      "stone_grey",
+      "stone_tan",
+      "window_glass"
+    ],
+    "folder": "assets/buildings/foresta_loft_3",
+    "files": {
+      "foresta_loft_3.glb": 202124,
+      "foresta_loft_3_lod1.glb": 200348,
+      "foresta_loft_3_lod2.glb": 187372
+    }
+  },
+  {
+    "name": "foresta_loft_5",
+    "title": "Foresta Business Loft 5",
+    "style": "tan stone with white window bays",
+    "category": "buildings",
+    "triangles_lod2": 934,
+    "triangles_lod1": 1305,
+    "triangles": 1465,
+    "size_m": {
+      "length": 18.16,
+      "width": 8.5,
+      "height": 22.7
+    },
+    "parts": [
+      "plinth",
+      "body",
+      "windows",
+      "lobby",
+      "facade",
+      "roof"
+    ],
+    "material": [
+      "cladding_grey",
+      "cladding_light",
+      "concrete",
+      "gold_trim",
+      "hedge",
+      "paving_grey",
+      "steel_dark",
+      "steel_white",
+      "stone_tan",
+      "window_glass"
+    ],
+    "folder": "assets/buildings/foresta_loft_5",
+    "files": {
+      "foresta_loft_5.glb": 237920,
+      "foresta_loft_5_lod1.glb": 225448,
+      "foresta_loft_5_lod2.glb": 196680
+    }
+  },
+  {
+    "name": "foresta_loft_6",
+    "title": "Foresta Business Loft 6",
+    "style": "grey metal box with gold fins",
+    "category": "buildings",
+    "triangles_lod2": 594,
+    "triangles_lod1": 800,
+    "triangles": 820,
+    "size_m": {
+      "length": 18.16,
+      "width": 8.1,
+      "height": 19.5
+    },
+    "parts": [
+      "plinth",
+      "body",
+      "windows",
+      "facade",
+      "lobby",
+      "canopy",
+      "roof"
+    ],
+    "material": [
+      "cladding_grey",
+      "concrete",
+      "gold_trim",
+      "hedge",
+      "paving_grey",
+      "steel_dark",
+      "steel_white",
+      "stone_grey",
+      "window_glass"
+    ],
+    "folder": "assets/buildings/foresta_loft_6",
+    "files": {
+      "foresta_loft_6.glb": 158884,
+      "foresta_loft_6_lod1.glb": 157600,
+      "foresta_loft_6_lod2.glb": 141028
+    }
+  },
+  {
+    "name": "foresta_loft_7",
+    "title": "Foresta Business Loft 7",
+    "style": "brown stone frames with gold fins",
+    "category": "buildings",
+    "triangles_lod2": 620,
+    "triangles_lod1": 806,
+    "triangles": 826,
+    "size_m": {
+      "length": 18.16,
+      "width": 8.2,
+      "height": 18.9
+    },
+    "parts": [
+      "plinth",
+      "body",
+      "windows",
+      "facade",
+      "lobby",
+      "roof"
+    ],
+    "material": [
+      "cladding_grey",
+      "concrete",
+      "gold_trim",
+      "hedge",
+      "paving_grey",
+      "steel_dark",
+      "steel_white",
+      "stone_brown",
+      "stone_tan",
+      "window_glass"
+    ],
+    "folder": "assets/buildings/foresta_loft_7",
+    "files": {
+      "foresta_loft_7.glb": 182192,
+      "foresta_loft_7_lod1.glb": 180416,
+      "foresta_loft_7_lod2.glb": 165636
+    }
+  },
+  {
+    "name": "foresta_loft_signature",
+    "title": "Foresta Business Loft Signature",
+    "style": "stone portal with a white window grid",
+    "category": "buildings",
+    "triangles_lod2": 794,
+    "triangles_lod1": 960,
+    "triangles": 1050,
+    "size_m": {
+      "length": 19.16,
+      "width": 11.1,
+      "height": 26.1
+    },
+    "parts": [
+      "plinth",
+      "body",
+      "windows",
+      "facade",
+      "lobby",
+      "roof"
+    ],
+    "material": [
+      "cladding_grey",
+      "cladding_light",
+      "concrete",
+      "hedge",
+      "paving_grey",
+      "steel_dark",
+      "steel_white",
+      "stone_tan",
+      "window_glass"
+    ],
+    "folder": "assets/buildings/foresta_loft_signature",
+    "files": {
+      "foresta_loft_signature.glb": 204648,
+      "foresta_loft_signature_lod1.glb": 197972,
+      "foresta_loft_signature_lod2.glb": 185160
+    }
+  },
+  {
     "name": "fuel_station",
     "category": "buildings",
     "title": "Fuel station",
@@ -1613,6 +1850,53 @@
     }
   },
   {
+    "name": "epicon_bsd",
+    "title": "The Epicon (formerly Froggy Edutography), BSD City",
+    "style": "fairy-tale castle with floating upper storeys",
+    "location": {
+      "lat": -6.297824,
+      "lon": 106.640251,
+      "heading_deg": 180
+    },
+    "category": "landmarks",
+    "triangles_lod2": 3565,
+    "triangles_lod1": 7747,
+    "triangles": 13243,
+    "size_m": {
+      "length": 42.91,
+      "width": 51.83,
+      "height": 68.0
+    },
+    "parts": [
+      "podium",
+      "glass_floor",
+      "tent",
+      "body",
+      "turrets",
+      "keep",
+      "lift_tower",
+      "forecourt"
+    ],
+    "material": [
+      "castle_white",
+      "cladding_light",
+      "glass_green",
+      "led_blue",
+      "paving_grey",
+      "roof_slab",
+      "sign_white",
+      "steel_white",
+      "tent_cream",
+      "window_glass"
+    ],
+    "folder": "assets/landmarks/epicon_bsd",
+    "files": {
+      "epicon_bsd.glb": 992956,
+      "epicon_bsd_lod1.glb": 641072,
+      "epicon_bsd_lod2.glb": 364252
+    }
+  },
+  {
     "name": "gbk_stadium",
     "title": "Gelora Bung Karno main stadium, Jakarta",
     "style": "1962 stadium with a steel ring roof, renovated for the 2018 Asian Games",
@@ -1700,6 +1984,100 @@
       "gedung_sate.glb": 2723012,
       "gedung_sate_lod1.glb": 712456,
       "gedung_sate_lod2.glb": 327360
+    }
+  },
+  {
+    "name": "green_office_park_bsd",
+    "title": "BSD Green Office Park with Sinarmas Land Plaza",
+    "style": "terraced offices with grass roofs",
+    "location": {
+      "lat": -6.301414,
+      "lon": 106.651394,
+      "heading_deg": 180
+    },
+    "category": "landmarks",
+    "triangles_lod2": 4244,
+    "triangles_lod1": 9276,
+    "triangles": 24765,
+    "size_m": {
+      "length": 243.16,
+      "width": 268.36,
+      "height": 28.6
+    },
+    "parts": [
+      "north_wing",
+      "south_wing",
+      "link",
+      "canopy",
+      "pool",
+      "green_office_park_1",
+      "grha_unilever"
+    ],
+    "material": [
+      "cladding_grey",
+      "cladding_light",
+      "concrete",
+      "glass_blue",
+      "glass_green",
+      "grass_pitch",
+      "hedge",
+      "roof_sheet",
+      "roof_slab",
+      "steel_dark",
+      "steel_white"
+    ],
+    "folder": "assets/landmarks/green_office_park_bsd",
+    "files": {
+      "green_office_park_bsd.glb": 1755396,
+      "green_office_park_bsd_lod1.glb": 717252,
+      "green_office_park_bsd_lod2.glb": 399964
+    }
+  },
+  {
+    "name": "ice_bsd",
+    "title": "Indonesia Convention Exhibition (ICE), BSD City",
+    "style": "ten exhibition halls under a rolling metal roof, opened in 2015",
+    "location": {
+      "lat": -6.300675,
+      "lon": 106.636917,
+      "heading_deg": 180
+    },
+    "category": "landmarks",
+    "triangles_lod2": 1668,
+    "triangles_lod1": 7181,
+    "triangles": 17286,
+    "size_m": {
+      "length": 703.0,
+      "width": 280.85,
+      "height": 21.0
+    },
+    "parts": [
+      "roof",
+      "lobby",
+      "struts",
+      "halls",
+      "end_canopies",
+      "flags",
+      "petals"
+    ],
+    "material": [
+      "cladding_grey",
+      "cladding_light",
+      "glass_blue",
+      "paint_white",
+      "roof_sheet",
+      "roof_slab",
+      "seat_red",
+      "sign_blue",
+      "sign_white",
+      "steel_dark",
+      "steel_white"
+    ],
+    "folder": "assets/landmarks/ice_bsd",
+    "files": {
+      "ice_bsd.glb": 1313300,
+      "ice_bsd_lod1.glb": 641156,
+      "ice_bsd_lod2.glb": 241632
     }
   },
   {

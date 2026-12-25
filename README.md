@@ -1,6 +1,6 @@
 # Asia 3D Assets
 
-Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, eight Indonesian landmarks, street furniture, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
+Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, eleven Indonesian landmarks, street furniture, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
 
 ![Village scene](docs/village.png)
 
@@ -28,7 +28,7 @@ assets/
   hair/           hairstyles that fit the heads
   buildings/      houses, stalls, a mosque, a gate, a shophouse, and city towers
   nature/         trees, plants, rice fields, boulders, and a volcano
-  landmarks/      Monas, Gedung Sate, Istiqlal Mosque, Ampera Bridge, GBK stadium, and three Greater Jakarta malls
+  landmarks/      Monas, Gedung Sate, Istiqlal Mosque, Ampera Bridge, GBK stadium, three Greater Jakarta malls, and three sites in BSD City
   street/         a traffic light and a pedestrian bridge
   products/       groceries of invented brands, and a stocked shelf
   gear/           helmet and delivery bag
@@ -53,6 +53,7 @@ Each asset folder holds the `.glb` files, preview images, and an `info.json`. "O
 
 - Every asset is one mesh with a few materials, plus `_lod1` and `_lod2`. Small parts are left out of the lighter versions.
 - `shophouse` is exactly 4.5 m wide, so copies can stand side by side as a row.
+- `foresta_loft_*` are office units from Foresta Business Loft in BSD City, one facade design per phase. `foresta_loft_1` stands for phases 1 and 2. Widths and depths come from OpenStreetMap and floor counts from sale listings. Facades 1, 6, and `signature` follow photos, 5 and 7 follow the developer's drawings, and 3 follows an unlabelled listing photo.
 - To repaint walls, change the base colour factor of the `wall`, `wall_b`, or `wall_white` material.
 - Buildings are exteriors. Most windows are opaque with no rooms behind them; `minimarket`, `coffee_kiosk`, and the open stalls have a simple interior.
 - `rice_plants` is a tuft field of about 1 m, meant to be repeated. `volcano` is 2 km wide and made for the horizon.
@@ -74,11 +75,17 @@ Each asset folder holds the `.glb` files, preview images, and an `info.json`. "O
 | `pondok_indah_mall` | 441 x 674 x 121 | 29,249 / 18,633 / 8,279 |
 | `aeon_mall_bsd` | 287 x 234 x 30 | 3,624 / 2,116 / 1,328 |
 | `the_breeze_bsd` | 432 x 359 x 32 | 39,337 / 8,837 / 3,337 |
+| `epicon_bsd` | 52 x 43 x 68 | 13,243 / 7,747 / 3,565 |
+| `green_office_park_bsd` | 268 x 243 x 29 | 24,765 / 9,276 / 4,244 |
+| `ice_bsd` | 281 x 703 x 21 | 17,286 / 7,181 / 1,668 |
 
 - To put one on a map, use `location` in its `info.json`: latitude, longitude, and the compass bearing that the front (+Z) faces.
 - These are models made from published dimensions, OpenStreetMap outlines, and photos, not surveys or scans. Small details and dimensions that are not published are estimates.
 - `pondok_indah_mall` holds malls 1, 2, and 3, the street gallery, the skywalks, and four office towers, each as its own part. Few open photos of the outside exist, so much of the facade is an estimate.
 - For `the_breeze_bsd` only the ground plans and the office floor counts come from map data. The facades are an approximation.
+- `epicon_bsd` is the white castle that opened as Froggy Edutography. Its outline comes from OpenStreetMap and its shape from photos. The 68 m height is an estimate; no published figure was found.
+- `green_office_park_bsd` has a detailed Sinarmas Land Plaza, plus Green Office Park 1 and Grha Unilever with plain facades. The other buildings in the park belong to `the_breeze_bsd`, and the two line up on a map.
+- `ice_bsd` follows the mapped outline of the ten halls. The roof heights are an estimate.
 - The Ampera Bridge origin is at water level. Its piers continue 4 m below that.
 
 ## Street furniture
@@ -122,7 +129,7 @@ The shops and groceries use brands invented for this project. They look at home 
 
 The names were checked with a web search, not with a trademark search, so check them yourself before using one as a real brand. The barcodes are only decoration.
 
-Four assets do show the names of real businesses, because they represent real places: `kopi_tuku`, `fore_coffee`, `aeon_mall_bsd`, and `pondok_indah_mall`. They use plain lettering, not the companies' logos. The names and trademarks belong to their owners, CC BY 4.0 gives no right to use them, and these models are unofficial. Remove or replace the `sign` parts if you need a neutral version.
+Four assets do show the names of real businesses, because they represent real places: `kopi_tuku`, `fore_coffee`, `aeon_mall_bsd`, and `pondok_indah_mall`. They use plain lettering, not the companies' logos. The names and trademarks belong to their owners, CC BY 4.0 gives no right to use them, and these models are unofficial. Remove or replace the `sign` parts if you need a neutral version. The same applies to the BSD City buildings, which are named after real places but carry no signs.
 
 Shapes and colours follow styles that are common on Indonesian streets. The jackets, vehicles, and characters carry no company logos or brand names, the number plates are made up, and the project is not affiliated with any company.
 

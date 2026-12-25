@@ -1,0 +1,41 @@
+{
+  "name": "green_office_park_bsd",
+  "title": "BSD Green Office Park with Sinarmas Land Plaza",
+  "style": "terraced offices with grass roofs",
+  "location": {
+    "lat": -6.301414,
+    "lon": 106.651394,
+    "heading_deg": 180
+  },
+  "category": "landmarks",
+  "triangles_lod2": 4244,
+  "triangles_lod1": 9276,
+  "triangles": 24765,
+  "size_m": {
+    "length": 243.16,
+    "width": 268.36,
+    "height": 28.6
+  },
+  "parts": [
+    "north_wing",
+    "south_wing",
+    "link",
+    "canopy",
+    "pool",
+    "green_office_park_1",
+    "grha_unilever"
+  ],
+  "material": [
+    "cladding_grey",
+    "cladding_light",
+    "concrete",
+    "glass_blue",
+    "glass_green",
+    "grass_pitch",
+    "hedge",
+    "roof_sheet",
+    "roof_slab",
+    "steel_dark",
+    "steel_white"
+  ]
+}

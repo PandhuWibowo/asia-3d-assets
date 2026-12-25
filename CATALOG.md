@@ -11,6 +11,12 @@
 | <img src="assets/buildings/cluster_house/preview.png" width="220"> | Cluster house, two storeys | 407 | [cluster_house.glb](assets/buildings/cluster_house/cluster_house.glb) (0.2 MB) |
 | <img src="assets/buildings/coffee_kiosk/preview.png" width="220"> | Coffee kiosk | 4,686 | [coffee_kiosk.glb](assets/buildings/coffee_kiosk/coffee_kiosk.glb) (1.3 MB) |
 | <img src="assets/buildings/fore_coffee/preview.png" width="220"> | Coffee shop, Fore Coffee | 1,750 | [fore_coffee.glb](assets/buildings/fore_coffee/fore_coffee.glb) (0.2 MB) |
+| <img src="assets/buildings/foresta_loft_1/preview.png" width="220"> | Foresta Business Loft, phase 1 and 2 | 874 | [foresta_loft_1.glb](assets/buildings/foresta_loft_1/foresta_loft_1.glb) (0.2 MB) |
+| <img src="assets/buildings/foresta_loft_3/preview.png" width="220"> | Foresta Business Loft, phase 3 | 742 | [foresta_loft_3.glb](assets/buildings/foresta_loft_3/foresta_loft_3.glb) (0.2 MB) |
+| <img src="assets/buildings/foresta_loft_5/preview.png" width="220"> | Foresta Business Loft 5 | 1,465 | [foresta_loft_5.glb](assets/buildings/foresta_loft_5/foresta_loft_5.glb) (0.2 MB) |
+| <img src="assets/buildings/foresta_loft_6/preview.png" width="220"> | Foresta Business Loft 6 | 820 | [foresta_loft_6.glb](assets/buildings/foresta_loft_6/foresta_loft_6.glb) (0.2 MB) |
+| <img src="assets/buildings/foresta_loft_7/preview.png" width="220"> | Foresta Business Loft 7 | 826 | [foresta_loft_7.glb](assets/buildings/foresta_loft_7/foresta_loft_7.glb) (0.2 MB) |
+| <img src="assets/buildings/foresta_loft_signature/preview.png" width="220"> | Foresta Business Loft Signature | 1,050 | [foresta_loft_signature.glb](assets/buildings/foresta_loft_signature/foresta_loft_signature.glb) (0.2 MB) |
 | <img src="assets/buildings/fuel_station/preview.png" width="220"> | Fuel station | 3,974 | [fuel_station.glb](assets/buildings/fuel_station/fuel_station.glb) (0.5 MB) |
 | <img src="assets/buildings/guard_post/preview.png" width="220"> | Night-watch post (pos ronda) | 1,304 | [guard_post.glb](assets/buildings/guard_post/guard_post.glb) (2.4 MB) |
 | <img src="assets/buildings/joglo/preview.png" width="220"> | Joglo pavilion | 1,776 | [joglo.glb](assets/buildings/joglo/joglo.glb) (2.1 MB) |
@@ -86,8 +92,11 @@
 |---|---|---|---|
 | <img src="assets/landmarks/aeon_mall_bsd/preview.png" width="220"> | AEON Mall BSD City, Tangerang | 3,624 | [aeon_mall_bsd.glb](assets/landmarks/aeon_mall_bsd/aeon_mall_bsd.glb) (0.4 MB) |
 | <img src="assets/landmarks/ampera_bridge/preview.png" width="220"> | Ampera Bridge, Palembang | 35,924 | [ampera_bridge.glb](assets/landmarks/ampera_bridge/ampera_bridge.glb) (2.6 MB) |
+| <img src="assets/landmarks/epicon_bsd/preview.png" width="220"> | The Epicon (formerly Froggy Edutography), BSD City | 13,243 | [epicon_bsd.glb](assets/landmarks/epicon_bsd/epicon_bsd.glb) (1.0 MB) |
 | <img src="assets/landmarks/gbk_stadium/preview.png" width="220"> | Gelora Bung Karno main stadium, Jakarta | 36,592 | [gbk_stadium.glb](assets/landmarks/gbk_stadium/gbk_stadium.glb) (2.7 MB) |
 | <img src="assets/landmarks/gedung_sate/preview.png" width="220"> | Gedung Sate, Bandung | 38,734 | [gedung_sate.glb](assets/landmarks/gedung_sate/gedung_sate.glb) (2.7 MB) |
+| <img src="assets/landmarks/green_office_park_bsd/preview.png" width="220"> | BSD Green Office Park with Sinarmas Land Plaza | 24,765 | [green_office_park_bsd.glb](assets/landmarks/green_office_park_bsd/green_office_park_bsd.glb) (1.8 MB) |
+| <img src="assets/landmarks/ice_bsd/preview.png" width="220"> | Indonesia Convention Exhibition (ICE), BSD City | 17,286 | [ice_bsd.glb](assets/landmarks/ice_bsd/ice_bsd.glb) (1.3 MB) |
 | <img src="assets/landmarks/istiqlal_mosque/preview.png" width="220"> | Istiqlal Mosque, Jakarta | 36,266 | [istiqlal_mosque.glb](assets/landmarks/istiqlal_mosque/istiqlal_mosque.glb) (2.7 MB) |
 | <img src="assets/landmarks/monas/preview.png" width="220"> | National Monument (Monas), Jakarta | 10,422 | [monas.glb](assets/landmarks/monas/monas.glb) (0.8 MB) |
 | <img src="assets/landmarks/pondok_indah_mall/preview.png" width="220"> | Pondok Indah Mall 1, 2, and 3, Jakarta | 29,249 | [pondok_indah_mall.glb](assets/landmarks/pondok_indah_mall/pondok_indah_mall.glb) (2.0 MB) |

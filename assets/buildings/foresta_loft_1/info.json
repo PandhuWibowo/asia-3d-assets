@@ -1,0 +1,32 @@
+{
+  "name": "foresta_loft_1",
+  "title": "Foresta Business Loft, phase 1 and 2",
+  "style": "white raking fins over dark glass",
+  "category": "buildings",
+  "triangles_lod2": 606,
+  "triangles_lod1": 806,
+  "triangles": 874,
+  "size_m": {
+    "length": 19.16,
+    "width": 8.16,
+    "height": 18.9
+  },
+  "parts": [
+    "plinth",
+    "body",
+    "windows",
+    "lobby",
+    "facade",
+    "roof"
+  ],
+  "material": [
+    "cladding_grey",
+    "cladding_light",
+    "concrete",
+    "hedge",
+    "paving_grey",
+    "steel_dark",
+    "steel_white",
+    "window_glass"
+  ]
+}
