@@ -1,0 +1,22 @@
+{
+  "name": "paddy_field",
+  "category": "nature",
+  "title": "Paddy field",
+  "size_m": {
+    "length": 6.169,
+    "width": 6.172,
+    "height": 0.961
+  },
+  "triangles": 13098,
+  "triangles_lod1": 4626,
+  "triangles_lod2": 1094,
+  "parts": [
+    "paddy_field"
+  ],
+  "material": [
+    "mud",
+    "paddy_water",
+    "rice_growing",
+    "rice_seedling"
+  ]
+}

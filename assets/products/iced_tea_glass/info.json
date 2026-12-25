@@ -1,0 +1,22 @@
+{
+  "name": "iced_tea_glass",
+  "category": "products",
+  "title": "Glass of iced tea",
+  "size_m": {
+    "length": 0.072,
+    "width": 0.072,
+    "height": 0.173
+  },
+  "triangles": 3248,
+  "triangles_lod1": 1640,
+  "triangles_lod2": 252,
+  "parts": [
+    "iced_tea_glass"
+  ],
+  "material": [
+    "glass_thin",
+    "tea",
+    "ice",
+    "plastic_red"
+  ]
+}

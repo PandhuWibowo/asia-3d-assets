@@ -1,0 +1,20 @@
+{
+  "name": "irrigation_canal",
+  "category": "nature",
+  "title": "Irrigation canal",
+  "size_m": {
+    "length": 1.04,
+    "width": 4.0,
+    "height": 0.7
+  },
+  "triangles": 52,
+  "triangles_lod1": 52,
+  "triangles_lod2": 28,
+  "parts": [
+    "irrigation_canal"
+  ],
+  "material": [
+    "concrete",
+    "canal_water"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "plastic_stool",
+  "category": "furniture",
+  "title": "Plastic stool",
+  "size_m": {
+    "length": 0.37,
+    "width": 0.37,
+    "height": 0.461
+  },
+  "triangles": 4604,
+  "triangles_lod1": 1396,
+  "triangles_lod2": 176,
+  "parts": [
+    "plastic_stool"
+  ],
+  "material": [
+    "plastic_blue"
+  ]
+}

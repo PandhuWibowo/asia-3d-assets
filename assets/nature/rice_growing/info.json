@@ -1,0 +1,19 @@
+{
+  "name": "rice_growing",
+  "category": "nature",
+  "title": "Growing rice",
+  "size_m": {
+    "length": 1.487,
+    "width": 1.507,
+    "height": 0.744
+  },
+  "triangles": 300,
+  "triangles_lod1": 200,
+  "triangles_lod2": 72,
+  "parts": [
+    "rice_growing"
+  ],
+  "material": [
+    "rice_growing"
+  ]
+}

@@ -70,6 +70,20 @@
 | <img src="assets/clothing/ojol_jacket_panel/preview.png" width="220"> | Ojol jacket, black with green panels | 38,568 | [ojol_jacket_panel.glb](assets/clothing/ojol_jacket_panel/ojol_jacket_panel.glb) (2.6 MB) |
 | <img src="assets/clothing/ojol_jacket_windbreaker/preview.png" width="220"> | Ojol jacket, windbreaker | 38,568 | [ojol_jacket_windbreaker.glb](assets/clothing/ojol_jacket_windbreaker/ojol_jacket_windbreaker.glb) (2.5 MB) |
 
+## Furniture
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/furniture/filing_cabinet/preview.png" width="220"> | Filing cabinet | 5,432 | [filing_cabinet.glb](assets/furniture/filing_cabinet/filing_cabinet.glb) (0.2 MB) |
+| <img src="assets/furniture/meeting_table/preview.png" width="220"> | Meeting table | 3,912 | [meeting_table.glb](assets/furniture/meeting_table/meeting_table.glb) (0.1 MB) |
+| <img src="assets/furniture/office_chair/preview.png" width="220"> | Office chair | 16,056 | [office_chair.glb](assets/furniture/office_chair/office_chair.glb) (0.4 MB) |
+| <img src="assets/furniture/office_desk/preview.png" width="220"> | Office desk | 7,768 | [office_desk.glb](assets/furniture/office_desk/office_desk.glb) (0.2 MB) |
+| <img src="assets/furniture/plastic_chair/preview.png" width="220"> | Plastic chair | 2,692 | [plastic_chair.glb](assets/furniture/plastic_chair/plastic_chair.glb) (0.1 MB) |
+| <img src="assets/furniture/plastic_stool/preview.png" width="220"> | Plastic stool | 4,604 | [plastic_stool.glb](assets/furniture/plastic_stool/plastic_stool.glb) (0.2 MB) |
+| <img src="assets/furniture/standing_mirror/preview.png" width="220"> | Standing mirror | 3,256 | [standing_mirror.glb](assets/furniture/standing_mirror/standing_mirror.glb) (0.9 MB) |
+| <img src="assets/furniture/wooden_chair/preview.png" width="220"> | Wooden chair | 6,000 | [wooden_chair.glb](assets/furniture/wooden_chair/wooden_chair.glb) (1.0 MB) |
+| <img src="assets/furniture/wooden_table/preview.png" width="220"> | Wooden table | 4,800 | [wooden_table.glb](assets/furniture/wooden_table/wooden_table.glb) (1.0 MB) |
+
 ## Gear
 
 | | Name | Triangles | File |
@@ -114,6 +128,17 @@
 | <img src="assets/interiors/aeon_mall_bsd_2f/preview.png" width="220"> | AEON Mall BSD City, second floor | 566,687 | [aeon_mall_bsd_2f.glb](assets/interiors/aeon_mall_bsd_2f/aeon_mall_bsd_2f.glb) (18.8 MB) |
 | <img src="assets/interiors/aeon_mall_bsd_3f/preview.png" width="220"> | AEON Mall BSD City, third floor | 444,917 | [aeon_mall_bsd_3f.glb](assets/interiors/aeon_mall_bsd_3f/aeon_mall_bsd_3f.glb) (15.1 MB) |
 | <img src="assets/interiors/aeon_mall_bsd_gf/preview.png" width="220"> | AEON Mall BSD City, ground floor | 577,067 | [aeon_mall_bsd_gf.glb](assets/interiors/aeon_mall_bsd_gf/aeon_mall_bsd_gf.glb) (19.3 MB) |
+| <img src="assets/interiors/desktop_computer/preview.png" width="220"> | Desktop computer | 4,452 | [desktop_computer.glb](assets/interiors/desktop_computer/desktop_computer.glb) (0.2 MB) |
+| <img src="assets/interiors/floor_carpet/preview.png" width="220"> | Office carpet floor | 10 | [floor_carpet.glb](assets/interiors/floor_carpet/floor_carpet.glb) (1.1 MB) |
+| <img src="assets/interiors/floor_cement_tile/preview.png" width="220"> | Patterned cement tile floor | 10 | [floor_cement_tile.glb](assets/interiors/floor_cement_tile/floor_cement_tile.glb) (0.6 MB) |
+| <img src="assets/interiors/floor_ceramic/preview.png" width="220"> | Ceramic tile floor | 10 | [floor_ceramic.glb](assets/interiors/floor_ceramic/floor_ceramic.glb) (0.4 MB) |
+| <img src="assets/interiors/floor_parquet/preview.png" width="220"> | Parquet floor | 10 | [floor_parquet.glb](assets/interiors/floor_parquet/floor_parquet.glb) (0.6 MB) |
+| <img src="assets/interiors/floor_terrazzo/preview.png" width="220"> | Terrazzo floor | 10 | [floor_terrazzo.glb](assets/interiors/floor_terrazzo/floor_terrazzo.glb) (0.6 MB) |
+| <img src="assets/interiors/glass_door/preview.png" width="220"> | Glass door | 1,448 | [glass_door.glb](assets/interiors/glass_door/glass_door.glb) (0.0 MB) |
+| <img src="assets/interiors/glass_partition/preview.png" width="220"> | Glass partition | 88 | [glass_partition.glb](assets/interiors/glass_partition/glass_partition.glb) (0.0 MB) |
+| <img src="assets/interiors/office_room/preview.png" width="220"> | Office room | 143,412 | [office_room.glb](assets/interiors/office_room/office_room.glb) (5.3 MB) |
+| <img src="assets/interiors/potted_plant/preview.png" width="220"> | Potted plant | 848 | [potted_plant.glb](assets/interiors/potted_plant/potted_plant.glb) (0.0 MB) |
+| <img src="assets/interiors/water_dispenser/preview.png" width="220"> | Water dispenser | 5,218 | [water_dispenser.glb](assets/interiors/water_dispenser/water_dispenser.glb) (0.2 MB) |
 
 ## Landmarks
 
@@ -141,11 +166,19 @@
 | <img src="assets/nature/boulders/preview.png" width="220"> | Boulders | 30,720 | [boulders.glb](assets/nature/boulders/boulders.glb) (2.1 MB) |
 | <img src="assets/nature/coconut_palm/preview.png" width="220"> | Coconut palm | 13,108 | [coconut_palm.glb](assets/nature/coconut_palm/coconut_palm.glb) (1.7 MB) |
 | <img src="assets/nature/grass_clump/preview.png" width="220"> | Tall grass | 2,080 | [grass_clump.glb](assets/nature/grass_clump/grass_clump.glb) (0.1 MB) |
+| <img src="assets/nature/irrigation_canal/preview.png" width="220"> | Irrigation canal | 52 | [irrigation_canal.glb](assets/nature/irrigation_canal/irrigation_canal.glb) (0.4 MB) |
 | <img src="assets/nature/mango_tree/preview.png" width="220"> | Mango tree | 13,812 | [mango_tree.glb](assets/nature/mango_tree/mango_tree.glb) (1.8 MB) |
+| <img src="assets/nature/paddy_field/preview.png" width="220"> | Paddy field | 13,098 | [paddy_field.glb](assets/nature/paddy_field/paddy_field.glb) (1.9 MB) |
+| <img src="assets/nature/pond/preview.png" width="220"> | Pond | 7,321 | [pond.glb](assets/nature/pond/pond.glb) (1.5 MB) |
+| <img src="assets/nature/puddle/preview.png" width="220"> | Puddle | 166 | [puddle.glb](assets/nature/puddle/puddle.glb) (1.2 MB) |
 | <img src="assets/nature/rain_tree/preview.png" width="220"> | Rain tree | 13,812 | [rain_tree.glb](assets/nature/rain_tree/rain_tree.glb) (1.8 MB) |
+| <img src="assets/nature/rice_growing/preview.png" width="220"> | Growing rice | 300 | [rice_growing.glb](assets/nature/rice_growing/rice_growing.glb) (0.1 MB) |
 | <img src="assets/nature/rice_plants/preview.png" width="220"> | Rice plants | 300 | [rice_plants.glb](assets/nature/rice_plants/rice_plants.glb) (0.2 MB) |
+| <img src="assets/nature/rice_seedlings/preview.png" width="220"> | Rice seedlings | 300 | [rice_seedlings.glb](assets/nature/rice_seedlings/rice_seedlings.glb) (0.1 MB) |
+| <img src="assets/nature/rice_sheaf/preview.png" width="220"> | Rice sheaf | 2,004 | [rice_sheaf.glb](assets/nature/rice_sheaf/rice_sheaf.glb) (0.3 MB) |
 | <img src="assets/nature/rice_terrace/preview.png" width="220"> | Rice terrace | 63,378 | [rice_terrace.glb](assets/nature/rice_terrace/rice_terrace.glb) (4.8 MB) |
 | <img src="assets/nature/volcano/preview.png" width="220"> | Volcano (background) | 44,000 | [volcano.glb](assets/nature/volcano/volcano.glb) (1.2 MB) |
+| <img src="assets/nature/water_surface/preview.png" width="220"> | Water surface | 2 | [water_surface.glb](assets/nature/water_surface/water_surface.glb) (0.2 MB) |
 
 ## Products
 
@@ -155,10 +188,13 @@
 | <img src="assets/products/coffee_sachets/preview.png" width="220"> | Strip of coffee sachets | 4,000 | [coffee_sachets.glb](assets/products/coffee_sachets/coffee_sachets.glb) (0.1 MB) |
 | <img src="assets/products/condensed_milk/preview.png" width="220"> | Condensed milk can | 822 | [condensed_milk.glb](assets/products/condensed_milk/condensed_milk.glb) (0.1 MB) |
 | <img src="assets/products/energy_drink/preview.png" width="220"> | Energy drink bottle | 786 | [energy_drink.glb](assets/products/energy_drink/energy_drink.glb) (0.1 MB) |
+| <img src="assets/products/feature_phone/preview.png" width="220"> | Keypad phone | 9,226 | [feature_phone.glb](assets/products/feature_phone/feature_phone.glb) (0.3 MB) |
 | <img src="assets/products/fish_sauce/preview.png" width="220"> | Fish sauce bottle | 994 | [fish_sauce.glb](assets/products/fish_sauce/fish_sauce.glb) (0.1 MB) |
 | <img src="assets/products/gas_cylinder/preview.png" width="220"> | 3 kg cooking gas cylinder | 1,968 | [gas_cylinder.glb](assets/products/gas_cylinder/gas_cylinder.glb) (0.1 MB) |
+| <img src="assets/products/iced_tea_glass/preview.png" width="220"> | Glass of iced tea | 3,248 | [iced_tea_glass.glb](assets/products/iced_tea_glass/iced_tea_glass.glb) (0.1 MB) |
 | <img src="assets/products/instant_noodle_cup/preview.png" width="220"> | Instant noodle cup | 502 | [instant_noodle_cup.glb](assets/products/instant_noodle_cup/instant_noodle_cup.glb) (0.1 MB) |
 | <img src="assets/products/instant_noodle_pack/preview.png" width="220"> | Instant noodle pack | 784 | [instant_noodle_pack.glb](assets/products/instant_noodle_pack/instant_noodle_pack.glb) (0.1 MB) |
+| <img src="assets/products/smartphone/preview.png" width="220"> | Smartphone | 4,890 | [smartphone.glb](assets/products/smartphone/smartphone.glb) (0.2 MB) |
 | <img src="assets/products/store_shelf/preview.png" width="220"> | Stocked shop shelf | 28,322 | [store_shelf.glb](assets/products/store_shelf/store_shelf.glb) (1.4 MB) |
 | <img src="assets/products/tea_bottle/preview.png" width="220"> | Jasmine tea bottle | 2,026 | [tea_bottle.glb](assets/products/tea_bottle/tea_bottle.glb) (0.1 MB) |
 | <img src="assets/products/water_gallon/preview.png" width="220"> | 19-litre water gallon | 1,946 | [water_gallon.glb](assets/products/water_gallon/water_gallon.glb) (0.1 MB) |
@@ -174,6 +210,8 @@
 
 | | Name | Triangles | File |
 |---|---|---|---|
+| <img src="assets/vehicles/city_bus/preview.png" width="220"> | City bus | 49,528 | [city_bus.glb](assets/vehicles/city_bus/city_bus.glb) (1.7 MB) |
+| <img src="assets/vehicles/intercity_bus/preview.png" width="220"> | Intercity bus | 50,934 | [intercity_bus.glb](assets/vehicles/intercity_bus/intercity_bus.glb) (1.7 MB) |
 | <img src="assets/vehicles/luxury_mpv/preview.png" width="220"> | Luxury MPV | 199,882 | [luxury_mpv.glb](assets/vehicles/luxury_mpv/luxury_mpv.glb) (6.9 MB) |
 | <img src="assets/vehicles/maxi_scooter_elegant/preview.png" width="220"> | Maxi scooter, elegant | 103,170 | [maxi_scooter_elegant.glb](assets/vehicles/maxi_scooter_elegant/maxi_scooter_elegant.glb) (3.4 MB) |
 | <img src="assets/vehicles/maxi_scooter_sport/preview.png" width="220"> | Maxi scooter, sport | 98,426 | [maxi_scooter_sport.glb](assets/vehicles/maxi_scooter_sport/maxi_scooter_sport.glb) (3.2 MB) |

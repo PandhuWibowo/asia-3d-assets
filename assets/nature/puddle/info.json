@@ -1,0 +1,20 @@
+{
+  "name": "puddle",
+  "category": "nature",
+  "title": "Puddle",
+  "size_m": {
+    "length": 1.567,
+    "width": 2.841,
+    "height": 0.005
+  },
+  "triangles": 166,
+  "triangles_lod1": 94,
+  "triangles_lod2": 46,
+  "parts": [
+    "puddle"
+  ],
+  "material": [
+    "puddle_water",
+    "wet_mud"
+  ]
+}

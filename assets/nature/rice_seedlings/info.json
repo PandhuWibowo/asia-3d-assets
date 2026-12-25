@@ -1,0 +1,19 @@
+{
+  "name": "rice_seedlings",
+  "category": "nature",
+  "title": "Rice seedlings",
+  "size_m": {
+    "length": 1.078,
+    "width": 1.087,
+    "height": 0.328
+  },
+  "triangles": 300,
+  "triangles_lod1": 200,
+  "triangles_lod2": 200,
+  "parts": [
+    "rice_seedlings"
+  ],
+  "material": [
+    "rice_seedling"
+  ]
+}

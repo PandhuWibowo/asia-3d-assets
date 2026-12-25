@@ -1,0 +1,21 @@
+{
+  "name": "glass_partition",
+  "category": "interiors",
+  "title": "Glass partition",
+  "size_m": {
+    "length": 0.05,
+    "width": 1.2,
+    "height": 2.6
+  },
+  "triangles": 88,
+  "triangles_lod1": 88,
+  "triangles_lod2": 88,
+  "parts": [
+    "glass_partition"
+  ],
+  "material": [
+    "aluminium",
+    "glass_clear",
+    "glass_frosted"
+  ]
+}

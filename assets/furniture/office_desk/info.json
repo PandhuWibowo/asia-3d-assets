@@ -1,0 +1,23 @@
+{
+  "name": "office_desk",
+  "category": "furniture",
+  "title": "Office desk",
+  "size_m": {
+    "length": 0.7,
+    "width": 1.4,
+    "height": 0.737
+  },
+  "triangles": 7768,
+  "triangles_lod1": 2664,
+  "triangles_lod2": 108,
+  "parts": [
+    "office_desk"
+  ],
+  "material": [
+    "laminate_oak",
+    "laminate_white",
+    "powder_black",
+    "aluminium",
+    "plastic_black"
+  ]
+}

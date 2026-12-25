@@ -1,0 +1,47 @@
+{
+  "name": "intercity_bus",
+  "title": "Intercity bus",
+  "category": "vehicles",
+  "brand": "Kelanara",
+  "size_m": {
+    "length": 12.253,
+    "width": 2.906,
+    "height": 3.743
+  },
+  "triangles": 50934,
+  "triangles_lod1": 29946,
+  "triangles_lod2": 4085,
+  "parts": [
+    "bodywork",
+    "cabin",
+    "wheel_left_front",
+    "wheel_right_front",
+    "wheel_left_rear",
+    "wheel_right_rear"
+  ],
+  "material": [
+    "aluminium",
+    "arch_dark",
+    "bus_black",
+    "bus_floor",
+    "bus_glass",
+    "bus_inner",
+    "bus_livery",
+    "bus_plate",
+    "bus_rim",
+    "bus_roof",
+    "bus_seat",
+    "bus_seat_top",
+    "bus_sign",
+    "lamp_amber_bus",
+    "lamp_chrome",
+    "lamp_lens",
+    "lamp_red_bus",
+    "mirror_glass",
+    "plastic_black",
+    "plastic_grey",
+    "powder_black",
+    "powder_grey",
+    "tyre"
+  ]
+}

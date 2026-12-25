@@ -1,0 +1,20 @@
+{
+  "name": "floor_carpet",
+  "category": "interiors",
+  "title": "Office carpet floor",
+  "size_m": {
+    "length": 3.0,
+    "width": 3.0,
+    "height": 0.02
+  },
+  "triangles": 10,
+  "triangles_lod1": 10,
+  "triangles_lod2": 10,
+  "parts": [
+    "floor_carpet"
+  ],
+  "material": [
+    "carpet",
+    "concrete"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "wooden_table",
+  "category": "furniture",
+  "title": "Wooden table",
+  "size_m": {
+    "length": 0.797,
+    "width": 1.4,
+    "height": 0.75
+  },
+  "triangles": 4800,
+  "triangles_lod1": 1728,
+  "triangles_lod2": 156,
+  "parts": [
+    "wooden_table"
+  ],
+  "material": [
+    "planks_warm",
+    "timber"
+  ]
+}
