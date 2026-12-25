@@ -771,6 +771,183 @@
     }
   },
   {
+    "name": "ampera_bridge",
+    "title": "Ampera Bridge, Palembang",
+    "style": "1965 vertical-lift bridge, now fixed",
+    "location": {
+      "lat": -2.992024,
+      "lon": 104.763715,
+      "heading_deg": 146.1
+    },
+    "category": "landmarks",
+    "triangles_lod2": 2220,
+    "triangles_lod1": 14548,
+    "triangles": 35924,
+    "size_m": {
+      "length": 768.0,
+      "width": 27.0,
+      "height": 62.9
+    },
+    "parts": [
+      "deck",
+      "piers",
+      "street_lights",
+      "towers"
+    ],
+    "material": [
+      "asphalt",
+      "bronze",
+      "concrete",
+      "line_white",
+      "paint_red",
+      "paint_teal",
+      "paving_red",
+      "recess",
+      "steel",
+      "steel_bright",
+      "window_glass"
+    ],
+    "folder": "assets/landmarks/ampera_bridge",
+    "files": {
+      "ampera_bridge.glb": 2571764,
+      "ampera_bridge_lod1.glb": 1090644,
+      "ampera_bridge_lod2.glb": 231692
+    }
+  },
+  {
+    "name": "gedung_sate",
+    "title": "Gedung Sate, Bandung",
+    "style": "1920s Indies architecture, seat of the West Java government",
+    "location": {
+      "lat": -6.902491,
+      "lon": 107.618775,
+      "heading_deg": 358.8
+    },
+    "category": "landmarks",
+    "triangles_lod2": 3574,
+    "triangles_lod1": 9222,
+    "triangles": 38734,
+    "size_m": {
+      "length": 87.6,
+      "width": 115.6,
+      "height": 46.4
+    },
+    "parts": [
+      "main_block",
+      "upper_floor",
+      "roofs",
+      "rear_hall",
+      "porch",
+      "tower",
+      "pavilion",
+      "pinnacle"
+    ],
+    "material": [
+      "bronze",
+      "plaster_white",
+      "recess",
+      "shingles",
+      "stone_dark",
+      "window_glass",
+      "wood_dark"
+    ],
+    "folder": "assets/landmarks/gedung_sate",
+    "files": {
+      "gedung_sate.glb": 2723012,
+      "gedung_sate_lod1.glb": 712456,
+      "gedung_sate_lod2.glb": 327360
+    }
+  },
+  {
+    "name": "istiqlal_mosque",
+    "title": "Istiqlal Mosque, Jakarta",
+    "style": "1978 modernist mosque, marble and stainless steel",
+    "location": {
+      "lat": -6.169794,
+      "lon": 106.830904,
+      "heading_deg": 202.6
+    },
+    "category": "landmarks",
+    "triangles_lod2": 1643,
+    "triangles_lod1": 14604,
+    "triangles": 36266,
+    "size_m": {
+      "length": 194.41,
+      "width": 207.77,
+      "height": 96.66
+    },
+    "parts": [
+      "prayer_hall",
+      "main_dome",
+      "link",
+      "entrance_block",
+      "small_dome",
+      "court",
+      "arcades",
+      "minaret"
+    ],
+    "material": [
+      "bronze",
+      "concrete",
+      "dome_white",
+      "gold_leaf",
+      "marble_white",
+      "paving_grey",
+      "paving_red",
+      "roof_slab",
+      "screen_dark",
+      "steel_bright"
+    ],
+    "folder": "assets/landmarks/istiqlal_mosque",
+    "files": {
+      "istiqlal_mosque.glb": 2665712,
+      "istiqlal_mosque_lod1.glb": 1161824,
+      "istiqlal_mosque_lod2.glb": 258164
+    }
+  },
+  {
+    "name": "monas",
+    "title": "National Monument (Monas), Jakarta",
+    "style": "1975 monument, marble obelisk with a gilded flame",
+    "location": {
+      "lat": -6.175404,
+      "lon": 106.827166,
+      "heading_deg": 181.2
+    },
+    "category": "landmarks",
+    "triangles_lod2": 656,
+    "triangles_lod1": 2130,
+    "triangles": 10422,
+    "size_m": {
+      "length": 91.0,
+      "width": 91.0,
+      "height": 132.0
+    },
+    "parts": [
+      "terrace",
+      "cup",
+      "obelisk",
+      "observation_deck",
+      "flame"
+    ],
+    "material": [
+      "bronze",
+      "gold_leaf",
+      "marble_blocks",
+      "marble_white",
+      "recess",
+      "steel_bright",
+      "window_glass",
+      "wood_dark"
+    ],
+    "folder": "assets/landmarks/monas",
+    "files": {
+      "monas.glb": 788812,
+      "monas_lod1.glb": 208468,
+      "monas_lod2.glb": 105816
+    }
+  },
+  {
     "name": "luxury_mpv",
     "title": "Luxury MPV",
     "category": "vehicles",

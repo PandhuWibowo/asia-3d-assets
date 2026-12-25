@@ -3,10 +3,11 @@
 #   tools/build.sh                                   everything
 #   tools/build.sh underbone_motorcycle farmer       only the ones listed
 #   FAST=1 tools/build.sh luxury_mpv                 small photos, no LODs
+#   CPU=1 tools/build.sh monas                       render the photos on the CPU, for when GPU memory is short
 # Characters and heads need the raw Rocketbox and BVH files: SOURCES=/path/to/sources (see CREDITS.md).
 cd "$(dirname "$0")/.." || exit 1
 BLENDER=${BLENDER:-blender}; ASSETS=${ASSETS:-$PWD/assets}; LOGS=$(mktemp -d)
-OBJECTS="maxi_scooter_sport maxi_scooter_elegant underbone_motorcycle luxury_mpv ojol_helmet delivery_bag"; CHARACTERS="ojol_rider farmer shopkeeper"
+OBJECTS="maxi_scooter_sport maxi_scooter_elegant underbone_motorcycle luxury_mpv ojol_helmet delivery_bag monas gedung_sate istiqlal_mosque ampera_bridge"; CHARACTERS="ojol_rider farmer shopkeeper"
 JACKETS="ojol_jacket_bomber ojol_jacket_panel ojol_jacket_chevron ojol_jacket_windbreaker ojol_jacket_night"
 HEADS="head_man_01 head_man_02 head_man_03 head_man_04 head_woman_01 head_woman_02 head_woman_03 head_woman_04"
 HAIR="hair_curtain hair_textured_fringe hair_side_swept hair_brush_up hair_curly_fringe hair_bowl hair_long_straight hair_long_bangs hair_bob hair_ponytail hair_wavy_long"

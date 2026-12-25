@@ -1,0 +1,38 @@
+{
+  "name": "gedung_sate",
+  "title": "Gedung Sate, Bandung",
+  "style": "1920s Indies architecture, seat of the West Java government",
+  "location": {
+    "lat": -6.902491,
+    "lon": 107.618775,
+    "heading_deg": 358.8
+  },
+  "category": "landmarks",
+  "triangles_lod2": 3574,
+  "triangles_lod1": 9222,
+  "triangles": 38734,
+  "size_m": {
+    "length": 87.6,
+    "width": 115.6,
+    "height": 46.4
+  },
+  "parts": [
+    "main_block",
+    "upper_floor",
+    "roofs",
+    "rear_hall",
+    "porch",
+    "tower",
+    "pavilion",
+    "pinnacle"
+  ],
+  "material": [
+    "bronze",
+    "plaster_white",
+    "recess",
+    "shingles",
+    "stone_dark",
+    "window_glass",
+    "wood_dark"
+  ]
+}

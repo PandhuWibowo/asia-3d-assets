@@ -1,0 +1,41 @@
+{
+  "name": "istiqlal_mosque",
+  "title": "Istiqlal Mosque, Jakarta",
+  "style": "1978 modernist mosque, marble and stainless steel",
+  "location": {
+    "lat": -6.169794,
+    "lon": 106.830904,
+    "heading_deg": 202.6
+  },
+  "category": "landmarks",
+  "triangles_lod2": 1643,
+  "triangles_lod1": 14604,
+  "triangles": 36266,
+  "size_m": {
+    "length": 194.41,
+    "width": 207.77,
+    "height": 96.66
+  },
+  "parts": [
+    "prayer_hall",
+    "main_dome",
+    "link",
+    "entrance_block",
+    "small_dome",
+    "court",
+    "arcades",
+    "minaret"
+  ],
+  "material": [
+    "bronze",
+    "concrete",
+    "dome_white",
+    "gold_leaf",
+    "marble_white",
+    "paving_grey",
+    "paving_red",
+    "roof_slab",
+    "screen_dark",
+    "steel_bright"
+  ]
+}

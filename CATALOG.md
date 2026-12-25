@@ -55,6 +55,15 @@
 | <img src="assets/heads/head_woman_03/preview.png" width="220"> | Woman, South Asian, 30s | 19,004 | [head_woman_03.glb](assets/heads/head_woman_03/head_woman_03.glb) (7.3 MB) |
 | <img src="assets/heads/head_woman_04/preview.png" width="220"> | Woman, Southeast Asian, 60s | 19,004 | [head_woman_04.glb](assets/heads/head_woman_04/head_woman_04.glb) (7.6 MB) |
 
+## Landmarks
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/landmarks/ampera_bridge/preview.png" width="220"> | Ampera Bridge, Palembang | 35,924 | [ampera_bridge.glb](assets/landmarks/ampera_bridge/ampera_bridge.glb) (2.6 MB) |
+| <img src="assets/landmarks/gedung_sate/preview.png" width="220"> | Gedung Sate, Bandung | 38,734 | [gedung_sate.glb](assets/landmarks/gedung_sate/gedung_sate.glb) (2.7 MB) |
+| <img src="assets/landmarks/istiqlal_mosque/preview.png" width="220"> | Istiqlal Mosque, Jakarta | 36,266 | [istiqlal_mosque.glb](assets/landmarks/istiqlal_mosque/istiqlal_mosque.glb) (2.7 MB) |
+| <img src="assets/landmarks/monas/preview.png" width="220"> | National Monument (Monas), Jakarta | 10,422 | [monas.glb](assets/landmarks/monas/monas.glb) (0.8 MB) |
+
 ## Vehicles
 
 | | Name | Triangles | File |

@@ -1,6 +1,6 @@
 # Asia 3D Assets
 
-Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, and a set of Asian faces with swappable hairstyles. See everything in the [catalogue](CATALOG.md).
+Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, a set of Asian faces with swappable hairstyles, and four Indonesian landmarks. See everything in the [catalogue](CATALOG.md).
 
 ![Heads and hairstyles](docs/heads.png)
 
@@ -10,6 +10,7 @@ Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (mo
 - Units are metres, assets face +Z, and the origin sits on the ground at the centre. The helmet's origin is at the chin line, so it is easy to place on a head.
 - Vehicles have separate wheels, and the motorbikes have separate steering.
 - Characters are rigged, with walk, run, idle, and talk animations plus facial expressions. The rider also has a seated riding pose.
+- Landmarks are full size and come with `_lod1` and `_lod2` versions that are modelled separately, so walls stay straight.
 - Vehicles and gear include lighter `_lod1` and `_lod2` versions. Jackets, heads, and hair include `_lod1`.
 
 ## Layout
@@ -22,6 +23,7 @@ assets/
   heads/          faces with neck, expressions, and a buzz-cut scalp
   hair/           hairstyles that fit the heads
   gear/           helmet and delivery bag
+  landmarks/      Monas, Gedung Sate, Istiqlal Mosque, and Ampera Bridge
   catalog.json    machine-readable list of every asset
 tools/            Blender scripts that build the assets
 ```
@@ -37,6 +39,21 @@ Each asset folder holds the `.glb` files, preview images, and an `info.json`. "O
 - To recolour hair, change the base colour factor of the `hair` material.
 - Heads have 18 expressions and visemes as morph targets; `_lod1` keeps four of them.
 - Long styles hang straight down. On a full body, expect to adjust them around the shoulders.
+
+## Landmarks
+
+![Ampera Bridge](assets/landmarks/ampera_bridge/preview.png)
+
+| Asset | Size in metres (width x length x height) | Triangles, full / `_lod1` / `_lod2` |
+|---|---|---|
+| `monas` | 91 x 91 x 132 | 10,422 / 2,130 / 656 |
+| `gedung_sate` | 116 x 88 x 46 | 38,734 / 9,222 / 3,574 |
+| `istiqlal_mosque` | 208 x 194 x 97 | 36,266 / 14,604 / 1,643 |
+| `ampera_bridge` | 27 x 768 x 63 | 35,924 / 14,548 / 2,220 |
+
+- To put one on a map, use `location` in its `info.json`: latitude, longitude, and the compass bearing that the front (+Z) faces.
+- These are models made from published dimensions, map outlines, and photos, not surveys or scans. Small details and dimensions that are not published are estimates.
+- The Ampera Bridge origin is at water level. Its piers continue 4 m below that.
 
 ## Swapping jackets
 

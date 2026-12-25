@@ -1,0 +1,36 @@
+{
+  "name": "monas",
+  "title": "National Monument (Monas), Jakarta",
+  "style": "1975 monument, marble obelisk with a gilded flame",
+  "location": {
+    "lat": -6.175404,
+    "lon": 106.827166,
+    "heading_deg": 181.2
+  },
+  "category": "landmarks",
+  "triangles_lod2": 656,
+  "triangles_lod1": 2130,
+  "triangles": 10422,
+  "size_m": {
+    "length": 91.0,
+    "width": 91.0,
+    "height": 132.0
+  },
+  "parts": [
+    "terrace",
+    "cup",
+    "obelisk",
+    "observation_deck",
+    "flame"
+  ],
+  "material": [
+    "bronze",
+    "gold_leaf",
+    "marble_blocks",
+    "marble_white",
+    "recess",
+    "steel_bright",
+    "window_glass",
+    "wood_dark"
+  ]
+}
