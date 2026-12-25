@@ -1,6 +1,6 @@
-# Asia Street Assets
+# Asia 3D Assets
 
-3D assets of everyday street life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, and a shopkeeper. See everything in the [catalogue](CATALOG.md).
+Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, and a shopkeeper. See everything in the [catalogue](CATALOG.md).
 
 ![Ojol rider](assets/characters/ojol_rider/preview.png)
 

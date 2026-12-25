@@ -177,7 +177,7 @@ def decorate_jacket(c, G):
     for a, b in ((line - .022, line - .002), (np.full_like(z, .595 * h), np.full_like(z, .612 * h))): c = paint(c, torso & (z > a) & (z < b), "#e4e6e2")
     c = paint(c, G("arm_part") & (x > .343 * h) & (x < .36 * h), "#e4e6e2")
     return paint(c, (lettering("OJOL", (.105 - X[..., 0]) / .21, (z - .655 * h) / .085) > 0) & (y > 0) & torso, "#e4e6e2")
-def kepala_():
+def heads_():
     c = bare("head_color")[..., :3].astype(np.float64); na, sp = bare("head_normal"), bare("head_specular"); A = map_img(MI["head"])
     hat = C["source"] in ("Male_Adult_17", "Wood_Male_01"); mx, my = (.19, .285) if hat else (.263, .07); I = map_img(MI["head"], True)
     ball_shape = np.hypot(U - mx, V - my) < .03; gums = (U < .13) & (V > .1) & (V < .3); discard_set = set(np.unique(I[ball_shape])) | {k for k in np.unique(I[gums]) if k >= 0 and (U[I == k].max() < .24 and V[I == k].max() < .45)}; front_side = ~np.isin(I, list(discard_set - {-1}))
@@ -234,7 +234,7 @@ def pbr(k):
     m = bpy.data.materials.new(k); m.use_nodes = True; N_ = m.node_tree; b = N_.nodes["Principled BSDF"]; t = lambda n: N_.nodes.new("ShaderNodeTexImage"); a = t(0); a.image = IMAGES[k]; N_.links.new(a.outputs[0], b.inputs["Base Color"])
     if k == "strands": r = N_.nodes.new("ShaderNodeMath"); r.operation = "ROUND"; N_.links.new(a.outputs[1], r.inputs[0]); N_.links.new(r.outputs[0], b.inputs["Alpha"]); b.inputs["Roughness"].default_value = .55; return m
     q = t(0); q.image = IMAGES[k + "_normal"]; n = N_.nodes.new("ShaderNodeNormalMap"); N_.links.new(q.outputs[0], n.inputs[1]); N_.links.new(n.outputs[0], b.inputs["Normal"]); o_ = t(0); o_.image = IMAGES[k + "_orm"]; s_ = N_.nodes.new("ShaderNodeSeparateColor"); N_.links.new(o_.outputs[0], s_.inputs[0]); N_.links.new(s_.outputs[1], b.inputs["Roughness"]); N_.links.new(s_.outputs[2], b.inputs["Metallic"]); return m
-kepala_(); body_(); hair_(); print("texture", round(time.time() - t0, 1))
+heads_(); body_(); hair_(); print("texture", round(time.time() - t0, 1))
 for j, k in (("head", "head_main"), ("body", "body_main"), ("opacity", "strands")):
     if MI[j] >= 0: me.materials[MI[j]] = pbr(k)
 
