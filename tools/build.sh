@@ -9,12 +9,13 @@ cd "$(dirname "$0")/.." || exit 1
 BLENDER=${BLENDER:-blender}; ASSETS=${ASSETS:-$PWD/assets}; LOGS=$(mktemp -d)
 OBJECTS="maxi_scooter_sport maxi_scooter_elegant underbone_motorcycle luxury_mpv ojol_helmet delivery_bag"; CHARACTERS="ojol_rider farmer shopkeeper"
 JACKETS="ojol_jacket_bomber ojol_jacket_panel ojol_jacket_chevron ojol_jacket_windbreaker ojol_jacket_night"
-BUILDINGS="kampung_house joglo shophouse warung market_stall small_mosque guard_post split_gate apartment_block tower_glass tower_ribbon tower_fins"
+BUILDINGS="kampung_house joglo shophouse warung market_stall small_mosque guard_post split_gate apartment_block tower_glass tower_ribbon tower_fins minimarket fuel_station coffee_kiosk bubble_tea_stand"
 NATURE="coconut_palm banana_plant bamboo_clump rain_tree mango_tree rice_plants grass_clump boulders rice_terrace volcano"
+PRODUCTS="instant_noodle_pack instant_noodle_cup tea_bottle energy_drink coffee_sachets chili_sauce fish_sauce condensed_milk water_gallon gas_cylinder store_shelf"
 HEADS="head_man_01 head_man_02 head_man_03 head_man_04 head_woman_01 head_woman_02 head_woman_03 head_woman_04"
 HAIR="hair_curtain hair_textured_fringe hair_side_swept hair_brush_up hair_curly_fringe hair_bowl hair_long_straight hair_long_bangs hair_bob hair_ponytail hair_wavy_long"
 failed=0
-for n in ${@:-$OBJECTS $CHARACTERS $JACKETS $HEADS $HAIR $BUILDINGS $NATURE}; do
+for n in ${@:-$OBJECTS $CHARACTERS $JACKETS $HEADS $HAIR $BUILDINGS $NATURE $PRODUCTS}; do
   if [[ " $CHARACTERS " == *" $n "* ]]; then
     [ -d "$SOURCES/rb" ] || { echo "SKIP  $n: SOURCES is not set"; continue; }
     "$BLENDER" -b --factory-startup -P tools/characters/character.py -- "$n" "$SOURCES" "$ASSETS" > "$LOGS/$n.log" 2>&1

@@ -51,7 +51,7 @@ class Model:
         old = self.M; r = math.radians; self.M = old @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(r(turn), 4, "Z") @ Matrix.Rotation(r(tilt), 4, "X") @ Matrix.Rotation(r(roll), 4, "Y"); yield self; self.M = old
     def mesh(self, mat, V, F, UV, detail=0, normals=None, smooth=False):
         """UV: one per vertex, in metres (or 0..1 for foliage)."""
-        if detail > 2 - self.level: return
+        if detail > max(0, 2 - self.level): return
         p = self.parts.setdefault(mat, dict(v=[], f=[], uv=[], n=[], s=[], count=0)); V = np.array(V, float); R = np.array(self.M)
         p["v"].append(V @ R[:3, :3].T + R[:3, 3]); p["f"] += [tuple(int(i) + p["count"] for i in f) for f in F]; p["uv"].append(np.array(UV, float)); p["s"] += [smooth] * len(F); p["count"] += len(V)
         p["n"].append(np.zeros((len(V), 3)) if normals is None else np.array(normals, float) @ R[:3, :3].T)
@@ -78,7 +78,7 @@ class Model:
                 if r[i] > 1e-4: q = V[i * k:i * k + seg]; q = q if o > 0 else q[::-1]; self.mesh(mat, q, [range(seg)], [(v.x, v.y) for v in q], detail)
     def lathe(self, mat, line, seg=32, detail=0):
         """line = [(radius, z)] from bottom to top around the local z axis."""
-        seg = max(8, seg >> self.level); L = np.array(line, float); T = np.gradient(L, axis=0); V, UV, NO = [], [], []; k = seg + 1
+        seg = max(8 if self.level < 3 else 5, seg >> self.level); L = np.array(line, float); T = np.gradient(L, axis=0); V, UV, NO = [], [], []; k = seg + 1
         for (r, z), (dr, dz) in zip(L, T):
             q = math.hypot(dr, dz) or 1
             for j in range(k): t = 2 * math.pi * j / seg; V.append((r * math.cos(t), r * math.sin(t), z)); NO.append((dz / q * math.cos(t), dz / q * math.sin(t), -dr / q)); UV.append((j / seg * 6.28 * L[:, 0].max(), z))
@@ -181,7 +181,7 @@ def outdoors(large, res=(1200, 800)):
     for o in [o for o in sc.objects if o.name.startswith("_l")]: bpy.data.objects.remove(o)
     N = sc.world.node_tree; N.nodes.clear(); out, bg, sky, ramp, co, sep = (N.nodes.new(x) for x in ("ShaderNodeOutputWorld", "ShaderNodeBackground", "ShaderNodeValToRGB", "ShaderNodeMapRange", "ShaderNodeTexCoord", "ShaderNodeSeparateXYZ")); N.links.new(co.outputs["Generated"], sep.inputs[0]); N.links.new(sep.outputs[2], ramp.inputs[0]); ramp.inputs[1].default_value = -.1; ramp.inputs[2].default_value = .8; N.links.new(ramp.outputs[0], sky.inputs[0]); sky.color_ramp.elements[0].color = (.72, .76, .78, 1); sky.color_ramp.elements[1].color = (.2, .38, .66, 1); N.links.new(sky.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .85; N.links.new(bg.outputs[0], out.inputs[0])
     L = bpy.data.lights.new("_sun", "SUN"); L.energy = 4; L.angle = .02; L.color = (1, .94, .84); o = bpy.data.objects.new("_sun", L); o.rotation_euler = (math.radians(48), 0, math.radians(-38)); sc.collection.objects.link(o); c.data.lens = 50; c.data.clip_end = large * 60; c.data.clip_start = large * .01; f = bpy.data.objects["_floor"].data.materials[0].node_tree.nodes["Principled BSDF"]; f.inputs["Base Color"].default_value = (.3, .28, .25, 1); f.inputs["Roughness"].default_value = 1; return c
-def export_scenery(name, make, info, views=((32, 9), (205, 12)), zoom=1.0):
+def export_scenery(name, make, info, views=((32, 9), (205, 12)), zoom=1.0, indoor=False):
     """make(model) adds the parts; it runs again for every LOD."""
     folder = f"{sys_assets()}/{info['category']}/{name}"; os.makedirs(folder, exist_ok=True); counts = []; first = None
     for level in range(1 if FAST else 3):
@@ -190,9 +190,9 @@ def export_scenery(name, make, info, views=((32, 9), (205, 12)), zoom=1.0):
         if level: bpy.data.objects.remove(o)
         else: first = o
         if not level: o.name = o.data.name = "_full"
-    first.name = name; v = np.empty(len(first.data.vertices) * 3); first.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); lo, hi = v.min(0), v.max(0); d = hi - lo; info = dict(name=name, **info, size_m=dict(length=round(float(d[1]), 2), width=round(float(d[0]), 2), height=round(float(d[2]), 2)), triangles=counts[0], **{f"triangles_lod{i}": c for i, c in enumerate(counts) if i}, parts=[name], material=[m.name for m in first.data.materials])
-    json.dump(info, open(f"{folder}/info.json", "w"), indent=2, ensure_ascii=False); B = float(np.linalg.norm(d)); k = outdoors(B)
-    for i, f in enumerate(views): photo(k, f"{folder}/preview{'_%d' % i if i else ''}.png", f, (lo + hi) / 2 * np.array([1, 1, .96]), max(B * 1.62, float(d[2]) * 2.4) / zoom)
+    first.name = name; v = np.empty(len(first.data.vertices) * 3); first.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); lo, hi = v.min(0), v.max(0); d = hi - lo; info = dict(name=name, **info, size_m=dict(length=round(float(d[1]), 3), width=round(float(d[0]), 3), height=round(float(d[2]), 3)), triangles=counts[0], **{f"triangles_lod{i}": c for i, c in enumerate(counts) if i}, parts=[name], material=[m.name for m in first.data.materials])
+    json.dump(info, open(f"{folder}/info.json", "w"), indent=2, ensure_ascii=False); B = float(np.linalg.norm(d)); k = studio(B * .88, resample=40) if indoor else outdoors(B)
+    for i, f in enumerate(views): photo(k, f"{folder}/preview{'_%d' % i if i else ''}.png", f, (lo + hi) / 2 * np.array([1, 1, .96]), (B * 2.3 if indoor else max(B * 1.62, float(d[2]) * 2.4)) / zoom)
     print("ASSETS", name, counts, info["size_m"])
 def sys_assets():
     import sys; return sys.argv[sys.argv.index("--") + 1]

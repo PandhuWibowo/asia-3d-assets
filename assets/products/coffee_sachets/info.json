@@ -1,0 +1,20 @@
+{
+  "name": "coffee_sachets",
+  "category": "products",
+  "title": "Strip of coffee sachets",
+  "brand": "Larung",
+  "size_m": {
+    "length": 0.011,
+    "width": 0.186,
+    "height": 0.222
+  },
+  "triangles": 4000,
+  "triangles_lod1": 1000,
+  "triangles_lod2": 360,
+  "parts": [
+    "coffee_sachets"
+  ],
+  "material": [
+    "coffee_label"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "tea_bottle",
+  "category": "products",
+  "title": "Jasmine tea bottle",
+  "brand": "Seluna",
+  "size_m": {
+    "length": 0.062,
+    "width": 0.062,
+    "height": 0.208
+  },
+  "triangles": 2026,
+  "triangles_lod1": 1012,
+  "triangles_lod2": 472,
+  "parts": [
+    "tea_bottle"
+  ],
+  "material": [
+    "tea",
+    "tea_label",
+    "cap_white",
+    "cap_green"
+  ]
+}

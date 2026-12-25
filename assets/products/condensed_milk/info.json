@@ -1,0 +1,21 @@
+{
+  "name": "condensed_milk",
+  "category": "products",
+  "title": "Condensed milk can",
+  "brand": "Lembaya",
+  "size_m": {
+    "length": 0.077,
+    "width": 0.077,
+    "height": 0.08
+  },
+  "triangles": 822,
+  "triangles_lod1": 338,
+  "triangles_lod2": 108,
+  "parts": [
+    "condensed_milk"
+  ],
+  "material": [
+    "milk_label",
+    "tin"
+  ]
+}

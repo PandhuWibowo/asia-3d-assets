@@ -1,0 +1,34 @@
+{
+  "name": "bubble_tea_stand",
+  "category": "buildings",
+  "title": "Bubble tea stand",
+  "brand": "Boboru",
+  "size_m": {
+    "length": 1.97,
+    "width": 2.52,
+    "height": 3.86
+  },
+  "triangles": 5136,
+  "triangles_lod1": 2724,
+  "triangles_lod2": 1508,
+  "parts": [
+    "bubble_tea_stand"
+  ],
+  "material": [
+    "lavender",
+    "pink",
+    "cap_white",
+    "metal_dark",
+    "boboru_sign",
+    "cup_print",
+    "boboru_menu",
+    "milk_tea",
+    "gas_green",
+    "amber",
+    "shop_glass",
+    "metal",
+    "pearl",
+    "rubber_black",
+    "bulb"
+  ]
+}

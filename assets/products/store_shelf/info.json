@@ -1,0 +1,44 @@
+{
+  "name": "store_shelf",
+  "category": "products",
+  "title": "Stocked shop shelf",
+  "brand": "mixed",
+  "size_m": {
+    "length": 0.395,
+    "width": 1.23,
+    "height": 1.6
+  },
+  "triangles": 28322,
+  "triangles_lod1": 13108,
+  "triangles_lod2": 144,
+  "parts": [
+    "store_shelf"
+  ],
+  "material": [
+    "shelf_white",
+    "kilato_coral",
+    "gas_green",
+    "gas_label",
+    "brass",
+    "rubber_black",
+    "water_blue",
+    "water_label",
+    "cap_white",
+    "chili",
+    "chili_label",
+    "cap_green",
+    "fish_amber",
+    "fish_label",
+    "cap_red",
+    "milk_label",
+    "tin",
+    "cup_label",
+    "lid_label",
+    "noodle_label",
+    "tea",
+    "tea_label",
+    "amber_glass",
+    "energy_label",
+    "cap_gold"
+  ]
+}

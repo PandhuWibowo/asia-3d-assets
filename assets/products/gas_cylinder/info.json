@@ -1,0 +1,23 @@
+{
+  "name": "gas_cylinder",
+  "category": "products",
+  "title": "3 kg cooking gas cylinder",
+  "brand": "Baranaga",
+  "size_m": {
+    "length": 0.265,
+    "width": 0.265,
+    "height": 0.315
+  },
+  "triangles": 1968,
+  "triangles_lod1": 872,
+  "triangles_lod2": 408,
+  "parts": [
+    "gas_cylinder"
+  ],
+  "material": [
+    "gas_green",
+    "gas_label",
+    "brass",
+    "rubber_black"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "water_gallon",
+  "category": "products",
+  "title": "19-litre water gallon",
+  "brand": "Tirtala",
+  "size_m": {
+    "length": 0.272,
+    "width": 0.272,
+    "height": 0.491
+  },
+  "triangles": 1946,
+  "triangles_lod1": 972,
+  "triangles_lod2": 494,
+  "parts": [
+    "water_gallon"
+  ],
+  "material": [
+    "water_blue",
+    "water_label",
+    "cap_white"
+  ]
+}

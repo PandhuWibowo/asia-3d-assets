@@ -6,10 +6,14 @@
 | | Name | Triangles | File |
 |---|---|---|---|
 | <img src="assets/buildings/apartment_block/preview.png" width="220"> | Apartment block | 39,516 | [apartment_block.glb](assets/buildings/apartment_block/apartment_block.glb) (2.8 MB) |
+| <img src="assets/buildings/bubble_tea_stand/preview.png" width="220"> | Bubble tea stand | 5,136 | [bubble_tea_stand.glb](assets/buildings/bubble_tea_stand/bubble_tea_stand.glb) (0.3 MB) |
+| <img src="assets/buildings/coffee_kiosk/preview.png" width="220"> | Coffee kiosk | 4,686 | [coffee_kiosk.glb](assets/buildings/coffee_kiosk/coffee_kiosk.glb) (1.3 MB) |
+| <img src="assets/buildings/fuel_station/preview.png" width="220"> | Fuel station | 3,974 | [fuel_station.glb](assets/buildings/fuel_station/fuel_station.glb) (0.5 MB) |
 | <img src="assets/buildings/guard_post/preview.png" width="220"> | Night-watch post (pos ronda) | 1,304 | [guard_post.glb](assets/buildings/guard_post/guard_post.glb) (2.4 MB) |
 | <img src="assets/buildings/joglo/preview.png" width="220"> | Joglo pavilion | 1,776 | [joglo.glb](assets/buildings/joglo/joglo.glb) (2.1 MB) |
 | <img src="assets/buildings/kampung_house/preview.png" width="220"> | Village house | 2,014 | [kampung_house.glb](assets/buildings/kampung_house/kampung_house.glb) (2.1 MB) |
 | <img src="assets/buildings/market_stall/preview.png" width="220"> | Market stall | 23,984 | [market_stall.glb](assets/buildings/market_stall/market_stall.glb) (2.0 MB) |
+| <img src="assets/buildings/minimarket/preview.png" width="220"> | Convenience store | 65,982 | [minimarket.glb](assets/buildings/minimarket/minimarket.glb) (3.1 MB) |
 | <img src="assets/buildings/shophouse/preview.png" width="220"> | Shophouse (ruko) | 4,192 | [shophouse.glb](assets/buildings/shophouse/shophouse.glb) (1.8 MB) |
 | <img src="assets/buildings/small_mosque/preview.png" width="220"> | Neighbourhood mosque (musholla) | 9,268 | [small_mosque.glb](assets/buildings/small_mosque/small_mosque.glb) (2.0 MB) |
 | <img src="assets/buildings/split_gate/preview.png" width="220"> | Split gate (candi bentar) | 1,580 | [split_gate.glb](assets/buildings/split_gate/split_gate.glb) (1.3 MB) |
@@ -86,6 +90,22 @@
 | <img src="assets/nature/rice_plants/preview.png" width="220"> | Rice plants | 300 | [rice_plants.glb](assets/nature/rice_plants/rice_plants.glb) (0.2 MB) |
 | <img src="assets/nature/rice_terrace/preview.png" width="220"> | Rice terrace | 63,378 | [rice_terrace.glb](assets/nature/rice_terrace/rice_terrace.glb) (4.8 MB) |
 | <img src="assets/nature/volcano/preview.png" width="220"> | Volcano (background) | 44,000 | [volcano.glb](assets/nature/volcano/volcano.glb) (1.2 MB) |
+
+## Products
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/products/chili_sauce/preview.png" width="220"> | Chilli sauce bottle | 1,048 | [chili_sauce.glb](assets/products/chili_sauce/chili_sauce.glb) (0.1 MB) |
+| <img src="assets/products/coffee_sachets/preview.png" width="220"> | Strip of coffee sachets | 4,000 | [coffee_sachets.glb](assets/products/coffee_sachets/coffee_sachets.glb) (0.1 MB) |
+| <img src="assets/products/condensed_milk/preview.png" width="220"> | Condensed milk can | 822 | [condensed_milk.glb](assets/products/condensed_milk/condensed_milk.glb) (0.1 MB) |
+| <img src="assets/products/energy_drink/preview.png" width="220"> | Energy drink bottle | 786 | [energy_drink.glb](assets/products/energy_drink/energy_drink.glb) (0.1 MB) |
+| <img src="assets/products/fish_sauce/preview.png" width="220"> | Fish sauce bottle | 994 | [fish_sauce.glb](assets/products/fish_sauce/fish_sauce.glb) (0.1 MB) |
+| <img src="assets/products/gas_cylinder/preview.png" width="220"> | 3 kg cooking gas cylinder | 1,968 | [gas_cylinder.glb](assets/products/gas_cylinder/gas_cylinder.glb) (0.1 MB) |
+| <img src="assets/products/instant_noodle_cup/preview.png" width="220"> | Instant noodle cup | 502 | [instant_noodle_cup.glb](assets/products/instant_noodle_cup/instant_noodle_cup.glb) (0.1 MB) |
+| <img src="assets/products/instant_noodle_pack/preview.png" width="220"> | Instant noodle pack | 784 | [instant_noodle_pack.glb](assets/products/instant_noodle_pack/instant_noodle_pack.glb) (0.1 MB) |
+| <img src="assets/products/store_shelf/preview.png" width="220"> | Stocked shop shelf | 28,322 | [store_shelf.glb](assets/products/store_shelf/store_shelf.glb) (1.4 MB) |
+| <img src="assets/products/tea_bottle/preview.png" width="220"> | Jasmine tea bottle | 2,026 | [tea_bottle.glb](assets/products/tea_bottle/tea_bottle.glb) (0.1 MB) |
+| <img src="assets/products/water_gallon/preview.png" width="220"> | 19-litre water gallon | 1,946 | [water_gallon.glb](assets/products/water_gallon/water_gallon.glb) (0.1 MB) |
 
 ## Vehicles
 

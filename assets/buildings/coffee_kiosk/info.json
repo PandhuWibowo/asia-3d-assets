@@ -1,0 +1,33 @@
+{
+  "name": "coffee_kiosk",
+  "category": "buildings",
+  "title": "Coffee kiosk",
+  "brand": "Kopi Larung",
+  "size_m": {
+    "length": 3.653,
+    "width": 4.1,
+    "height": 3.55
+  },
+  "triangles": 4686,
+  "triangles_lod1": 3416,
+  "triangles_lod2": 554,
+  "parts": [
+    "coffee_kiosk"
+  ],
+  "material": [
+    "concrete",
+    "planks_warm",
+    "terracotta",
+    "cream",
+    "larung_menu",
+    "coffee_dark",
+    "timber",
+    "metal",
+    "larung_sign",
+    "metal_dark",
+    "shelf_white",
+    "cap_white",
+    "coffee_label",
+    "bulb"
+  ]
+}

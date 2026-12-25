@@ -1,8 +1,10 @@
 # Asia 3D Assets
 
-Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, and tropical nature. See everything in the [catalogue](CATALOG.md).
+Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
 
 ![Village scene](docs/village.png)
+
+![Shops and groceries of invented brands](docs/brands.png)
 
 ![Heads and hairstyles](docs/heads.png)
 
@@ -12,7 +14,7 @@ Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (mo
 - Units are metres, assets face +Z, and the origin sits on the ground at the centre. The helmet's origin is at the chin line, so it is easy to place on a head.
 - Vehicles have separate wheels, and the motorbikes have separate steering.
 - Characters are rigged, with walk, run, idle, and talk animations plus facial expressions. The rider also has a seated riding pose.
-- Vehicles, gear, buildings, and nature include lighter `_lod1` and `_lod2` versions. Jackets, heads, and hair include `_lod1`.
+- Vehicles, gear, buildings, nature, and products include lighter `_lod1` and `_lod2` versions. Jackets, heads, and hair include `_lod1`.
 
 ## Layout
 
@@ -25,6 +27,7 @@ assets/
   hair/           hairstyles that fit the heads
   buildings/      houses, stalls, a mosque, a gate, a shophouse, and city towers
   nature/         trees, plants, rice fields, boulders, and a volcano
+  products/       groceries of invented brands, and a stocked shelf
   gear/           helmet and delivery bag
   catalog.json    machine-readable list of every asset
 docs/             pictures for this page
@@ -48,7 +51,7 @@ Each asset folder holds the `.glb` files, preview images, and an `info.json`. "O
 - Every asset is one mesh with a few materials, plus `_lod1` and `_lod2`. Small parts are left out of the lighter versions.
 - `shophouse` is exactly 4.5 m wide, so copies can stand side by side as a row.
 - To repaint walls, change the base colour factor of the `wall`, `wall_b`, or `wall_white` material.
-- Buildings are exteriors. The windows are opaque and there are no rooms inside.
+- Buildings are exteriors. Most windows are opaque with no rooms behind them; `minimarket`, `coffee_kiosk`, and the open stalls have a simple interior.
 - `rice_plants` is a tuft field of about 1 m, meant to be repeated. `volcano` is 2 km wide and made for the horizon.
 - Leaves use alpha cutout. Turn on MSAA with alpha to coverage, or TAA, for smoother edges.
 - There are no collision shapes. Generate them in your engine.
@@ -65,13 +68,32 @@ Requires Blender 5.3.
 ```
 tools/build.sh underbone_motorcycle                       # one asset
 LOGO=/path/logo.png tools/build.sh ojol_jacket_chevron    # jacket with your own logo
+LABEL=/path/label.png tools/build.sh tea_bottle           # product or shop sign with your own picture
 ```
 
 Characters and heads also need the raw Rocketbox and BVH files, passed as `SOURCES=/path`. Only use a logo you have the right to use.
 
 ## Brands
 
-Shapes and colours follow styles that are common on Indonesian streets. The assets carry no company logos or brand names, the number plates are made up, and the project is not affiliated with any company.
+The shops and groceries use brands invented for this project. They look at home in Southeast Asia, but none of them is a real company:
+
+| Brand | What it is | Where to see it |
+|---|---|---|
+| Kilato 24 | convenience store | `minimarket` |
+| Baranaga | fuel and cooking gas | `fuel_station`, `gas_cylinder` |
+| Kopi Larung | coffee | `coffee_kiosk`, `coffee_sachets` |
+| Boboru | bubble tea | `bubble_tea_stand` |
+| Gorimba | instant noodles | `instant_noodle_pack`, `instant_noodle_cup` |
+| Seluna | jasmine tea | `tea_bottle` |
+| Toraxa | energy drink | `energy_drink` |
+| Garunga | chilli sauce | `chili_sauce` |
+| Vịnh Ngà | fish sauce | `fish_sauce` |
+| Lembaya | condensed milk | `condensed_milk` |
+| Tirtala | bottled water | `water_gallon` |
+
+The names were checked with a web search, not with a trademark search, so check them yourself before using one as a real brand. The barcodes are only decoration.
+
+Shapes and colours follow styles that are common on Indonesian streets. The jackets, vehicles, and characters carry no company logos or brand names, the number plates are made up, and the project is not affiliated with any company.
 
 ## License
 

@@ -36,6 +36,126 @@
     }
   },
   {
+    "name": "bubble_tea_stand",
+    "category": "buildings",
+    "title": "Bubble tea stand",
+    "brand": "Boboru",
+    "size_m": {
+      "length": 1.97,
+      "width": 2.52,
+      "height": 3.86
+    },
+    "triangles": 5136,
+    "triangles_lod1": 2724,
+    "triangles_lod2": 1508,
+    "parts": [
+      "bubble_tea_stand"
+    ],
+    "material": [
+      "lavender",
+      "pink",
+      "cap_white",
+      "metal_dark",
+      "boboru_sign",
+      "cup_print",
+      "boboru_menu",
+      "milk_tea",
+      "gas_green",
+      "amber",
+      "shop_glass",
+      "metal",
+      "pearl",
+      "rubber_black",
+      "bulb"
+    ],
+    "folder": "assets/buildings/bubble_tea_stand",
+    "files": {
+      "bubble_tea_stand.glb": 299632,
+      "bubble_tea_stand_lod1.glb": 228336,
+      "bubble_tea_stand_lod2.glb": 183568
+    }
+  },
+  {
+    "name": "coffee_kiosk",
+    "category": "buildings",
+    "title": "Coffee kiosk",
+    "brand": "Kopi Larung",
+    "size_m": {
+      "length": 3.653,
+      "width": 4.1,
+      "height": 3.55
+    },
+    "triangles": 4686,
+    "triangles_lod1": 3416,
+    "triangles_lod2": 554,
+    "parts": [
+      "coffee_kiosk"
+    ],
+    "material": [
+      "concrete",
+      "planks_warm",
+      "terracotta",
+      "cream",
+      "larung_menu",
+      "coffee_dark",
+      "timber",
+      "metal",
+      "larung_sign",
+      "metal_dark",
+      "shelf_white",
+      "cap_white",
+      "coffee_label",
+      "bulb"
+    ],
+    "folder": "assets/buildings/coffee_kiosk",
+    "files": {
+      "coffee_kiosk.glb": 1307712,
+      "coffee_kiosk_lod1.glb": 1257704,
+      "coffee_kiosk_lod2.glb": 1140464
+    }
+  },
+  {
+    "name": "fuel_station",
+    "category": "buildings",
+    "title": "Fuel station",
+    "brand": "Baranaga",
+    "size_m": {
+      "length": 15.0,
+      "width": 22.0,
+      "height": 5.8
+    },
+    "triangles": 3974,
+    "triangles_lod1": 2042,
+    "triangles_lod2": 578,
+    "parts": [
+      "fuel_station"
+    ],
+    "material": [
+      "concrete",
+      "frame_white",
+      "shop_wall",
+      "baranaga_sign",
+      "light_panel",
+      "violet",
+      "amber",
+      "pump_face",
+      "tarp_blue",
+      "rubber_black",
+      "metal",
+      "cap_green",
+      "cap_red",
+      "baranaga_totem",
+      "wall_white",
+      "window_glass"
+    ],
+    "folder": "assets/buildings/fuel_station",
+    "files": {
+      "fuel_station.glb": 538564,
+      "fuel_station_lod1.glb": 473260,
+      "fuel_station_lod2.glb": 401664
+    }
+  },
+  {
     "name": "guard_post",
     "category": "buildings",
     "title": "Night-watch post (pos ronda)",
@@ -170,6 +290,71 @@
       "market_stall.glb": 1958164,
       "market_stall_lod1.glb": 1807732,
       "market_stall_lod2.glb": 1331996
+    }
+  },
+  {
+    "name": "minimarket",
+    "category": "buildings",
+    "title": "Convenience store",
+    "brand": "Kilato 24",
+    "size_m": {
+      "length": 10.2,
+      "width": 12.875,
+      "height": 5.5
+    },
+    "triangles": 65982,
+    "triangles_lod1": 5476,
+    "triangles_lod2": 3052,
+    "parts": [
+      "minimarket"
+    ],
+    "material": [
+      "concrete",
+      "shop_floor",
+      "wall_white",
+      "kilato_teal",
+      "kilato_coral",
+      "metal",
+      "shop_wall",
+      "light_panel",
+      "shop_glass",
+      "poster_a",
+      "poster_b",
+      "poster_c",
+      "kilato_sign",
+      "white_plastic",
+      "shelf_white",
+      "gas_green",
+      "gas_label",
+      "brass",
+      "rubber_black",
+      "water_blue",
+      "water_label",
+      "cap_white",
+      "chili",
+      "chili_label",
+      "cap_green",
+      "fish_amber",
+      "fish_label",
+      "cap_red",
+      "milk_label",
+      "tin",
+      "cup_label",
+      "lid_label",
+      "noodle_label",
+      "tea",
+      "tea_label",
+      "amber_glass",
+      "energy_label",
+      "cap_gold",
+      "metal_dark",
+      "kilato_pole"
+    ],
+    "folder": "assets/buildings/minimarket",
+    "files": {
+      "minimarket.glb": 3072208,
+      "minimarket_lod1.glb": 682828,
+      "minimarket_lod2.glb": 533348
     }
   },
   {
@@ -1440,6 +1625,333 @@
       "volcano.glb": 1234280,
       "volcano_lod1.glb": 503308,
       "volcano_lod2.glb": 313628
+    }
+  },
+  {
+    "name": "chili_sauce",
+    "category": "products",
+    "title": "Chilli sauce bottle",
+    "brand": "Garunga",
+    "size_m": {
+      "length": 0.063,
+      "width": 0.063,
+      "height": 0.2
+    },
+    "triangles": 1048,
+    "triangles_lod1": 524,
+    "triangles_lod2": 276,
+    "parts": [
+      "chili_sauce"
+    ],
+    "material": [
+      "chili",
+      "chili_label",
+      "cap_green"
+    ],
+    "folder": "assets/products/chili_sauce",
+    "files": {
+      "chili_sauce.glb": 99824,
+      "chili_sauce_lod1.glb": 86052,
+      "chili_sauce_lod2.glb": 79504
+    }
+  },
+  {
+    "name": "coffee_sachets",
+    "category": "products",
+    "title": "Strip of coffee sachets",
+    "brand": "Larung",
+    "size_m": {
+      "length": 0.011,
+      "width": 0.186,
+      "height": 0.222
+    },
+    "triangles": 4000,
+    "triangles_lod1": 1000,
+    "triangles_lod2": 360,
+    "parts": [
+      "coffee_sachets"
+    ],
+    "material": [
+      "coffee_label"
+    ],
+    "folder": "assets/products/coffee_sachets",
+    "files": {
+      "coffee_sachets.glb": 124860,
+      "coffee_sachets_lod1.glb": 52448,
+      "coffee_sachets_lod2.glb": 35812
+    }
+  },
+  {
+    "name": "condensed_milk",
+    "category": "products",
+    "title": "Condensed milk can",
+    "brand": "Lembaya",
+    "size_m": {
+      "length": 0.077,
+      "width": 0.077,
+      "height": 0.08
+    },
+    "triangles": 822,
+    "triangles_lod1": 338,
+    "triangles_lod2": 108,
+    "parts": [
+      "condensed_milk"
+    ],
+    "material": [
+      "milk_label",
+      "tin"
+    ],
+    "folder": "assets/products/condensed_milk",
+    "files": {
+      "condensed_milk.glb": 112424,
+      "condensed_milk_lod1.glb": 98284,
+      "condensed_milk_lod2.glb": 91668
+    }
+  },
+  {
+    "name": "energy_drink",
+    "category": "products",
+    "title": "Energy drink bottle",
+    "brand": "Toraxa",
+    "size_m": {
+      "length": 0.052,
+      "width": 0.052,
+      "height": 0.133
+    },
+    "triangles": 786,
+    "triangles_lod1": 392,
+    "triangles_lod2": 204,
+    "parts": [
+      "energy_drink"
+    ],
+    "material": [
+      "amber_glass",
+      "energy_label",
+      "cap_gold"
+    ],
+    "folder": "assets/products/energy_drink",
+    "files": {
+      "energy_drink.glb": 107768,
+      "energy_drink_lod1.glb": 96748,
+      "energy_drink_lod2.glb": 91520
+    }
+  },
+  {
+    "name": "fish_sauce",
+    "category": "products",
+    "title": "Fish sauce bottle",
+    "brand": "Vịnh Ngà",
+    "size_m": {
+      "length": 0.067,
+      "width": 0.067,
+      "height": 0.256
+    },
+    "triangles": 994,
+    "triangles_lod1": 496,
+    "triangles_lod2": 256,
+    "parts": [
+      "fish_sauce"
+    ],
+    "material": [
+      "fish_amber",
+      "fish_label",
+      "cap_red"
+    ],
+    "folder": "assets/products/fish_sauce",
+    "files": {
+      "fish_sauce.glb": 99352,
+      "fish_sauce_lod1.glb": 85920,
+      "fish_sauce_lod2.glb": 79484
+    }
+  },
+  {
+    "name": "gas_cylinder",
+    "category": "products",
+    "title": "3 kg cooking gas cylinder",
+    "brand": "Baranaga",
+    "size_m": {
+      "length": 0.265,
+      "width": 0.265,
+      "height": 0.315
+    },
+    "triangles": 1968,
+    "triangles_lod1": 872,
+    "triangles_lod2": 408,
+    "parts": [
+      "gas_cylinder"
+    ],
+    "material": [
+      "gas_green",
+      "gas_label",
+      "brass",
+      "rubber_black"
+    ],
+    "folder": "assets/products/gas_cylinder",
+    "files": {
+      "gas_cylinder.glb": 83436,
+      "gas_cylinder_lod1.glb": 53260,
+      "gas_cylinder_lod2.glb": 39848
+    }
+  },
+  {
+    "name": "instant_noodle_cup",
+    "category": "products",
+    "title": "Instant noodle cup",
+    "brand": "Gorimba",
+    "size_m": {
+      "length": 0.101,
+      "width": 0.101,
+      "height": 0.105
+    },
+    "triangles": 502,
+    "triangles_lod1": 250,
+    "triangles_lod2": 108,
+    "parts": [
+      "instant_noodle_cup"
+    ],
+    "material": [
+      "cup_label",
+      "cap_white",
+      "lid_label"
+    ],
+    "folder": "assets/products/instant_noodle_cup",
+    "files": {
+      "instant_noodle_cup.glb": 120556,
+      "instant_noodle_cup_lod1.glb": 112896,
+      "instant_noodle_cup_lod2.glb": 108408
+    }
+  },
+  {
+    "name": "instant_noodle_pack",
+    "category": "products",
+    "title": "Instant noodle pack",
+    "brand": "Gorimba",
+    "size_m": {
+      "length": 0.034,
+      "width": 0.135,
+      "height": 0.094
+    },
+    "triangles": 784,
+    "triangles_lod1": 196,
+    "triangles_lod2": 36,
+    "parts": [
+      "instant_noodle_pack"
+    ],
+    "material": [
+      "noodle_label"
+    ],
+    "folder": "assets/products/instant_noodle_pack",
+    "files": {
+      "instant_noodle_pack.glb": 105988,
+      "instant_noodle_pack_lod1.glb": 92152,
+      "instant_noodle_pack_lod2.glb": 88116
+    }
+  },
+  {
+    "name": "store_shelf",
+    "category": "products",
+    "title": "Stocked shop shelf",
+    "brand": "mixed",
+    "size_m": {
+      "length": 0.395,
+      "width": 1.23,
+      "height": 1.6
+    },
+    "triangles": 28322,
+    "triangles_lod1": 13108,
+    "triangles_lod2": 144,
+    "parts": [
+      "store_shelf"
+    ],
+    "material": [
+      "shelf_white",
+      "kilato_coral",
+      "gas_green",
+      "gas_label",
+      "brass",
+      "rubber_black",
+      "water_blue",
+      "water_label",
+      "cap_white",
+      "chili",
+      "chili_label",
+      "cap_green",
+      "fish_amber",
+      "fish_label",
+      "cap_red",
+      "milk_label",
+      "tin",
+      "cup_label",
+      "lid_label",
+      "noodle_label",
+      "tea",
+      "tea_label",
+      "amber_glass",
+      "energy_label",
+      "cap_gold"
+    ],
+    "folder": "assets/products/store_shelf",
+    "files": {
+      "store_shelf.glb": 1437932,
+      "store_shelf_lod1.glb": 1035876,
+      "store_shelf_lod2.glb": 14216
+    }
+  },
+  {
+    "name": "tea_bottle",
+    "category": "products",
+    "title": "Jasmine tea bottle",
+    "brand": "Seluna",
+    "size_m": {
+      "length": 0.062,
+      "width": 0.062,
+      "height": 0.208
+    },
+    "triangles": 2026,
+    "triangles_lod1": 1012,
+    "triangles_lod2": 472,
+    "parts": [
+      "tea_bottle"
+    ],
+    "material": [
+      "tea",
+      "tea_label",
+      "cap_white",
+      "cap_green"
+    ],
+    "folder": "assets/products/tea_bottle",
+    "files": {
+      "tea_bottle.glb": 109204,
+      "tea_bottle_lod1.glb": 83964,
+      "tea_bottle_lod2.glb": 69432
+    }
+  },
+  {
+    "name": "water_gallon",
+    "category": "products",
+    "title": "19-litre water gallon",
+    "brand": "Tirtala",
+    "size_m": {
+      "length": 0.272,
+      "width": 0.272,
+      "height": 0.491
+    },
+    "triangles": 1946,
+    "triangles_lod1": 972,
+    "triangles_lod2": 494,
+    "parts": [
+      "water_gallon"
+    ],
+    "material": [
+      "water_blue",
+      "water_label",
+      "cap_white"
+    ],
+    "folder": "assets/products/water_gallon",
+    "files": {
+      "water_gallon.glb": 115748,
+      "water_gallon_lod1.glb": 91584,
+      "water_gallon_lod2.glb": 79788
     }
   },
   {

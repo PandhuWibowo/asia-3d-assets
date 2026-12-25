@@ -1,0 +1,22 @@
+{
+  "name": "chili_sauce",
+  "category": "products",
+  "title": "Chilli sauce bottle",
+  "brand": "Garunga",
+  "size_m": {
+    "length": 0.063,
+    "width": 0.063,
+    "height": 0.2
+  },
+  "triangles": 1048,
+  "triangles_lod1": 524,
+  "triangles_lod2": 276,
+  "parts": [
+    "chili_sauce"
+  ],
+  "material": [
+    "chili",
+    "chili_label",
+    "cap_green"
+  ]
+}

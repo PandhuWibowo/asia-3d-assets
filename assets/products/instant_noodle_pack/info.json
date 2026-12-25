@@ -1,0 +1,20 @@
+{
+  "name": "instant_noodle_pack",
+  "category": "products",
+  "title": "Instant noodle pack",
+  "brand": "Gorimba",
+  "size_m": {
+    "length": 0.034,
+    "width": 0.135,
+    "height": 0.094
+  },
+  "triangles": 784,
+  "triangles_lod1": 196,
+  "triangles_lod2": 36,
+  "parts": [
+    "instant_noodle_pack"
+  ],
+  "material": [
+    "noodle_label"
+  ]
+}

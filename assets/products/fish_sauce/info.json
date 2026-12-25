@@ -1,0 +1,22 @@
+{
+  "name": "fish_sauce",
+  "category": "products",
+  "title": "Fish sauce bottle",
+  "brand": "Vịnh Ngà",
+  "size_m": {
+    "length": 0.067,
+    "width": 0.067,
+    "height": 0.256
+  },
+  "triangles": 994,
+  "triangles_lod1": 496,
+  "triangles_lod2": 256,
+  "parts": [
+    "fish_sauce"
+  ],
+  "material": [
+    "fish_amber",
+    "fish_label",
+    "cap_red"
+  ]
+}

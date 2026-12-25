@@ -1,0 +1,22 @@
+{
+  "name": "energy_drink",
+  "category": "products",
+  "title": "Energy drink bottle",
+  "brand": "Toraxa",
+  "size_m": {
+    "length": 0.052,
+    "width": 0.052,
+    "height": 0.133
+  },
+  "triangles": 786,
+  "triangles_lod1": 392,
+  "triangles_lod2": 204,
+  "parts": [
+    "energy_drink"
+  ],
+  "material": [
+    "amber_glass",
+    "energy_label",
+    "cap_gold"
+  ]
+}

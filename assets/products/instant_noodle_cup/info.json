@@ -1,0 +1,22 @@
+{
+  "name": "instant_noodle_cup",
+  "category": "products",
+  "title": "Instant noodle cup",
+  "brand": "Gorimba",
+  "size_m": {
+    "length": 0.101,
+    "width": 0.101,
+    "height": 0.105
+  },
+  "triangles": 502,
+  "triangles_lod1": 250,
+  "triangles_lod2": 108,
+  "parts": [
+    "instant_noodle_cup"
+  ],
+  "material": [
+    "cup_label",
+    "cap_white",
+    "lid_label"
+  ]
+}

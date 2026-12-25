@@ -1,0 +1,35 @@
+{
+  "name": "fuel_station",
+  "category": "buildings",
+  "title": "Fuel station",
+  "brand": "Baranaga",
+  "size_m": {
+    "length": 15.0,
+    "width": 22.0,
+    "height": 5.8
+  },
+  "triangles": 3974,
+  "triangles_lod1": 2042,
+  "triangles_lod2": 578,
+  "parts": [
+    "fuel_station"
+  ],
+  "material": [
+    "concrete",
+    "frame_white",
+    "shop_wall",
+    "baranaga_sign",
+    "light_panel",
+    "violet",
+    "amber",
+    "pump_face",
+    "tarp_blue",
+    "rubber_black",
+    "metal",
+    "cap_green",
+    "cap_red",
+    "baranaga_totem",
+    "wall_white",
+    "window_glass"
+  ]
+}
