@@ -1,0 +1,29 @@
+{
+  "name": "closed_kiosk",
+  "category": "buildings",
+  "title": "Closed kiosk",
+  "size_m": {
+    "length": 3.5,
+    "width": 5.26,
+    "height": 2.74
+  },
+  "triangles": 1904,
+  "triangles_lod1": 1036,
+  "triangles_lod2": 152,
+  "parts": [
+    "closed_kiosk"
+  ],
+  "material": [
+    "concrete",
+    "roof_metal",
+    "planks_old",
+    "metal_dark",
+    "metal",
+    "shutter",
+    "gold_dome",
+    "chrome_leg",
+    "notice",
+    "sign_text_dark",
+    "roof_rusty"
+  ]
+}

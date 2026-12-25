@@ -1,6 +1,6 @@
 # Asia 3D Assets
 
-Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, people in Indonesian traditional clothing and work uniforms, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, eleven Indonesian landmarks, a full shopping mall you can walk through, street furniture, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
+Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, buses, an angkot, a becak, a farmer, a shopkeeper, people in Indonesian traditional clothing and work uniforms, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, eleven Indonesian landmarks, a full shopping mall you can walk through, street furniture, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
 
 ![Village scene](docs/village.png)
 
@@ -16,16 +16,16 @@ Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (mo
 
 - GLB files with PBR materials. Loading is tested in Godot 4.8; other tools that read glTF, such as Blender, Unity (with glTFast), and Unreal, should work but are untested.
 - Units are metres, assets face +Z, and the origin sits on the ground at the centre. The helmet's origin is at the chin line, so it is easy to place on a head.
-- Vehicles have separate wheels, except that each rear pair on the buses is one part, and the motorbikes have separate steering.
+- Vehicles have separate wheels, except that each rear pair on the two large buses is one part, and the motorbikes have separate steering.
 - Characters are rigged, with walk, run, idle, and talk animations plus facial expressions. The rider also has a seated riding pose.
-- Vehicles, gear, buildings, nature, products, furniture, and interiors include lighter `_lod1` and `_lod2` versions. Jackets, heads, and hair include `_lod1`.
+- Vehicles, gear, buildings, nature, products, market goods, furniture, and interiors include lighter `_lod1` and `_lod2` versions. Jackets, heads, and hair include `_lod1`.
 - Landmarks are full size. Their lighter versions are modelled separately, so walls stay straight.
 
 ## Layout
 
 ```
 assets/
-  vehicles/       motorbikes, a van, and two buses
+  vehicles/       motorbikes, a van, two buses, an angkot, a pickup truck, and a becak
   characters/     rigged people
   clothing/       jackets, on the same skeleton as the ojol rider
   heads/          faces with neck, expressions, and a buzz-cut scalp
@@ -35,6 +35,7 @@ assets/
   landmarks/      Monas, Gedung Sate, Istiqlal Mosque, Ampera Bridge, GBK stadium, three Greater Jakarta malls, the grounds of one of them, and three sites in BSD City
   interiors/      four floors of AEON Mall BSD City, a furnished office room, floors, glass walls, and office equipment
   street/         a traffic light and a pedestrian bridge
+  market/         sacks, a crate, and a parasol
   products/       groceries and phones, most of invented brands, and a stocked shelf
   furniture/      tables, chairs, a filing cabinet, and a mirror
   gear/           helmet and delivery bag
@@ -99,6 +100,7 @@ Work uniforms: `civil_servant_man`, `civil_servant_woman`, `soldier`, `police_of
 - The water has a still ripple texture. To make it flow, scroll the texture coordinates of the material. `water_surface` repeats every 5 m.
 - `paddy_field` and `pond` reach below ground level, so they need a hole in the terrain or slightly raised ground around them.
 - The buses have doors on the left, for traffic that keeps left, and a simple cabin with seats. The doors do not open.
+- `angkot` is the shared minivan taxi of Indonesian towns. Its side door stands open and two benches face each other inside. `pickup_truck` is a small cab-over truck with an empty wooden bed. `becak` is the Javanese cycle rickshaw, with passengers in front of the driver.
 
 ## Landmarks
 

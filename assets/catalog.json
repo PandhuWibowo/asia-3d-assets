@@ -76,6 +76,41 @@
     }
   },
   {
+    "name": "closed_kiosk",
+    "category": "buildings",
+    "title": "Closed kiosk",
+    "size_m": {
+      "length": 3.5,
+      "width": 5.26,
+      "height": 2.74
+    },
+    "triangles": 1904,
+    "triangles_lod1": 1036,
+    "triangles_lod2": 152,
+    "parts": [
+      "closed_kiosk"
+    ],
+    "material": [
+      "concrete",
+      "roof_metal",
+      "planks_old",
+      "metal_dark",
+      "metal",
+      "shutter",
+      "gold_dome",
+      "chrome_leg",
+      "notice",
+      "sign_text_dark",
+      "roof_rusty"
+    ],
+    "folder": "assets/buildings/closed_kiosk",
+    "files": {
+      "closed_kiosk.glb": 1140412,
+      "closed_kiosk_lod1.glb": 1109760,
+      "closed_kiosk_lod2.glb": 1073284
+    }
+  },
+  {
     "name": "cluster_gate",
     "title": "Housing cluster gate",
     "style": "gated estate in Greater Jakarta; invented name-free design",
@@ -756,6 +791,32 @@
       "minimarket.glb": 3072208,
       "minimarket_lod1.glb": 682828,
       "minimarket_lod2.glb": 533348
+    }
+  },
+  {
+    "name": "paddy_hut",
+    "category": "buildings",
+    "title": "Paddy field hut",
+    "size_m": {
+      "length": 2.8,
+      "width": 3.04,
+      "height": 3.064
+    },
+    "triangles": 2132,
+    "triangles_lod1": 1016,
+    "triangles_lod2": 352,
+    "parts": [
+      "paddy_hut"
+    ],
+    "material": [
+      "bamboo",
+      "thatch"
+    ],
+    "folder": "assets/buildings/paddy_hut",
+    "files": {
+      "paddy_hut.glb": 1337188,
+      "paddy_hut_lod1.glb": 1295672,
+      "paddy_hut_lod2.glb": 1263456
     }
   },
   {
@@ -4448,6 +4509,87 @@
     }
   },
   {
+    "name": "goods_sack",
+    "category": "market",
+    "title": "Burlap sacks",
+    "size_m": {
+      "length": 0.538,
+      "width": 1.321,
+      "height": 0.812
+    },
+    "triangles": 7172,
+    "triangles_lod1": 2132,
+    "triangles_lod2": 416,
+    "parts": [
+      "goods_sack"
+    ],
+    "material": [
+      "burlap",
+      "rice_grain",
+      "rope"
+    ],
+    "folder": "assets/market/goods_sack",
+    "files": {
+      "goods_sack.glb": 691776,
+      "goods_sack_lod1.glb": 359020,
+      "goods_sack_lod2.glb": 247064
+    }
+  },
+  {
+    "name": "market_umbrella",
+    "category": "market",
+    "title": "Market umbrella",
+    "size_m": {
+      "length": 2.7,
+      "width": 2.7,
+      "height": 2.36
+    },
+    "triangles": 1824,
+    "triangles_lod1": 1172,
+    "triangles_lod2": 476,
+    "parts": [
+      "market_umbrella"
+    ],
+    "material": [
+      "umbrella_b",
+      "umbrella_a",
+      "aluminium",
+      "concrete"
+    ],
+    "folder": "assets/market/market_umbrella",
+    "files": {
+      "market_umbrella.glb": 309748,
+      "market_umbrella_lod1.glb": 280732,
+      "market_umbrella_lod2.glb": 246480
+    }
+  },
+  {
+    "name": "wooden_crate",
+    "category": "market",
+    "title": "Wooden crate",
+    "size_m": {
+      "length": 0.457,
+      "width": 0.62,
+      "height": 0.294
+    },
+    "triangles": 1992,
+    "triangles_lod1": 1992,
+    "triangles_lod2": 264,
+    "parts": [
+      "wooden_crate"
+    ],
+    "material": [
+      "planks_old",
+      "planks_warm"
+    ],
+    "folder": "assets/market/wooden_crate",
+    "files": {
+      "wooden_crate.glb": 404052,
+      "wooden_crate_lod1.glb": 404052,
+      "wooden_crate_lod2.glb": 352208
+    }
+  },
+  {
     "name": "bamboo_clump",
     "category": "nature",
     "title": "Bamboo clump",
@@ -5414,6 +5556,95 @@
     }
   },
   {
+    "name": "angkot",
+    "title": "Angkot",
+    "category": "vehicles",
+    "style": "shared minivan taxi, unbranded",
+    "size_m": {
+      "length": 3.929,
+      "width": 1.763,
+      "height": 1.86
+    },
+    "triangles": 32460,
+    "triangles_lod1": 14002,
+    "triangles_lod2": 3168,
+    "parts": [
+      "bodywork",
+      "cabin",
+      "wheel_left_front",
+      "wheel_right_front",
+      "wheel_left_rear",
+      "wheel_right_rear"
+    ],
+    "material": [
+      "aluminium",
+      "arch_dark",
+      "bench_vinyl",
+      "bus_black",
+      "bus_floor",
+      "bus_glass",
+      "bus_inner",
+      "bus_livery",
+      "bus_plate",
+      "bus_rim",
+      "bus_roof",
+      "bus_sign",
+      "lamp_amber_bus",
+      "lamp_chrome",
+      "lamp_lens",
+      "lamp_red_bus",
+      "mirror_glass",
+      "plastic_black",
+      "powder_black",
+      "powder_grey",
+      "tyre"
+    ],
+    "folder": "assets/vehicles/angkot",
+    "files": {
+      "angkot.glb": 1028408,
+      "angkot_lod1.glb": 542800,
+      "angkot_lod2.glb": 194288
+    }
+  },
+  {
+    "name": "becak",
+    "title": "Becak",
+    "category": "vehicles",
+    "style": "Javanese cycle rickshaw",
+    "size_m": {
+      "length": 2.526,
+      "width": 1.31,
+      "height": 1.637
+    },
+    "triangles": 14244,
+    "triangles_lod1": 6216,
+    "triangles_lod2": 2172,
+    "parts": [
+      "bodywork",
+      "wheel_left_front",
+      "wheel_right_front",
+      "wheel_rear"
+    ],
+    "material": [
+      "aluminium",
+      "becak_hood",
+      "becak_paint",
+      "becak_panel",
+      "becak_seat",
+      "becak_trim",
+      "chrome_leg",
+      "plastic_black",
+      "tube_black",
+      "tyre"
+    ],
+    "folder": "assets/vehicles/becak",
+    "files": {
+      "becak.glb": 431924,
+      "becak_lod1.glb": 229912,
+      "becak_lod2.glb": 116656
+    }
+  },
+  {
     "name": "city_bus",
     "title": "City bus",
     "category": "vehicles",
@@ -5669,6 +5900,57 @@
       "maxi_scooter_sport.glb": 3233816,
       "maxi_scooter_sport_lod1.glb": 1261232,
       "maxi_scooter_sport_lod2.glb": 509040
+    }
+  },
+  {
+    "name": "pickup_truck",
+    "title": "Pickup truck",
+    "category": "vehicles",
+    "style": "cab-over market pickup, unbranded",
+    "size_m": {
+      "length": 4.185,
+      "width": 1.827,
+      "height": 1.767
+    },
+    "triangles": 27910,
+    "triangles_lod1": 13408,
+    "triangles_lod2": 3034,
+    "parts": [
+      "bodywork",
+      "cabin",
+      "wheel_left_front",
+      "wheel_right_front",
+      "wheel_left_rear",
+      "wheel_right_rear"
+    ],
+    "material": [
+      "aluminium",
+      "arch_dark",
+      "bench_vinyl",
+      "bus_black",
+      "bus_floor",
+      "bus_glass",
+      "bus_inner",
+      "bus_livery",
+      "bus_plate",
+      "bus_rim",
+      "bus_roof",
+      "lamp_amber_bus",
+      "lamp_chrome",
+      "lamp_lens",
+      "lamp_red_bus",
+      "mirror_glass",
+      "planks_old",
+      "planks_warm",
+      "plastic_black",
+      "powder_grey",
+      "tyre"
+    ],
+    "folder": "assets/vehicles/pickup_truck",
+    "files": {
+      "pickup_truck.glb": 1215248,
+      "pickup_truck_lod1.glb": 828916,
+      "pickup_truck_lod2.glb": 498348
     }
   },
   {

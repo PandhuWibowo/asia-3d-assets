@@ -1,0 +1,45 @@
+{
+  "name": "angkot",
+  "title": "Angkot",
+  "category": "vehicles",
+  "style": "shared minivan taxi, unbranded",
+  "size_m": {
+    "length": 3.929,
+    "width": 1.763,
+    "height": 1.86
+  },
+  "triangles": 32460,
+  "triangles_lod1": 14002,
+  "triangles_lod2": 3168,
+  "parts": [
+    "bodywork",
+    "cabin",
+    "wheel_left_front",
+    "wheel_right_front",
+    "wheel_left_rear",
+    "wheel_right_rear"
+  ],
+  "material": [
+    "aluminium",
+    "arch_dark",
+    "bench_vinyl",
+    "bus_black",
+    "bus_floor",
+    "bus_glass",
+    "bus_inner",
+    "bus_livery",
+    "bus_plate",
+    "bus_rim",
+    "bus_roof",
+    "bus_sign",
+    "lamp_amber_bus",
+    "lamp_chrome",
+    "lamp_lens",
+    "lamp_red_bus",
+    "mirror_glass",
+    "plastic_black",
+    "powder_black",
+    "powder_grey",
+    "tyre"
+  ]
+}

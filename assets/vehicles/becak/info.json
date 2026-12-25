@@ -1,0 +1,32 @@
+{
+  "name": "becak",
+  "title": "Becak",
+  "category": "vehicles",
+  "style": "Javanese cycle rickshaw",
+  "size_m": {
+    "length": 2.526,
+    "width": 1.31,
+    "height": 1.637
+  },
+  "triangles": 14244,
+  "triangles_lod1": 6216,
+  "triangles_lod2": 2172,
+  "parts": [
+    "bodywork",
+    "wheel_left_front",
+    "wheel_right_front",
+    "wheel_rear"
+  ],
+  "material": [
+    "aluminium",
+    "becak_hood",
+    "becak_paint",
+    "becak_panel",
+    "becak_seat",
+    "becak_trim",
+    "chrome_leg",
+    "plastic_black",
+    "tube_black",
+    "tyre"
+  ]
+}

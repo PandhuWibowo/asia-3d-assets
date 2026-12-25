@@ -1,0 +1,45 @@
+{
+  "name": "pickup_truck",
+  "title": "Pickup truck",
+  "category": "vehicles",
+  "style": "cab-over market pickup, unbranded",
+  "size_m": {
+    "length": 4.185,
+    "width": 1.827,
+    "height": 1.767
+  },
+  "triangles": 27910,
+  "triangles_lod1": 13408,
+  "triangles_lod2": 3034,
+  "parts": [
+    "bodywork",
+    "cabin",
+    "wheel_left_front",
+    "wheel_right_front",
+    "wheel_left_rear",
+    "wheel_right_rear"
+  ],
+  "material": [
+    "aluminium",
+    "arch_dark",
+    "bench_vinyl",
+    "bus_black",
+    "bus_floor",
+    "bus_glass",
+    "bus_inner",
+    "bus_livery",
+    "bus_plate",
+    "bus_rim",
+    "bus_roof",
+    "lamp_amber_bus",
+    "lamp_chrome",
+    "lamp_lens",
+    "lamp_red_bus",
+    "mirror_glass",
+    "planks_old",
+    "planks_warm",
+    "plastic_black",
+    "powder_grey",
+    "tyre"
+  ]
+}
