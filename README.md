@@ -75,4 +75,12 @@ Shapes and colours follow styles that are common on Indonesian streets. The asse
 
 ## License
 
-A license for the original work in this repository has not been chosen yet. Parts derived from Microsoft Rocketbox are under the MIT license. See [CREDITS.md](CREDITS.md) for sources.
+- **Assets** made in this project: [CC BY 4.0](LICENSE). Use, change, and sell them freely, as long as you give credit and say if you changed them.
+- **Scripts** in `tools/`: [MIT](tools/LICENSE).
+- **Third-party parts** keep their own terms: Microsoft Rocketbox (MIT), Poly Haven textures (CC0), and CMU motion capture. See [CREDITS.md](CREDITS.md).
+
+Example credit:
+
+> "Asia 3D Assets" by PandhuWibowo, https://github.com/PandhuWibowo/asia-3d-assets, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+If you use the characters, heads, or jackets, also include the notice in [LICENSE-Rocketbox.txt](LICENSE-Rocketbox.txt).
