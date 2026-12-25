@@ -1,0 +1,32 @@
+{
+  "name": "shophouse",
+  "category": "buildings",
+  "title": "Shophouse (ruko)",
+  "size_m": {
+    "length": 12.64,
+    "width": 4.5,
+    "height": 13.48
+  },
+  "triangles": 4192,
+  "triangles_lod1": 3428,
+  "triangles_lod2": 1028,
+  "parts": [
+    "shophouse"
+  ],
+  "material": [
+    "floor_tiles",
+    "concrete",
+    "wall_b",
+    "wall_white",
+    "shutter",
+    "metal",
+    "metal_dark",
+    "frame_white",
+    "window_glass",
+    "white_plastic",
+    "sign_board",
+    "sign_text",
+    "plaster_worn",
+    "tank_orange"
+  ]
+}

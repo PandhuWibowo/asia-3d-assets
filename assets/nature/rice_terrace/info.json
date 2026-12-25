@@ -1,0 +1,23 @@
+{
+  "name": "rice_terrace",
+  "category": "nature",
+  "title": "Rice terrace",
+  "size_m": {
+    "length": 18.58,
+    "width": 24.56,
+    "height": 7.08
+  },
+  "triangles": 63378,
+  "triangles_lod1": 22896,
+  "triangles_lod2": 8428,
+  "parts": [
+    "rice_terrace"
+  ],
+  "material": [
+    "mud",
+    "grass_ground",
+    "rice_green",
+    "rice_ripe",
+    "water"
+  ]
+}

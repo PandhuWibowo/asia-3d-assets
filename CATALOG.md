@@ -1,6 +1,23 @@
 # Catalog
 
 
+## Buildings
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/buildings/apartment_block/preview.png" width="220"> | Apartment block | 39,516 | [apartment_block.glb](assets/buildings/apartment_block/apartment_block.glb) (2.8 MB) |
+| <img src="assets/buildings/guard_post/preview.png" width="220"> | Night-watch post (pos ronda) | 1,304 | [guard_post.glb](assets/buildings/guard_post/guard_post.glb) (2.4 MB) |
+| <img src="assets/buildings/joglo/preview.png" width="220"> | Joglo pavilion | 1,776 | [joglo.glb](assets/buildings/joglo/joglo.glb) (2.1 MB) |
+| <img src="assets/buildings/kampung_house/preview.png" width="220"> | Village house | 2,014 | [kampung_house.glb](assets/buildings/kampung_house/kampung_house.glb) (2.1 MB) |
+| <img src="assets/buildings/market_stall/preview.png" width="220"> | Market stall | 23,984 | [market_stall.glb](assets/buildings/market_stall/market_stall.glb) (2.0 MB) |
+| <img src="assets/buildings/shophouse/preview.png" width="220"> | Shophouse (ruko) | 4,192 | [shophouse.glb](assets/buildings/shophouse/shophouse.glb) (1.8 MB) |
+| <img src="assets/buildings/small_mosque/preview.png" width="220"> | Neighbourhood mosque (musholla) | 9,268 | [small_mosque.glb](assets/buildings/small_mosque/small_mosque.glb) (2.0 MB) |
+| <img src="assets/buildings/split_gate/preview.png" width="220"> | Split gate (candi bentar) | 1,580 | [split_gate.glb](assets/buildings/split_gate/split_gate.glb) (1.3 MB) |
+| <img src="assets/buildings/tower_fins/preview.png" width="220"> | Office tower with vertical fins | 2,992 | [tower_fins.glb](assets/buildings/tower_fins/tower_fins.glb) (0.5 MB) |
+| <img src="assets/buildings/tower_glass/preview.png" width="220"> | Glass office tower | 3,148 | [tower_glass.glb](assets/buildings/tower_glass/tower_glass.glb) (0.4 MB) |
+| <img src="assets/buildings/tower_ribbon/preview.png" width="220"> | Office block with window bands | 2,144 | [tower_ribbon.glb](assets/buildings/tower_ribbon/tower_ribbon.glb) (0.4 MB) |
+| <img src="assets/buildings/warung/preview.png" width="220"> | Food stall (warung) | 3,092 | [warung.glb](assets/buildings/warung/warung.glb) (1.8 MB) |
+
 ## Characters
 
 | | Name | Triangles | File |
@@ -63,6 +80,21 @@
 | <img src="assets/landmarks/gedung_sate/preview.png" width="220"> | Gedung Sate, Bandung | 38,734 | [gedung_sate.glb](assets/landmarks/gedung_sate/gedung_sate.glb) (2.7 MB) |
 | <img src="assets/landmarks/istiqlal_mosque/preview.png" width="220"> | Istiqlal Mosque, Jakarta | 36,266 | [istiqlal_mosque.glb](assets/landmarks/istiqlal_mosque/istiqlal_mosque.glb) (2.7 MB) |
 | <img src="assets/landmarks/monas/preview.png" width="220"> | National Monument (Monas), Jakarta | 10,422 | [monas.glb](assets/landmarks/monas/monas.glb) (0.8 MB) |
+
+## Nature
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/nature/bamboo_clump/preview.png" width="220"> | Bamboo clump | 41,480 | [bamboo_clump.glb](assets/nature/bamboo_clump/bamboo_clump.glb) (1.3 MB) |
+| <img src="assets/nature/banana_plant/preview.png" width="220"> | Banana plants | 11,044 | [banana_plant.glb](assets/nature/banana_plant/banana_plant.glb) (0.9 MB) |
+| <img src="assets/nature/boulders/preview.png" width="220"> | Boulders | 30,720 | [boulders.glb](assets/nature/boulders/boulders.glb) (2.1 MB) |
+| <img src="assets/nature/coconut_palm/preview.png" width="220"> | Coconut palm | 13,108 | [coconut_palm.glb](assets/nature/coconut_palm/coconut_palm.glb) (1.7 MB) |
+| <img src="assets/nature/grass_clump/preview.png" width="220"> | Tall grass | 2,080 | [grass_clump.glb](assets/nature/grass_clump/grass_clump.glb) (0.1 MB) |
+| <img src="assets/nature/mango_tree/preview.png" width="220"> | Mango tree | 13,812 | [mango_tree.glb](assets/nature/mango_tree/mango_tree.glb) (1.8 MB) |
+| <img src="assets/nature/rain_tree/preview.png" width="220"> | Rain tree | 13,812 | [rain_tree.glb](assets/nature/rain_tree/rain_tree.glb) (1.8 MB) |
+| <img src="assets/nature/rice_plants/preview.png" width="220"> | Rice plants | 300 | [rice_plants.glb](assets/nature/rice_plants/rice_plants.glb) (0.2 MB) |
+| <img src="assets/nature/rice_terrace/preview.png" width="220"> | Rice terrace | 63,378 | [rice_terrace.glb](assets/nature/rice_terrace/rice_terrace.glb) (4.8 MB) |
+| <img src="assets/nature/volcano/preview.png" width="220"> | Volcano (background) | 44,000 | [volcano.glb](assets/nature/volcano/volcano.glb) (1.2 MB) |
 
 ## Vehicles
 

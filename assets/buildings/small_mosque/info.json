@@ -1,0 +1,28 @@
+{
+  "name": "small_mosque",
+  "category": "buildings",
+  "title": "Neighbourhood mosque (musholla)",
+  "size_m": {
+    "length": 11.3,
+    "width": 11.65,
+    "height": 11.39
+  },
+  "triangles": 9268,
+  "triangles_lod1": 7940,
+  "triangles_lod2": 2992,
+  "parts": [
+    "small_mosque"
+  ],
+  "material": [
+    "concrete",
+    "floor_tiles",
+    "wall_white",
+    "wall_b",
+    "dome_green",
+    "timber",
+    "gold_dome",
+    "window_glass",
+    "frame_white",
+    "metal"
+  ]
+}

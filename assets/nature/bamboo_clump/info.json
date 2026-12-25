@@ -1,0 +1,20 @@
+{
+  "name": "bamboo_clump",
+  "category": "nature",
+  "title": "Bamboo clump",
+  "size_m": {
+    "length": 7.59,
+    "width": 6.95,
+    "height": 9.24
+  },
+  "triangles": 41480,
+  "triangles_lod1": 2880,
+  "triangles_lod2": 812,
+  "parts": [
+    "bamboo_clump"
+  ],
+  "material": [
+    "bamboo_green",
+    "leaf_bamboo"
+  ]
+}

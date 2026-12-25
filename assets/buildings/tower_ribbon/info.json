@@ -1,0 +1,27 @@
+{
+  "name": "tower_ribbon",
+  "category": "buildings",
+  "title": "Office block with window bands",
+  "size_m": {
+    "length": 25.9,
+    "width": 35.0,
+    "height": 77.4
+  },
+  "triangles": 2144,
+  "triangles_lod1": 1612,
+  "triangles_lod2": 1000,
+  "parts": [
+    "tower_ribbon"
+  ],
+  "material": [
+    "glass_blue",
+    "metal_dark",
+    "aluminium",
+    "window_glass",
+    "metal",
+    "wall_white",
+    "concrete",
+    "glass_green",
+    "white_plastic"
+  ]
+}

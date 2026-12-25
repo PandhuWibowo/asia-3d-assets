@@ -1,5 +1,414 @@
 [
   {
+    "name": "apartment_block",
+    "category": "buildings",
+    "title": "Apartment block",
+    "size_m": {
+      "length": 16.2,
+      "width": 24.0,
+      "height": 43.6
+    },
+    "triangles": 39516,
+    "triangles_lod1": 34928,
+    "triangles_lod2": 16772,
+    "parts": [
+      "apartment_block"
+    ],
+    "material": [
+      "concrete",
+      "metal_dark",
+      "window_glass",
+      "wall",
+      "frame_white",
+      "wall_b",
+      "white_plastic",
+      "tarp_blue",
+      "cloth_red",
+      "wall_white",
+      "tank_orange",
+      "metal"
+    ],
+    "folder": "assets/buildings/apartment_block",
+    "files": {
+      "apartment_block.glb": 2835460,
+      "apartment_block_lod1.glb": 2649656,
+      "apartment_block_lod2.glb": 1379000
+    }
+  },
+  {
+    "name": "guard_post",
+    "category": "buildings",
+    "title": "Night-watch post (pos ronda)",
+    "size_m": {
+      "length": 3.38,
+      "width": 3.75,
+      "height": 3.81
+    },
+    "triangles": 1304,
+    "triangles_lod1": 1166,
+    "triangles_lod2": 576,
+    "parts": [
+      "guard_post"
+    ],
+    "material": [
+      "concrete",
+      "timber",
+      "planks_warm",
+      "bamboo",
+      "thatch",
+      "metal_dark",
+      "sign_board",
+      "sign_text",
+      "bulb"
+    ],
+    "folder": "assets/buildings/guard_post",
+    "files": {
+      "guard_post.glb": 2355788,
+      "guard_post_lod1.glb": 2351472,
+      "guard_post_lod2.glb": 2318368
+    }
+  },
+  {
+    "name": "joglo",
+    "category": "buildings",
+    "title": "Joglo pavilion",
+    "size_m": {
+      "length": 12.4,
+      "width": 11.53,
+      "height": 8.04
+    },
+    "triangles": 1776,
+    "triangles_lod1": 1480,
+    "triangles_lod2": 728,
+    "parts": [
+      "joglo"
+    ],
+    "material": [
+      "concrete",
+      "floor_tiles",
+      "timber",
+      "gold_dome",
+      "roof_tiles",
+      "bulb",
+      "metal_dark"
+    ],
+    "folder": "assets/buildings/joglo",
+    "files": {
+      "joglo.glb": 2059816,
+      "joglo_lod1.glb": 2049328,
+      "joglo_lod2.glb": 1999580
+    }
+  },
+  {
+    "name": "kampung_house",
+    "category": "buildings",
+    "title": "Village house",
+    "size_m": {
+      "length": 10.33,
+      "width": 9.64,
+      "height": 5.66
+    },
+    "triangles": 2014,
+    "triangles_lod1": 1386,
+    "triangles_lod2": 746,
+    "parts": [
+      "kampung_house"
+    ],
+    "material": [
+      "concrete",
+      "floor_tiles",
+      "wall",
+      "frame",
+      "window_glass",
+      "timber",
+      "metal",
+      "wall_b",
+      "wall_white",
+      "roof_tiles",
+      "bulb"
+    ],
+    "folder": "assets/buildings/kampung_house",
+    "files": {
+      "kampung_house.glb": 2091508,
+      "kampung_house_lod1.glb": 2050736,
+      "kampung_house_lod2.glb": 2005176
+    }
+  },
+  {
+    "name": "market_stall",
+    "category": "buildings",
+    "title": "Market stall",
+    "size_m": {
+      "length": 2.8,
+      "width": 3.3,
+      "height": 2.64
+    },
+    "triangles": 23984,
+    "triangles_lod1": 18450,
+    "triangles_lod2": 776,
+    "parts": [
+      "market_stall"
+    ],
+    "material": [
+      "bamboo",
+      "tarp_blue",
+      "tarp_orange",
+      "planks_old",
+      "planks_warm",
+      "timber",
+      "cloth_red",
+      "leaf_grass",
+      "tank_orange",
+      "banana_fruit",
+      "banana_flower",
+      "coconut",
+      "metal_dark",
+      "bulb"
+    ],
+    "folder": "assets/buildings/market_stall",
+    "files": {
+      "market_stall.glb": 1958164,
+      "market_stall_lod1.glb": 1807732,
+      "market_stall_lod2.glb": 1331996
+    }
+  },
+  {
+    "name": "shophouse",
+    "category": "buildings",
+    "title": "Shophouse (ruko)",
+    "size_m": {
+      "length": 12.64,
+      "width": 4.5,
+      "height": 13.48
+    },
+    "triangles": 4192,
+    "triangles_lod1": 3428,
+    "triangles_lod2": 1028,
+    "parts": [
+      "shophouse"
+    ],
+    "material": [
+      "floor_tiles",
+      "concrete",
+      "wall_b",
+      "wall_white",
+      "shutter",
+      "metal",
+      "metal_dark",
+      "frame_white",
+      "window_glass",
+      "white_plastic",
+      "sign_board",
+      "sign_text",
+      "plaster_worn",
+      "tank_orange"
+    ],
+    "folder": "assets/buildings/shophouse",
+    "files": {
+      "shophouse.glb": 1777804,
+      "shophouse_lod1.glb": 1757744,
+      "shophouse_lod2.glb": 1609448
+    }
+  },
+  {
+    "name": "small_mosque",
+    "category": "buildings",
+    "title": "Neighbourhood mosque (musholla)",
+    "size_m": {
+      "length": 11.3,
+      "width": 11.65,
+      "height": 11.39
+    },
+    "triangles": 9268,
+    "triangles_lod1": 7940,
+    "triangles_lod2": 2992,
+    "parts": [
+      "small_mosque"
+    ],
+    "material": [
+      "concrete",
+      "floor_tiles",
+      "wall_white",
+      "wall_b",
+      "dome_green",
+      "timber",
+      "gold_dome",
+      "window_glass",
+      "frame_white",
+      "metal"
+    ],
+    "folder": "assets/buildings/small_mosque",
+    "files": {
+      "small_mosque.glb": 1967340,
+      "small_mosque_lod1.glb": 1929420,
+      "small_mosque_lod2.glb": 1633348
+    }
+  },
+  {
+    "name": "split_gate",
+    "category": "buildings",
+    "title": "Split gate (candi bentar)",
+    "size_m": {
+      "length": 2.2,
+      "width": 12.24,
+      "height": 6.97
+    },
+    "triangles": 1580,
+    "triangles_lod1": 1276,
+    "triangles_lod2": 988,
+    "parts": [
+      "split_gate"
+    ],
+    "material": [
+      "concrete",
+      "brick"
+    ],
+    "folder": "assets/buildings/split_gate",
+    "files": {
+      "split_gate.glb": 1347036,
+      "split_gate_lod1.glb": 1332924,
+      "split_gate_lod2.glb": 1312764
+    }
+  },
+  {
+    "name": "tower_fins",
+    "category": "buildings",
+    "title": "Office tower with vertical fins",
+    "size_m": {
+      "length": 32.9,
+      "width": 32.0,
+      "height": 116.4
+    },
+    "triangles": 2992,
+    "triangles_lod1": 2460,
+    "triangles_lod2": 968,
+    "parts": [
+      "tower_fins"
+    ],
+    "material": [
+      "glass_blue",
+      "metal_dark",
+      "aluminium",
+      "window_glass",
+      "metal",
+      "wall",
+      "concrete",
+      "glass_bronze",
+      "white_plastic"
+    ],
+    "folder": "assets/buildings/tower_fins",
+    "files": {
+      "tower_fins.glb": 453380,
+      "tower_fins_lod1.glb": 429892,
+      "tower_fins_lod2.glb": 324264
+    }
+  },
+  {
+    "name": "tower_glass",
+    "category": "buildings",
+    "title": "Glass office tower",
+    "size_m": {
+      "length": 31.9,
+      "width": 37.0,
+      "height": 140.8
+    },
+    "triangles": 3148,
+    "triangles_lod1": 2616,
+    "triangles_lod2": 1332,
+    "parts": [
+      "tower_glass"
+    ],
+    "material": [
+      "glass_blue",
+      "metal_dark",
+      "aluminium",
+      "window_glass",
+      "metal",
+      "concrete",
+      "spandrel_blue",
+      "white_plastic"
+    ],
+    "folder": "assets/buildings/tower_glass",
+    "files": {
+      "tower_glass.glb": 446400,
+      "tower_glass_lod1.glb": 422628,
+      "tower_glass_lod2.glb": 331568
+    }
+  },
+  {
+    "name": "tower_ribbon",
+    "category": "buildings",
+    "title": "Office block with window bands",
+    "size_m": {
+      "length": 25.9,
+      "width": 35.0,
+      "height": 77.4
+    },
+    "triangles": 2144,
+    "triangles_lod1": 1612,
+    "triangles_lod2": 1000,
+    "parts": [
+      "tower_ribbon"
+    ],
+    "material": [
+      "glass_blue",
+      "metal_dark",
+      "aluminium",
+      "window_glass",
+      "metal",
+      "wall_white",
+      "concrete",
+      "glass_green",
+      "white_plastic"
+    ],
+    "folder": "assets/buildings/tower_ribbon",
+    "files": {
+      "tower_ribbon.glb": 395624,
+      "tower_ribbon_lod1.glb": 372136,
+      "tower_ribbon_lod2.glb": 328112
+    }
+  },
+  {
+    "name": "warung",
+    "category": "buildings",
+    "title": "Food stall (warung)",
+    "size_m": {
+      "length": 4.15,
+      "width": 4.3,
+      "height": 2.98
+    },
+    "triangles": 3092,
+    "triangles_lod1": 1822,
+    "triangles_lod2": 312,
+    "parts": [
+      "warung"
+    ],
+    "material": [
+      "concrete",
+      "planks_old",
+      "planks_warm",
+      "timber",
+      "roof_rusty",
+      "roof_metal",
+      "cloth_red",
+      "sign_text",
+      "frame",
+      "white_plastic",
+      "tank_orange",
+      "leaf_grass",
+      "window_glass",
+      "tarp_blue",
+      "metal_dark",
+      "bulb"
+    ],
+    "folder": "assets/buildings/warung",
+    "files": {
+      "warung.glb": 1807188,
+      "warung_lod1.glb": 1751480,
+      "warung_lod2.glb": 1673336
+    }
+  },
+  {
     "name": "farmer",
     "title": "Farmer",
     "category": "characters",
@@ -945,6 +1354,269 @@
       "monas.glb": 788812,
       "monas_lod1.glb": 208468,
       "monas_lod2.glb": 105816
+    }
+  },
+  {
+    "name": "bamboo_clump",
+    "category": "nature",
+    "title": "Bamboo clump",
+    "size_m": {
+      "length": 7.59,
+      "width": 6.95,
+      "height": 9.24
+    },
+    "triangles": 41480,
+    "triangles_lod1": 2880,
+    "triangles_lod2": 812,
+    "parts": [
+      "bamboo_clump"
+    ],
+    "material": [
+      "bamboo_green",
+      "leaf_bamboo"
+    ],
+    "folder": "assets/nature/bamboo_clump",
+    "files": {
+      "bamboo_clump.glb": 1273464,
+      "bamboo_clump_lod1.glb": 307764,
+      "bamboo_clump_lod2.glb": 221232
+    }
+  },
+  {
+    "name": "banana_plant",
+    "category": "nature",
+    "title": "Banana plants",
+    "size_m": {
+      "length": 4.35,
+      "width": 4.71,
+      "height": 4.85
+    },
+    "triangles": 11044,
+    "triangles_lod1": 5156,
+    "triangles_lod2": 1556,
+    "parts": [
+      "banana_plant"
+    ],
+    "material": [
+      "banana_stem",
+      "leaf_banana",
+      "banana_fruit",
+      "banana_flower"
+    ],
+    "folder": "assets/nature/banana_plant",
+    "files": {
+      "banana_plant.glb": 910016,
+      "banana_plant_lod1.glb": 605172,
+      "banana_plant_lod2.glb": 429432
+    }
+  },
+  {
+    "name": "boulders",
+    "category": "nature",
+    "title": "Boulders",
+    "size_m": {
+      "length": 2.32,
+      "width": 3.81,
+      "height": 1.31
+    },
+    "triangles": 30720,
+    "triangles_lod1": 1920,
+    "triangles_lod2": 480,
+    "parts": [
+      "boulders"
+    ],
+    "material": [
+      "rock"
+    ],
+    "folder": "assets/nature/boulders",
+    "files": {
+      "boulders.glb": 2060592,
+      "boulders_lod1.glb": 1261444,
+      "boulders_lod2.glb": 1222176
+    }
+  },
+  {
+    "name": "coconut_palm",
+    "category": "nature",
+    "title": "Coconut palm",
+    "size_m": {
+      "length": 6.9,
+      "width": 6.81,
+      "height": 11.51
+    },
+    "triangles": 13108,
+    "triangles_lod1": 6260,
+    "triangles_lod2": 3264,
+    "parts": [
+      "coconut_palm"
+    ],
+    "material": [
+      "palm_bark",
+      "banana_stem",
+      "leaf_palm",
+      "coconut"
+    ],
+    "folder": "assets/nature/coconut_palm",
+    "files": {
+      "coconut_palm.glb": 1655764,
+      "coconut_palm_lod1.glb": 1312556,
+      "coconut_palm_lod2.glb": 1123876
+    }
+  },
+  {
+    "name": "grass_clump",
+    "category": "nature",
+    "title": "Tall grass",
+    "size_m": {
+      "length": 1.37,
+      "width": 1.2,
+      "height": 0.75
+    },
+    "triangles": 2080,
+    "triangles_lod1": 780,
+    "triangles_lod2": 224,
+    "parts": [
+      "grass_clump"
+    ],
+    "material": [
+      "leaf_grass"
+    ],
+    "folder": "assets/nature/grass_clump",
+    "files": {
+      "grass_clump.glb": 101024,
+      "grass_clump_lod1.glb": 43304,
+      "grass_clump_lod2.glb": 17432
+    }
+  },
+  {
+    "name": "mango_tree",
+    "category": "nature",
+    "title": "Mango tree",
+    "size_m": {
+      "length": 7.55,
+      "width": 6.98,
+      "height": 7.07
+    },
+    "triangles": 13812,
+    "triangles_lod1": 5044,
+    "triangles_lod2": 2604,
+    "parts": [
+      "mango_tree"
+    ],
+    "material": [
+      "bark",
+      "leaf_round"
+    ],
+    "folder": "assets/nature/mango_tree",
+    "files": {
+      "mango_tree.glb": 1751172,
+      "mango_tree_lod1.glb": 1440924,
+      "mango_tree_lod2.glb": 1367724
+    }
+  },
+  {
+    "name": "rain_tree",
+    "category": "nature",
+    "title": "Rain tree",
+    "size_m": {
+      "length": 12.47,
+      "width": 11.69,
+      "height": 8.97
+    },
+    "triangles": 13812,
+    "triangles_lod1": 5044,
+    "triangles_lod2": 2604,
+    "parts": [
+      "rain_tree"
+    ],
+    "material": [
+      "bark",
+      "leaf_fine"
+    ],
+    "folder": "assets/nature/rain_tree",
+    "files": {
+      "rain_tree.glb": 1785004,
+      "rain_tree_lod1.glb": 1474764,
+      "rain_tree_lod2.glb": 1401560
+    }
+  },
+  {
+    "name": "rice_plants",
+    "category": "nature",
+    "title": "Rice plants",
+    "size_m": {
+      "length": 1.77,
+      "width": 1.72,
+      "height": 0.98
+    },
+    "triangles": 300,
+    "triangles_lod1": 200,
+    "triangles_lod2": 72,
+    "parts": [
+      "rice_plants"
+    ],
+    "material": [
+      "rice_ripe"
+    ],
+    "folder": "assets/nature/rice_plants",
+    "files": {
+      "rice_plants.glb": 197436,
+      "rice_plants_lod1.glb": 190432,
+      "rice_plants_lod2.glb": 181472
+    }
+  },
+  {
+    "name": "rice_terrace",
+    "category": "nature",
+    "title": "Rice terrace",
+    "size_m": {
+      "length": 18.58,
+      "width": 24.56,
+      "height": 7.08
+    },
+    "triangles": 63378,
+    "triangles_lod1": 22896,
+    "triangles_lod2": 8428,
+    "parts": [
+      "rice_terrace"
+    ],
+    "material": [
+      "mud",
+      "grass_ground",
+      "rice_green",
+      "rice_ripe",
+      "water"
+    ],
+    "folder": "assets/nature/rice_terrace",
+    "files": {
+      "rice_terrace.glb": 4766408,
+      "rice_terrace_lod1.glb": 3344812,
+      "rice_terrace_lod2.glb": 2685184
+    }
+  },
+  {
+    "name": "volcano",
+    "category": "nature",
+    "title": "Volcano (background)",
+    "size_m": {
+      "length": 2000.0,
+      "width": 2000.0,
+      "height": 521.85
+    },
+    "triangles": 44000,
+    "triangles_lod1": 11000,
+    "triangles_lod2": 2496,
+    "parts": [
+      "volcano"
+    ],
+    "material": [
+      "volcano_skin"
+    ],
+    "folder": "assets/nature/volcano",
+    "files": {
+      "volcano.glb": 1234280,
+      "volcano_lod1.glb": 503308,
+      "volcano_lod2.glb": 313628
     }
   },
   {

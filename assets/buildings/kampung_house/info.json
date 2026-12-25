@@ -1,0 +1,29 @@
+{
+  "name": "kampung_house",
+  "category": "buildings",
+  "title": "Village house",
+  "size_m": {
+    "length": 10.33,
+    "width": 9.64,
+    "height": 5.66
+  },
+  "triangles": 2014,
+  "triangles_lod1": 1386,
+  "triangles_lod2": 746,
+  "parts": [
+    "kampung_house"
+  ],
+  "material": [
+    "concrete",
+    "floor_tiles",
+    "wall",
+    "frame",
+    "window_glass",
+    "timber",
+    "metal",
+    "wall_b",
+    "wall_white",
+    "roof_tiles",
+    "bulb"
+  ]
+}

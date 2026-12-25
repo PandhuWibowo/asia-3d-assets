@@ -1,0 +1,27 @@
+{
+  "name": "tower_fins",
+  "category": "buildings",
+  "title": "Office tower with vertical fins",
+  "size_m": {
+    "length": 32.9,
+    "width": 32.0,
+    "height": 116.4
+  },
+  "triangles": 2992,
+  "triangles_lod1": 2460,
+  "triangles_lod2": 968,
+  "parts": [
+    "tower_fins"
+  ],
+  "material": [
+    "glass_blue",
+    "metal_dark",
+    "aluminium",
+    "window_glass",
+    "metal",
+    "wall",
+    "concrete",
+    "glass_bronze",
+    "white_plastic"
+  ]
+}

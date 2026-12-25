@@ -1,0 +1,20 @@
+{
+  "name": "mango_tree",
+  "category": "nature",
+  "title": "Mango tree",
+  "size_m": {
+    "length": 7.55,
+    "width": 6.98,
+    "height": 7.07
+  },
+  "triangles": 13812,
+  "triangles_lod1": 5044,
+  "triangles_lod2": 2604,
+  "parts": [
+    "mango_tree"
+  ],
+  "material": [
+    "bark",
+    "leaf_round"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "volcano",
+  "category": "nature",
+  "title": "Volcano (background)",
+  "size_m": {
+    "length": 2000.0,
+    "width": 2000.0,
+    "height": 521.85
+  },
+  "triangles": 44000,
+  "triangles_lod1": 11000,
+  "triangles_lod2": 2496,
+  "parts": [
+    "volcano"
+  ],
+  "material": [
+    "volcano_skin"
+  ]
+}

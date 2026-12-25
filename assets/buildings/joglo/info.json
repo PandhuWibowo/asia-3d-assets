@@ -1,0 +1,25 @@
+{
+  "name": "joglo",
+  "category": "buildings",
+  "title": "Joglo pavilion",
+  "size_m": {
+    "length": 12.4,
+    "width": 11.53,
+    "height": 8.04
+  },
+  "triangles": 1776,
+  "triangles_lod1": 1480,
+  "triangles_lod2": 728,
+  "parts": [
+    "joglo"
+  ],
+  "material": [
+    "concrete",
+    "floor_tiles",
+    "timber",
+    "gold_dome",
+    "roof_tiles",
+    "bulb",
+    "metal_dark"
+  ]
+}
