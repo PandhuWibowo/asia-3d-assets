@@ -1,0 +1,20 @@
+{
+  "name": "wooden_crate",
+  "category": "market",
+  "title": "Wooden crate",
+  "size_m": {
+    "length": 0.457,
+    "width": 0.62,
+    "height": 0.294
+  },
+  "triangles": 1992,
+  "triangles_lod1": 1992,
+  "triangles_lod2": 264,
+  "parts": [
+    "wooden_crate"
+  ],
+  "material": [
+    "planks_old",
+    "planks_warm"
+  ]
+}

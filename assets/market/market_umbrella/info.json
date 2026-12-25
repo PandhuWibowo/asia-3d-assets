@@ -1,0 +1,22 @@
+{
+  "name": "market_umbrella",
+  "category": "market",
+  "title": "Market umbrella",
+  "size_m": {
+    "length": 2.7,
+    "width": 2.7,
+    "height": 2.36
+  },
+  "triangles": 1824,
+  "triangles_lod1": 1172,
+  "triangles_lod2": 476,
+  "parts": [
+    "market_umbrella"
+  ],
+  "material": [
+    "umbrella_b",
+    "umbrella_a",
+    "aluminium",
+    "concrete"
+  ]
+}

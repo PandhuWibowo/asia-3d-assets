@@ -4,7 +4,7 @@ from interior import *
 PLAIN.update({"bus_roof": ("#e8e6df", 0, .3, dict(coat=1)), "bus_black": ("#0d0f11", 0, .15, {}), "bus_glass": ("#141c20", 0, .04, dict(alpha=.60)), "bus_inner": ("#b9b6ac", 0, .7, {}), "bus_floor": ("#4c4f52", 0, .8, {}), "bus_seat": ("#27476b", 0, .9, {}), "bus_seat_top": ("#c8662f", 0, .9, {}), "tyre": ("#17171a", 0, .9, {}),
     "bus_rim": ("#c3c6c9", 1, .3, {}), "lamp_lens": ("#f3f6f8", 0, .05, dict(glow=.9)), "lamp_chrome": ("#cfd3d6", 1, .15, {}), "lamp_red_bus": ("#b4120e", 0, .12, dict(glow=.5)), "lamp_amber_bus": ("#e8821a", 0, .15, dict(glow=.4)), "rail_yellow": ("#d9b02a", .2, .4, {}), "arch_dark": ("#141416", 0, .95, {})})
 class Bus:
-    def __init__(self, length=12.0, width=2.5, height=3.55, belt=1.75, top=2.85, sill=.36, front=(1.15, 2.95), axles=(-3.35, 2.75), R=.50, doors=(), lean=.34, floor=1.25, pitch=1.45, city=False, corner=.42):
+    def __init__(self, length=12.0, width=2.5, height=3.55, belt=1.75, top=2.85, sill=.36, front=(1.15, 2.95), axles=(-3.35, 2.75), R=.50, doors=(), lean=.34, floor=1.25, pitch=1.45, city=False, corner=.42, scale=1.0, open_doors=False, coach=True):
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"}); a, b, c = length / 2, width / 2, corner; pts = []; add = lambda *p: pts.append(p)
         arc = lambda cx, cy, t0: [add(cx + c * math.cos(t), cy + c * math.sin(t)) for t in np.radians(t0 + np.linspace(0, 90, 13))]
         add(0, a); arc(-b + c, a - c, 90); arc(-b + c, -a + c, 180); arc(b - c, -a + c, 270); arc(b - c, a - c, 0); add(0, a); P_ = np.array(pts); q = np.r_[0, np.cumsum(np.hypot(*np.diff(P_, axis=0).T))]; self.P, self.q, self.S = P_, q, q[-1]
@@ -31,7 +31,7 @@ class Bus:
         for c, w, z in self.doors:
             if abs(s - c) < w / 2: return "door", self.sill + .10, self.top
         if abs(s - self.mid) < self.width / 2 - self.corner + .52: return "front", *self.front
-        if min(s, self.S - s) < self.width / 2 - self.corner + .12: return "rear", 2.05, self.top - .12
+        if min(s, self.S - s) < self.width / 2 - self.corner + .12: return "rear", 2.05 if self.coach else self.belt, self.top - .12
         return "side", self.belt, self.top
     def body(self, m):
         S = self.S; lev = m.level; step = (.30, .6, 1.2)[lev]; E = [0, S]; front = self.width / 2 - self.corner + .52; rear = self.width / 2 - self.corner + .12; edge = [self.mid - front, self.mid + front, rear, S - rear]
@@ -52,6 +52,7 @@ class Bus:
         R = [low + (b0 - low) * t for t in np.linspace(0, 1, nb + 1)] + [b0 + (b1 - b0) * t for t in np.linspace(0, 1, ng + 1)[1:]] + [np.full(len(E), z) for z in roof]; R = np.array(R); Q = self.point(E[None], R); N = self.normal(E[None], R); k = len(E); cells = {}
         for i in range(len(R) - 1):
             for j in range(k - 1):
+                if self.open_doors and i < nb + ng and self.zone((E[j] + E[j + 1]) / 2)[0] == "door": continue
                 s = (E[j] + E[j + 1]) / 2; kind = self.zone(s)[0]; near = any(abs(s - p) < .036 for p in pillars) or any(abs(s - e) < .0125 for e in edge) or any(abs(s - c) < .021 for c, _, _ in self.doors)
                 if i < nb: mat = "bus_livery"
                 elif i < nb + ng: mat = "bus_black" if near else "bus_glass"
@@ -70,6 +71,8 @@ class Bus:
                 x0, x1 = s * (b - .035), s * (b - .72)
                 for (p, q), (u, v) in zip(O, O[1:]): f = [(x0, p, q), (x0, u, v), (x1, u, v), (x1, p, q)]; m.quad("arch_dark", *(f if s < 0 else f[::-1]))
                 f = [(x1, p, q) for p, q in O]; m.mesh("arch_dark", f if s > 0 else f[::-1], [range(len(f))], [(q[1], q[2]) for q in f])
+        self.underbody(m)
+    def underbody(self, m):
         ys = [-self.length / 2 + .35] + [v for y in self.axles for v in (y - self.R - .1, y + self.R + .1)] + [self.length / 2 - .2]
         for a, c in zip(ys[::2], ys[1::2]): m.box("arch_dark", (0, (a + c) / 2, self.sill + .12), (self.width - .12, c - a, .2))
         m.box("arch_dark", (0, (self.axles[0] + self.axles[1]) / 2, self.sill + .3), (1.05, self.length - 1.2, .2))
@@ -109,17 +112,18 @@ def plate_art():
 label("bus_plate", plate_art, .5)
 def export_bus(name, b, extra, info, views=((38, 8), (-142, 12), (0, 5), (90, 4))):
     folder = f"{sys_assets()}/vehicles/{name}"; os.makedirs(folder, exist_ok=True); half = b.width / 2 - .19; P_ = [("bodywork", lambda m: (b.body(m), extra(m)), (0, 0, 0)), ("cabin", b.cabin, (0, 0, 0))]
-    for w, y in (("front", b.axles[0]), ("rear", b.axles[1])):
+    for part, loc in getattr(b, "wheel_places", ()): P_.append((part, b.wheel, loc))
+    for w, y in () if hasattr(b, "wheel_places") else zip(("front", "rear"), getattr(b, "wheel_axles", b.axles)):
         for side, s in (("left", 1), ("right", -1)):
-            def make(m, s=s, dual=w == "rear"):
+            def make(m, s=s, dual=w == "rear" and b.coach):
                 with m.at(turn=0 if s > 0 else 180): b.wheel(m, dual)
             P_.append((f"wheel_{side}_{w}", make, (s * half, y, b.R)))
     counts = []
     for level in ((0,) if FAST else (2, 1, 0)):
         root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root); obs = []
         for part, make, loc in P_:
-            m = Model(level); make(m)
-            if m.parts: o = m.finish(part); o.name = part; o.location = loc; o.parent = root; obs.append(o)
+            m = Model(level); m.M = Matrix.Scale(b.scale, 4); make(m)
+            if m.parts: o = m.finish(part); o.name = part; o.location = Vector(loc) * b.scale; o.parent = root; obs.append(o)
         bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in obs + [root]]; bpy.ops.export_scene.gltf(filepath=f"{folder}/{name}{'_lod%d' % level if level else ''}.glb", export_format="GLB", use_selection=True, export_yup=True, export_animations=False, export_image_format="AUTO", export_vertex_color="NONE"); counts.insert(0, sum(map(triangles, obs))); names = [o.name for o in obs]
         if level: [bpy.data.objects.remove(o) for o in obs + [root]]
     bpy.context.view_layer.update(); v = np.array([tuple(o.matrix_world @ q.co) for o in obs for q in o.data.vertices]); lo, hi = v.min(0), v.max(0); d = hi - lo; info = dict(name=name, **info, size_m=dict(length=round(float(d[1]), 3), width=round(float(d[0]), 3), height=round(float(d[2]), 3)), triangles=counts[0], **{f"triangles_lod{i}": c for i, c in enumerate(counts) if i}, parts=names, material=sorted({x.name for o in obs for x in o.data.materials}))
@@ -141,9 +145,13 @@ def bus_details(m, b):
         with m.at(e[0], e[1], e[2] - .18, turn=-14 * s): rbox(m, "bus_black", (0, 0, 0), (.22, .10, .46), .035); m.mesh("mirror_glass", [(.09, .0505, -.2), (-.09, .0505, -.2), (-.09, .0505, .2), (.09, .0505, .2)], [(0, 1, 2, 3)], [(0, 0), (1, 0), (1, 1), (0, 1)], 1)
         w0, z0 = M + s * .55, b.front[0] + .02; Q = [tuple(b.point(u, z) + b.normal(u, z) * .035) for u, z in ((w0, z0), (w0 - .45, z0 + .42), (w0 - .52, z0 + .50))]; m.tube("plastic_black", Q[:2], .010, 6, 1); Q = [tuple(b.point(u, z) + b.normal(u, z) * .02) for u, z in ((w0 - .12, z0 + .08), (w0 - .78, z0 + .74))]; m.tube("plastic_black", Q, .008, 6, 1)
     p("bus_plate", M - .23, M + .23, b.sill + .02, b.sill + .18, .034, .006, (4, 1)); p("bus_plate", .02, .48, b.sill + .20, b.sill + .36, .016, .006, (4, 1)); [p("plastic_black", u0, u1, b.sill, b.sill + .16, .025, .05, (12, 2)) for u0, u1 in ((0, c + .2), (S - c - .2, S))]
-    for u0, u1 in ((.0, .80), (S - .80, S)): p("bus_black", u0, u1, 1.18, 1.75, .006, .01, (4, 3), 1); [p("plastic_grey", u0 + .02, u1 - .02, 1.22 + i * .062, 1.24 + i * .062, .012, .01, (4, 1), 2) for i in range(8)]
-    rbox(m, "bus_roof", (0, 1.2 if not b.city else -.6, H + .07), (1.7, 2.9, .22), .08, seg=2)
-    for y in (-.75, 0, .75):
+    for u0, u1 in ((.0, .80), (S - .80, S)) if b.coach else (): p("bus_black", u0, u1, 1.18, 1.75, .006, .01, (4, 3), 1); [p("plastic_grey", u0 + .02, u1 - .02, 1.22 + i * .062, 1.24 + i * .062, .012, .01, (4, 1), 2) for i in range(8)]
+    if b.coach: rbox(m, "bus_roof", (0, 1.2 if not b.city else -.6, H + .07), (1.7, 2.9, .22), .08, seg=2)
+    for y in (-.75, 0, .75) if b.coach else ():
         with m.at(0, (1.2 if not b.city else -.6) + y, H + .181): m.mesh("plastic_black", *lathe_up([(0, .001), (.27, .001), (.29, .012), (.31, 0)], 28 >> m.level)[:3], 1)
-    for k, w, _ in b.doors:
+    for k, w, _ in () if b.open_doors else b.doors:
         [p("bus_black", k + e * w / 2 - .025, k + e * w / 2 + .025, b.sill, b.top, .010, .02, (1, 10)) for e in (-1, 1)]; p("bus_black", k - .02, k + .02, b.sill, b.top, .010, .02, (1, 10), 1); p("aluminium", k - w / 2, k + w / 2, b.sill, b.sill + .03, .02, .03, (3, 1), 1); [p("aluminium", k + e * .07 - .012, k + e * .07 + .012, 1.05, 1.55, .035, .02, (1, 4), 1) for e in (-1, 1)]
+
+class Pickup(Bus):
+    """Cab-over pickup: the skin covers the cab only, the load bed is separate. axles holds the front axle twice."""
+    def underbody(self, m): m.box("arch_dark", (0, 2.0, .62), (.9, 5.0, .22)); m.box("arch_dark", (0, -self.length / 2 + .75, self.sill + .12), (self.width - .5, .5, .2))

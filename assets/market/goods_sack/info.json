@@ -1,0 +1,21 @@
+{
+  "name": "goods_sack",
+  "category": "market",
+  "title": "Burlap sacks",
+  "size_m": {
+    "length": 0.538,
+    "width": 1.321,
+    "height": 0.812
+  },
+  "triangles": 7172,
+  "triangles_lod1": 2132,
+  "triangles_lod2": 416,
+  "parts": [
+    "goods_sack"
+  ],
+  "material": [
+    "burlap",
+    "rice_grain",
+    "rope"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "paddy_hut",
+  "category": "buildings",
+  "title": "Paddy field hut",
+  "size_m": {
+    "length": 2.8,
+    "width": 3.04,
+    "height": 3.064
+  },
+  "triangles": 2132,
+  "triangles_lod1": 1016,
+  "triangles_lod2": 352,
+  "parts": [
+    "paddy_hut"
+  ],
+  "material": [
+    "bamboo",
+    "thatch"
+  ]
+}

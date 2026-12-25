@@ -7,6 +7,7 @@
 |---|---|---|---|
 | <img src="assets/buildings/apartment_block/preview.png" width="220"> | Apartment block | 39,516 | [apartment_block.glb](assets/buildings/apartment_block/apartment_block.glb) (2.8 MB) |
 | <img src="assets/buildings/bubble_tea_stand/preview.png" width="220"> | Bubble tea stand | 5,136 | [bubble_tea_stand.glb](assets/buildings/bubble_tea_stand/bubble_tea_stand.glb) (0.3 MB) |
+| <img src="assets/buildings/closed_kiosk/preview.png" width="220"> | Closed kiosk | 1,904 | [closed_kiosk.glb](assets/buildings/closed_kiosk/closed_kiosk.glb) (1.1 MB) |
 | <img src="assets/buildings/cluster_gate/preview.png" width="220"> | Housing cluster gate | 1,630 | [cluster_gate.glb](assets/buildings/cluster_gate/cluster_gate.glb) (0.2 MB) |
 | <img src="assets/buildings/cluster_house/preview.png" width="220"> | Cluster house, two storeys | 407 | [cluster_house.glb](assets/buildings/cluster_house/cluster_house.glb) (0.2 MB) |
 | <img src="assets/buildings/coffee_kiosk/preview.png" width="220"> | Coffee kiosk | 4,686 | [coffee_kiosk.glb](assets/buildings/coffee_kiosk/coffee_kiosk.glb) (1.3 MB) |
@@ -24,6 +25,7 @@
 | <img src="assets/buildings/kopi_tuku/preview.png" width="220"> | Neighbourhood coffee shop, Kopi Tuku | 1,064 | [kopi_tuku.glb](assets/buildings/kopi_tuku/kopi_tuku.glb) (0.2 MB) |
 | <img src="assets/buildings/market_stall/preview.png" width="220"> | Market stall | 23,984 | [market_stall.glb](assets/buildings/market_stall/market_stall.glb) (2.0 MB) |
 | <img src="assets/buildings/minimarket/preview.png" width="220"> | Convenience store | 65,982 | [minimarket.glb](assets/buildings/minimarket/minimarket.glb) (3.1 MB) |
+| <img src="assets/buildings/paddy_hut/preview.png" width="220"> | Paddy field hut | 2,132 | [paddy_hut.glb](assets/buildings/paddy_hut/paddy_hut.glb) (1.3 MB) |
 | <img src="assets/buildings/shophouse/preview.png" width="220"> | Shophouse (ruko) | 4,192 | [shophouse.glb](assets/buildings/shophouse/shophouse.glb) (1.8 MB) |
 | <img src="assets/buildings/small_mosque/preview.png" width="220"> | Neighbourhood mosque (musholla) | 9,268 | [small_mosque.glb](assets/buildings/small_mosque/small_mosque.glb) (2.0 MB) |
 | <img src="assets/buildings/split_gate/preview.png" width="220"> | Split gate (candi bentar) | 1,580 | [split_gate.glb](assets/buildings/split_gate/split_gate.glb) (1.3 MB) |
@@ -157,6 +159,14 @@
 | <img src="assets/landmarks/pondok_indah_mall/preview.png" width="220"> | Pondok Indah Mall 1, 2, and 3, Jakarta | 29,249 | [pondok_indah_mall.glb](assets/landmarks/pondok_indah_mall/pondok_indah_mall.glb) (2.0 MB) |
 | <img src="assets/landmarks/the_breeze_bsd/preview.png" width="220"> | The Breeze, BSD City, Tangerang | 39,337 | [the_breeze_bsd.glb](assets/landmarks/the_breeze_bsd/the_breeze_bsd.glb) (2.9 MB) |
 
+## Market
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/market/goods_sack/preview.png" width="220"> | Burlap sacks | 7,172 | [goods_sack.glb](assets/market/goods_sack/goods_sack.glb) (0.7 MB) |
+| <img src="assets/market/market_umbrella/preview.png" width="220"> | Market umbrella | 1,824 | [market_umbrella.glb](assets/market/market_umbrella/market_umbrella.glb) (0.3 MB) |
+| <img src="assets/market/wooden_crate/preview.png" width="220"> | Wooden crate | 1,992 | [wooden_crate.glb](assets/market/wooden_crate/wooden_crate.glb) (0.4 MB) |
+
 ## Nature
 
 | | Name | Triangles | File |
@@ -210,9 +220,12 @@
 
 | | Name | Triangles | File |
 |---|---|---|---|
+| <img src="assets/vehicles/angkot/preview.png" width="220"> | Angkot | 32,460 | [angkot.glb](assets/vehicles/angkot/angkot.glb) (1.0 MB) |
+| <img src="assets/vehicles/becak/preview.png" width="220"> | Becak | 14,244 | [becak.glb](assets/vehicles/becak/becak.glb) (0.4 MB) |
 | <img src="assets/vehicles/city_bus/preview.png" width="220"> | City bus | 49,528 | [city_bus.glb](assets/vehicles/city_bus/city_bus.glb) (1.7 MB) |
 | <img src="assets/vehicles/intercity_bus/preview.png" width="220"> | Intercity bus | 50,934 | [intercity_bus.glb](assets/vehicles/intercity_bus/intercity_bus.glb) (1.7 MB) |
 | <img src="assets/vehicles/luxury_mpv/preview.png" width="220"> | Luxury MPV | 199,882 | [luxury_mpv.glb](assets/vehicles/luxury_mpv/luxury_mpv.glb) (6.9 MB) |
 | <img src="assets/vehicles/maxi_scooter_elegant/preview.png" width="220"> | Maxi scooter, elegant | 103,170 | [maxi_scooter_elegant.glb](assets/vehicles/maxi_scooter_elegant/maxi_scooter_elegant.glb) (3.4 MB) |
 | <img src="assets/vehicles/maxi_scooter_sport/preview.png" width="220"> | Maxi scooter, sport | 98,426 | [maxi_scooter_sport.glb](assets/vehicles/maxi_scooter_sport/maxi_scooter_sport.glb) (3.2 MB) |
+| <img src="assets/vehicles/pickup_truck/preview.png" width="220"> | Pickup truck | 27,910 | [pickup_truck.glb](assets/vehicles/pickup_truck/pickup_truck.glb) (1.2 MB) |
 | <img src="assets/vehicles/underbone_motorcycle/preview.png" width="220"> | Underbone motorcycle | 71,810 | [underbone_motorcycle.glb](assets/vehicles/underbone_motorcycle/underbone_motorcycle.glb) (2.5 MB) |
