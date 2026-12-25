@@ -1,0 +1,22 @@
+{
+  "name": "glass_door",
+  "category": "interior",
+  "title": "Glass door",
+  "size_m": {
+    "length": 0.116,
+    "width": 1.2,
+    "height": 2.6
+  },
+  "triangles": 1448,
+  "triangles_lod1": 776,
+  "triangles_lod2": 120,
+  "parts": [
+    "glass_door"
+  ],
+  "material": [
+    "aluminium",
+    "glass_clear",
+    "glass_frosted",
+    "chrome_leg"
+  ]
+}

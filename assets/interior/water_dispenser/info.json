@@ -1,0 +1,28 @@
+{
+  "name": "water_dispenser",
+  "category": "interior",
+  "title": "Water dispenser",
+  "size_m": {
+    "length": 0.41,
+    "width": 0.31,
+    "height": 1.425
+  },
+  "triangles": 5218,
+  "triangles_lod1": 2592,
+  "triangles_lod2": 538,
+  "parts": [
+    "water_dispenser"
+  ],
+  "material": [
+    "white_plastic",
+    "plastic_grey",
+    "plastic_black",
+    "plastic_red",
+    "plastic_blue",
+    "led_red",
+    "led_blue",
+    "water_blue",
+    "water_label",
+    "cap_white"
+  ]
+}

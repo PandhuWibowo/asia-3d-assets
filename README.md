@@ -16,25 +16,27 @@ Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (mo
 
 - GLB files with PBR materials. Loading is tested in Godot 4.8; other tools that read glTF, such as Blender, Unity (with glTFast), and Unreal, should work but are untested.
 - Units are metres, assets face +Z, and the origin sits on the ground at the centre. The helmet's origin is at the chin line, so it is easy to place on a head.
-- Vehicles have separate wheels, and the motorbikes have separate steering.
+- Vehicles have separate wheels, except that each rear pair on the buses is one part, and the motorbikes have separate steering.
 - Characters are rigged, with walk, run, idle, and talk animations plus facial expressions. The rider also has a seated riding pose.
-- Vehicles, gear, buildings, nature, and products include lighter `_lod1` and `_lod2` versions. Jackets, heads, and hair include `_lod1`.
+- Vehicles, gear, buildings, nature, products, furniture, and interiors include lighter `_lod1` and `_lod2` versions. Jackets, heads, and hair include `_lod1`.
 - Landmarks are full size. Their lighter versions are modelled separately, so walls stay straight.
 
 ## Layout
 
 ```
 assets/
-  vehicles/       motorbikes and a van
+  vehicles/       motorbikes, a van, and two buses
   characters/     rigged people
   clothing/       jackets, on the same skeleton as the ojol rider
   heads/          faces with neck, expressions, and a buzz-cut scalp
   hair/           hairstyles that fit the heads
   buildings/      houses, stalls, a mosque, a gate, a shophouse, and city towers
-  nature/         trees, plants, rice fields, boulders, and a volcano
+  nature/         trees, plants, rice from seedling to sheaf, water, boulders, and a volcano
   landmarks/      Monas, Gedung Sate, Istiqlal Mosque, Ampera Bridge, GBK stadium, three Greater Jakarta malls, and three sites in BSD City
   street/         a traffic light and a pedestrian bridge
-  products/       groceries of invented brands, and a stocked shelf
+  products/       groceries and phones, most of invented brands, and a stocked shelf
+  furniture/      tables, chairs, a filing cabinet, and a mirror
+  interior/       floors, glass walls, office equipment, and a furnished office room
   gear/           helmet and delivery bag
   catalog.json    machine-readable list of every asset
 docs/             pictures for this page
@@ -84,6 +86,19 @@ Work uniforms: `civil_servant_man`, `civil_servant_woman`, `soldier`, `police_of
 - Leaves use alpha cutout. Turn on MSAA with alpha to coverage, or TAA, for smoother edges.
 - There are no collision shapes. Generate them in your engine.
 - The office tower facades follow the building styles of Buana, a 3D map by the same author.
+
+## Furniture, interiors, and water
+
+![Office room](assets/interior/office_room/preview_2.png)
+
+- `office_room` is a furnished 8 x 6 m room in one mesh. Its walls and ceiling only have an inside, so with backface culling on you can look in from outside. The ceiling lamps glow but are not light sources; add your own lights.
+- The `floor_*` slabs repeat without a visible join. Each has a colour, normal, and roughness texture you can also use on your own floor.
+- `glass_partition` and `glass_door` are both 1.2 m wide and line up side by side.
+- `standing_mirror` is a polished metal surface. It needs a reflection probe or screen-space reflections in your engine to show the room.
+- `rice_seedlings`, `rice_growing`, and `rice_plants` (ripe) are three stages of a 1 m patch. `paddy_field` is a complete 6 x 6 m plot with water and earth bunds.
+- The water has a still ripple texture. To make it flow, scroll the texture coordinates of the material. `water_surface` repeats every 5 m.
+- `paddy_field` and `pond` reach below ground level, so they need a hole in the terrain or slightly raised ground around them.
+- The buses have doors on the left, for traffic that keeps left, and a simple cabin with seats. The doors do not open.
 
 ## Landmarks
 
@@ -150,6 +165,9 @@ The shops and groceries use brands invented for this project. They look at home 
 | Vịnh Ngà | fish sauce | `fish_sauce` |
 | Lembaya | condensed milk | `condensed_milk` |
 | Tirtala | bottled water | `water_gallon` |
+| Velara | smartphone | `smartphone` |
+| Kelanara | intercity coaches | `intercity_bus` |
+| Lintaraya | city buses | `city_bus` |
 
 The names were checked with a web search, not with a trademark search, so check them yourself before using one as a real brand. The barcodes are only decoration.
 

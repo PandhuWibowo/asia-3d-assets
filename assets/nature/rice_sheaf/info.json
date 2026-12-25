@@ -1,0 +1,21 @@
+{
+  "name": "rice_sheaf",
+  "category": "nature",
+  "title": "Rice sheaf",
+  "size_m": {
+    "length": 0.868,
+    "width": 0.866,
+    "height": 0.915
+  },
+  "triangles": 2004,
+  "triangles_lod1": 1080,
+  "triangles_lod2": 564,
+  "parts": [
+    "rice_sheaf"
+  ],
+  "material": [
+    "straw",
+    "panicle",
+    "rope"
+  ]
+}

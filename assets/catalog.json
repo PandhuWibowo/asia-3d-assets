@@ -2312,6 +2312,250 @@
     }
   },
   {
+    "name": "filing_cabinet",
+    "category": "furniture",
+    "title": "Filing cabinet",
+    "size_m": {
+      "length": 0.645,
+      "width": 0.46,
+      "height": 1.32
+    },
+    "triangles": 5432,
+    "triangles_lod1": 2748,
+    "triangles_lod2": 60,
+    "parts": [
+      "filing_cabinet"
+    ],
+    "material": [
+      "powder_grey",
+      "aluminium",
+      "powder_black",
+      "paper",
+      "chrome_leg"
+    ],
+    "folder": "assets/furniture/filing_cabinet",
+    "files": {
+      "filing_cabinet.glb": 155412,
+      "filing_cabinet_lod1.glb": 84840,
+      "filing_cabinet_lod2.glb": 5440
+    }
+  },
+  {
+    "name": "meeting_table",
+    "category": "furniture",
+    "title": "Meeting table",
+    "size_m": {
+      "length": 1.2,
+      "width": 2.6,
+      "height": 0.744
+    },
+    "triangles": 3912,
+    "triangles_lod1": 1572,
+    "triangles_lod2": 120,
+    "parts": [
+      "meeting_table"
+    ],
+    "material": [
+      "laminate_oak",
+      "powder_black",
+      "plastic_grey"
+    ],
+    "folder": "assets/furniture/meeting_table",
+    "files": {
+      "meeting_table.glb": 115636,
+      "meeting_table_lod1.glb": 53068,
+      "meeting_table_lod2.glb": 10544
+    }
+  },
+  {
+    "name": "office_chair",
+    "category": "furniture",
+    "title": "Office chair",
+    "size_m": {
+      "length": 0.604,
+      "width": 0.645,
+      "height": 1.114
+    },
+    "triangles": 16056,
+    "triangles_lod1": 7092,
+    "triangles_lod2": 1376,
+    "parts": [
+      "office_chair"
+    ],
+    "material": [
+      "powder_black",
+      "plastic_black",
+      "plastic_grey",
+      "chrome_leg",
+      "seat_fabric",
+      "mesh_black"
+    ],
+    "folder": "assets/furniture/office_chair",
+    "files": {
+      "office_chair.glb": 444128,
+      "office_chair_lod1.glb": 216236,
+      "office_chair_lod2.glb": 55968
+    }
+  },
+  {
+    "name": "office_desk",
+    "category": "furniture",
+    "title": "Office desk",
+    "size_m": {
+      "length": 0.7,
+      "width": 1.4,
+      "height": 0.737
+    },
+    "triangles": 7768,
+    "triangles_lod1": 2664,
+    "triangles_lod2": 108,
+    "parts": [
+      "office_desk"
+    ],
+    "material": [
+      "laminate_oak",
+      "laminate_white",
+      "powder_black",
+      "aluminium",
+      "plastic_black"
+    ],
+    "folder": "assets/furniture/office_desk",
+    "files": {
+      "office_desk.glb": 220044,
+      "office_desk_lod1.glb": 85116,
+      "office_desk_lod2.glb": 10608
+    }
+  },
+  {
+    "name": "plastic_chair",
+    "category": "furniture",
+    "title": "Plastic chair",
+    "size_m": {
+      "length": 0.536,
+      "width": 0.468,
+      "height": 0.86
+    },
+    "triangles": 2692,
+    "triangles_lod1": 828,
+    "triangles_lod2": 260,
+    "parts": [
+      "plastic_chair"
+    ],
+    "material": [
+      "plastic_red"
+    ],
+    "folder": "assets/furniture/plastic_chair",
+    "files": {
+      "plastic_chair.glb": 105260,
+      "plastic_chair_lod1.glb": 43512,
+      "plastic_chair_lod2.glb": 15844
+    }
+  },
+  {
+    "name": "plastic_stool",
+    "category": "furniture",
+    "title": "Plastic stool",
+    "size_m": {
+      "length": 0.37,
+      "width": 0.37,
+      "height": 0.461
+    },
+    "triangles": 4604,
+    "triangles_lod1": 1396,
+    "triangles_lod2": 176,
+    "parts": [
+      "plastic_stool"
+    ],
+    "material": [
+      "plastic_blue"
+    ],
+    "folder": "assets/furniture/plastic_stool",
+    "files": {
+      "plastic_stool.glb": 153104,
+      "plastic_stool_lod1.glb": 58460,
+      "plastic_stool_lod2.glb": 7996
+    }
+  },
+  {
+    "name": "standing_mirror",
+    "category": "furniture",
+    "title": "Standing mirror",
+    "size_m": {
+      "length": 0.585,
+      "width": 0.6,
+      "height": 1.664
+    },
+    "triangles": 3256,
+    "triangles_lod1": 1528,
+    "triangles_lod2": 76,
+    "parts": [
+      "standing_mirror"
+    ],
+    "material": [
+      "timber",
+      "mirror_glass",
+      "planks_warm"
+    ],
+    "folder": "assets/furniture/standing_mirror",
+    "files": {
+      "standing_mirror.glb": 908592,
+      "standing_mirror_lod1.glb": 865200,
+      "standing_mirror_lod2.glb": 824224
+    }
+  },
+  {
+    "name": "wooden_chair",
+    "category": "furniture",
+    "title": "Wooden chair",
+    "size_m": {
+      "length": 0.488,
+      "width": 0.42,
+      "height": 0.922
+    },
+    "triangles": 6000,
+    "triangles_lod1": 2160,
+    "triangles_lod2": 204,
+    "parts": [
+      "wooden_chair"
+    ],
+    "material": [
+      "planks_warm",
+      "timber"
+    ],
+    "folder": "assets/furniture/wooden_chair",
+    "files": {
+      "wooden_chair.glb": 992472,
+      "wooden_chair_lod1.glb": 892628,
+      "wooden_chair_lod2.glb": 832492
+    }
+  },
+  {
+    "name": "wooden_table",
+    "category": "furniture",
+    "title": "Wooden table",
+    "size_m": {
+      "length": 0.797,
+      "width": 1.4,
+      "height": 0.75
+    },
+    "triangles": 4800,
+    "triangles_lod1": 1728,
+    "triangles_lod2": 156,
+    "parts": [
+      "wooden_table"
+    ],
+    "material": [
+      "planks_warm",
+      "timber"
+    ],
+    "folder": "assets/furniture/wooden_table",
+    "files": {
+      "wooden_table.glb": 957600,
+      "wooden_table_lod1.glb": 877720,
+      "wooden_table_lod2.glb": 829112
+    }
+  },
+  {
     "name": "delivery_bag",
     "title": "Food delivery bag",
     "category": "gear",
@@ -2858,6 +3102,340 @@
     "files": {
       "head_woman_04.glb": 7613408,
       "head_woman_04_lod1.glb": 2473688
+    }
+  },
+  {
+    "name": "desktop_computer",
+    "category": "interior",
+    "title": "Desktop computer",
+    "size_m": {
+      "length": 0.412,
+      "width": 0.62,
+      "height": 0.543
+    },
+    "triangles": 4452,
+    "triangles_lod1": 1610,
+    "triangles_lod2": 158,
+    "parts": [
+      "desktop_computer"
+    ],
+    "material": [
+      "plastic_black",
+      "screen_sheet",
+      "plastic_grey",
+      "key_cap"
+    ],
+    "folder": "assets/interior/desktop_computer",
+    "files": {
+      "desktop_computer.glb": 236424,
+      "desktop_computer_lod1.glb": 134700,
+      "desktop_computer_lod2.glb": 94488
+    }
+  },
+  {
+    "name": "floor_carpet",
+    "category": "interior",
+    "title": "Office carpet floor",
+    "size_m": {
+      "length": 3.0,
+      "width": 3.0,
+      "height": 0.02
+    },
+    "triangles": 10,
+    "triangles_lod1": 10,
+    "triangles_lod2": 10,
+    "parts": [
+      "floor_carpet"
+    ],
+    "material": [
+      "carpet",
+      "concrete"
+    ],
+    "folder": "assets/interior/floor_carpet",
+    "files": {
+      "floor_carpet.glb": 1066240,
+      "floor_carpet_lod1.glb": 1066240,
+      "floor_carpet_lod2.glb": 1066244
+    }
+  },
+  {
+    "name": "floor_cement_tile",
+    "category": "interior",
+    "title": "Patterned cement tile floor",
+    "size_m": {
+      "length": 3.2,
+      "width": 3.2,
+      "height": 0.02
+    },
+    "triangles": 10,
+    "triangles_lod1": 10,
+    "triangles_lod2": 10,
+    "parts": [
+      "floor_cement_tile"
+    ],
+    "material": [
+      "cement_tile",
+      "concrete"
+    ],
+    "folder": "assets/interior/floor_cement_tile",
+    "files": {
+      "floor_cement_tile.glb": 572392,
+      "floor_cement_tile_lod1.glb": 572392,
+      "floor_cement_tile_lod2.glb": 572396
+    }
+  },
+  {
+    "name": "floor_ceramic",
+    "category": "interior",
+    "title": "Ceramic tile floor",
+    "size_m": {
+      "length": 3.6,
+      "width": 3.6,
+      "height": 0.02
+    },
+    "triangles": 10,
+    "triangles_lod1": 10,
+    "triangles_lod2": 10,
+    "parts": [
+      "floor_ceramic"
+    ],
+    "material": [
+      "ceramic",
+      "concrete"
+    ],
+    "folder": "assets/interior/floor_ceramic",
+    "files": {
+      "floor_ceramic.glb": 377264,
+      "floor_ceramic_lod1.glb": 377264,
+      "floor_ceramic_lod2.glb": 377268
+    }
+  },
+  {
+    "name": "floor_parquet",
+    "category": "interior",
+    "title": "Parquet floor",
+    "size_m": {
+      "length": 3.92,
+      "width": 3.92,
+      "height": 0.02
+    },
+    "triangles": 10,
+    "triangles_lod1": 10,
+    "triangles_lod2": 10,
+    "parts": [
+      "floor_parquet"
+    ],
+    "material": [
+      "parquet",
+      "concrete"
+    ],
+    "folder": "assets/interior/floor_parquet",
+    "files": {
+      "floor_parquet.glb": 635252,
+      "floor_parquet_lod1.glb": 635252,
+      "floor_parquet_lod2.glb": 635256
+    }
+  },
+  {
+    "name": "floor_terrazzo",
+    "category": "interior",
+    "title": "Terrazzo floor",
+    "size_m": {
+      "length": 3.0,
+      "width": 3.0,
+      "height": 0.02
+    },
+    "triangles": 10,
+    "triangles_lod1": 10,
+    "triangles_lod2": 10,
+    "parts": [
+      "floor_terrazzo"
+    ],
+    "material": [
+      "terrazzo",
+      "concrete"
+    ],
+    "folder": "assets/interior/floor_terrazzo",
+    "files": {
+      "floor_terrazzo.glb": 624008,
+      "floor_terrazzo_lod1.glb": 624008,
+      "floor_terrazzo_lod2.glb": 624012
+    }
+  },
+  {
+    "name": "glass_door",
+    "category": "interior",
+    "title": "Glass door",
+    "size_m": {
+      "length": 0.116,
+      "width": 1.2,
+      "height": 2.6
+    },
+    "triangles": 1448,
+    "triangles_lod1": 776,
+    "triangles_lod2": 120,
+    "parts": [
+      "glass_door"
+    ],
+    "material": [
+      "aluminium",
+      "glass_clear",
+      "glass_frosted",
+      "chrome_leg"
+    ],
+    "folder": "assets/interior/glass_door",
+    "files": {
+      "glass_door.glb": 49784,
+      "glass_door_lod1.glb": 31924,
+      "glass_door_lod2.glb": 11976
+    }
+  },
+  {
+    "name": "glass_partition",
+    "category": "interior",
+    "title": "Glass partition",
+    "size_m": {
+      "length": 0.05,
+      "width": 1.2,
+      "height": 2.6
+    },
+    "triangles": 88,
+    "triangles_lod1": 88,
+    "triangles_lod2": 88,
+    "parts": [
+      "glass_partition"
+    ],
+    "material": [
+      "aluminium",
+      "glass_clear",
+      "glass_frosted"
+    ],
+    "folder": "assets/interior/glass_partition",
+    "files": {
+      "glass_partition.glb": 9228,
+      "glass_partition_lod1.glb": 9228,
+      "glass_partition_lod2.glb": 9232
+    }
+  },
+  {
+    "name": "office_room",
+    "category": "interior",
+    "title": "Office room",
+    "size_m": {
+      "length": 6.115,
+      "width": 8.128,
+      "height": 2.8
+    },
+    "triangles": 143412,
+    "triangles_lod1": 46592,
+    "triangles_lod2": 17382,
+    "parts": [
+      "office_room"
+    ],
+    "material": [
+      "carpet",
+      "wall_paint",
+      "skirting",
+      "aluminium",
+      "sky_glow",
+      "laminate_white",
+      "whiteboard",
+      "plastic_red",
+      "plastic_blue",
+      "plastic_black",
+      "wall_calendar",
+      "door_oak",
+      "chrome_leg",
+      "ceiling_white",
+      "lamp_panel",
+      "white_plastic",
+      "plastic_grey",
+      "laminate_oak",
+      "powder_black",
+      "screen_sheet",
+      "key_cap",
+      "paper",
+      "folder_blue",
+      "seat_fabric",
+      "mesh_black",
+      "folder_red",
+      "powder_grey",
+      "folder_green",
+      "led_red",
+      "led_blue",
+      "water_blue",
+      "water_label",
+      "cap_white",
+      "pot_clay",
+      "soil",
+      "leaf_palm"
+    ],
+    "folder": "assets/interior/office_room",
+    "files": {
+      "office_room.glb": 5321972,
+      "office_room_lod1.glb": 2600328,
+      "office_room_lod2.glb": 1729876
+    }
+  },
+  {
+    "name": "potted_plant",
+    "category": "interior",
+    "title": "Potted plant",
+    "size_m": {
+      "length": 0.82,
+      "width": 0.878,
+      "height": 1.051
+    },
+    "triangles": 848,
+    "triangles_lod1": 496,
+    "triangles_lod2": 304,
+    "parts": [
+      "potted_plant"
+    ],
+    "material": [
+      "pot_clay",
+      "soil",
+      "leaf_palm"
+    ],
+    "folder": "assets/interior/potted_plant",
+    "files": {
+      "potted_plant.glb": 38532,
+      "potted_plant_lod1.glb": 26048,
+      "potted_plant_lod2.glb": 18624
+    }
+  },
+  {
+    "name": "water_dispenser",
+    "category": "interior",
+    "title": "Water dispenser",
+    "size_m": {
+      "length": 0.41,
+      "width": 0.31,
+      "height": 1.425
+    },
+    "triangles": 5218,
+    "triangles_lod1": 2592,
+    "triangles_lod2": 538,
+    "parts": [
+      "water_dispenser"
+    ],
+    "material": [
+      "white_plastic",
+      "plastic_grey",
+      "plastic_black",
+      "plastic_red",
+      "plastic_blue",
+      "led_red",
+      "led_blue",
+      "water_blue",
+      "water_label",
+      "cap_white"
+    ],
+    "folder": "assets/interior/water_dispenser",
+    "files": {
+      "water_dispenser.glb": 212704,
+      "water_dispenser_lod1.glb": 142480,
+      "water_dispenser_lod2.glb": 82576
     }
   },
   {
@@ -3509,6 +4087,32 @@
     }
   },
   {
+    "name": "irrigation_canal",
+    "category": "nature",
+    "title": "Irrigation canal",
+    "size_m": {
+      "length": 1.04,
+      "width": 4.0,
+      "height": 0.7
+    },
+    "triangles": 52,
+    "triangles_lod1": 52,
+    "triangles_lod2": 28,
+    "parts": [
+      "irrigation_canal"
+    ],
+    "material": [
+      "concrete",
+      "canal_water"
+    ],
+    "folder": "assets/nature/irrigation_canal",
+    "files": {
+      "irrigation_canal.glb": 392764,
+      "irrigation_canal_lod1.glb": 392764,
+      "irrigation_canal_lod2.glb": 391080
+    }
+  },
+  {
     "name": "mango_tree",
     "category": "nature",
     "title": "Mango tree",
@@ -3532,6 +4136,88 @@
       "mango_tree.glb": 1751172,
       "mango_tree_lod1.glb": 1440924,
       "mango_tree_lod2.glb": 1367724
+    }
+  },
+  {
+    "name": "paddy_field",
+    "category": "nature",
+    "title": "Paddy field",
+    "size_m": {
+      "length": 6.169,
+      "width": 6.172,
+      "height": 0.961
+    },
+    "triangles": 13098,
+    "triangles_lod1": 4626,
+    "triangles_lod2": 1094,
+    "parts": [
+      "paddy_field"
+    ],
+    "material": [
+      "mud",
+      "paddy_water",
+      "rice_growing",
+      "rice_seedling"
+    ],
+    "folder": "assets/nature/paddy_field",
+    "files": {
+      "paddy_field.glb": 1859756,
+      "paddy_field_lod1.glb": 1559568,
+      "paddy_field_lod2.glb": 1390656
+    }
+  },
+  {
+    "name": "pond",
+    "category": "nature",
+    "title": "Pond",
+    "size_m": {
+      "length": 10.2,
+      "width": 10.2,
+      "height": 1.327
+    },
+    "triangles": 7321,
+    "triangles_lod1": 2142,
+    "triangles_lod2": 563,
+    "parts": [
+      "pond"
+    ],
+    "material": [
+      "mud",
+      "pond_water",
+      "rice_growing",
+      "lily"
+    ],
+    "folder": "assets/nature/pond",
+    "files": {
+      "pond.glb": 1492804,
+      "pond_lod1.glb": 1355880,
+      "pond_lod2.glb": 1302276
+    }
+  },
+  {
+    "name": "puddle",
+    "category": "nature",
+    "title": "Puddle",
+    "size_m": {
+      "length": 1.567,
+      "width": 2.841,
+      "height": 0.005
+    },
+    "triangles": 166,
+    "triangles_lod1": 94,
+    "triangles_lod2": 46,
+    "parts": [
+      "puddle"
+    ],
+    "material": [
+      "puddle_water",
+      "wet_mud"
+    ],
+    "folder": "assets/nature/puddle",
+    "files": {
+      "puddle.glb": 1164592,
+      "puddle_lod1.glb": 1160316,
+      "puddle_lod2.glb": 1157460
     }
   },
   {
@@ -3561,6 +4247,31 @@
     }
   },
   {
+    "name": "rice_growing",
+    "category": "nature",
+    "title": "Growing rice",
+    "size_m": {
+      "length": 1.487,
+      "width": 1.507,
+      "height": 0.744
+    },
+    "triangles": 300,
+    "triangles_lod1": 200,
+    "triangles_lod2": 72,
+    "parts": [
+      "rice_growing"
+    ],
+    "material": [
+      "rice_growing"
+    ],
+    "folder": "assets/nature/rice_growing",
+    "files": {
+      "rice_growing.glb": 109188,
+      "rice_growing_lod1.glb": 102188,
+      "rice_growing_lod2.glb": 93232
+    }
+  },
+  {
     "name": "rice_plants",
     "category": "nature",
     "title": "Rice plants",
@@ -3583,6 +4294,58 @@
       "rice_plants.glb": 197436,
       "rice_plants_lod1.glb": 190432,
       "rice_plants_lod2.glb": 181472
+    }
+  },
+  {
+    "name": "rice_seedlings",
+    "category": "nature",
+    "title": "Rice seedlings",
+    "size_m": {
+      "length": 1.078,
+      "width": 1.087,
+      "height": 0.328
+    },
+    "triangles": 300,
+    "triangles_lod1": 200,
+    "triangles_lod2": 200,
+    "parts": [
+      "rice_seedlings"
+    ],
+    "material": [
+      "rice_seedling"
+    ],
+    "folder": "assets/nature/rice_seedlings",
+    "files": {
+      "rice_seedlings.glb": 99324,
+      "rice_seedlings_lod1.glb": 92324,
+      "rice_seedlings_lod2.glb": 92328
+    }
+  },
+  {
+    "name": "rice_sheaf",
+    "category": "nature",
+    "title": "Rice sheaf",
+    "size_m": {
+      "length": 0.868,
+      "width": 0.866,
+      "height": 0.915
+    },
+    "triangles": 2004,
+    "triangles_lod1": 1080,
+    "triangles_lod2": 564,
+    "parts": [
+      "rice_sheaf"
+    ],
+    "material": [
+      "straw",
+      "panicle",
+      "rope"
+    ],
+    "folder": "assets/nature/rice_sheaf",
+    "files": {
+      "rice_sheaf.glb": 266868,
+      "rice_sheaf_lod1.glb": 224132,
+      "rice_sheaf_lod2.glb": 199460
     }
   },
   {
@@ -3637,6 +4400,31 @@
       "volcano.glb": 1234280,
       "volcano_lod1.glb": 503308,
       "volcano_lod2.glb": 313628
+    }
+  },
+  {
+    "name": "water_surface",
+    "category": "nature",
+    "title": "Water surface",
+    "size_m": {
+      "length": 10.0,
+      "width": 10.0,
+      "height": 0.0
+    },
+    "triangles": 2,
+    "triangles_lod1": 2,
+    "triangles_lod2": 2,
+    "parts": [
+      "water_surface"
+    ],
+    "material": [
+      "water_ripples"
+    ],
+    "folder": "assets/nature/water_surface",
+    "files": {
+      "water_surface.glb": 173504,
+      "water_surface_lod1.glb": 173504,
+      "water_surface_lod2.glb": 173508
     }
   },
   {
@@ -3749,6 +4537,39 @@
     }
   },
   {
+    "name": "feature_phone",
+    "category": "products",
+    "title": "Keypad phone",
+    "size_m": {
+      "length": 0.016,
+      "width": 0.05,
+      "height": 0.112
+    },
+    "triangles": 9226,
+    "triangles_lod1": 3654,
+    "triangles_lod2": 390,
+    "parts": [
+      "feature_phone"
+    ],
+    "material": [
+      "phone_navy",
+      "lens",
+      "feature_screen",
+      "phone_key",
+      "folder_green",
+      "folder_red",
+      "keypad",
+      "plastic_black",
+      "phone_frame"
+    ],
+    "folder": "assets/products/feature_phone",
+    "files": {
+      "feature_phone.glb": 292604,
+      "feature_phone_lod1.glb": 151552,
+      "feature_phone_lod2.glb": 38140
+    }
+  },
+  {
     "name": "fish_sauce",
     "category": "products",
     "title": "Fish sauce bottle",
@@ -3806,6 +4627,34 @@
     }
   },
   {
+    "name": "iced_tea_glass",
+    "category": "products",
+    "title": "Glass of iced tea",
+    "size_m": {
+      "length": 0.072,
+      "width": 0.072,
+      "height": 0.173
+    },
+    "triangles": 3248,
+    "triangles_lod1": 1640,
+    "triangles_lod2": 252,
+    "parts": [
+      "iced_tea_glass"
+    ],
+    "material": [
+      "glass_thin",
+      "tea",
+      "ice",
+      "plastic_red"
+    ],
+    "folder": "assets/products/iced_tea_glass",
+    "files": {
+      "iced_tea_glass.glb": 92232,
+      "iced_tea_glass_lod1.glb": 50952,
+      "iced_tea_glass_lod2.glb": 10132
+    }
+  },
+  {
     "name": "instant_noodle_cup",
     "category": "products",
     "title": "Instant noodle cup",
@@ -3857,6 +4706,38 @@
       "instant_noodle_pack.glb": 105988,
       "instant_noodle_pack_lod1.glb": 92152,
       "instant_noodle_pack_lod2.glb": 88116
+    }
+  },
+  {
+    "name": "smartphone",
+    "category": "products",
+    "title": "Smartphone",
+    "brand": "Velara",
+    "size_m": {
+      "length": 0.011,
+      "width": 0.075,
+      "height": 0.16
+    },
+    "triangles": 4890,
+    "triangles_lod1": 1634,
+    "triangles_lod2": 194,
+    "parts": [
+      "smartphone"
+    ],
+    "material": [
+      "phone_frame",
+      "plastic_black",
+      "phone_back_art",
+      "phone_home",
+      "phone_back",
+      "lens",
+      "lamp_panel"
+    ],
+    "folder": "assets/products/smartphone",
+    "files": {
+      "smartphone.glb": 203864,
+      "smartphone_lod1.glb": 118092,
+      "smartphone_lod2.glb": 76896
     }
   },
   {
@@ -4037,6 +4918,113 @@
       "traffic_light.glb": 101996,
       "traffic_light_lod1.glb": 69796,
       "traffic_light_lod2.glb": 56512
+    }
+  },
+  {
+    "name": "city_bus",
+    "title": "City bus",
+    "category": "vehicles",
+    "brand": "Lintaraya",
+    "size_m": {
+      "length": 12.252,
+      "width": 2.889,
+      "height": 3.293
+    },
+    "triangles": 49528,
+    "triangles_lod1": 28374,
+    "triangles_lod2": 4131,
+    "parts": [
+      "bodywork",
+      "cabin",
+      "wheel_left_front",
+      "wheel_right_front",
+      "wheel_left_rear",
+      "wheel_right_rear"
+    ],
+    "material": [
+      "aluminium",
+      "arch_dark",
+      "bus_black",
+      "bus_floor",
+      "bus_glass",
+      "bus_inner",
+      "bus_livery",
+      "bus_plate",
+      "bus_rim",
+      "bus_roof",
+      "bus_seat",
+      "bus_seat_top",
+      "bus_sign",
+      "lamp_amber_bus",
+      "lamp_chrome",
+      "lamp_lens",
+      "lamp_red_bus",
+      "mirror_glass",
+      "plastic_black",
+      "plastic_grey",
+      "powder_black",
+      "powder_grey",
+      "rail_yellow",
+      "tyre"
+    ],
+    "folder": "assets/vehicles/city_bus",
+    "files": {
+      "city_bus.glb": 1672092,
+      "city_bus_lod1.glb": 1072344,
+      "city_bus_lod2.glb": 225968
+    }
+  },
+  {
+    "name": "intercity_bus",
+    "title": "Intercity bus",
+    "category": "vehicles",
+    "brand": "Kelanara",
+    "size_m": {
+      "length": 12.253,
+      "width": 2.906,
+      "height": 3.743
+    },
+    "triangles": 50934,
+    "triangles_lod1": 29946,
+    "triangles_lod2": 4085,
+    "parts": [
+      "bodywork",
+      "cabin",
+      "wheel_left_front",
+      "wheel_right_front",
+      "wheel_left_rear",
+      "wheel_right_rear"
+    ],
+    "material": [
+      "aluminium",
+      "arch_dark",
+      "bus_black",
+      "bus_floor",
+      "bus_glass",
+      "bus_inner",
+      "bus_livery",
+      "bus_plate",
+      "bus_rim",
+      "bus_roof",
+      "bus_seat",
+      "bus_seat_top",
+      "bus_sign",
+      "lamp_amber_bus",
+      "lamp_chrome",
+      "lamp_lens",
+      "lamp_red_bus",
+      "mirror_glass",
+      "plastic_black",
+      "plastic_grey",
+      "powder_black",
+      "powder_grey",
+      "tyre"
+    ],
+    "folder": "assets/vehicles/intercity_bus",
+    "files": {
+      "intercity_bus.glb": 1736440,
+      "intercity_bus_lod1.glb": 1152396,
+      "intercity_bus_lod2.glb": 255168
     }
   },
   {

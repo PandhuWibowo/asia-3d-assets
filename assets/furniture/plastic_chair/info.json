@@ -1,0 +1,19 @@
+{
+  "name": "plastic_chair",
+  "category": "furniture",
+  "title": "Plastic chair",
+  "size_m": {
+    "length": 0.536,
+    "width": 0.468,
+    "height": 0.86
+  },
+  "triangles": 2692,
+  "triangles_lod1": 828,
+  "triangles_lod2": 260,
+  "parts": [
+    "plastic_chair"
+  ],
+  "material": [
+    "plastic_red"
+  ]
+}

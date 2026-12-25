@@ -1,0 +1,26 @@
+{
+  "name": "smartphone",
+  "category": "products",
+  "title": "Smartphone",
+  "brand": "Velara",
+  "size_m": {
+    "length": 0.011,
+    "width": 0.075,
+    "height": 0.16
+  },
+  "triangles": 4890,
+  "triangles_lod1": 1634,
+  "triangles_lod2": 194,
+  "parts": [
+    "smartphone"
+  ],
+  "material": [
+    "phone_frame",
+    "plastic_black",
+    "phone_back_art",
+    "phone_home",
+    "phone_back",
+    "lens",
+    "lamp_panel"
+  ]
+}

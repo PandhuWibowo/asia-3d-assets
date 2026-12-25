@@ -1,0 +1,27 @@
+{
+  "name": "feature_phone",
+  "category": "products",
+  "title": "Keypad phone",
+  "size_m": {
+    "length": 0.016,
+    "width": 0.05,
+    "height": 0.112
+  },
+  "triangles": 9226,
+  "triangles_lod1": 3654,
+  "triangles_lod2": 390,
+  "parts": [
+    "feature_phone"
+  ],
+  "material": [
+    "phone_navy",
+    "lens",
+    "feature_screen",
+    "phone_key",
+    "folder_green",
+    "folder_red",
+    "keypad",
+    "plastic_black",
+    "phone_frame"
+  ]
+}

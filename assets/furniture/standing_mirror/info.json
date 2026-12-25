@@ -1,0 +1,21 @@
+{
+  "name": "standing_mirror",
+  "category": "furniture",
+  "title": "Standing mirror",
+  "size_m": {
+    "length": 0.585,
+    "width": 0.6,
+    "height": 1.664
+  },
+  "triangles": 3256,
+  "triangles_lod1": 1528,
+  "triangles_lod2": 76,
+  "parts": [
+    "standing_mirror"
+  ],
+  "material": [
+    "timber",
+    "mirror_glass",
+    "planks_warm"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "pond",
+  "category": "nature",
+  "title": "Pond",
+  "size_m": {
+    "length": 10.2,
+    "width": 10.2,
+    "height": 1.327
+  },
+  "triangles": 7321,
+  "triangles_lod1": 2142,
+  "triangles_lod2": 563,
+  "parts": [
+    "pond"
+  ],
+  "material": [
+    "mud",
+    "pond_water",
+    "rice_growing",
+    "lily"
+  ]
+}

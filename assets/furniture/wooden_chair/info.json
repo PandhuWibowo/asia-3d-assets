@@ -1,0 +1,20 @@
+{
+  "name": "wooden_chair",
+  "category": "furniture",
+  "title": "Wooden chair",
+  "size_m": {
+    "length": 0.488,
+    "width": 0.42,
+    "height": 0.922
+  },
+  "triangles": 6000,
+  "triangles_lod1": 2160,
+  "triangles_lod2": 204,
+  "parts": [
+    "wooden_chair"
+  ],
+  "material": [
+    "planks_warm",
+    "timber"
+  ]
+}

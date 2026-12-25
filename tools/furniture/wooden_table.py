@@ -1,0 +1,5 @@
+"""Plank dining table."""
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lib"))
+from interior import *
+clear_scene()
+export_scenery("wooden_table", wooden_table, dict(category="furniture", title="Wooden table"), ((30, 16), (90, 4)), 1.0, True, exposure=-.1)

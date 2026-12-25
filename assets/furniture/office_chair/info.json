@@ -1,0 +1,24 @@
+{
+  "name": "office_chair",
+  "category": "furniture",
+  "title": "Office chair",
+  "size_m": {
+    "length": 0.604,
+    "width": 0.645,
+    "height": 1.114
+  },
+  "triangles": 16056,
+  "triangles_lod1": 7092,
+  "triangles_lod2": 1376,
+  "parts": [
+    "office_chair"
+  ],
+  "material": [
+    "powder_black",
+    "plastic_black",
+    "plastic_grey",
+    "chrome_leg",
+    "seat_fabric",
+    "mesh_black"
+  ]
+}

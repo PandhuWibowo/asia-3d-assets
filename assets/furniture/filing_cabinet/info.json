@@ -1,0 +1,23 @@
+{
+  "name": "filing_cabinet",
+  "category": "furniture",
+  "title": "Filing cabinet",
+  "size_m": {
+    "length": 0.645,
+    "width": 0.46,
+    "height": 1.32
+  },
+  "triangles": 5432,
+  "triangles_lod1": 2748,
+  "triangles_lod2": 60,
+  "parts": [
+    "filing_cabinet"
+  ],
+  "material": [
+    "powder_grey",
+    "aluminium",
+    "powder_black",
+    "paper",
+    "chrome_leg"
+  ]
+}

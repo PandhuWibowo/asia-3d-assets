@@ -1,0 +1,21 @@
+{
+  "name": "meeting_table",
+  "category": "furniture",
+  "title": "Meeting table",
+  "size_m": {
+    "length": 1.2,
+    "width": 2.6,
+    "height": 0.744
+  },
+  "triangles": 3912,
+  "triangles_lod1": 1572,
+  "triangles_lod2": 120,
+  "parts": [
+    "meeting_table"
+  ],
+  "material": [
+    "laminate_oak",
+    "powder_black",
+    "plastic_grey"
+  ]
+}

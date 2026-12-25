@@ -1,0 +1,20 @@
+{
+  "name": "floor_cement_tile",
+  "category": "interior",
+  "title": "Patterned cement tile floor",
+  "size_m": {
+    "length": 3.2,
+    "width": 3.2,
+    "height": 0.02
+  },
+  "triangles": 10,
+  "triangles_lod1": 10,
+  "triangles_lod2": 10,
+  "parts": [
+    "floor_cement_tile"
+  ],
+  "material": [
+    "cement_tile",
+    "concrete"
+  ]
+}
