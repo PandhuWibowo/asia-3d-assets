@@ -1,0 +1,31 @@
+{
+  "name": "pedestrian_bridge",
+  "title": "Pedestrian bridge (JPO)",
+  "style": "red steel truss over a city road",
+  "category": "street",
+  "triangles_lod2": 572,
+  "triangles_lod1": 1688,
+  "triangles": 5380,
+  "size_m": {
+    "length": 22.31,
+    "width": 35.6,
+    "height": 9.15
+  },
+  "parts": [
+    "deck",
+    "truss",
+    "roof",
+    "piers",
+    "stairs",
+    "sign"
+  ],
+  "material": [
+    "cladding_grey",
+    "concrete",
+    "paint_green",
+    "paint_red",
+    "roof_sheet",
+    "sign_white",
+    "steel_white"
+  ]
+}

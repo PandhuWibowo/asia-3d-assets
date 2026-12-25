@@ -2,9 +2,10 @@
 
 | Part | Origin | License |
 |---|---|---|
-| Vehicles, helmet, bag, apron, conical hat, towel, hairstyles, buildings, plants, terrain, leaf and window pictures, brands, labels, and signs | made in this project | [CC BY 4.0](LICENSE) |
+| Vehicles, helmet, bag, apron, conical hat, towel, hairstyles, landmarks, buildings, street furniture, plants, terrain, leaf and window pictures, brands, labels, and signs | made in this project | [CC BY 4.0](LICENSE) |
 | Photo textures of wood, roof tiles, metal, plaster, concrete, bamboo, thatch, bark, soil, and rock (`tools/textures`, also inside the building and nature files) | [Poly Haven](https://polyhaven.com), some recoloured | CC0 |
 | Build scripts (`tools`) | made in this project | [MIT](tools/LICENSE) |
+| Outlines, positions, and some heights of the landmarks (`tools/lib/plans.py` holds the outlines) | [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | ODbL |
 | Character bodies, faces, base clothing, and expressions; body pattern of the ojol jackets; face shapes and skin photos blended into the standalone heads | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), modified | MIT, see `LICENSE-Rocketbox.txt` |
 | Character motion | mocap.cs.cmu.edu, created with funding from NSF EIA-0196217; BVH conversion by Bruce Hahne (cgspeed) | free for research and commercial use according to mocap.cs.cmu.edu; the converter adds no restrictions ([source](https://github.com/una-dinosauria/cmu-mocap)) |
 

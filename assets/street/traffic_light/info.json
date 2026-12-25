@@ -1,0 +1,30 @@
+{
+  "name": "traffic_light",
+  "title": "Traffic light with countdown timer",
+  "style": "Indonesian city junction",
+  "category": "street",
+  "triangles_lod2": 163,
+  "triangles_lod1": 346,
+  "triangles": 842,
+  "size_m": {
+    "length": 0.98,
+    "width": 5.74,
+    "height": 6.26
+  },
+  "parts": [
+    "pole",
+    "arm",
+    "signals",
+    "sign"
+  ],
+  "material": [
+    "cladding_grey",
+    "concrete",
+    "lamp_amber",
+    "lamp_green",
+    "lamp_red",
+    "paint_yellow",
+    "steel_dark",
+    "steel_white"
+  ]
+}

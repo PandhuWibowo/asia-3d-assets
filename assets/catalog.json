@@ -76,6 +76,85 @@
     }
   },
   {
+    "name": "cluster_gate",
+    "title": "Housing cluster gate",
+    "style": "gated estate in Greater Jakarta; invented name-free design",
+    "category": "buildings",
+    "triangles_lod2": 290,
+    "triangles_lod1": 806,
+    "triangles": 1630,
+    "size_m": {
+      "length": 5.2,
+      "width": 44.0,
+      "height": 8.4
+    },
+    "parts": [
+      "portal",
+      "guard_post",
+      "barriers",
+      "walls",
+      "sign"
+    ],
+    "material": [
+      "concrete",
+      "glass_blue",
+      "hedge",
+      "paint_yellow",
+      "seat_red",
+      "sign_white",
+      "steel_dark",
+      "stone_dark",
+      "wall_cream",
+      "wood_warm"
+    ],
+    "folder": "assets/buildings/cluster_gate",
+    "files": {
+      "cluster_gate.glb": 216268,
+      "cluster_gate_lod1.glb": 160692,
+      "cluster_gate_lod2.glb": 126680
+    }
+  },
+  {
+    "name": "cluster_house",
+    "title": "Cluster house, two storeys",
+    "style": "tropical minimalist estate house",
+    "category": "buildings",
+    "triangles_lod2": 272,
+    "triangles_lod1": 292,
+    "triangles": 407,
+    "size_m": {
+      "length": 13.9,
+      "width": 7.88,
+      "height": 9.11
+    },
+    "parts": [
+      "ground",
+      "walls",
+      "roof",
+      "carport",
+      "garden"
+    ],
+    "material": [
+      "cladding_grey",
+      "glass_blue",
+      "grass_pitch",
+      "hedge",
+      "paint_white",
+      "paving_grey",
+      "steel_dark",
+      "stone_dark",
+      "tiles_grey",
+      "wall_cream",
+      "wood_warm"
+    ],
+    "folder": "assets/buildings/cluster_house",
+    "files": {
+      "cluster_house.glb": 210320,
+      "cluster_house_lod1.glb": 201040,
+      "cluster_house_lod2.glb": 199624
+    }
+  },
+  {
     "name": "coffee_kiosk",
     "category": "buildings",
     "title": "Coffee kiosk",
@@ -112,6 +191,48 @@
       "coffee_kiosk.glb": 1307712,
       "coffee_kiosk_lod1.glb": 1257704,
       "coffee_kiosk_lod2.glb": 1140464
+    }
+  },
+  {
+    "name": "fore_coffee",
+    "title": "Coffee shop, Fore Coffee",
+    "style": "glass shopfront with a green fascia; plain lettering, not the brand's logo",
+    "trademark": "Fore Coffee is a trademark of its owner; this is an unofficial model",
+    "category": "buildings",
+    "triangles_lod2": 366,
+    "triangles_lod1": 942,
+    "triangles": 1750,
+    "size_m": {
+      "length": 11.0,
+      "width": 11.2,
+      "height": 4.6
+    },
+    "parts": [
+      "ground",
+      "walls",
+      "frame",
+      "fascia",
+      "sign",
+      "counter",
+      "seating",
+      "planters"
+    ],
+    "material": [
+      "glass_blue",
+      "hedge",
+      "paint_green",
+      "paint_white",
+      "paving_grey",
+      "roof_slab",
+      "sign_white",
+      "steel_dark",
+      "wood_warm"
+    ],
+    "folder": "assets/buildings/fore_coffee",
+    "files": {
+      "fore_coffee.glb": 226480,
+      "fore_coffee_lod1.glb": 173320,
+      "fore_coffee_lod2.glb": 135648
     }
   },
   {
@@ -252,6 +373,49 @@
       "kampung_house.glb": 2091508,
       "kampung_house_lod1.glb": 2050736,
       "kampung_house_lod2.glb": 2005176
+    }
+  },
+  {
+    "name": "kopi_tuku",
+    "title": "Neighbourhood coffee shop, Kopi Tuku",
+    "style": "white shopfront; plain lettering, not the brand's logo",
+    "trademark": "Tuku is a trademark of its owner; this is an unofficial model",
+    "category": "buildings",
+    "triangles_lod2": 236,
+    "triangles_lod1": 754,
+    "triangles": 1064,
+    "size_m": {
+      "length": 10.0,
+      "width": 9.5,
+      "height": 4.6
+    },
+    "parts": [
+      "ground",
+      "walls",
+      "roof",
+      "awning",
+      "sign",
+      "counter"
+    ],
+    "material": [
+      "cladding_grey",
+      "glass_blue",
+      "hedge",
+      "lamp_amber",
+      "paint_white",
+      "paving_grey",
+      "roof_slab",
+      "sign_white",
+      "steel_dark",
+      "tiles_red",
+      "wood_dark",
+      "wood_warm"
+    ],
+    "folder": "assets/buildings/kopi_tuku",
+    "files": {
+      "kopi_tuku.glb": 234324,
+      "kopi_tuku_lod1.glb": 213052,
+      "kopi_tuku_lod2.glb": 124284
     }
   },
   {
@@ -1365,6 +1529,381 @@
     }
   },
   {
+    "name": "aeon_mall_bsd",
+    "title": "AEON Mall BSD City, Tangerang",
+    "style": "regional shopping mall opened in 2015",
+    "location": {
+      "lat": -6.304398,
+      "lon": 106.643502,
+      "heading_deg": 180
+    },
+    "category": "landmarks",
+    "triangles_lod2": 1328,
+    "triangles_lod1": 2116,
+    "triangles": 3624,
+    "size_m": {
+      "length": 233.6,
+      "width": 286.68,
+      "height": 30.0
+    },
+    "parts": [
+      "mall",
+      "entrance",
+      "sign",
+      "roof_gear"
+    ],
+    "material": [
+      "cladding_grey",
+      "cladding_light",
+      "glass_blue",
+      "paint_white",
+      "roof_slab",
+      "sign_magenta",
+      "steel_white"
+    ],
+    "folder": "assets/landmarks/aeon_mall_bsd",
+    "files": {
+      "aeon_mall_bsd.glb": 352184,
+      "aeon_mall_bsd_lod1.glb": 243692,
+      "aeon_mall_bsd_lod2.glb": 180084
+    }
+  },
+  {
+    "name": "ampera_bridge",
+    "title": "Ampera Bridge, Palembang",
+    "style": "1965 vertical-lift bridge, now fixed",
+    "location": {
+      "lat": -2.992024,
+      "lon": 104.763715,
+      "heading_deg": 146.1
+    },
+    "category": "landmarks",
+    "triangles_lod2": 2220,
+    "triangles_lod1": 14548,
+    "triangles": 35924,
+    "size_m": {
+      "length": 768.0,
+      "width": 27.0,
+      "height": 62.9
+    },
+    "parts": [
+      "deck",
+      "piers",
+      "street_lights",
+      "towers"
+    ],
+    "material": [
+      "asphalt",
+      "bronze",
+      "concrete",
+      "line_white",
+      "paint_red",
+      "paint_teal",
+      "paving_red",
+      "recess",
+      "steel",
+      "steel_bright",
+      "window_glass"
+    ],
+    "folder": "assets/landmarks/ampera_bridge",
+    "files": {
+      "ampera_bridge.glb": 2571764,
+      "ampera_bridge_lod1.glb": 1090644,
+      "ampera_bridge_lod2.glb": 231692
+    }
+  },
+  {
+    "name": "gbk_stadium",
+    "title": "Gelora Bung Karno main stadium, Jakarta",
+    "style": "1962 stadium with a steel ring roof, renovated for the 2018 Asian Games",
+    "location": {
+      "lat": -6.218578,
+      "lon": 106.802607,
+      "heading_deg": 180
+    },
+    "category": "landmarks",
+    "triangles_lod2": 2670,
+    "triangles_lod1": 11368,
+    "triangles": 36592,
+    "size_m": {
+      "length": 319.95,
+      "width": 268.29,
+      "height": 33.2
+    },
+    "parts": [
+      "field",
+      "stands",
+      "frame",
+      "ring_roof"
+    ],
+    "material": [
+      "cladding_grey",
+      "concrete",
+      "glass_blue",
+      "grass_pitch",
+      "line_white",
+      "paint_white",
+      "roof_sheet",
+      "seat_red",
+      "seat_white",
+      "sign_white",
+      "steel_dark",
+      "steel_white",
+      "track_red"
+    ],
+    "folder": "assets/landmarks/gbk_stadium",
+    "files": {
+      "gbk_stadium.glb": 2650864,
+      "gbk_stadium_lod1.glb": 929768,
+      "gbk_stadium_lod2.glb": 329608
+    }
+  },
+  {
+    "name": "gedung_sate",
+    "title": "Gedung Sate, Bandung",
+    "style": "1920s Indies architecture, seat of the West Java government",
+    "location": {
+      "lat": -6.902491,
+      "lon": 107.618775,
+      "heading_deg": 358.8
+    },
+    "category": "landmarks",
+    "triangles_lod2": 3574,
+    "triangles_lod1": 9222,
+    "triangles": 38734,
+    "size_m": {
+      "length": 87.6,
+      "width": 115.6,
+      "height": 46.4
+    },
+    "parts": [
+      "main_block",
+      "upper_floor",
+      "roofs",
+      "rear_hall",
+      "porch",
+      "tower",
+      "pavilion",
+      "pinnacle"
+    ],
+    "material": [
+      "bronze",
+      "plaster_white",
+      "recess",
+      "shingles",
+      "stone_dark",
+      "window_glass",
+      "wood_dark"
+    ],
+    "folder": "assets/landmarks/gedung_sate",
+    "files": {
+      "gedung_sate.glb": 2723012,
+      "gedung_sate_lod1.glb": 712456,
+      "gedung_sate_lod2.glb": 327360
+    }
+  },
+  {
+    "name": "istiqlal_mosque",
+    "title": "Istiqlal Mosque, Jakarta",
+    "style": "1978 modernist mosque, marble and stainless steel",
+    "location": {
+      "lat": -6.169794,
+      "lon": 106.830904,
+      "heading_deg": 202.6
+    },
+    "category": "landmarks",
+    "triangles_lod2": 1643,
+    "triangles_lod1": 14604,
+    "triangles": 36266,
+    "size_m": {
+      "length": 194.41,
+      "width": 207.77,
+      "height": 96.66
+    },
+    "parts": [
+      "prayer_hall",
+      "main_dome",
+      "link",
+      "entrance_block",
+      "small_dome",
+      "court",
+      "arcades",
+      "minaret"
+    ],
+    "material": [
+      "bronze",
+      "concrete",
+      "dome_white",
+      "gold_leaf",
+      "marble_white",
+      "paving_grey",
+      "paving_red",
+      "roof_slab",
+      "screen_dark",
+      "steel_bright"
+    ],
+    "folder": "assets/landmarks/istiqlal_mosque",
+    "files": {
+      "istiqlal_mosque.glb": 2665712,
+      "istiqlal_mosque_lod1.glb": 1161824,
+      "istiqlal_mosque_lod2.glb": 258164
+    }
+  },
+  {
+    "name": "monas",
+    "title": "National Monument (Monas), Jakarta",
+    "style": "1975 monument, marble obelisk with a gilded flame",
+    "location": {
+      "lat": -6.175404,
+      "lon": 106.827166,
+      "heading_deg": 181.2
+    },
+    "category": "landmarks",
+    "triangles_lod2": 656,
+    "triangles_lod1": 2130,
+    "triangles": 10422,
+    "size_m": {
+      "length": 91.0,
+      "width": 91.0,
+      "height": 132.0
+    },
+    "parts": [
+      "terrace",
+      "cup",
+      "obelisk",
+      "observation_deck",
+      "flame"
+    ],
+    "material": [
+      "bronze",
+      "gold_leaf",
+      "marble_blocks",
+      "marble_white",
+      "recess",
+      "steel_bright",
+      "window_glass",
+      "wood_dark"
+    ],
+    "folder": "assets/landmarks/monas",
+    "files": {
+      "monas.glb": 788812,
+      "monas_lod1.glb": 208468,
+      "monas_lod2.glb": 105816
+    }
+  },
+  {
+    "name": "pondok_indah_mall",
+    "title": "Pondok Indah Mall 1, 2, and 3, Jakarta",
+    "style": "shopping district with skywalks and office towers",
+    "location": {
+      "lat": -6.2648,
+      "lon": 106.7831,
+      "heading_deg": 180
+    },
+    "category": "landmarks",
+    "triangles_lod2": 8279,
+    "triangles_lod1": 18633,
+    "triangles": 29249,
+    "size_m": {
+      "length": 674.17,
+      "width": 441.14,
+      "height": 121.0
+    },
+    "parts": [
+      "mall_1",
+      "sign",
+      "mall_2",
+      "street_gallery",
+      "mall_3",
+      "skywalks",
+      "offices"
+    ],
+    "material": [
+      "cladding_brown",
+      "cladding_grey",
+      "cladding_light",
+      "concrete",
+      "glass_blue",
+      "hedge",
+      "paint_white",
+      "paint_yellow",
+      "roof_slab",
+      "seat_red",
+      "sign_blue",
+      "sign_white",
+      "steel_dark",
+      "steel_white",
+      "wood_warm"
+    ],
+    "folder": "assets/landmarks/pondok_indah_mall",
+    "files": {
+      "pondok_indah_mall.glb": 2017296,
+      "pondok_indah_mall_lod1.glb": 1277552,
+      "pondok_indah_mall_lod2.glb": 670944
+    }
+  },
+  {
+    "name": "the_breeze_bsd",
+    "title": "The Breeze, BSD City, Tangerang",
+    "style": "open-air lakeside mall; facades are an approximation",
+    "location": {
+      "lat": -6.3013,
+      "lon": 106.6535,
+      "heading_deg": 180
+    },
+    "category": "landmarks",
+    "triangles_lod2": 3337,
+    "triangles_lod1": 8837,
+    "triangles": 39337,
+    "size_m": {
+      "length": 358.66,
+      "width": 432.38,
+      "height": 32.0
+    },
+    "parts": [
+      "pavilion_1",
+      "pavilion_2",
+      "pavilion_3",
+      "pavilion_4",
+      "pavilion_5",
+      "pavilion_6",
+      "pavilion_7",
+      "pavilion_8",
+      "pavilion_9",
+      "pavilion_10",
+      "pavilion_11",
+      "pavilion_12",
+      "pavilion_13",
+      "pavilion_14",
+      "pavilion_15",
+      "pavilion_16",
+      "pavilion_17",
+      "pavilion_18",
+      "pavilion_19",
+      "pavilion_20",
+      "pavilion_21",
+      "pavilion_22",
+      "pavilion_23",
+      "pavilion_24",
+      "pavilion_25",
+      "pavilion_26"
+    ],
+    "material": [
+      "cladding_grey",
+      "glass_blue",
+      "paint_white",
+      "roof_slab",
+      "steel_white",
+      "wood_warm"
+    ],
+    "folder": "assets/landmarks/the_breeze_bsd",
+    "files": {
+      "the_breeze_bsd.glb": 2884744,
+      "the_breeze_bsd_lod1.glb": 748992,
+      "the_breeze_bsd_lod2.glb": 357020
+    }
+  },
+  {
     "name": "bamboo_clump",
     "category": "nature",
     "title": "Bamboo clump",
@@ -1952,6 +2491,79 @@
       "water_gallon.glb": 115748,
       "water_gallon_lod1.glb": 91584,
       "water_gallon_lod2.glb": 79788
+    }
+  },
+  {
+    "name": "pedestrian_bridge",
+    "title": "Pedestrian bridge (JPO)",
+    "style": "red steel truss over a city road",
+    "category": "street",
+    "triangles_lod2": 572,
+    "triangles_lod1": 1688,
+    "triangles": 5380,
+    "size_m": {
+      "length": 22.31,
+      "width": 35.6,
+      "height": 9.15
+    },
+    "parts": [
+      "deck",
+      "truss",
+      "roof",
+      "piers",
+      "stairs",
+      "sign"
+    ],
+    "material": [
+      "cladding_grey",
+      "concrete",
+      "paint_green",
+      "paint_red",
+      "roof_sheet",
+      "sign_white",
+      "steel_white"
+    ],
+    "folder": "assets/street/pedestrian_bridge",
+    "files": {
+      "pedestrian_bridge.glb": 454392,
+      "pedestrian_bridge_lod1.glb": 206428,
+      "pedestrian_bridge_lod2.glb": 131148
+    }
+  },
+  {
+    "name": "traffic_light",
+    "title": "Traffic light with countdown timer",
+    "style": "Indonesian city junction",
+    "category": "street",
+    "triangles_lod2": 163,
+    "triangles_lod1": 346,
+    "triangles": 842,
+    "size_m": {
+      "length": 0.98,
+      "width": 5.74,
+      "height": 6.26
+    },
+    "parts": [
+      "pole",
+      "arm",
+      "signals",
+      "sign"
+    ],
+    "material": [
+      "cladding_grey",
+      "concrete",
+      "lamp_amber",
+      "lamp_green",
+      "lamp_red",
+      "paint_yellow",
+      "steel_dark",
+      "steel_white"
+    ],
+    "folder": "assets/street/traffic_light",
+    "files": {
+      "traffic_light.glb": 101996,
+      "traffic_light_lod1.glb": 69796,
+      "traffic_light_lod2.glb": 56512
     }
   },
   {

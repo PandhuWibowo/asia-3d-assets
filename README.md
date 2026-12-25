@@ -1,6 +1,6 @@
 # Asia 3D Assets
 
-Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
+Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, eight Indonesian landmarks, street furniture, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
 
 ![Village scene](docs/village.png)
 
@@ -15,6 +15,7 @@ Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (mo
 - Vehicles have separate wheels, and the motorbikes have separate steering.
 - Characters are rigged, with walk, run, idle, and talk animations plus facial expressions. The rider also has a seated riding pose.
 - Vehicles, gear, buildings, nature, and products include lighter `_lod1` and `_lod2` versions. Jackets, heads, and hair include `_lod1`.
+- Landmarks are full size. Their lighter versions are modelled separately, so walls stay straight.
 
 ## Layout
 
@@ -27,6 +28,8 @@ assets/
   hair/           hairstyles that fit the heads
   buildings/      houses, stalls, a mosque, a gate, a shophouse, and city towers
   nature/         trees, plants, rice fields, boulders, and a volcano
+  landmarks/      Monas, Gedung Sate, Istiqlal Mosque, Ampera Bridge, GBK stadium, and three Greater Jakarta malls
+  street/         a traffic light and a pedestrian bridge
   products/       groceries of invented brands, and a stocked shelf
   gear/           helmet and delivery bag
   catalog.json    machine-readable list of every asset
@@ -56,6 +59,32 @@ Each asset folder holds the `.glb` files, preview images, and an `info.json`. "O
 - Leaves use alpha cutout. Turn on MSAA with alpha to coverage, or TAA, for smoother edges.
 - There are no collision shapes. Generate them in your engine.
 - The office tower facades follow the building styles of Buana, a 3D map by the same author.
+
+## Landmarks
+
+![Gelora Bung Karno main stadium](assets/landmarks/gbk_stadium/preview.png)
+
+| Asset | Size in metres (width x length x height) | Triangles, full / `_lod1` / `_lod2` |
+|---|---|---|
+| `monas` | 91 x 91 x 132 | 10,422 / 2,130 / 656 |
+| `gedung_sate` | 116 x 88 x 46 | 38,734 / 9,222 / 3,574 |
+| `istiqlal_mosque` | 208 x 194 x 97 | 36,266 / 14,604 / 1,643 |
+| `ampera_bridge` | 27 x 768 x 63 | 35,924 / 14,548 / 2,220 |
+| `gbk_stadium` | 268 x 320 x 33 | 36,592 / 11,368 / 2,670 |
+| `pondok_indah_mall` | 441 x 674 x 121 | 29,249 / 18,633 / 8,279 |
+| `aeon_mall_bsd` | 287 x 234 x 30 | 3,624 / 2,116 / 1,328 |
+| `the_breeze_bsd` | 432 x 359 x 32 | 39,337 / 8,837 / 3,337 |
+
+- To put one on a map, use `location` in its `info.json`: latitude, longitude, and the compass bearing that the front (+Z) faces.
+- These are models made from published dimensions, OpenStreetMap outlines, and photos, not surveys or scans. Small details and dimensions that are not published are estimates.
+- `pondok_indah_mall` holds malls 1, 2, and 3, the street gallery, the skywalks, and four office towers, each as its own part. Few open photos of the outside exist, so much of the facade is an estimate.
+- For `the_breeze_bsd` only the ground plans and the office floor counts come from map data. The facades are an approximation.
+- The Ampera Bridge origin is at water level. Its piers continue 4 m below that.
+
+## Street furniture
+
+- `traffic_light` stands on the left kerb with its arm over the lanes, for traffic that keeps left. Drivers see the front (+Z).
+- `pedestrian_bridge` spans 30 m along X between its piers. The stairs run down along both kerbs.
 
 ## Swapping jackets
 
@@ -92,6 +121,8 @@ The shops and groceries use brands invented for this project. They look at home 
 | Tirtala | bottled water | `water_gallon` |
 
 The names were checked with a web search, not with a trademark search, so check them yourself before using one as a real brand. The barcodes are only decoration.
+
+Four assets do show the names of real businesses, because they represent real places: `kopi_tuku`, `fore_coffee`, `aeon_mall_bsd`, and `pondok_indah_mall`. They use plain lettering, not the companies' logos. The names and trademarks belong to their owners, CC BY 4.0 gives no right to use them, and these models are unofficial. Remove or replace the `sign` parts if you need a neutral version.
 
 Shapes and colours follow styles that are common on Indonesian streets. The jackets, vehicles, and characters carry no company logos or brand names, the number plates are made up, and the project is not affiliated with any company.
 
