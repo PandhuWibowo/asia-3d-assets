@@ -1,0 +1,34 @@
+{
+  "name": "aeon_mall_bsd",
+  "title": "AEON Mall BSD City, Tangerang",
+  "style": "regional shopping mall opened in 2015",
+  "location": {
+    "lat": -6.304398,
+    "lon": 106.643502,
+    "heading_deg": 180
+  },
+  "category": "landmarks",
+  "triangles_lod2": 1328,
+  "triangles_lod1": 2116,
+  "triangles": 3624,
+  "size_m": {
+    "length": 233.6,
+    "width": 286.68,
+    "height": 30.0
+  },
+  "parts": [
+    "mall",
+    "entrance",
+    "sign",
+    "roof_gear"
+  ],
+  "material": [
+    "cladding_grey",
+    "cladding_light",
+    "glass_blue",
+    "paint_white",
+    "roof_slab",
+    "sign_magenta",
+    "steel_white"
+  ]
+}

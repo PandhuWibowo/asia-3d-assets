@@ -1,0 +1,55 @@
+{
+  "name": "the_breeze_bsd",
+  "title": "The Breeze, BSD City, Tangerang",
+  "style": "open-air lakeside mall; facades are an approximation",
+  "location": {
+    "lat": -6.3013,
+    "lon": 106.6535,
+    "heading_deg": 180
+  },
+  "category": "landmarks",
+  "triangles_lod2": 3337,
+  "triangles_lod1": 8837,
+  "triangles": 39337,
+  "size_m": {
+    "length": 358.66,
+    "width": 432.38,
+    "height": 32.0
+  },
+  "parts": [
+    "pavilion_1",
+    "pavilion_2",
+    "pavilion_3",
+    "pavilion_4",
+    "pavilion_5",
+    "pavilion_6",
+    "pavilion_7",
+    "pavilion_8",
+    "pavilion_9",
+    "pavilion_10",
+    "pavilion_11",
+    "pavilion_12",
+    "pavilion_13",
+    "pavilion_14",
+    "pavilion_15",
+    "pavilion_16",
+    "pavilion_17",
+    "pavilion_18",
+    "pavilion_19",
+    "pavilion_20",
+    "pavilion_21",
+    "pavilion_22",
+    "pavilion_23",
+    "pavilion_24",
+    "pavilion_25",
+    "pavilion_26"
+  ],
+  "material": [
+    "cladding_grey",
+    "glass_blue",
+    "paint_white",
+    "roof_slab",
+    "steel_white",
+    "wood_warm"
+  ]
+}

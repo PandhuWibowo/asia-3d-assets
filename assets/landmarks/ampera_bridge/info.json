@@ -1,0 +1,38 @@
+{
+  "name": "ampera_bridge",
+  "title": "Ampera Bridge, Palembang",
+  "style": "1965 vertical-lift bridge, now fixed",
+  "location": {
+    "lat": -2.992024,
+    "lon": 104.763715,
+    "heading_deg": 146.1
+  },
+  "category": "landmarks",
+  "triangles_lod2": 2220,
+  "triangles_lod1": 14548,
+  "triangles": 35924,
+  "size_m": {
+    "length": 768.0,
+    "width": 27.0,
+    "height": 62.9
+  },
+  "parts": [
+    "deck",
+    "piers",
+    "street_lights",
+    "towers"
+  ],
+  "material": [
+    "asphalt",
+    "bronze",
+    "concrete",
+    "line_white",
+    "paint_red",
+    "paint_teal",
+    "paving_red",
+    "recess",
+    "steel",
+    "steel_bright",
+    "window_glass"
+  ]
+}

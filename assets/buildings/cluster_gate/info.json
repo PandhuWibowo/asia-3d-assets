@@ -1,0 +1,33 @@
+{
+  "name": "cluster_gate",
+  "title": "Housing cluster gate",
+  "style": "gated estate in Greater Jakarta; invented name-free design",
+  "category": "buildings",
+  "triangles_lod2": 290,
+  "triangles_lod1": 806,
+  "triangles": 1630,
+  "size_m": {
+    "length": 5.2,
+    "width": 44.0,
+    "height": 8.4
+  },
+  "parts": [
+    "portal",
+    "guard_post",
+    "barriers",
+    "walls",
+    "sign"
+  ],
+  "material": [
+    "concrete",
+    "glass_blue",
+    "hedge",
+    "paint_yellow",
+    "seat_red",
+    "sign_white",
+    "steel_dark",
+    "stone_dark",
+    "wall_cream",
+    "wood_warm"
+  ]
+}

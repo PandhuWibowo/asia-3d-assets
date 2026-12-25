@@ -1,0 +1,40 @@
+{
+  "name": "gbk_stadium",
+  "title": "Gelora Bung Karno main stadium, Jakarta",
+  "style": "1962 stadium with a steel ring roof, renovated for the 2018 Asian Games",
+  "location": {
+    "lat": -6.218578,
+    "lon": 106.802607,
+    "heading_deg": 180
+  },
+  "category": "landmarks",
+  "triangles_lod2": 2670,
+  "triangles_lod1": 11368,
+  "triangles": 36592,
+  "size_m": {
+    "length": 319.95,
+    "width": 268.29,
+    "height": 33.2
+  },
+  "parts": [
+    "field",
+    "stands",
+    "frame",
+    "ring_roof"
+  ],
+  "material": [
+    "cladding_grey",
+    "concrete",
+    "glass_blue",
+    "grass_pitch",
+    "line_white",
+    "paint_white",
+    "roof_sheet",
+    "seat_red",
+    "seat_white",
+    "sign_white",
+    "steel_dark",
+    "steel_white",
+    "track_red"
+  ]
+}

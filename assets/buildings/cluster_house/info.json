@@ -1,0 +1,34 @@
+{
+  "name": "cluster_house",
+  "title": "Cluster house, two storeys",
+  "style": "tropical minimalist estate house",
+  "category": "buildings",
+  "triangles_lod2": 272,
+  "triangles_lod1": 292,
+  "triangles": 407,
+  "size_m": {
+    "length": 13.9,
+    "width": 7.88,
+    "height": 9.11
+  },
+  "parts": [
+    "ground",
+    "walls",
+    "roof",
+    "carport",
+    "garden"
+  ],
+  "material": [
+    "cladding_grey",
+    "glass_blue",
+    "grass_pitch",
+    "hedge",
+    "paint_white",
+    "paving_grey",
+    "steel_dark",
+    "stone_dark",
+    "tiles_grey",
+    "wall_cream",
+    "wood_warm"
+  ]
+}
