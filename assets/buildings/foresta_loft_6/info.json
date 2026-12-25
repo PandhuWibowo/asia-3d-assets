@@ -1,0 +1,34 @@
+{
+  "name": "foresta_loft_6",
+  "title": "Foresta Business Loft 6",
+  "style": "grey metal box with gold fins",
+  "category": "buildings",
+  "triangles_lod2": 594,
+  "triangles_lod1": 800,
+  "triangles": 820,
+  "size_m": {
+    "length": 18.16,
+    "width": 8.1,
+    "height": 19.5
+  },
+  "parts": [
+    "plinth",
+    "body",
+    "windows",
+    "facade",
+    "lobby",
+    "canopy",
+    "roof"
+  ],
+  "material": [
+    "cladding_grey",
+    "concrete",
+    "gold_trim",
+    "hedge",
+    "paving_grey",
+    "steel_dark",
+    "steel_white",
+    "stone_grey",
+    "window_glass"
+  ]
+}

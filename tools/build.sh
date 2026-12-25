@@ -8,9 +8,9 @@
 # Characters and heads need the raw Rocketbox and BVH files: SOURCES=/path/to/sources (see CREDITS.md).
 cd "$(dirname "$0")/.." || exit 1
 BLENDER=${BLENDER:-blender}; ASSETS=${ASSETS:-$PWD/assets}; LOGS=$(mktemp -d)
-OBJECTS="maxi_scooter_sport maxi_scooter_elegant underbone_motorcycle luxury_mpv ojol_helmet delivery_bag"; LANDMARKS="monas gedung_sate istiqlal_mosque ampera_bridge gbk_stadium pondok_indah_mall aeon_mall_bsd the_breeze_bsd"; STREET="traffic_light pedestrian_bridge"; CHARACTERS="ojol_rider farmer shopkeeper"
+OBJECTS="maxi_scooter_sport maxi_scooter_elegant underbone_motorcycle luxury_mpv ojol_helmet delivery_bag"; LANDMARKS="monas gedung_sate istiqlal_mosque ampera_bridge gbk_stadium pondok_indah_mall aeon_mall_bsd the_breeze_bsd epicon_bsd green_office_park_bsd ice_bsd"; STREET="traffic_light pedestrian_bridge"; CHARACTERS="ojol_rider farmer shopkeeper"
 JACKETS="ojol_jacket_bomber ojol_jacket_panel ojol_jacket_chevron ojol_jacket_windbreaker ojol_jacket_night"
-BUILDINGS="kampung_house joglo shophouse warung market_stall small_mosque guard_post split_gate apartment_block tower_glass tower_ribbon tower_fins minimarket fuel_station coffee_kiosk bubble_tea_stand cluster_gate cluster_house kopi_tuku fore_coffee"
+BUILDINGS="kampung_house joglo shophouse warung market_stall small_mosque guard_post split_gate apartment_block tower_glass tower_ribbon tower_fins minimarket fuel_station coffee_kiosk bubble_tea_stand cluster_gate cluster_house kopi_tuku fore_coffee foresta_loft_1 foresta_loft_3 foresta_loft_5 foresta_loft_6 foresta_loft_7 foresta_loft_signature"
 NATURE="coconut_palm banana_plant bamboo_clump rain_tree mango_tree rice_plants grass_clump boulders rice_terrace volcano"
 PRODUCTS="instant_noodle_pack instant_noodle_cup tea_bottle energy_drink coffee_sachets chili_sauce fish_sauce condensed_milk water_gallon gas_cylinder store_shelf"
 HEADS="head_man_01 head_man_02 head_man_03 head_man_04 head_woman_01 head_woman_02 head_woman_03 head_woman_04"

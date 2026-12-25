@@ -1,0 +1,33 @@
+{
+  "name": "foresta_loft_signature",
+  "title": "Foresta Business Loft Signature",
+  "style": "stone portal with a white window grid",
+  "category": "buildings",
+  "triangles_lod2": 794,
+  "triangles_lod1": 960,
+  "triangles": 1050,
+  "size_m": {
+    "length": 19.16,
+    "width": 11.1,
+    "height": 26.1
+  },
+  "parts": [
+    "plinth",
+    "body",
+    "windows",
+    "facade",
+    "lobby",
+    "roof"
+  ],
+  "material": [
+    "cladding_grey",
+    "cladding_light",
+    "concrete",
+    "hedge",
+    "paving_grey",
+    "steel_dark",
+    "steel_white",
+    "stone_tan",
+    "window_glass"
+  ]
+}
