@@ -18,6 +18,8 @@ SURFACES = {
     "castle_white": ("#e6e6e2", 0, .7, "stain", 16), "glass_green": ("#2f5a52", .1, .12, None, 1), "led_blue": ("#c9e2ff", 0, .3, None, 1), "tent_cream": ("#d9cbb0", 0, .8, "stain", 8), "stone_grey": ("#8b8f93", .05, .6, "blocks", 5), "stone_tan": ("#cbb096", 0, .7, "blocks", 5), "stone_brown": ("#8a6a4f", 0, .7, "blocks", 5), "gold_trim": ("#b08a4e", .5, .4, None, 1),
     "paint_yellow": ("#e2b21c", 0, .6, None, 1), "paint_green": ("#2f7d4a", 0, .6, "stain", 10), "lamp_red": ("#e5261c", 0, .4, None, 1), "lamp_amber": ("#f0a11a", 0, .4, None, 1), "lamp_green": ("#19b765", 0, .4, None, 1), "hedge": ("#3e6b2c", 0, 1, "stain", 3),
 }
+# Interiors: how brightly a material shines by itself, and how much of the light a clear material blocks.
+GLOW, CLEAR = {}, {}
 def noise(size, power, seed):
     """Smooth noise that tiles, scaled to -1..1."""
     r = np.random.default_rng(seed); f = np.hypot(*np.meshgrid(np.fft.fftfreq(size), np.fft.fftfreq(size))); f[0, 0] = 1; q = np.fft.ifft2(np.fft.fft2(r.standard_normal((size, size))) / f ** power).real; q -= q.mean(); return q / np.abs(q).max()
@@ -32,6 +34,8 @@ def surface(n):
     m = bpy.data.materials.get(n)
     if m: return m
     colour, metal, rough, kind, _ = SURFACES[n]; m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*to_linear(colour), 1); b.inputs["Metallic"].default_value = metal; b.inputs["Roughness"].default_value = rough
+    if n in GLOW: b.inputs["Emission Color"].default_value = (*to_linear(colour), 1); b.inputs["Emission Strength"].default_value = GLOW[n]
+    if n in CLEAR: b.inputs["Alpha"].default_value = CLEAR[n]; m.surface_render_method = "BLENDED"
     if kind: t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = texture(kind, colour, sum(map(ord, n))); m.node_tree.links.new(t.outputs["Color"], b.inputs["Base Color"])
     return m
 
@@ -151,19 +155,26 @@ def daylight(large):
     L = bpy.data.lights.new("_sun", "SUN"); L.energy = 3.4; L.angle = .012; L.color = (1, .93, .82); x = bpy.data.objects.new("_sun", L); x.rotation_euler = (math.radians(50), 0, math.radians(-42)); sc.collection.objects.link(x)
     floor = bpy.data.objects["_floor"]; m = bpy.data.materials.new("_ground"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.33, .34, .28, 1); b.inputs["Roughness"].default_value = 1; floor.data.materials.clear(); floor.data.materials.append(m)
     cam.data.clip_end = large * 60; return cam
-def export_landmark(out, name, build, info, photo_=((32, 14), (0, 5), (62, 24), (205, 18)), spacing=2.3, aim=None, category="landmarks"):
+def export_landmark(out, name, build, info, photo_=((32, 14), (0, 5), (62, 24), (205, 18)), spacing=2.3, aim=None, category="landmarks", make=Build, hide=(), eyes=(), small=False):
+    """hide: parts left out of the outside photos, such as a ceiling. eyes: (camera, target, lens) for photos from within, which keep every part. small: store the GLB with quantized meshes; "keep" leaves positions in metres."""
     clear_scene(); folder = f"{out}/{category}/{name}"; os.makedirs(folder, exist_ok=True); info = dict(name=name, **info, category=category)
+    if os.environ.get("NOPHOTO"): photo_, eyes = (), ()
     for level in (2, 1, 0):
         if FAST and level: continue
-        b = Build(level); build(b); obs = b.objects(); root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
+        b = make(level); build(b); obs = b.objects(); root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
         for o in obs: o.parent = root
         bpy.ops.object.select_all(action="DESELECT"); root.select_set(True)
         for o in obs: o.select_set(True)
         bpy.ops.export_scene.gltf(filepath=f"{folder}/{name}{'_lod%d' % level if level else ''}.glb", export_format="GLB", use_selection=True, export_yup=True, export_animations=False, export_image_format="JPEG", export_image_quality=82)
+        if small: from squeeze import squeeze; squeeze(f"{folder}/{name}{'_lod%d' % level if level else ''}.glb", positions=small != "keep")
         info[f"triangles_lod{level}" if level else "triangles"] = sum(map(triangles, obs))
         if level:
             for o in obs: bpy.data.meshes.remove(o.data)
             bpy.data.objects.remove(root)
-    q = np.concatenate([np.array([v.co[:] for v in o.data.vertices]) for o in obs]); lo, hi = q.min(0), q.max(0); dims = hi - lo; info["size_m"] = dict(length=round(float(dims[1]), 2), width=round(float(dims[0]), 2), height=round(float(hi[2]), 2)); info["parts"] = [o.name for o in obs]; info["material"] = sorted({m.name for o in obs for m in o.data.materials}); large = float(np.linalg.norm(dims)) * .88; cam = daylight(large); c = Vector(aim) if aim else Vector((lo + hi) / 2)
+    q = np.concatenate([np.array([v.co[:] for v in o.data.vertices]) for o in obs]); lo, hi = q.min(0), q.max(0); dims = hi - lo; info["size_m"] = dict(length=round(float(dims[1]), 2), width=round(float(dims[0]), 2), height=round(float(hi[2]), 2)); info["parts"] = [o.name for o in obs]; info["material"] = sorted({m.name for o in obs for m in o.data.materials}); large = float(np.linalg.norm(dims)) * .88; cam = daylight(large); bpy.data.objects["_floor"].location.z = min(0, float(lo[2]) - .02); c = Vector(aim) if aim else Vector((lo + hi) / 2)
+    cover = [o for o in obs if o.name.split(".")[0] in hide]
+    for o in cover: o.hide_render = True
     for i, p in enumerate(photo_[:2] if FAST else photo_): photo(cam, f"{folder}/preview{'_%d' % i if i else ''}.png", p[:2], p[3] if len(p) > 3 else c, large * (p[2] if len(p) > 2 else spacing))
+    for o in cover: o.hide_render = False; o.visible_shadow = o.visible_diffuse = False
+    for i, (spot, target, lens) in enumerate(eyes, len(photo_)): cam.location = spot; cam.data.lens = lens; cam.rotation_euler = (Vector(target) - Vector(spot)).to_track_quat("-Z", "Y").to_euler(); bpy.context.scene.render.filepath = f"{folder}/preview_{i}.png"; bpy.ops.render.render(write_still=True)
     json.dump(info, open(f"{folder}/info.json", "w"), indent=2, ensure_ascii=False); print("ASSETS", name, info["triangles"], info["size_m"])
