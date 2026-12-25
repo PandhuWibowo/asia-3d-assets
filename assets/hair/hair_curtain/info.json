@@ -1,0 +1,11 @@
+{
+  "name": "hair_curtain",
+  "title": "Centre-part curtain hair",
+  "category": "hair",
+  "fits": "head_man_*",
+  "triangles": 13460,
+  "hair_cards": 673,
+  "origin": "head bone, same as the heads: attach at zero offset",
+  "recolor": "base color factor of the 'hair' material",
+  "triangles_lod1": 6740
+}

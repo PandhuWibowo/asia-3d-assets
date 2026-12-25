@@ -1,0 +1,11 @@
+{
+  "name": "hair_wavy_long",
+  "title": "Long loose waves, side part",
+  "category": "hair",
+  "fits": "head_woman_*",
+  "triangles": 36096,
+  "hair_cards": 1128,
+  "origin": "head bone, same as the heads: attach at zero offset",
+  "recolor": "base color factor of the 'hair' material",
+  "triangles_lod1": 18048
+}

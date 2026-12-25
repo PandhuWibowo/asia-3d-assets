@@ -26,6 +26,35 @@
 | <img src="assets/gear/delivery_bag/preview.png" width="220"> | Food delivery bag | 9,500 | [delivery_bag.glb](assets/gear/delivery_bag/delivery_bag.glb) (0.3 MB) |
 | <img src="assets/gear/ojol_helmet/preview.png" width="220"> | Ojol helmet | 23,300 | [ojol_helmet.glb](assets/gear/ojol_helmet/ojol_helmet.glb) (1.0 MB) |
 
+## Hair
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/hair/hair_bob/preview.png" width="220"> | Chin-length bob, side part | 35,968 | [hair_bob.glb](assets/hair/hair_bob/hair_bob.glb) (2.3 MB) |
+| <img src="assets/hair/hair_bowl/preview.png" width="220"> | Bowl cut | 12,800 | [hair_bowl.glb](assets/hair/hair_bowl/hair_bowl.glb) (1.3 MB) |
+| <img src="assets/hair/hair_brush_up/preview.png" width="220"> | Short brush-up with a fade | 20,000 | [hair_brush_up.glb](assets/hair/hair_brush_up/hair_brush_up.glb) (1.6 MB) |
+| <img src="assets/hair/hair_curly_fringe/preview.png" width="220"> | Curly fringe | 12,800 | [hair_curly_fringe.glb](assets/hair/hair_curly_fringe/hair_curly_fringe.glb) (1.5 MB) |
+| <img src="assets/hair/hair_curtain/preview.png" width="220"> | Centre-part curtain hair | 13,460 | [hair_curtain.glb](assets/hair/hair_curtain/hair_curtain.glb) (1.4 MB) |
+| <img src="assets/hair/hair_long_bangs/preview.png" width="220"> | Long straight with bangs | 36,320 | [hair_long_bangs.glb](assets/hair/hair_long_bangs/hair_long_bangs.glb) (2.3 MB) |
+| <img src="assets/hair/hair_long_straight/preview.png" width="220"> | Long straight, centre part | 35,968 | [hair_long_straight.glb](assets/hair/hair_long_straight/hair_long_straight.glb) (2.3 MB) |
+| <img src="assets/hair/hair_ponytail/preview.png" width="220"> | Ponytail | 37,440 | [hair_ponytail.glb](assets/hair/hair_ponytail/hair_ponytail.glb) (2.3 MB) |
+| <img src="assets/hair/hair_side_swept/preview.png" width="220"> | Side-swept undercut | 11,200 | [hair_side_swept.glb](assets/hair/hair_side_swept/hair_side_swept.glb) (1.3 MB) |
+| <img src="assets/hair/hair_textured_fringe/preview.png" width="220"> | Textured fringe with tapered sides | 12,400 | [hair_textured_fringe.glb](assets/hair/hair_textured_fringe/hair_textured_fringe.glb) (1.3 MB) |
+| <img src="assets/hair/hair_wavy_long/preview.png" width="220"> | Long loose waves, side part | 36,096 | [hair_wavy_long.glb](assets/hair/hair_wavy_long/hair_wavy_long.glb) (2.4 MB) |
+
+## Heads
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/heads/head_man_01/preview.png" width="220"> | Man, Southeast Asian, 20s | 18,080 | [head_man_01.glb](assets/heads/head_man_01/head_man_01.glb) (6.5 MB) |
+| <img src="assets/heads/head_man_02/preview.png" width="220"> | Man, East Asian, 20s | 18,080 | [head_man_02.glb](assets/heads/head_man_02/head_man_02.glb) (6.6 MB) |
+| <img src="assets/heads/head_man_03/preview.png" width="220"> | Man, South Asian, 30s, bearded | 18,080 | [head_man_03.glb](assets/heads/head_man_03/head_man_03.glb) (6.4 MB) |
+| <img src="assets/heads/head_man_04/preview.png" width="220"> | Man, Southeast Asian, 60s | 18,080 | [head_man_04.glb](assets/heads/head_man_04/head_man_04.glb) (6.8 MB) |
+| <img src="assets/heads/head_woman_01/preview.png" width="220"> | Woman, Southeast Asian, 20s | 19,004 | [head_woman_01.glb](assets/heads/head_woman_01/head_woman_01.glb) (7.4 MB) |
+| <img src="assets/heads/head_woman_02/preview.png" width="220"> | Woman, East Asian, 20s | 19,004 | [head_woman_02.glb](assets/heads/head_woman_02/head_woman_02.glb) (7.4 MB) |
+| <img src="assets/heads/head_woman_03/preview.png" width="220"> | Woman, South Asian, 30s | 19,004 | [head_woman_03.glb](assets/heads/head_woman_03/head_woman_03.glb) (7.3 MB) |
+| <img src="assets/heads/head_woman_04/preview.png" width="220"> | Woman, Southeast Asian, 60s | 19,004 | [head_woman_04.glb](assets/heads/head_woman_04/head_woman_04.glb) (7.6 MB) |
+
 ## Vehicles
 
 | | Name | Triangles | File |

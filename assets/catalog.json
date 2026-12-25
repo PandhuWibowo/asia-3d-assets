@@ -283,6 +283,494 @@
     }
   },
   {
+    "name": "hair_bob",
+    "title": "Chin-length bob, side part",
+    "category": "hair",
+    "fits": "head_woman_*",
+    "triangles": 35968,
+    "hair_cards": 1124,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 17984,
+    "folder": "assets/hair/hair_bob",
+    "files": {
+      "hair_bob.glb": 2258180,
+      "hair_bob_lod1.glb": 1538816
+    }
+  },
+  {
+    "name": "hair_bowl",
+    "title": "Bowl cut",
+    "category": "hair",
+    "fits": "head_man_*",
+    "triangles": 12800,
+    "hair_cards": 640,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 6400,
+    "folder": "assets/hair/hair_bowl",
+    "files": {
+      "hair_bowl.glb": 1346816,
+      "hair_bowl_lod1.glb": 1083128
+    }
+  },
+  {
+    "name": "hair_brush_up",
+    "title": "Short brush-up with a fade",
+    "category": "hair",
+    "fits": "head_man_*",
+    "triangles": 20000,
+    "hair_cards": 1000,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 10000,
+    "folder": "assets/hair/hair_brush_up",
+    "files": {
+      "hair_brush_up.glb": 1643468,
+      "hair_brush_up_lod1.glb": 1231464
+    }
+  },
+  {
+    "name": "hair_curly_fringe",
+    "title": "Curly fringe",
+    "category": "hair",
+    "fits": "head_man_*",
+    "triangles": 12800,
+    "hair_cards": 640,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 6400,
+    "folder": "assets/hair/hair_curly_fringe",
+    "files": {
+      "hair_curly_fringe.glb": 1478860,
+      "hair_curly_fringe_lod1.glb": 1215172
+    }
+  },
+  {
+    "name": "hair_curtain",
+    "title": "Centre-part curtain hair",
+    "category": "hair",
+    "fits": "head_man_*",
+    "triangles": 13460,
+    "hair_cards": 673,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 6740,
+    "folder": "assets/hair/hair_curtain",
+    "files": {
+      "hair_curtain.glb": 1374016,
+      "hair_curtain_lod1.glb": 1097144
+    }
+  },
+  {
+    "name": "hair_long_bangs",
+    "title": "Long straight with bangs",
+    "category": "hair",
+    "fits": "head_woman_*",
+    "triangles": 36320,
+    "hair_cards": 1135,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 18176,
+    "folder": "assets/hair/hair_long_bangs",
+    "files": {
+      "hair_long_bangs.glb": 2272272,
+      "hair_long_bangs_lod1.glb": 1546508
+    }
+  },
+  {
+    "name": "hair_long_straight",
+    "title": "Long straight, centre part",
+    "category": "hair",
+    "fits": "head_woman_*",
+    "triangles": 35968,
+    "hair_cards": 1124,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 17984,
+    "folder": "assets/hair/hair_long_straight",
+    "files": {
+      "hair_long_straight.glb": 2258200,
+      "hair_long_straight_lod1.glb": 1538836
+    }
+  },
+  {
+    "name": "hair_ponytail",
+    "title": "Ponytail",
+    "category": "hair",
+    "fits": "head_woman_*",
+    "triangles": 37440,
+    "hair_cards": 1160,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 18880,
+    "folder": "assets/hair/hair_ponytail",
+    "files": {
+      "hair_ponytail.glb": 2310888,
+      "hair_ponytail_lod1.glb": 1568484
+    }
+  },
+  {
+    "name": "hair_side_swept",
+    "title": "Side-swept undercut",
+    "category": "hair",
+    "fits": "head_man_*",
+    "triangles": 11200,
+    "hair_cards": 560,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 5600,
+    "folder": "assets/hair/hair_side_swept",
+    "files": {
+      "hair_side_swept.glb": 1280908,
+      "hair_side_swept_lod1.glb": 1050180
+    }
+  },
+  {
+    "name": "hair_textured_fringe",
+    "title": "Textured fringe with tapered sides",
+    "category": "hair",
+    "fits": "head_man_*",
+    "triangles": 12400,
+    "hair_cards": 620,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 6200,
+    "folder": "assets/hair/hair_textured_fringe",
+    "files": {
+      "hair_textured_fringe.glb": 1330356,
+      "hair_textured_fringe_lod1.glb": 1074912
+    }
+  },
+  {
+    "name": "hair_wavy_long",
+    "title": "Long loose waves, side part",
+    "category": "hair",
+    "fits": "head_woman_*",
+    "triangles": 36096,
+    "hair_cards": 1128,
+    "origin": "head bone, same as the heads: attach at zero offset",
+    "recolor": "base color factor of the 'hair' material",
+    "triangles_lod1": 18048,
+    "folder": "assets/hair/hair_wavy_long",
+    "files": {
+      "hair_wavy_long.glb": 2395340,
+      "hair_wavy_long_lod1.glb": 1673412
+    }
+  },
+  {
+    "name": "head_man_01",
+    "title": "Man, Southeast Asian, 20s",
+    "category": "heads",
+    "fits": "male hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 18080,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3024,
+    "folder": "assets/heads/head_man_01",
+    "files": {
+      "head_man_01.glb": 6480148,
+      "head_man_01_lod1.glb": 1725760
+    }
+  },
+  {
+    "name": "head_man_02",
+    "title": "Man, East Asian, 20s",
+    "category": "heads",
+    "fits": "male hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 18080,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3024,
+    "folder": "assets/heads/head_man_02",
+    "files": {
+      "head_man_02.glb": 6591676,
+      "head_man_02_lod1.glb": 1862664
+    }
+  },
+  {
+    "name": "head_man_03",
+    "title": "Man, South Asian, 30s, bearded",
+    "category": "heads",
+    "fits": "male hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 18080,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3024,
+    "folder": "assets/heads/head_man_03",
+    "files": {
+      "head_man_03.glb": 6443700,
+      "head_man_03_lod1.glb": 1704684
+    }
+  },
+  {
+    "name": "head_man_04",
+    "title": "Man, Southeast Asian, 60s",
+    "category": "heads",
+    "fits": "male hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 18080,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3024,
+    "folder": "assets/heads/head_man_04",
+    "files": {
+      "head_man_04.glb": 6769968,
+      "head_man_04_lod1.glb": 2033856
+    }
+  },
+  {
+    "name": "head_woman_01",
+    "title": "Woman, Southeast Asian, 20s",
+    "category": "heads",
+    "fits": "female hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 19004,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3174,
+    "folder": "assets/heads/head_woman_01",
+    "files": {
+      "head_woman_01.glb": 7389700,
+      "head_woman_01_lod1.glb": 2230340
+    }
+  },
+  {
+    "name": "head_woman_02",
+    "title": "Woman, East Asian, 20s",
+    "category": "heads",
+    "fits": "female hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 19004,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3174,
+    "folder": "assets/heads/head_woman_02",
+    "files": {
+      "head_woman_02.glb": 7439796,
+      "head_woman_02_lod1.glb": 2287044
+    }
+  },
+  {
+    "name": "head_woman_03",
+    "title": "Woman, South Asian, 30s",
+    "category": "heads",
+    "fits": "female hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 19004,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3174,
+    "folder": "assets/heads/head_woman_03",
+    "files": {
+      "head_woman_03.glb": 7317716,
+      "head_woman_03_lod1.glb": 2146912
+    }
+  },
+  {
+    "name": "head_woman_04",
+    "title": "Woman, Southeast Asian, 60s",
+    "category": "heads",
+    "fits": "female hairstyles",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+    "triangles": 19004,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 3174,
+    "folder": "assets/heads/head_woman_04",
+    "files": {
+      "head_woman_04.glb": 7613408,
+      "head_woman_04_lod1.glb": 2473688
+    }
+  },
+  {
     "name": "luxury_mpv",
     "title": "Luxury MPV",
     "category": "vehicles",

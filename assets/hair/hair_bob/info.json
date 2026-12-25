@@ -1,0 +1,11 @@
+{
+  "name": "hair_bob",
+  "title": "Chin-length bob, side part",
+  "category": "hair",
+  "fits": "head_woman_*",
+  "triangles": 35968,
+  "hair_cards": 1124,
+  "origin": "head bone, same as the heads: attach at zero offset",
+  "recolor": "base color factor of the 'hair' material",
+  "triangles_lod1": 17984
+}

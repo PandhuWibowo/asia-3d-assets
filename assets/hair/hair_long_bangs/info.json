@@ -1,0 +1,11 @@
+{
+  "name": "hair_long_bangs",
+  "title": "Long straight with bangs",
+  "category": "hair",
+  "fits": "head_woman_*",
+  "triangles": 36320,
+  "hair_cards": 1135,
+  "origin": "head bone, same as the heads: attach at zero offset",
+  "recolor": "base color factor of the 'hair' material",
+  "triangles_lod1": 18176
+}

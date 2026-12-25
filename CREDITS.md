@@ -2,8 +2,8 @@
 
 | Part | Origin | License |
 |---|---|---|
-| Vehicles, helmet, bag, apron, conical hat, towel | made in this project | not decided yet |
-| Character bodies, faces, base clothing, and expressions; body pattern of the ojol jackets | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), modified | MIT, see `LICENSE-Rocketbox.txt` |
+| Vehicles, helmet, bag, apron, conical hat, towel, hairstyles | made in this project | not decided yet |
+| Character bodies, faces, base clothing, and expressions; body pattern of the ojol jackets; face shapes and skin photos blended into the standalone heads | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), modified | MIT, see `LICENSE-Rocketbox.txt` |
 | Character motion | mocap.cs.cmu.edu, created with funding from NSF EIA-0196217; BVH conversion by Bruce Hahne (cgspeed) | free for research and commercial use according to mocap.cs.cmu.edu; the converter adds no restrictions ([source](https://github.com/una-dinosauria/cmu-mocap)) |
 
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.

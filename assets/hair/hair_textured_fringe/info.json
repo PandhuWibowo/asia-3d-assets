@@ -1,0 +1,11 @@
+{
+  "name": "hair_textured_fringe",
+  "title": "Textured fringe with tapered sides",
+  "category": "hair",
+  "fits": "head_man_*",
+  "triangles": 12400,
+  "hair_cards": 620,
+  "origin": "head bone, same as the heads: attach at zero offset",
+  "recolor": "base color factor of the 'hair' material",
+  "triangles_lod1": 6200
+}

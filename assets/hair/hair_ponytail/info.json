@@ -1,0 +1,11 @@
+{
+  "name": "hair_ponytail",
+  "title": "Ponytail",
+  "category": "hair",
+  "fits": "head_woman_*",
+  "triangles": 37440,
+  "hair_cards": 1160,
+  "origin": "head bone, same as the heads: attach at zero offset",
+  "recolor": "base color factor of the 'hair' material",
+  "triangles_lod1": 18880
+}

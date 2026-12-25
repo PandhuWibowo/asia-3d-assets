@@ -1,0 +1,11 @@
+{
+  "name": "hair_side_swept",
+  "title": "Side-swept undercut",
+  "category": "hair",
+  "fits": "head_man_*",
+  "triangles": 11200,
+  "hair_cards": 560,
+  "origin": "head bone, same as the heads: attach at zero offset",
+  "recolor": "base color factor of the 'hair' material",
+  "triangles_lod1": 5600
+}

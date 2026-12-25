@@ -1,0 +1,11 @@
+{
+  "name": "hair_brush_up",
+  "title": "Short brush-up with a fade",
+  "category": "hair",
+  "fits": "head_man_*",
+  "triangles": 20000,
+  "hair_cards": 1000,
+  "origin": "head bone, same as the heads: attach at zero offset",
+  "recolor": "base color factor of the 'hair' material",
+  "triangles_lod1": 10000
+}

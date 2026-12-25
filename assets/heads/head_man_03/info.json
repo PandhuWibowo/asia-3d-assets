@@ -1,0 +1,34 @@
+{
+  "name": "head_man_03",
+  "title": "Man, South Asian, 30s, bearded",
+  "category": "heads",
+  "fits": "male hairstyles",
+  "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person",
+  "triangles": 18080,
+  "expressions": [
+    "smile",
+    "pout",
+    "angry",
+    "blink",
+    "brows",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "v_a",
+    "v_i",
+    "v_u",
+    "v_e",
+    "v_o",
+    "v_m",
+    "v_f",
+    "v_s",
+    "v_n"
+  ],
+  "bones": [
+    "neck_01",
+    "head"
+  ],
+  "origin": "head bone, at the base of the skull",
+  "triangles_lod1": 3024
+}

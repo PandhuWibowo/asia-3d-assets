@@ -1,6 +1,8 @@
 # Asia 3D Assets
 
-Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, and a shopkeeper. See everything in the [catalogue](CATALOG.md).
+Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, a farmer, a shopkeeper, and a set of Asian faces with swappable hairstyles. See everything in the [catalogue](CATALOG.md).
+
+![Heads and hairstyles](docs/heads.png)
 
 ![Ojol rider](assets/characters/ojol_rider/preview.png)
 
@@ -8,7 +10,7 @@ Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (mo
 - Units are metres, assets face +Z, and the origin sits on the ground at the centre. The helmet's origin is at the chin line, so it is easy to place on a head.
 - Vehicles have separate wheels, and the motorbikes have separate steering.
 - Characters are rigged, with walk, run, idle, and talk animations plus facial expressions. The rider also has a seated riding pose.
-- Vehicles and gear include lighter `_lod1` and `_lod2` versions. Jackets include `_lod1`.
+- Vehicles and gear include lighter `_lod1` and `_lod2` versions. Jackets, heads, and hair include `_lod1`.
 
 ## Layout
 
@@ -17,12 +19,24 @@ assets/
   vehicles/       motorbikes and a van
   characters/     rigged people
   clothing/       jackets, on the same skeleton as the ojol rider
+  heads/          faces with neck, expressions, and a buzz-cut scalp
+  hair/           hairstyles that fit the heads
   gear/           helmet and delivery bag
   catalog.json    machine-readable list of every asset
 tools/            Blender scripts that build the assets
 ```
 
 Each asset folder holds the `.glb` files, preview images, and an `info.json`. "Ojol" is the Indonesian word for app-based motorbike taxis.
+
+## Heads and hair
+
+- Eight heads: four men and four women with Southeast Asian, East Asian, and South Asian features, from their 20s to their 60s. The labels describe the look of one character, not a whole population.
+- The people are fictional. Each face is a blend of several Microsoft Rocketbox faces, reshaped afterwards. No photo of a real person was copied.
+- Eleven hairstyles. The six men's styles fit every `head_man_*` and the five women's styles fit every `head_woman_*`.
+- Heads and hair share one origin (the head bone), so parent the hair to the head at zero offset. On a rigged head, use the `head` bone.
+- To recolour hair, change the base colour factor of the `hair` material.
+- Heads have 18 expressions and visemes as morph targets; `_lod1` keeps four of them.
+- Long styles hang straight down. On a full body, expect to adjust them around the shoulders.
 
 ## Swapping jackets
 
@@ -37,7 +51,7 @@ tools/build.sh underbone_motorcycle                       # one asset
 LOGO=/path/logo.png tools/build.sh ojol_jacket_chevron    # jacket with your own logo
 ```
 
-Characters also need the raw Rocketbox and BVH files, passed as `SOURCES=/path`. Only use a logo you have the right to use.
+Characters and heads also need the raw Rocketbox and BVH files, passed as `SOURCES=/path`. Only use a logo you have the right to use.
 
 ## Brands
 
