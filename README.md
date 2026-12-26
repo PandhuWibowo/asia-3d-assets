@@ -11,7 +11,7 @@
 
 <p align="center">
   Everything on this street is a model you can use in your own game.<br>
-  <!-- count -->189<!-- /count --> of them so far, at real size, free for commercial work.
+  <!-- count -->171<!-- /count --> of them so far, at real size, free for commercial work.
 </p>
 
 <p align="center">
@@ -25,8 +25,8 @@ The pack covers everyday life in Asia and starts with Indonesia. An angkot is a 
 <!-- categories -->
 <table>
   <tr>
-    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Landmarks"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/landmarks-still.webp"><img src="docs/turn/landmarks.webp" width="180" alt=""></picture><br><b>Landmarks</b></a> 17</td>
-    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Buildings"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/buildings-still.webp"><img src="docs/turn/buildings.webp" width="180" alt=""></picture><br><b>Buildings</b></a> 36</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Landmarks"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/landmarks-still.webp"><img src="docs/turn/landmarks.webp" width="180" alt=""></picture><br><b>Landmarks</b></a> 9</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Buildings"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/buildings-still.webp"><img src="docs/turn/buildings.webp" width="180" alt=""></picture><br><b>Buildings</b></a> 30</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Vehicles"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/vehicles-still.webp"><img src="docs/turn/vehicles.webp" width="180" alt=""></picture><br><b>Vehicles</b></a> 13</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Characters"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/characters-still.webp"><img src="docs/turn/characters.webp" width="180" alt=""></picture><br><b>Characters</b></a> 23</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Instruments"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/instruments-still.webp"><img src="docs/turn/instruments.webp" width="180" alt=""></picture><br><b>Instruments</b></a> 8</td>
@@ -39,7 +39,7 @@ The pack covers everyday life in Asia and starts with Indonesia. An angkot is a 
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Furniture"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/furniture-still.webp"><img src="docs/turn/furniture.webp" width="180" alt=""></picture><br><b>Furniture</b></a> 9</td>
   </tr>
   <tr>
-    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Interiors"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/interiors-still.webp"><img src="docs/turn/interiors.webp" width="180" alt=""></picture><br><b>Interiors</b></a> 16</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Interiors"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/interiors-still.webp"><img src="docs/turn/interiors.webp" width="180" alt=""></picture><br><b>Interiors</b></a> 12</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Heads"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/heads-still.webp"><img src="docs/turn/heads.webp" width="180" alt=""></picture><br><b>Heads</b></a> 10</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hair"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/hair-still.webp"><img src="docs/turn/hair.webp" width="180" alt=""></picture><br><b>Hair</b></a> 11</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Clothing"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/clothing-still.webp"><img src="docs/turn/clothing.webp" width="180" alt=""></picture><br><b>Clothing</b></a> 5</td>
@@ -93,21 +93,13 @@ Each landmark is full size and stores its coordinates and bearing. Click a point
 <!-- map -->
 ```geojson
 {"type": "FeatureCollection", "features": [
-{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.643502, -6.304398]}, "properties": {"name": "AEON Mall BSD City, Tangerang", "height": "39 m"}},
-{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.643502, -6.304398]}, "properties": {"name": "Grounds of AEON Mall BSD City, Tangerang", "height": "10.0 m"}},
 {"type": "Feature", "geometry": {"type": "Point", "coordinates": [104.763715, -2.992024]}, "properties": {"name": "Ampera Bridge, Palembang", "height": "63 m"}},
 {"type": "Feature", "geometry": {"type": "Point", "coordinates": [110.203815, -7.607955]}, "properties": {"name": "Borobudur, Magelang", "height": "39 m"}},
-{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.640251, -6.297824]}, "properties": {"name": "The Epicon (formerly Froggy Edutography), BSD City", "height": "68 m"}},
 {"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.802607, -6.218578]}, "properties": {"name": "Gelora Bung Karno main stadium, Jakarta", "height": "33 m"}},
 {"type": "Feature", "geometry": {"type": "Point", "coordinates": [107.618775, -6.902491]}, "properties": {"name": "Gedung Sate, Bandung", "height": "46 m"}},
-{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.651394, -6.301414]}, "properties": {"name": "BSD Green Office Park with Sinarmas Land Plaza", "height": "29 m"}},
-{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.636917, -6.300675]}, "properties": {"name": "Indonesia Convention Exhibition (ICE), BSD City", "height": "21 m"}},
-{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.830904, -6.169794]}, "properties": {"name": "Istiqlal Mosque, Jakarta", "height": "97 m"}},
 {"type": "Feature", "geometry": {"type": "Point", "coordinates": [101.703756, 3.152855]}, "properties": {"name": "Kuala Lumpur Tower (Menara KL)", "height": "421 m"}},
 {"type": "Feature", "geometry": {"type": "Point", "coordinates": [110.41042, -6.98394]}, "properties": {"name": "Lawang Sewu (building A), Semarang", "height": "26 m"}},
-{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.827166, -6.175404]}, "properties": {"name": "National Monument (Monas), Jakarta", "height": "132 m"}},
-{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.7831, -6.2648]}, "properties": {"name": "Pondok Indah Mall 1, 2, and 3, Jakarta", "height": "121 m"}},
-{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.6535, -6.3013]}, "properties": {"name": "The Breeze, BSD City, Tangerang", "height": "32 m"}}
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.827166, -6.175404]}, "properties": {"name": "National Monument (Monas), Jakarta", "height": "132 m"}}
 ]}
 ```
 <!-- /map -->
@@ -824,6 +816,6 @@ Use, change, and sell the assets under [CC BY 4.0](LICENSE). Put this line in yo
 ```
 
 - Characters, heads, and jackets also need the notice in [LICENSE-Rocketbox.txt](LICENSE-Rocketbox.txt).
-- Landmarks, the mall floors, and the Foresta lofts also need "OpenStreetMap contributors".
+- Landmarks also need "OpenStreetMap contributors".
 - The scripts in `tools/` are [MIT](tools/LICENSE), and [CREDITS.md](CREDITS.md) lists every source.
-- Most brands are invented. A few models show the name of a real place in plain lettering, and the licence gives [no right to those names](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Licence-and-credit#names-of-real-businesses).
+- All brands are invented. The landmarks are real, and [Building rights](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Building-rights) says for each one why it can be in the pack, and which buildings are not.

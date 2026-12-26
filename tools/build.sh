@@ -10,9 +10,9 @@ cd "$(dirname "$0")/.." || exit 1
 BLENDER=${BLENDER:-blender}; ASSETS=${ASSETS:-$PWD/assets}; LOGS=$(mktemp -d)
 TRADITIONAL="melayu_man batak_toba_man batak_toba_woman simalungun_man simalungun_woman minang_man minang_woman javanese_man javanese_woman balinese_man balinese_woman villager_man villager_woman"
 WORK="civil_servant_man civil_servant_woman soldier police_officer tax_officer doctor pilot"
-OBJECTS="maxi_scooter_sport maxi_scooter_elegant underbone_motorcycle luxury_mpv intercity_bus city_bus angkot pickup_truck becak delman bakso_cart bakso_cart_printed bakso_cart_aluminium ojol_helmet delivery_bag"; LANDMARKS="borobudur borobudur_stupa borobudur_stupa_open lawang_sewu monas gedung_sate istiqlal_mosque ampera_bridge gbk_stadium kl_tower pondok_indah_mall aeon_mall_bsd aeon_mall_bsd_grounds the_breeze_bsd epicon_bsd green_office_park_bsd ice_bsd"; INTERIORS="aeon_mall_bsd_gf aeon_mall_bsd_1f aeon_mall_bsd_2f aeon_mall_bsd_3f"; STREET="traffic_light pedestrian_bridge utility_pole pecel_lele_banner"; CHARACTERS="ojol_rider farmer shopkeeper $TRADITIONAL $WORK"
+OBJECTS="maxi_scooter_sport maxi_scooter_elegant underbone_motorcycle luxury_mpv intercity_bus city_bus angkot pickup_truck becak delman bakso_cart bakso_cart_printed bakso_cart_aluminium ojol_helmet delivery_bag"; LANDMARKS="borobudur borobudur_stupa borobudur_stupa_open lawang_sewu monas gedung_sate ampera_bridge gbk_stadium kl_tower"; STREET="traffic_light pedestrian_bridge utility_pole pecel_lele_banner"; CHARACTERS="ojol_rider farmer shopkeeper $TRADITIONAL $WORK"
 JACKETS="ojol_jacket_bomber ojol_jacket_panel ojol_jacket_chevron ojol_jacket_windbreaker ojol_jacket_night"
-BUILDINGS="kampung_house joglo shophouse warung market_stall small_mosque guard_post closed_kiosk paddy_hut bakso_stall_carved pecel_lele_tent split_gate apartment_block tower_glass tower_ribbon tower_fins minimarket fuel_station coffee_kiosk bubble_tea_stand cluster_gate cluster_house kopi_tuku fore_coffee foresta_loft_1 foresta_loft_3 foresta_loft_5 foresta_loft_6 foresta_loft_7 foresta_loft_signature colonial_house colonial_corner_building colonial_long_block old_trading_house kerala_gatehouse ottoman_house"
+BUILDINGS="kampung_house joglo shophouse warung market_stall small_mosque guard_post closed_kiosk paddy_hut bakso_stall_carved pecel_lele_tent split_gate apartment_block tower_glass tower_ribbon tower_fins minimarket fuel_station coffee_kiosk bubble_tea_stand cluster_gate cluster_house coffee_shop_corner coffee_shop_glass colonial_house colonial_corner_building colonial_long_block old_trading_house kerala_gatehouse ottoman_house"
 NATURE="coconut_palm banana_plant bamboo_clump rain_tree mango_tree rice_plants grass_clump boulders rice_terrace volcano rice_seedlings rice_growing rice_sheaf paddy_field pond puddle irrigation_canal water_surface"
 PRODUCTS="instant_noodle_pack instant_noodle_cup tea_bottle energy_drink coffee_sachets chili_sauce fish_sauce condensed_milk water_gallon gas_cylinder store_shelf smartphone feature_phone iced_tea_glass"
 MARKET="goods_sack wooden_crate market_umbrella"
@@ -22,7 +22,7 @@ OFFICE="glass_partition glass_door desktop_computer water_dispenser potted_plant
 HEADS="head_man_01 head_man_02 head_man_03 head_man_04 head_man_05 head_woman_01 head_woman_02 head_woman_03 head_woman_04"
 HAIR="hair_curtain hair_textured_fringe hair_side_swept hair_brush_up hair_curly_fringe hair_bowl hair_long_straight hair_long_bangs hair_bob hair_ponytail hair_wavy_long"
 failed=0
-for n in ${@:-$OBJECTS $CHARACTERS $JACKETS $HEADS $HAIR $BUILDINGS $NATURE $PRODUCTS $MARKET $INSTRUMENTS $FURNITURE $OFFICE $LANDMARKS $INTERIORS $STREET}; do
+for n in ${@:-$OBJECTS $CHARACTERS $JACKETS $HEADS $HAIR $BUILDINGS $NATURE $PRODUCTS $MARKET $INSTRUMENTS $FURNITURE $OFFICE $LANDMARKS $STREET}; do
   if [[ " $CHARACTERS " == *" $n "* ]]; then
     [ -d "$SOURCES/rb" ] || { echo "SKIP  $n: SOURCES is not set"; continue; }
     "$BLENDER" -b --factory-startup -P tools/characters/character.py -- "$n" "$SOURCES" "$ASSETS" > "$LOGS/$n.log" 2>&1
@@ -34,8 +34,6 @@ for n in ${@:-$OBJECTS $CHARACTERS $JACKETS $HEADS $HAIR $BUILDINGS $NATURE $PRO
     "$BLENDER" -b --factory-startup -P tools/heads/hair.py -- "$n" "$ASSETS" > "$LOGS/$n.log" 2>&1
   elif [[ " $JACKETS " == *" $n "* ]]; then
     "$BLENDER" -b --factory-startup -P tools/clothing/ojol_jacket.py -- "$n" "$ASSETS" > "$LOGS/$n.log" 2>&1
-  elif [[ " $INTERIORS " == *" $n "* ]]; then
-    FLOOR=${n##*_} "$BLENDER" -b --factory-startup -P "tools/interiors/${n%_*}_interior.py" -- "$ASSETS" > "$LOGS/$n.log" 2>&1
   else
     f=$(ls tools/*/"$n".py 2>/dev/null | head -1); [ -n "$f" ] || { echo "NOT FOUND $n"; failed=1; continue; }
     "$BLENDER" -b --factory-startup -P "$f" -- "$ASSETS" > "$LOGS/$n.log" 2>&1

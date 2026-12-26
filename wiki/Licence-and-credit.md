@@ -12,12 +12,12 @@ Put it where your credits are. The button in the [gallery]({{gallery}}) copies t
 | Assets | [CC BY 4.0]({{hub}}/blob/main/LICENSE) | the credit above |
 | Characters, heads, and jackets | CC BY 4.0, with parts from Microsoft Rocketbox under MIT | the credit above, plus the notice in [LICENSE-Rocketbox.txt]({{hub}}/blob/main/LICENSE-Rocketbox.txt) |
 | Scripts in `tools/` | [MIT]({{hub}}/blob/main/tools/LICENSE) | keep the notice if you share the scripts |
-| Landmarks, the mall floors, and the Foresta lofts | CC BY 4.0, with outlines and positions from [OpenStreetMap](https://www.openstreetmap.org/copyright) under ODbL | the credit above, and name "OpenStreetMap contributors" |
+| Landmarks | CC BY 4.0, with outlines and positions from [OpenStreetMap](https://www.openstreetmap.org/copyright) under ODbL | the credit above, and name "OpenStreetMap contributors" |
 
-## Names of real businesses
+## Real buildings and names
 
-Most brands in the pack are invented. A few places are real and show their name in plain lettering: `kopi_tuku`, `fore_coffee`, `pondok_indah_mall`, and everything that starts with `aeon_mall_bsd`. Those names belong to their owners, and the licence gives you no right to use them. They use plain lettering instead of the companies' logos, and the models are unofficial. Remove or replace the lettering if you need a neutral version. The BSD City buildings are named after real places too, but carry no signs.
+The licence covers our work: the shapes, textures, and scripts we made. It cannot give you rights that belong to an architect, an owner, or a brand. That is why the pack only holds real buildings that we believe are free to copy. [Building rights](Building-rights) gives the reason for each one.
 
-The jackets, vehicles, and characters carry no company logos, and the number plates are made up. The project is not affiliated with any company.
+All brands, shop names, and number plates are made up. The jackets, vehicles, and characters carry no company logos. The project is not affiliated with any company.
 
 All sources are listed in [CREDITS.md]({{hub}}/blob/main/CREDITS.md).

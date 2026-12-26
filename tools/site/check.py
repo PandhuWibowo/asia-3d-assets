@@ -45,6 +45,7 @@ def check(here):
         if info.get("name") != name: errors.append(f'`name` in info.json is "{info.get("name")}", the folder is "{name}"')
         if info.get("category") != cat: errors.append(f'`category` in info.json is "{info.get("category")}", the folder is in "{cat}"')
         if not info.get("title"): errors.append("`title` is missing in info.json")
+        if (cat == "landmarks" or info.get("location")) and not info.get("rights"): errors.append("`rights` is missing in info.json: say in one or two sentences why a model of this real building can be shared, see the wiki page Building rights")
         if info.get("author") == "YOUR-NAME": errors.append("put your GitHub name in `author`, or remove it")
     for f in sorted(here.iterdir()) if here.is_dir() else ():
         if f.stat().st_size > 50e6: errors.append(f"`{f.name}` is {f.stat().st_size / 1e6:.0f} MB, the limit is 50 MB")
@@ -74,6 +75,10 @@ def check(here):
     if any(b > a for a, b in zip(counts, counts[1:])): errors.append("a lighter version is heavier than the one before: " + said)
     elif any(b == a for a, b in zip(counts, counts[1:])) and counts[0] > 100: notes.append("a lighter version has as many triangles as the one before: " + said)
     return info, counts, errors, notes
+def offered():
+    """The info.json of every asset, without those that git ignores: they are not part of the pack."""
+    files = sorted((ROOT / "assets").glob("*/*/info.json")); private = subprocess.run(["git", "check-ignore", "--stdin"], input="\n".join(map(str, files)), cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
+    return [f for f in files if str(f) not in private]
 def changed(since):
     """The asset folders with a change, and files that lie outside of one. What is gone completely needs no check."""
     files = subprocess.run(["git", "diff", "--name-only", "--no-renames", "-z", f"{since}...HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\0")
@@ -81,7 +86,7 @@ def changed(since):
 def main(args):
     if args[:1] == ["--since"]: folders = changed(args[1])
     elif args: folders = [p for n in args for p in ([*(ROOT / "assets").glob(f"*/{n}")] or [ROOT / "assets/unknown" / n])]
-    else: folders = sorted(p.parent for p in (ROOT / "assets").glob("*/*/info.json"))
+    else: folders = [f.parent for f in offered()]
     rows, bad = [], 0
     for f in folders:
         _, counts, errors, notes = check(f); bad += bool(errors); word = "ERROR" if errors else "note" if notes else "ok"; print(f"{word:6}{f.parent.name}/{f.name}  " + " / ".join(f"{c:,}" for c in counts)); [print("        error:", e) for e in errors]; [print("        note: ", n) for n in notes]

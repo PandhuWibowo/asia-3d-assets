@@ -87,4 +87,4 @@ def build(b):
             b._add("paint_red", [(v.co.x * 1.5, -1.42 - v.co.z, z + 6.65 + v.co.y) for v in me.vertices], [tuple(p.vertices) for p in me.polygons], False); bpy.data.objects.remove(o)
     b.place()
 SURFACES["steel"] = ("#5c6063", .8, .5, None, 1)
-export_landmark(sys.argv[sys.argv.index("--") + 1], "ampera_bridge", build, dict(title="Ampera Bridge, Palembang", style="1965 vertical-lift bridge, now fixed", location=dict(lat=-2.992024, lon=104.763715, heading_deg=146.1)), photo_=((52, 9, .4, (0, 0, 30)), (90, 5, .5, (0, 0, 18)), (8, 9, .2, (0, -37, 34)), (60, 28, 1.05)))
+export_landmark(sys.argv[sys.argv.index("--") + 1], "ampera_bridge", build, dict(title="Ampera Bridge, Palembang", style="1965 vertical-lift bridge, now fixed", rights="Built by the state and open since 1965. If the state holds the rights, they ended in 2015.", location=dict(lat=-2.992024, lon=104.763715, heading_deg=146.1)), photo_=((52, 9, .4, (0, 0, 30)), (90, 5, .5, (0, 0, 18)), (8, 9, .2, (0, -37, 34)), (60, 28, 1.05)))

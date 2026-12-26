@@ -15,7 +15,7 @@ flowchart LR
 
 ## 1. Pick an idea
 
-Take one from the [wanted list](Wanted) or bring your own. If it is a big one, [open an asset issue]({{hub}}/issues/new?template=asset.yml) first, so nobody else starts on the same thing.
+Take one from the [wanted list](Wanted) or bring your own. Real buildings and statues from the last hundred years or so are often protected, so read [Building rights](Building-rights) before you start on one. If it is a big one, [open an asset issue]({{hub}}/issues/new?template=asset.yml) first, so nobody else starts on the same thing.
 
 ## 2. Get a light copy
 

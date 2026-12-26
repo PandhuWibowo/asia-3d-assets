@@ -1,0 +1,39 @@
+{
+  "name": "coffee_shop_glass",
+  "title": "Glass-fronted coffee shop",
+  "style": "timber canopy and a tiled side wall; invented",
+  "category": "buildings",
+  "triangles_lod2": 398,
+  "triangles_lod1": 1344,
+  "triangles": 2220,
+  "size_m": {
+    "length": 11.0,
+    "width": 11.2,
+    "height": 4.7
+  },
+  "parts": [
+    "ground",
+    "walls",
+    "frame",
+    "canopy",
+    "sign",
+    "menu_board",
+    "seating",
+    "planters"
+  ],
+  "material": [
+    "cladding_brown",
+    "cladding_grey",
+    "glass_blue",
+    "hedge",
+    "paint_yellow",
+    "paving_red",
+    "roof_slab",
+    "sign_white",
+    "steel_dark",
+    "tiles_red",
+    "wall_cream",
+    "wood_dark",
+    "wood_warm"
+  ]
+}

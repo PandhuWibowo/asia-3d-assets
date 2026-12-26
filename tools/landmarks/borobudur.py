@@ -96,6 +96,6 @@ def shift(path, d):
 if __name__ == "__main__":
     out = sys.argv[sys.argv.index("--") + 1]; last = []
     def make(level): last[:] = [Temple(level)]; return last[0]
-    export_landmark(out, "borobudur", build, dict(title="Borobudur, Magelang", style="9th-century Buddhist temple of andesite, Sailendra dynasty", location=dict(lat=-7.607955, lon=110.203815, heading_deg=90)), make=make, small=True,
+    export_landmark(out, "borobudur", build, dict(title="Borobudur, Magelang", style="9th-century Buddhist temple of andesite, Sailendra dynasty", rights="Built in the 9th century, so nobody holds a copyright in it.", location=dict(lat=-7.607955, lon=110.203815, heading_deg=90)), make=make, small=True,
         photo_=((38, 24, 1.32, (0, 0, 8)), (0, 5, 1.42, (0, 0, 14)), (45, 50, 1.4, (0, 0, 5))), eyes=(((15.5, -21.2, 23.0), (-3, 0, 25.2), 26), ((4.6, -70, 1.7), (-.4, -50, 8.6), 28), ((24.6, -42.8, 8.55), (13, -43.0, 8.75), 21), ((9, -58, 9.6), (4.5, -48.5, 9.4), 48)))
     last[0].save(f"{out}/landmarks/borobudur/borobudur.blend", "borobudur")

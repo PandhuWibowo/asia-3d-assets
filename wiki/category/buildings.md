@@ -1,6 +1,6 @@
 Houses, stalls, shops, a mosque, and city towers.
 
-Shop brands are invented, except `kopi_tuku` and `fore_coffee`; see [Licence and credit]({{hub}}/wiki/Licence-and-credit).
+Shop names and brands are invented.
 
 <!-- below the models -->
 
@@ -8,7 +8,6 @@ Shop brands are invented, except `kopi_tuku` and `fore_coffee`; see [Licence and
 
 - Every asset is one mesh with a few materials, plus `_lod1` and `_lod2`. Small parts are left out of the lighter versions.
 - `shophouse` is exactly 4.5 m wide, so copies can stand side by side as a row.
-- `foresta_loft_*` are office units from Foresta Business Loft in BSD City, one facade design per phase. `foresta_loft_1` stands for phases 1 and 2. Widths and depths come from OpenStreetMap and floor counts from sale listings. Facades 1, 6, and `signature` follow photos, 5 and 7 follow the developer's drawings, and 3 follows an unlabelled listing photo.
 - To repaint walls, change the base colour factor of the `wall`, `wall_b`, or `wall_white` material.
 - Buildings are exteriors. Most windows are opaque with no rooms behind them; `minimarket`, `coffee_kiosk`, and the open stalls have a simple interior.
 - There are no collision shapes. Generate them in your engine.

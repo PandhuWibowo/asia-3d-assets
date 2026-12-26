@@ -10,6 +10,7 @@ These rules make sure that a bakso cart from one person fits next to a bus from 
 | `<name>.glb`, `info.json`, and `preview.png` are there | error |
 | `name` and `category` in `info.json` match the folder, and there is a `title` | error |
 | `triangles` in `info.json` match the GLB | error |
+| A real building has `rights` in `info.json` | error |
 | All pictures are inside the GLB, with no links to other files | error |
 | No file is larger than 50 MB | error |
 | `_lod1` is not heavier than the full model, and `_lod2` not heavier than `_lod1` | error |
@@ -29,7 +30,14 @@ These rules make sure that a bakso cart from one person fits next to a bus from 
 
 **No logos, no real faces.** Invent the brand on the packet and the text on the sign. Characters are nobody in particular.
 
-**Statues and recent buildings.** A design can be protected even when it stands on a public square. Name the artist or architect in your pull request, so we can check before publishing.
+**Real buildings and statues.** A design can be protected even when it stands on a public square. Send a real building or statue only if one of these is true, and write which one in `rights` in `info.json`:
+
+- Its architect or artist died more than 70 years ago.
+- It is so old that nobody holds the rights, like a temple.
+- The country it stands in lets anyone copy it. Indonesia does not.
+- You have written permission. Link to it in the pull request.
+
+For anything newer, make a type instead of a portrait: a mall, a mosque, or an office tower of your own design. [Building rights](Building-rights) has examples.
 
 ## How heavy may it be?
 

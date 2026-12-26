@@ -1,9 +1,8 @@
 """Writes assets/catalog.json and CATALOG.md from every info.json, and refreshes README.md."""
-import json, pathlib, subprocess, sys
+import json, pathlib, subprocess, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "site"))
+from check import offered
 root = pathlib.Path(__file__).resolve().parent.parent; items = []
-files = sorted((root / "assets").glob("*/*/info.json")); private = subprocess.run(["git", "check-ignore", "--stdin"], input="\n".join(map(str, files)), cwd=root, capture_output=True, text=True).stdout.splitlines()
-for f in files:
-    if str(f) in private: continue  # git ignores this asset, so it is not part of the pack
+for f in offered():
     d = json.loads(f.read_text()); d["folder"] = str(f.parent.relative_to(root)); d["files"] = {p.name: p.stat().st_size for p in sorted(f.parent.glob("*.glb"))}; items.append(d)
 (root / "assets/catalog.json").write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
 lines = ["# Catalog\n"]

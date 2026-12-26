@@ -1,0 +1,36 @@
+{
+  "name": "coffee_shop_corner",
+  "title": "Neighbourhood coffee shop",
+  "style": "cream walls, striped awning, and an order window; invented",
+  "category": "buildings",
+  "triangles_lod2": 216,
+  "triangles_lod1": 896,
+  "triangles": 1166,
+  "size_m": {
+    "length": 10.0,
+    "width": 9.2,
+    "height": 3.98
+  },
+  "parts": [
+    "ground",
+    "walls",
+    "roof",
+    "awning",
+    "sign",
+    "counter"
+  ],
+  "material": [
+    "glass_blue",
+    "hedge",
+    "paint_red",
+    "paint_teal",
+    "paving_grey",
+    "roof_slab",
+    "sign_white",
+    "steel_dark",
+    "tiles_red",
+    "wall_cream",
+    "wood_dark",
+    "wood_warm"
+  ]
+}

@@ -348,6 +348,6 @@ def build(b):
 if __name__ == "__main__":
     out = sys.argv[sys.argv.index("--") + 1]; last = []
     def make(level): last[:] = [House(level)]; return last[0]
-    export_landmark(out, "lawang_sewu", build, dict(title="Lawang Sewu (building A), Semarang", style="1907 railway head office in the Indies style", location=dict(lat=-6.98394, lon=110.41042, heading_deg=272)), make=make, small=True,
+    export_landmark(out, "lawang_sewu", build, dict(title="Lawang Sewu (building A), Semarang", style="1907 railway head office in the Indies style", rights="Finished in 1907. Its architects J.F. Klinkhamer, B.J. Ouëndag, and Cosman Citroen died in 1928, 1932, and 1935, more than 70 years ago.", location=dict(lat=-6.98394, lon=110.41042, heading_deg=272)), make=make, small=True,
         photo_=((0, 2, 1.02, (0, -14, 12.5)), (-34, 10, 1.15, (-5, 0, 9)), (178, 8, .95, (-3, 4, 8)), (152, 40, 1.35, (-5, 8, 4))), eyes=(((21, 30, 7.5), (1.0, 2.0, 9.6), 32), ((-25.85, 2.43, 2.95), (-47.1, 23.6, 2.7), 22), ((10.5, -40, 1.7), (2.5, -14, 12), 30)))
     last[0].save(f"{out}/landmarks/lawang_sewu/lawang_sewu.blend", "lawang_sewu")

@@ -6,6 +6,7 @@
 - [Use an asset]({{hub}}/wiki/Use-an-asset)
 - [Landmark map]({{hub}}/wiki/Landmark-map)
 - [Licence and credit]({{hub}}/wiki/Licence-and-credit)
+- [Building rights]({{hub}}/wiki/Building-rights)
 
 **Contribute**
 - [Add an asset]({{hub}}/wiki/Add-an-asset)

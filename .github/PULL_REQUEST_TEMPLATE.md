@@ -9,3 +9,4 @@
 - [ ] `python3 tools/site/check.py <name>` shows no errors
 - [ ] I made this or may share it: assets under CC BY 4.0, scripts under MIT
 - [ ] No company logos and no likeness of a real person
+- [ ] A real building or statue has `rights` in `info.json` ([why](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Building-rights))

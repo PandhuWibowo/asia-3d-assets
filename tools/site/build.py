@@ -5,6 +5,7 @@ import json, math, os, pathlib, re, shutil, struct, subprocess, sys, urllib.pars
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
 from statistics import median
+from check import offered
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 REPO = os.environ.get("GITHUB_REPOSITORY", "PandhuWibowo/asia-3d-assets"); OWNER, NAME = REPO.split("/")
 HUB = f"https://github.com/{REPO}"; RAW = f"https://raw.githubusercontent.com/{REPO}/main"; GALLERY = f"https://{OWNER.lower()}.github.io/{NAME}"
@@ -18,11 +19,11 @@ def glb_json(path):
     with open(path, "rb") as f: f.read(12); n, _ = struct.unpack("<II", f.read(8)); return json.loads(f.read(n))
 def load():
     items = []
-    for f in sorted((ROOT / "assets").glob("*/*/info.json")):
+    for f in offered():
         d = json.loads(f.read_text()); here = f.parent; name = d["name"]; sizes = {p.name: p.stat().st_size for p in sorted(here.glob("*.glb"))}; s = d.get("size_m") or {}
         steps = [(name + x + ".glb", d.get("triangles" + x)) for x in ("", "_lod1", "_lod2") if name + x + ".glb" in sizes]
         items.append(dict(name=name, title=d["title"], cat=here.parent.name, style=d.get("style", ""), size=[s.get("width"), s.get("height"), s.get("length")] if s else None, steps=[dict(file=n, tri=t, bytes=sizes[n]) for n, t in steps],
-            blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), notes=d.get("trademark") or d.get("notes") or "", also=" ".join(t for t, on in (("Outlines and position from OpenStreetMap contributors, ODbL.", d.get("location") or name.startswith("foresta")), ("Contains parts of Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt).", "Rocketbox" in d.get("based_on", ""))) if on)))
+            blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), rights=d.get("rights"), notes=d.get("rights") or d.get("notes") or "", also=" ".join(t for t, on in (("Outlines and position from OpenStreetMap contributors, ODbL.", d.get("location")), ("Contains parts of Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt).", "Rocketbox" in d.get("based_on", ""))) if on)))
     return items
 def category(name):
     p = ROOT / f"wiki/category/{name}.md"; text = p.read_text().strip() if p.exists() else ""; text, _, notes = text.partition("<!-- below the models -->"); first, _, rest = text.partition("\n"); return dict(id=name, title=name.capitalize(), about=first.strip(), more=rest.strip(), notes=notes.strip())
@@ -102,6 +103,11 @@ def every(items):
     rows = ["| Asset | Category | Full | `_lod1` | `_lod2` | Full GLB |", "|---|---|--:|--:|--:|--:|"]
     for a in sorted((a for a in items if a["steps"]), key=lambda a: a["steps"][0]["tri"] or 0): t = [number(s["tri"]) for s in a["steps"]] + ["", ""]; rows.append(f'| [`{a["name"]}`]({GALLERY}/#{a["name"]}) | {a["cat"]} | {t[0]} | {t[1]} | {t[2]} | {megabytes(a["steps"][0]["bytes"])} |')
     return "\n".join(rows)
+def rights(items):
+    rows = ["| Building | Why we can offer it |", "|---|---|"]; same = {}
+    for a in items:
+        if a["rights"]: same.setdefault(a["rights"], []).append(f'[{a["title"].split(",")[0]}]({GALLERY}/#{a["name"]})')
+    return "\n".join(rows + [f"| {'<br>'.join(names)} | {why} |" for why, names in same.items()])
 def helpers():
     """One line for every module in tools/lib, taken from its docstring."""
     import ast; rows = ["| Module | What it holds |", "|---|---|"]
@@ -111,7 +117,7 @@ def helpers():
 def wanted(line): return re.sub(r"^- (.+?): (.*)$", lambda m: f"| **{m[1]}** | {m[2]} | [Take this one]({new_asset(m[1])}) |", line)
 def build_wiki(out, items, cats):
     out.mkdir(parents=True, exist_ok=True)
-    words = {"count": number(len(items)), "categories": str(len(cats)), "gallery": GALLERY, "hub": HUB, "raw": RAW, "repo": REPO, "folder": NAME, "blends": str(sum(a["blend"] for a in items)), "index": index(cats, items), "map": world_map(items), "places": places(items), "budget": budget(cats, items), "every": every(items), "helpers": helpers(), "example": (ROOT / "wiki/example.py").read_text().rstrip()}
+    words = {"count": number(len(items)), "categories": str(len(cats)), "gallery": GALLERY, "hub": HUB, "raw": RAW, "repo": REPO, "folder": NAME, "blends": str(sum(a["blend"] for a in items)), "index": index(cats, items), "map": world_map(items), "places": places(items), "rights": rights(items), "budget": budget(cats, items), "every": every(items), "helpers": helpers(), "example": (ROOT / "wiki/example.py").read_text().rstrip()}
     edit = lambda path: f"\n\n---\n<sub>[Improve this page]({HUB}/edit/main/{path}). Wiki pages are built from the repository, so edits go there.</sub>\n"
     def fill(text, path):
         text = re.sub(r"\{\{stl (\w+)\}\}", lambda m: turn_block(m[1]), text); text = re.sub(r"(?:^- .+?: .*\n?)+(?=\{\{wanted\}\})", lambda m: "| Asset | What to model | |\n|---|---|---|\n" + "\n".join(wanted(l) for l in m[0].strip().split("\n")) + "\n", text, flags=re.M).replace("{{wanted}}\n", "")

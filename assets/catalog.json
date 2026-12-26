@@ -280,6 +280,93 @@
     }
   },
   {
+    "name": "coffee_shop_corner",
+    "title": "Neighbourhood coffee shop",
+    "style": "cream walls, striped awning, and an order window; invented",
+    "category": "buildings",
+    "triangles_lod2": 216,
+    "triangles_lod1": 896,
+    "triangles": 1166,
+    "size_m": {
+      "length": 10.0,
+      "width": 9.2,
+      "height": 3.98
+    },
+    "parts": [
+      "ground",
+      "walls",
+      "roof",
+      "awning",
+      "sign",
+      "counter"
+    ],
+    "material": [
+      "glass_blue",
+      "hedge",
+      "paint_red",
+      "paint_teal",
+      "paving_grey",
+      "roof_slab",
+      "sign_white",
+      "steel_dark",
+      "tiles_red",
+      "wall_cream",
+      "wood_dark",
+      "wood_warm"
+    ],
+    "folder": "assets/buildings/coffee_shop_corner",
+    "files": {
+      "coffee_shop_corner.glb": 241932,
+      "coffee_shop_corner_lod1.glb": 223768,
+      "coffee_shop_corner_lod2.glb": 124532
+    }
+  },
+  {
+    "name": "coffee_shop_glass",
+    "title": "Glass-fronted coffee shop",
+    "style": "timber canopy and a tiled side wall; invented",
+    "category": "buildings",
+    "triangles_lod2": 398,
+    "triangles_lod1": 1344,
+    "triangles": 2220,
+    "size_m": {
+      "length": 11.0,
+      "width": 11.2,
+      "height": 4.7
+    },
+    "parts": [
+      "ground",
+      "walls",
+      "frame",
+      "canopy",
+      "sign",
+      "menu_board",
+      "seating",
+      "planters"
+    ],
+    "material": [
+      "cladding_brown",
+      "cladding_grey",
+      "glass_blue",
+      "hedge",
+      "paint_yellow",
+      "paving_red",
+      "roof_slab",
+      "sign_white",
+      "steel_dark",
+      "tiles_red",
+      "wall_cream",
+      "wood_dark",
+      "wood_warm"
+    ],
+    "folder": "assets/buildings/coffee_shop_glass",
+    "files": {
+      "coffee_shop_glass.glb": 329872,
+      "coffee_shop_glass_lod1.glb": 270740,
+      "coffee_shop_glass_lod2.glb": 206308
+    }
+  },
+  {
     "name": "colonial_corner_building",
     "category": "buildings",
     "title": "White corner building with a dome",
@@ -394,285 +481,6 @@
       "colonial_long_block.glb": 4244156,
       "colonial_long_block_lod1.glb": 3636844,
       "colonial_long_block_lod2.glb": 2760140
-    }
-  },
-  {
-    "name": "fore_coffee",
-    "title": "Coffee shop, Fore Coffee",
-    "style": "glass shopfront with a green fascia; plain lettering, not the brand's logo",
-    "trademark": "Fore Coffee is a trademark of its owner; this is an unofficial model",
-    "category": "buildings",
-    "triangles_lod2": 366,
-    "triangles_lod1": 942,
-    "triangles": 1750,
-    "size_m": {
-      "length": 11.0,
-      "width": 11.2,
-      "height": 4.6
-    },
-    "parts": [
-      "ground",
-      "walls",
-      "frame",
-      "fascia",
-      "sign",
-      "counter",
-      "seating",
-      "planters"
-    ],
-    "material": [
-      "glass_blue",
-      "hedge",
-      "paint_green",
-      "paint_white",
-      "paving_grey",
-      "roof_slab",
-      "sign_white",
-      "steel_dark",
-      "wood_warm"
-    ],
-    "folder": "assets/buildings/fore_coffee",
-    "files": {
-      "fore_coffee.glb": 226480,
-      "fore_coffee_lod1.glb": 173320,
-      "fore_coffee_lod2.glb": 135648
-    }
-  },
-  {
-    "name": "foresta_loft_1",
-    "title": "Foresta Business Loft, phase 1 and 2",
-    "style": "white raking fins over dark glass",
-    "category": "buildings",
-    "triangles_lod2": 606,
-    "triangles_lod1": 806,
-    "triangles": 874,
-    "size_m": {
-      "length": 19.16,
-      "width": 8.16,
-      "height": 18.9
-    },
-    "parts": [
-      "plinth",
-      "body",
-      "windows",
-      "lobby",
-      "facade",
-      "roof"
-    ],
-    "material": [
-      "cladding_grey",
-      "cladding_light",
-      "concrete",
-      "hedge",
-      "paving_grey",
-      "steel_dark",
-      "steel_white",
-      "window_glass"
-    ],
-    "folder": "assets/buildings/foresta_loft_1",
-    "files": {
-      "foresta_loft_1.glb": 168676,
-      "foresta_loft_1_lod1.glb": 164288,
-      "foresta_loft_1_lod2.glb": 148840
-    }
-  },
-  {
-    "name": "foresta_loft_3",
-    "title": "Foresta Business Loft, phase 3",
-    "style": "grey portal with slim fins",
-    "category": "buildings",
-    "triangles_lod2": 564,
-    "triangles_lod1": 722,
-    "triangles": 742,
-    "size_m": {
-      "length": 19.16,
-      "width": 8.1,
-      "height": 18.9
-    },
-    "parts": [
-      "plinth",
-      "body",
-      "windows",
-      "lobby",
-      "facade",
-      "roof"
-    ],
-    "material": [
-      "cladding_grey",
-      "cladding_light",
-      "concrete",
-      "hedge",
-      "paving_grey",
-      "steel_dark",
-      "steel_white",
-      "stone_grey",
-      "stone_tan",
-      "window_glass"
-    ],
-    "folder": "assets/buildings/foresta_loft_3",
-    "files": {
-      "foresta_loft_3.glb": 202124,
-      "foresta_loft_3_lod1.glb": 200348,
-      "foresta_loft_3_lod2.glb": 187372
-    }
-  },
-  {
-    "name": "foresta_loft_5",
-    "title": "Foresta Business Loft 5",
-    "style": "tan stone with white window bays",
-    "category": "buildings",
-    "triangles_lod2": 934,
-    "triangles_lod1": 1305,
-    "triangles": 1465,
-    "size_m": {
-      "length": 18.16,
-      "width": 8.5,
-      "height": 22.7
-    },
-    "parts": [
-      "plinth",
-      "body",
-      "windows",
-      "lobby",
-      "facade",
-      "roof"
-    ],
-    "material": [
-      "cladding_grey",
-      "cladding_light",
-      "concrete",
-      "gold_trim",
-      "hedge",
-      "paving_grey",
-      "steel_dark",
-      "steel_white",
-      "stone_tan",
-      "window_glass"
-    ],
-    "folder": "assets/buildings/foresta_loft_5",
-    "files": {
-      "foresta_loft_5.glb": 237920,
-      "foresta_loft_5_lod1.glb": 225448,
-      "foresta_loft_5_lod2.glb": 196680
-    }
-  },
-  {
-    "name": "foresta_loft_6",
-    "title": "Foresta Business Loft 6",
-    "style": "grey metal box with gold fins",
-    "category": "buildings",
-    "triangles_lod2": 594,
-    "triangles_lod1": 800,
-    "triangles": 820,
-    "size_m": {
-      "length": 18.16,
-      "width": 8.1,
-      "height": 19.5
-    },
-    "parts": [
-      "plinth",
-      "body",
-      "windows",
-      "facade",
-      "lobby",
-      "canopy",
-      "roof"
-    ],
-    "material": [
-      "cladding_grey",
-      "concrete",
-      "gold_trim",
-      "hedge",
-      "paving_grey",
-      "steel_dark",
-      "steel_white",
-      "stone_grey",
-      "window_glass"
-    ],
-    "folder": "assets/buildings/foresta_loft_6",
-    "files": {
-      "foresta_loft_6.glb": 158884,
-      "foresta_loft_6_lod1.glb": 157600,
-      "foresta_loft_6_lod2.glb": 141028
-    }
-  },
-  {
-    "name": "foresta_loft_7",
-    "title": "Foresta Business Loft 7",
-    "style": "brown stone frames with gold fins",
-    "category": "buildings",
-    "triangles_lod2": 620,
-    "triangles_lod1": 806,
-    "triangles": 826,
-    "size_m": {
-      "length": 18.16,
-      "width": 8.2,
-      "height": 18.9
-    },
-    "parts": [
-      "plinth",
-      "body",
-      "windows",
-      "facade",
-      "lobby",
-      "roof"
-    ],
-    "material": [
-      "cladding_grey",
-      "concrete",
-      "gold_trim",
-      "hedge",
-      "paving_grey",
-      "steel_dark",
-      "steel_white",
-      "stone_brown",
-      "stone_tan",
-      "window_glass"
-    ],
-    "folder": "assets/buildings/foresta_loft_7",
-    "files": {
-      "foresta_loft_7.glb": 182192,
-      "foresta_loft_7_lod1.glb": 180416,
-      "foresta_loft_7_lod2.glb": 165636
-    }
-  },
-  {
-    "name": "foresta_loft_signature",
-    "title": "Foresta Business Loft Signature",
-    "style": "stone portal with a white window grid",
-    "category": "buildings",
-    "triangles_lod2": 794,
-    "triangles_lod1": 960,
-    "triangles": 1050,
-    "size_m": {
-      "length": 19.16,
-      "width": 11.1,
-      "height": 26.1
-    },
-    "parts": [
-      "plinth",
-      "body",
-      "windows",
-      "facade",
-      "lobby",
-      "roof"
-    ],
-    "material": [
-      "cladding_grey",
-      "cladding_light",
-      "concrete",
-      "hedge",
-      "paving_grey",
-      "steel_dark",
-      "steel_white",
-      "stone_tan",
-      "window_glass"
-    ],
-    "folder": "assets/buildings/foresta_loft_signature",
-    "files": {
-      "foresta_loft_signature.glb": 204648,
-      "foresta_loft_signature_lod1.glb": 197972,
-      "foresta_loft_signature_lod2.glb": 185160
     }
   },
   {
@@ -850,49 +658,6 @@
       "kerala_gatehouse.glb": 3581900,
       "kerala_gatehouse_lod1.glb": 3350624,
       "kerala_gatehouse_lod2.glb": 3226192
-    }
-  },
-  {
-    "name": "kopi_tuku",
-    "title": "Neighbourhood coffee shop, Kopi Tuku",
-    "style": "white shopfront; plain lettering, not the brand's logo",
-    "trademark": "Tuku is a trademark of its owner; this is an unofficial model",
-    "category": "buildings",
-    "triangles_lod2": 236,
-    "triangles_lod1": 754,
-    "triangles": 1064,
-    "size_m": {
-      "length": 10.0,
-      "width": 9.5,
-      "height": 4.6
-    },
-    "parts": [
-      "ground",
-      "walls",
-      "roof",
-      "awning",
-      "sign",
-      "counter"
-    ],
-    "material": [
-      "cladding_grey",
-      "glass_blue",
-      "hedge",
-      "lamp_amber",
-      "paint_white",
-      "paving_grey",
-      "roof_slab",
-      "sign_white",
-      "steel_dark",
-      "tiles_red",
-      "wood_dark",
-      "wood_warm"
-    ],
-    "folder": "assets/buildings/kopi_tuku",
-    "files": {
-      "kopi_tuku.glb": 234324,
-      "kopi_tuku_lod1.glb": 213052,
-      "kopi_tuku_lod2.glb": 124284
     }
   },
   {
@@ -3965,361 +3730,6 @@
     }
   },
   {
-    "name": "aeon_mall_bsd_1f",
-    "title": "AEON Mall BSD City, first floor",
-    "style": "department store, trendy fashion, and AEON Hall",
-    "location": {
-      "lat": -6.304398,
-      "lon": 106.643502,
-      "heading_deg": 180
-    },
-    "floor_level_m": 5.6,
-    "storey_height_m": 5.3,
-    "fits_inside": "landmarks/aeon_mall_bsd",
-    "category": "interiors",
-    "triangles_lod2": 43372,
-    "triangles_lod1": 238664,
-    "triangles": 591724,
-    "size_m": {
-      "length": 229.99,
-      "width": 283.14,
-      "height": 6.32
-    },
-    "parts": [
-      "floor",
-      "walls",
-      "balconies",
-      "ceiling",
-      "columns",
-      "escalators",
-      "store_front",
-      "sign",
-      "stock",
-      "signs",
-      "main",
-      "shopfronts",
-      "services",
-      "furniture"
-    ],
-    "material": [
-      "beige",
-      "black",
-      "blue",
-      "brown",
-      "carpet_red",
-      "ceiling_white",
-      "concrete",
-      "denim",
-      "floor_cream",
-      "floor_white",
-      "floor_wood",
-      "glass_clear",
-      "green",
-      "grey",
-      "leaf",
-      "led_warm",
-      "led_white",
-      "magenta",
-      "mirror",
-      "navy",
-      "orange",
-      "panel_brown",
-      "pink",
-      "purple",
-      "red",
-      "rubber",
-      "screen",
-      "sign_white",
-      "skin_dummy",
-      "slat",
-      "soil",
-      "steel",
-      "stone_slate",
-      "stone_tan",
-      "teal",
-      "tiles_grey",
-      "wall_white",
-      "white",
-      "yellow"
-    ],
-    "folder": "assets/interiors/aeon_mall_bsd_1f",
-    "files": {
-      "aeon_mall_bsd_1f.glb": 34405064,
-      "aeon_mall_bsd_1f_lod1.glb": 13895912,
-      "aeon_mall_bsd_1f_lod2.glb": 2683956
-    }
-  },
-  {
-    "name": "aeon_mall_bsd_2f",
-    "title": "AEON Mall BSD City, second floor",
-    "style": "Kids' World, casual fashion, books, and home goods",
-    "location": {
-      "lat": -6.304398,
-      "lon": 106.643502,
-      "heading_deg": 180
-    },
-    "floor_level_m": 10.9,
-    "storey_height_m": 5.3,
-    "fits_inside": "landmarks/aeon_mall_bsd",
-    "category": "interiors",
-    "triangles_lod2": 44102,
-    "triangles_lod1": 252275,
-    "triangles": 566687,
-    "size_m": {
-      "length": 229.53,
-      "width": 283.16,
-      "height": 6.32
-    },
-    "parts": [
-      "floor",
-      "walls",
-      "balconies",
-      "ceiling",
-      "columns",
-      "escalators",
-      "store_front",
-      "sign",
-      "stock",
-      "signs",
-      "main",
-      "shopfronts",
-      "services",
-      "banners",
-      "furniture"
-    ],
-    "material": [
-      "beige",
-      "black",
-      "blue",
-      "brown",
-      "ceiling_white",
-      "concrete",
-      "denim",
-      "floor_cream",
-      "floor_white",
-      "floor_wood",
-      "glass_clear",
-      "green",
-      "grey",
-      "leaf",
-      "led_cyan",
-      "led_warm",
-      "led_white",
-      "magenta",
-      "mirror",
-      "navy",
-      "orange",
-      "panel_brown",
-      "pink",
-      "purple",
-      "red",
-      "rubber",
-      "screen",
-      "sign_white",
-      "skin_dummy",
-      "slat",
-      "soil",
-      "steel",
-      "stone_slate",
-      "stone_tan",
-      "teal",
-      "tiles_grey",
-      "wall_white",
-      "white",
-      "yellow"
-    ],
-    "folder": "assets/interiors/aeon_mall_bsd_2f",
-    "files": {
-      "aeon_mall_bsd_2f.glb": 32487896,
-      "aeon_mall_bsd_2f_lod1.glb": 14712248,
-      "aeon_mall_bsd_2f_lod2.glb": 2722576
-    }
-  },
-  {
-    "name": "aeon_mall_bsd_3f",
-    "title": "AEON Mall BSD City, third floor",
-    "style": "Food Carnival, Ramen Village, a ten-screen cinema, electronics, and a game centre",
-    "location": {
-      "lat": -6.304398,
-      "lon": 106.643502,
-      "heading_deg": 180
-    },
-    "floor_level_m": 16.2,
-    "storey_height_m": 7.8,
-    "fits_inside": "landmarks/aeon_mall_bsd",
-    "category": "interiors",
-    "triangles_lod2": 42941,
-    "triangles_lod1": 197494,
-    "triangles": 444917,
-    "size_m": {
-      "length": 229.53,
-      "width": 282.74,
-      "height": 9.2
-    },
-    "parts": [
-      "floor",
-      "walls",
-      "balconies",
-      "ceiling",
-      "columns",
-      "furniture",
-      "sign",
-      "stalls",
-      "mezzanine",
-      "escalators",
-      "roof_trusses",
-      "ramen_village",
-      "cinema",
-      "main",
-      "shopfronts",
-      "stock",
-      "arcade",
-      "services"
-    ],
-    "material": [
-      "beige",
-      "black",
-      "blue",
-      "brown",
-      "carpet_red",
-      "ceiling_white",
-      "concrete",
-      "floor_cream",
-      "floor_dark",
-      "floor_grey",
-      "floor_white",
-      "floor_wood",
-      "glass_clear",
-      "gold_trim",
-      "green",
-      "grey",
-      "leaf",
-      "led_cyan",
-      "led_warm",
-      "led_white",
-      "magenta",
-      "mirror",
-      "navy",
-      "orange",
-      "panel_brown",
-      "paper",
-      "pink",
-      "purple",
-      "red",
-      "roof_slab",
-      "rubber",
-      "screen",
-      "seat_red",
-      "sign_white",
-      "slat",
-      "slat_dark",
-      "soil",
-      "stage_white",
-      "steel",
-      "steel_white",
-      "stone_slate",
-      "teal",
-      "tiles_grey",
-      "wall_white",
-      "white",
-      "yellow"
-    ],
-    "folder": "assets/interiors/aeon_mall_bsd_3f",
-    "files": {
-      "aeon_mall_bsd_3f.glb": 25875536,
-      "aeon_mall_bsd_3f_lod1.glb": 11588452,
-      "aeon_mall_bsd_3f_lod2.glb": 2736624
-    }
-  },
-  {
-    "name": "aeon_mall_bsd_gf",
-    "title": "AEON Mall BSD City, ground floor",
-    "style": "supermarket, Food Culture, restaurants, active sports, and the event floor of the Main Atrium",
-    "location": {
-      "lat": -6.304398,
-      "lon": 106.643502,
-      "heading_deg": 180
-    },
-    "floor_level_m": 0,
-    "storey_height_m": 5.6,
-    "fits_inside": "landmarks/aeon_mall_bsd",
-    "category": "interiors",
-    "triangles_lod2": 48919,
-    "triangles_lod1": 248718,
-    "triangles": 577067,
-    "size_m": {
-      "length": 229.53,
-      "width": 285.16,
-      "height": 6.62
-    },
-    "parts": [
-      "floor",
-      "walls",
-      "doors",
-      "ceiling",
-      "columns",
-      "escalators",
-      "store_front",
-      "sign",
-      "stock",
-      "stalls",
-      "furniture",
-      "main",
-      "shopfronts",
-      "services"
-    ],
-    "material": [
-      "beige",
-      "black",
-      "blossom",
-      "blue",
-      "brown",
-      "ceiling_white",
-      "concrete",
-      "denim",
-      "floor_cream",
-      "floor_dark",
-      "floor_white",
-      "floor_wood",
-      "glass_clear",
-      "green",
-      "grey",
-      "leaf",
-      "led_cyan",
-      "led_warm",
-      "led_white",
-      "magenta",
-      "mirror",
-      "navy",
-      "orange",
-      "panel_brown",
-      "paper",
-      "pink",
-      "purple",
-      "red",
-      "rubber",
-      "screen",
-      "sign_white",
-      "skin_dummy",
-      "slat",
-      "slat_dark",
-      "soil",
-      "steel",
-      "stone_slate",
-      "teal",
-      "tiles_grey",
-      "wall_white",
-      "white",
-      "yellow"
-    ],
-    "folder": "assets/interiors/aeon_mall_bsd_gf",
-    "files": {
-      "aeon_mall_bsd_gf.glb": 33392840,
-      "aeon_mall_bsd_gf_lod1.glb": 14193496,
-      "aeon_mall_bsd_gf_lod2.glb": 2998588
-    }
-  },
-  {
     "name": "desktop_computer",
     "category": "interiors",
     "title": "Desktop computer",
@@ -4654,187 +4064,10 @@
     }
   },
   {
-    "name": "aeon_mall_bsd",
-    "title": "AEON Mall BSD City, Tangerang",
-    "style": "regional shopping mall opened in 2015, with two parking buildings",
-    "location": {
-      "lat": -6.304398,
-      "lon": 106.643502,
-      "heading_deg": 180
-    },
-    "category": "landmarks",
-    "triangles_lod2": 5420,
-    "triangles_lod1": 31413,
-    "triangles": 130481,
-    "size_m": {
-      "length": 302.8,
-      "width": 321.82,
-      "height": 38.9
-    },
-    "parts": [
-      "store",
-      "mall",
-      "cinema_block",
-      "food_hall_roof",
-      "roof_gear",
-      "facade_north",
-      "sign",
-      "facade_entrance",
-      "facade_cinema",
-      "facade_back",
-      "parking_link",
-      "parking_south",
-      "parking_east",
-      "parking_cars",
-      "solar_roof",
-      "parking_cores",
-      "cafe_rotunda",
-      "arrival_canopy"
-    ],
-    "material": [
-      "beige",
-      "black",
-      "blue",
-      "car_glass",
-      "concrete",
-      "deck",
-      "glass_blue",
-      "glass_clear",
-      "glass_light",
-      "gold_letters",
-      "grey",
-      "lamp_red",
-      "led_cyan",
-      "led_white",
-      "line_white",
-      "magenta",
-      "navy",
-      "orange",
-      "panel_dark",
-      "panel_grey",
-      "panel_white",
-      "pink",
-      "red",
-      "roof_grey",
-      "roof_tan",
-      "rubber",
-      "shade",
-      "sign_magenta",
-      "sign_white",
-      "slat",
-      "solar",
-      "steel",
-      "steel_dark",
-      "steel_white",
-      "teal",
-      "tent_cream",
-      "white",
-      "window_glass"
-    ],
-    "folder": "assets/landmarks/aeon_mall_bsd",
-    "files": {
-      "aeon_mall_bsd.glb": 7406176,
-      "aeon_mall_bsd_lod1.glb": 2050304,
-      "aeon_mall_bsd_lod2.glb": 564316
-    }
-  },
-  {
-    "name": "aeon_mall_bsd_grounds",
-    "title": "Grounds of AEON Mall BSD City, Tangerang",
-    "style": "parking lot, Sakura Park, gates, roads, trees, and hedges",
-    "location": {
-      "lat": -6.304398,
-      "lon": 106.643502,
-      "heading_deg": 180
-    },
-    "goes_with": "landmarks/aeon_mall_bsd",
-    "category": "landmarks",
-    "triangles_lod2": 10999,
-    "triangles_lod1": 53575,
-    "triangles": 197265,
-    "size_m": {
-      "length": 364.13,
-      "width": 378.17,
-      "height": 10.0
-    },
-    "parts": [
-      "ground",
-      "boundary",
-      "trees",
-      "planting",
-      "small_roofs",
-      "parking_lot",
-      "covered_walk",
-      "park",
-      "mall_sign",
-      "sign",
-      "loading_yard",
-      "motorcycle_parking",
-      "gates"
-    ],
-    "material": [
-      "bay",
-      "beige",
-      "black",
-      "blossom",
-      "blue",
-      "brown",
-      "car_glass",
-      "concrete",
-      "fence_wood",
-      "floor_wood",
-      "flower",
-      "glass_blue",
-      "glass_light",
-      "grey",
-      "hedge",
-      "hedge_lime",
-      "hedge_red",
-      "kerb",
-      "lamp_red",
-      "lawn",
-      "led_white",
-      "line_white",
-      "line_yellow",
-      "navy",
-      "orange",
-      "panel_white",
-      "paver",
-      "pink",
-      "red",
-      "road",
-      "roof_grey",
-      "roof_tan",
-      "rubber",
-      "screen",
-      "sign_blue",
-      "sign_magenta",
-      "sign_white",
-      "slat",
-      "solar",
-      "steel",
-      "steel_dark",
-      "steel_white",
-      "stone_grey",
-      "teal",
-      "tree_a",
-      "tree_b",
-      "tree_c",
-      "wall_white",
-      "white",
-      "yellow"
-    ],
-    "folder": "assets/landmarks/aeon_mall_bsd_grounds",
-    "files": {
-      "aeon_mall_bsd_grounds.glb": 10644928,
-      "aeon_mall_bsd_grounds_lod1.glb": 3221836,
-      "aeon_mall_bsd_grounds_lod2.glb": 912888
-    }
-  },
-  {
     "name": "ampera_bridge",
     "title": "Ampera Bridge, Palembang",
     "style": "1965 vertical-lift bridge, now fixed",
+    "rights": "Built by the state and open since 1965. If the state holds the rights, they ended in 2015.",
     "location": {
       "lat": -2.992024,
       "lon": 104.763715,
@@ -4879,6 +4112,7 @@
     "name": "borobudur",
     "title": "Borobudur, Magelang",
     "style": "9th-century Buddhist temple of andesite, Sailendra dynasty",
+    "rights": "Built in the 9th century, so nobody holds a copyright in it.",
     "location": {
       "lat": -7.607955,
       "lon": 110.203815,
@@ -4934,6 +4168,7 @@
     "name": "borobudur_stupa",
     "title": "Pierced stupa of Borobudur, with its Buddha",
     "style": "9th-century Buddhist temple of andesite, Sailendra dynasty",
+    "rights": "Built in the 9th century, so nobody holds a copyright in it.",
     "category": "landmarks",
     "triangles_lod2": 812,
     "triangles_lod1": 4164,
@@ -4963,6 +4198,7 @@
     "name": "borobudur_stupa_open",
     "title": "Opened stupa of Borobudur, with its Buddha in view",
     "style": "9th-century Buddhist temple of andesite, Sailendra dynasty",
+    "rights": "Built in the 9th century, so nobody holds a copyright in it.",
     "category": "landmarks",
     "triangles_lod2": 728,
     "triangles_lod1": 3376,
@@ -4989,56 +4225,10 @@
     }
   },
   {
-    "name": "epicon_bsd",
-    "title": "The Epicon (formerly Froggy Edutography), BSD City",
-    "style": "fairy-tale castle with floating upper storeys",
-    "location": {
-      "lat": -6.297824,
-      "lon": 106.640251,
-      "heading_deg": 180
-    },
-    "category": "landmarks",
-    "triangles_lod2": 3565,
-    "triangles_lod1": 7747,
-    "triangles": 13243,
-    "size_m": {
-      "length": 42.91,
-      "width": 51.83,
-      "height": 68.0
-    },
-    "parts": [
-      "podium",
-      "glass_floor",
-      "tent",
-      "body",
-      "turrets",
-      "keep",
-      "lift_tower",
-      "forecourt"
-    ],
-    "material": [
-      "castle_white",
-      "cladding_light",
-      "glass_green",
-      "led_blue",
-      "paving_grey",
-      "roof_slab",
-      "sign_white",
-      "steel_white",
-      "tent_cream",
-      "window_glass"
-    ],
-    "folder": "assets/landmarks/epicon_bsd",
-    "files": {
-      "epicon_bsd.glb": 992956,
-      "epicon_bsd_lod1.glb": 641072,
-      "epicon_bsd_lod2.glb": 364252
-    }
-  },
-  {
     "name": "gbk_stadium",
     "title": "Gelora Bung Karno main stadium, Jakarta",
     "style": "1962 stadium with a steel ring roof, renovated for the 2018 Asian Games",
+    "rights": "Built by the state for the Asian Games of 1962. If the state holds the rights, they ended in 2012. The renovation for the Asian Games of 2018 may have rights of its own.",
     "location": {
       "lat": -6.218578,
       "lon": 106.802607,
@@ -5085,6 +4275,7 @@
     "name": "gedung_sate",
     "title": "Gedung Sate, Bandung",
     "style": "1920s Indies architecture, seat of the West Java government",
+    "rights": "Finished in 1924 for the colonial government by a team around J. Gerber. Rights held by an institution ended after 50 years. We did not find the year in which Gerber died.",
     "location": {
       "lat": -6.902491,
       "lon": 107.618775,
@@ -5126,150 +4317,10 @@
     }
   },
   {
-    "name": "green_office_park_bsd",
-    "title": "BSD Green Office Park with Sinarmas Land Plaza",
-    "style": "terraced offices with grass roofs",
-    "location": {
-      "lat": -6.301414,
-      "lon": 106.651394,
-      "heading_deg": 180
-    },
-    "category": "landmarks",
-    "triangles_lod2": 4244,
-    "triangles_lod1": 9276,
-    "triangles": 24765,
-    "size_m": {
-      "length": 243.16,
-      "width": 268.36,
-      "height": 28.6
-    },
-    "parts": [
-      "north_wing",
-      "south_wing",
-      "link",
-      "canopy",
-      "pool",
-      "green_office_park_1",
-      "grha_unilever"
-    ],
-    "material": [
-      "cladding_grey",
-      "cladding_light",
-      "concrete",
-      "glass_blue",
-      "glass_green",
-      "grass_pitch",
-      "hedge",
-      "roof_sheet",
-      "roof_slab",
-      "steel_dark",
-      "steel_white"
-    ],
-    "folder": "assets/landmarks/green_office_park_bsd",
-    "files": {
-      "green_office_park_bsd.glb": 1755396,
-      "green_office_park_bsd_lod1.glb": 717252,
-      "green_office_park_bsd_lod2.glb": 399964
-    }
-  },
-  {
-    "name": "ice_bsd",
-    "title": "Indonesia Convention Exhibition (ICE), BSD City",
-    "style": "ten exhibition halls under a rolling metal roof, opened in 2015",
-    "location": {
-      "lat": -6.300675,
-      "lon": 106.636917,
-      "heading_deg": 180
-    },
-    "category": "landmarks",
-    "triangles_lod2": 1668,
-    "triangles_lod1": 7181,
-    "triangles": 17286,
-    "size_m": {
-      "length": 703.0,
-      "width": 280.85,
-      "height": 21.0
-    },
-    "parts": [
-      "roof",
-      "lobby",
-      "struts",
-      "halls",
-      "end_canopies",
-      "flags",
-      "petals"
-    ],
-    "material": [
-      "cladding_grey",
-      "cladding_light",
-      "glass_blue",
-      "paint_white",
-      "roof_sheet",
-      "roof_slab",
-      "seat_red",
-      "sign_blue",
-      "sign_white",
-      "steel_dark",
-      "steel_white"
-    ],
-    "folder": "assets/landmarks/ice_bsd",
-    "files": {
-      "ice_bsd.glb": 1313300,
-      "ice_bsd_lod1.glb": 641156,
-      "ice_bsd_lod2.glb": 241632
-    }
-  },
-  {
-    "name": "istiqlal_mosque",
-    "title": "Istiqlal Mosque, Jakarta",
-    "style": "1978 modernist mosque, marble and stainless steel",
-    "location": {
-      "lat": -6.169794,
-      "lon": 106.830904,
-      "heading_deg": 202.6
-    },
-    "category": "landmarks",
-    "triangles_lod2": 1643,
-    "triangles_lod1": 14604,
-    "triangles": 36266,
-    "size_m": {
-      "length": 194.41,
-      "width": 207.77,
-      "height": 96.66
-    },
-    "parts": [
-      "prayer_hall",
-      "main_dome",
-      "link",
-      "entrance_block",
-      "small_dome",
-      "court",
-      "arcades",
-      "minaret"
-    ],
-    "material": [
-      "bronze",
-      "concrete",
-      "dome_white",
-      "gold_leaf",
-      "marble_white",
-      "paving_grey",
-      "paving_red",
-      "roof_slab",
-      "screen_dark",
-      "steel_bright"
-    ],
-    "folder": "assets/landmarks/istiqlal_mosque",
-    "files": {
-      "istiqlal_mosque.glb": 2665712,
-      "istiqlal_mosque_lod1.glb": 1161824,
-      "istiqlal_mosque_lod2.glb": 258164
-    }
-  },
-  {
     "name": "kl_tower",
     "title": "Kuala Lumpur Tower (Menara KL)",
     "style": "1996 telecommunication tower, ribbed shaft, round head, and lattice mast",
+    "rights": "Opened in 1996. Section 13(2)(d) of the Malaysian Copyright Act 1987 lets anyone make copies of an artistic work that stands permanently in public view.",
     "location": {
       "lat": 3.152855,
       "lon": 101.703756,
@@ -5318,6 +4369,7 @@
     "name": "lawang_sewu",
     "title": "Lawang Sewu (building A), Semarang",
     "style": "1907 railway head office in the Indies style",
+    "rights": "Finished in 1907. Its architects J.F. Klinkhamer, B.J. Ouëndag, and Cosman Citroen died in 1928, 1932, and 1935, more than 70 years ago.",
     "location": {
       "lat": -6.98394,
       "lon": 110.41042,
@@ -5367,6 +4419,7 @@
     "name": "monas",
     "title": "National Monument (Monas), Jakarta",
     "style": "1975 monument, marble obelisk with a gilded flame",
+    "rights": "Built by the state and open since 1975. If the state holds the rights, they ended 50 years later, in 2025. Counted from the lives of its designers, they would still run.",
     "location": {
       "lat": -6.175404,
       "lon": 106.827166,
@@ -5403,118 +4456,6 @@
       "monas.glb": 788812,
       "monas_lod1.glb": 208468,
       "monas_lod2.glb": 105816
-    }
-  },
-  {
-    "name": "pondok_indah_mall",
-    "title": "Pondok Indah Mall 1, 2, and 3, Jakarta",
-    "style": "shopping district with skywalks and office towers",
-    "location": {
-      "lat": -6.2648,
-      "lon": 106.7831,
-      "heading_deg": 180
-    },
-    "category": "landmarks",
-    "triangles_lod2": 8279,
-    "triangles_lod1": 18633,
-    "triangles": 29249,
-    "size_m": {
-      "length": 674.17,
-      "width": 441.14,
-      "height": 121.0
-    },
-    "parts": [
-      "mall_1",
-      "sign",
-      "mall_2",
-      "street_gallery",
-      "mall_3",
-      "skywalks",
-      "offices"
-    ],
-    "material": [
-      "cladding_brown",
-      "cladding_grey",
-      "cladding_light",
-      "concrete",
-      "glass_blue",
-      "hedge",
-      "paint_white",
-      "paint_yellow",
-      "roof_slab",
-      "seat_red",
-      "sign_blue",
-      "sign_white",
-      "steel_dark",
-      "steel_white",
-      "wood_warm"
-    ],
-    "folder": "assets/landmarks/pondok_indah_mall",
-    "files": {
-      "pondok_indah_mall.glb": 2017296,
-      "pondok_indah_mall_lod1.glb": 1277552,
-      "pondok_indah_mall_lod2.glb": 670944
-    }
-  },
-  {
-    "name": "the_breeze_bsd",
-    "title": "The Breeze, BSD City, Tangerang",
-    "style": "open-air lakeside mall; facades are an approximation",
-    "location": {
-      "lat": -6.3013,
-      "lon": 106.6535,
-      "heading_deg": 180
-    },
-    "category": "landmarks",
-    "triangles_lod2": 3337,
-    "triangles_lod1": 8837,
-    "triangles": 39337,
-    "size_m": {
-      "length": 358.66,
-      "width": 432.38,
-      "height": 32.0
-    },
-    "parts": [
-      "pavilion_1",
-      "pavilion_2",
-      "pavilion_3",
-      "pavilion_4",
-      "pavilion_5",
-      "pavilion_6",
-      "pavilion_7",
-      "pavilion_8",
-      "pavilion_9",
-      "pavilion_10",
-      "pavilion_11",
-      "pavilion_12",
-      "pavilion_13",
-      "pavilion_14",
-      "pavilion_15",
-      "pavilion_16",
-      "pavilion_17",
-      "pavilion_18",
-      "pavilion_19",
-      "pavilion_20",
-      "pavilion_21",
-      "pavilion_22",
-      "pavilion_23",
-      "pavilion_24",
-      "pavilion_25",
-      "pavilion_26"
-    ],
-    "material": [
-      "cladding_grey",
-      "glass_blue",
-      "paint_white",
-      "roof_slab",
-      "steel_white",
-      "wood_warm"
-    ],
-    "folder": "assets/landmarks/the_breeze_bsd",
-    "files": {
-      "the_breeze_bsd.glb": 2884744,
-      "the_breeze_bsd_lod1.glb": 748992,
-      "the_breeze_bsd_lod2.glb": 357020
     }
   },
   {
