@@ -1,0 +1,29 @@
+{
+  "name": "gong",
+  "category": "instruments",
+  "title": "Gong and kempul",
+  "style": "gong ageng, gong suwukan, and five kempul",
+  "tuning": "slendro",
+  "size_m": {
+    "length": 1.06,
+    "width": 3.696,
+    "height": 2.257
+  },
+  "triangles": 32636,
+  "triangles_lod1": 13192,
+  "triangles_lod2": 5204,
+  "parts": [
+    "gong"
+  ],
+  "material": [
+    "lacquer",
+    "gilt",
+    "gilt_crest",
+    "cord_red",
+    "trough_dark",
+    "bronze",
+    "hardwood",
+    "felt_red",
+    "cord_tan"
+  ]
+}

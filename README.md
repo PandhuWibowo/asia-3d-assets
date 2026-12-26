@@ -1,6 +1,6 @@
 # Asia 3D Assets
 
-Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, buses, an angkot, a becak, a delman, bakso carts, a farmer, a shopkeeper, people in Indonesian traditional clothing and work uniforms, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, eleven Indonesian landmarks, a full shopping mall you can walk through, street furniture, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
+Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, buses, an angkot, a becak, a delman, bakso carts, a farmer, a shopkeeper, people in Indonesian traditional clothing and work uniforms, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, eleven Indonesian landmarks, a full shopping mall you can walk through, street furniture, a Javanese gamelan, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
 
 ![Village scene](docs/village.png)
 
@@ -36,6 +36,7 @@ assets/
   interiors/      four floors of AEON Mall BSD City, a furnished office room, floors, glass walls, and office equipment
   street/         a traffic light and a pedestrian bridge
   market/         sacks, a crate, and a parasol
+  instruments/    Javanese gamelan: seven instruments and a full set
   products/       groceries and phones, most of invented brands, and a stocked shelf
   furniture/      tables, chairs, a filing cabinet, and a mirror
   gear/           helmet and delivery bag
@@ -163,6 +164,16 @@ Six assets make up one place. They share the same origin and `location`, so load
 - **From aerial photos of 2015 to 2024:** facades, roofs, signs, car park trees, and hedges.
 - **Estimates:** floor heights and roof heights, the position of each single tree, bay, and car, the split of the smaller shops, the layout of the solar roofs, the rear facades, and everything inside the shops. Tenants change, so apart from the areas named above the shops carry invented names.
 - The floors and the two outside models store normals in 8 bits, and the floors store positions in 16 bits (`KHR_mesh_quantization`). Check that your loader supports it.
+
+## Gamelan
+
+![Gamelan set](assets/instruments/gamelan_set/preview.png)
+
+- Seven instruments of a Javanese gamelan in `assets/instruments`: `saron`, `bonang`, `kenong`, `gong` (with the kempul), `gambang`, `gender`, and `kendang`. The mallets are included. `gamelan_set` holds eleven instruments arranged on a floor of about 6 x 4.5 m.
+- The number of bars and kettles follows the slendro tuning. Several sizes come from museum pieces; the gong rack, gambang, gender, and drum stands are estimates. Gamelan differ from place to place, so corrections are welcome.
+- The player's side of each instrument faces +Z. In `gamelan_set` the players look towards +Z instead, with the gongs behind them.
+- Each GLB is one mesh. The `.blend` file in each folder has separately named objects.
+- The carving is drawn for this pack and is not a copy of a particular gamelan.
 
 ## Street furniture
 

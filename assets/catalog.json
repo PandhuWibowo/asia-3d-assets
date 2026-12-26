@@ -3217,6 +3217,287 @@
     }
   },
   {
+    "name": "bonang",
+    "category": "instruments",
+    "title": "Bonang barung",
+    "style": "ten bronze kettles, slendro",
+    "tuning": "slendro",
+    "size_m": {
+      "length": 0.77,
+      "width": 1.839,
+      "height": 0.47
+    },
+    "triangles": 26620,
+    "triangles_lod1": 9656,
+    "triangles_lod2": 2960,
+    "parts": [
+      "bonang"
+    ],
+    "material": [
+      "lacquer",
+      "gilt_frieze",
+      "gilt",
+      "cord_red",
+      "bronze",
+      "trough_dark",
+      "gilt_crest",
+      "hardwood"
+    ],
+    "folder": "assets/instruments/bonang",
+    "files": {
+      "bonang.glb": 1108636,
+      "bonang_lod1.glb": 691012,
+      "bonang_lod2.glb": 512128
+    }
+  },
+  {
+    "name": "gambang",
+    "category": "instruments",
+    "title": "Gambang",
+    "style": "twenty wooden bars, slendro",
+    "tuning": "slendro",
+    "size_m": {
+      "length": 0.554,
+      "width": 1.523,
+      "height": 0.371
+    },
+    "triangles": 2848,
+    "triangles_lod1": 1992,
+    "triangles_lod2": 1096,
+    "parts": [
+      "gambang"
+    ],
+    "material": [
+      "lacquer",
+      "gilt_frieze",
+      "gilt",
+      "felt_red",
+      "trough_dark",
+      "hardwood",
+      "pin_iron"
+    ],
+    "folder": "assets/instruments/gambang",
+    "files": {
+      "gambang.glb": 459340,
+      "gambang_lod1.glb": 419764,
+      "gambang_lod2.glb": 368936
+    }
+  },
+  {
+    "name": "gamelan_set",
+    "category": "instruments",
+    "title": "Gamelan set",
+    "style": "slendro set as laid out in a pendopo",
+    "tuning": "slendro",
+    "size_m": {
+      "length": 4.527,
+      "width": 6.037,
+      "height": 2.257
+    },
+    "triangles": 73152,
+    "triangles_lod1": 26564,
+    "triangles_lod2": 18418,
+    "parts": [
+      "gamelan_set"
+    ],
+    "material": [
+      "lacquer",
+      "gilt",
+      "gilt_crest",
+      "cord_red",
+      "trough_dark",
+      "bronze",
+      "hardwood",
+      "felt_red",
+      "cord_tan",
+      "gilt_panel",
+      "drum_skin",
+      "skin_worn",
+      "gilt_frieze",
+      "pin_iron",
+      "bamboo_dry",
+      "felt_cream"
+    ],
+    "folder": "assets/instruments/gamelan_set",
+    "files": {
+      "gamelan_set.glb": 2996744,
+      "gamelan_set_lod1.glb": 1543636,
+      "gamelan_set_lod2.glb": 1310528
+    }
+  },
+  {
+    "name": "gender",
+    "category": "instruments",
+    "title": "Gender barung",
+    "style": "fourteen thin bronze bars, slendro",
+    "tuning": "slendro",
+    "size_m": {
+      "length": 0.31,
+      "width": 1.234,
+      "height": 0.475
+    },
+    "triangles": 8964,
+    "triangles_lod1": 4932,
+    "triangles_lod2": 2960,
+    "parts": [
+      "gender"
+    ],
+    "material": [
+      "lacquer",
+      "gilt_frieze",
+      "gilt",
+      "bamboo_dry",
+      "trough_dark",
+      "bronze",
+      "cord_red",
+      "hardwood",
+      "gilt_crest",
+      "felt_cream"
+    ],
+    "folder": "assets/instruments/gender",
+    "files": {
+      "gender.glb": 749708,
+      "gender_lod1.glb": 632632,
+      "gender_lod2.glb": 549672
+    }
+  },
+  {
+    "name": "gong",
+    "category": "instruments",
+    "title": "Gong and kempul",
+    "style": "gong ageng, gong suwukan, and five kempul",
+    "tuning": "slendro",
+    "size_m": {
+      "length": 1.06,
+      "width": 3.696,
+      "height": 2.257
+    },
+    "triangles": 32636,
+    "triangles_lod1": 13192,
+    "triangles_lod2": 5204,
+    "parts": [
+      "gong"
+    ],
+    "material": [
+      "lacquer",
+      "gilt",
+      "gilt_crest",
+      "cord_red",
+      "trough_dark",
+      "bronze",
+      "hardwood",
+      "felt_red",
+      "cord_tan"
+    ],
+    "folder": "assets/instruments/gong",
+    "files": {
+      "gong.glb": 1203264,
+      "gong_lod1.glb": 702308,
+      "gong_lod2.glb": 457188
+    }
+  },
+  {
+    "name": "kendang",
+    "category": "instruments",
+    "title": "Kendang and ketipung",
+    "style": "Javanese drums on stands",
+    "tuning": "slendro",
+    "size_m": {
+      "length": 0.557,
+      "width": 1.409,
+      "height": 0.561
+    },
+    "triangles": 26144,
+    "triangles_lod1": 9328,
+    "triangles_lod2": 2256,
+    "parts": [
+      "kendang"
+    ],
+    "material": [
+      "lacquer",
+      "drum_skin",
+      "skin_worn",
+      "cord_tan",
+      "cord_red",
+      "gilt",
+      "gilt_crest"
+    ],
+    "folder": "assets/instruments/kendang",
+    "files": {
+      "kendang.glb": 875244,
+      "kendang_lod1.glb": 451708,
+      "kendang_lod2.glb": 242568
+    }
+  },
+  {
+    "name": "kenong",
+    "category": "instruments",
+    "title": "Kenong",
+    "style": "five tall bronze kettles, slendro",
+    "tuning": "slendro",
+    "size_m": {
+      "length": 0.738,
+      "width": 2.378,
+      "height": 0.494
+    },
+    "triangles": 35480,
+    "triangles_lod1": 15772,
+    "triangles_lod2": 6584,
+    "parts": [
+      "kenong"
+    ],
+    "material": [
+      "lacquer",
+      "trough_dark",
+      "gilt_panel",
+      "gilt",
+      "cord_red",
+      "bronze",
+      "hardwood"
+    ],
+    "folder": "assets/instruments/kenong",
+    "files": {
+      "kenong.glb": 1343884,
+      "kenong_lod1.glb": 840328,
+      "kenong_lod2.glb": 558716
+    }
+  },
+  {
+    "name": "saron",
+    "category": "instruments",
+    "title": "Saron barung",
+    "style": "seven bronze bars, slendro",
+    "tuning": "slendro",
+    "size_m": {
+      "length": 0.285,
+      "width": 0.964,
+      "height": 0.345
+    },
+    "triangles": 4668,
+    "triangles_lod1": 2156,
+    "triangles_lod2": 636,
+    "parts": [
+      "saron"
+    ],
+    "material": [
+      "lacquer",
+      "cord_red",
+      "trough_dark",
+      "gilt_frieze",
+      "gilt",
+      "bronze",
+      "pin_iron",
+      "gilt_crest",
+      "hardwood"
+    ],
+    "folder": "assets/instruments/saron",
+    "files": {
+      "saron.glb": 581836,
+      "saron_lod1.glb": 506708,
+      "saron_lod2.glb": 447096
+    }
+  },
+  {
     "name": "aeon_mall_bsd_1f",
     "title": "AEON Mall BSD City, first floor",
     "style": "department store, trendy fashion, and AEON Hall",

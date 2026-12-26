@@ -123,6 +123,19 @@
 | <img src="assets/heads/head_woman_03/preview.png" width="220"> | Woman, South Asian, 30s | 19,004 | [head_woman_03.glb](assets/heads/head_woman_03/head_woman_03.glb) (7.3 MB) |
 | <img src="assets/heads/head_woman_04/preview.png" width="220"> | Woman, Southeast Asian, 60s | 19,004 | [head_woman_04.glb](assets/heads/head_woman_04/head_woman_04.glb) (7.6 MB) |
 
+## Instruments
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/instruments/bonang/preview.png" width="220"> | Bonang barung | 26,620 | [bonang.glb](assets/instruments/bonang/bonang.glb) (1.1 MB) |
+| <img src="assets/instruments/gambang/preview.png" width="220"> | Gambang | 2,848 | [gambang.glb](assets/instruments/gambang/gambang.glb) (0.5 MB) |
+| <img src="assets/instruments/gamelan_set/preview.png" width="220"> | Gamelan set | 73,152 | [gamelan_set.glb](assets/instruments/gamelan_set/gamelan_set.glb) (3.0 MB) |
+| <img src="assets/instruments/gender/preview.png" width="220"> | Gender barung | 8,964 | [gender.glb](assets/instruments/gender/gender.glb) (0.7 MB) |
+| <img src="assets/instruments/gong/preview.png" width="220"> | Gong and kempul | 32,636 | [gong.glb](assets/instruments/gong/gong.glb) (1.2 MB) |
+| <img src="assets/instruments/kendang/preview.png" width="220"> | Kendang and ketipung | 26,144 | [kendang.glb](assets/instruments/kendang/kendang.glb) (0.9 MB) |
+| <img src="assets/instruments/kenong/preview.png" width="220"> | Kenong | 35,480 | [kenong.glb](assets/instruments/kenong/kenong.glb) (1.3 MB) |
+| <img src="assets/instruments/saron/preview.png" width="220"> | Saron barung | 4,668 | [saron.glb](assets/instruments/saron/saron.glb) (0.6 MB) |
+
 ## Interiors
 
 | | Name | Triangles | File |

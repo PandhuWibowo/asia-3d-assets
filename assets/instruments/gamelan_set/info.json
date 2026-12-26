@@ -1,0 +1,36 @@
+{
+  "name": "gamelan_set",
+  "category": "instruments",
+  "title": "Gamelan set",
+  "style": "slendro set as laid out in a pendopo",
+  "tuning": "slendro",
+  "size_m": {
+    "length": 4.527,
+    "width": 6.037,
+    "height": 2.257
+  },
+  "triangles": 73152,
+  "triangles_lod1": 26564,
+  "triangles_lod2": 18418,
+  "parts": [
+    "gamelan_set"
+  ],
+  "material": [
+    "lacquer",
+    "gilt",
+    "gilt_crest",
+    "cord_red",
+    "trough_dark",
+    "bronze",
+    "hardwood",
+    "felt_red",
+    "cord_tan",
+    "gilt_panel",
+    "drum_skin",
+    "skin_worn",
+    "gilt_frieze",
+    "pin_iron",
+    "bamboo_dry",
+    "felt_cream"
+  ]
+}

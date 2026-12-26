@@ -1,0 +1,27 @@
+{
+  "name": "kenong",
+  "category": "instruments",
+  "title": "Kenong",
+  "style": "five tall bronze kettles, slendro",
+  "tuning": "slendro",
+  "size_m": {
+    "length": 0.738,
+    "width": 2.378,
+    "height": 0.494
+  },
+  "triangles": 35480,
+  "triangles_lod1": 15772,
+  "triangles_lod2": 6584,
+  "parts": [
+    "kenong"
+  ],
+  "material": [
+    "lacquer",
+    "trough_dark",
+    "gilt_panel",
+    "gilt",
+    "cord_red",
+    "bronze",
+    "hardwood"
+  ]
+}

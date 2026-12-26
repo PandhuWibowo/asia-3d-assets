@@ -1,0 +1,29 @@
+{
+  "name": "saron",
+  "category": "instruments",
+  "title": "Saron barung",
+  "style": "seven bronze bars, slendro",
+  "tuning": "slendro",
+  "size_m": {
+    "length": 0.285,
+    "width": 0.964,
+    "height": 0.345
+  },
+  "triangles": 4668,
+  "triangles_lod1": 2156,
+  "triangles_lod2": 636,
+  "parts": [
+    "saron"
+  ],
+  "material": [
+    "lacquer",
+    "cord_red",
+    "trough_dark",
+    "gilt_frieze",
+    "gilt",
+    "bronze",
+    "pin_iron",
+    "gilt_crest",
+    "hardwood"
+  ]
+}

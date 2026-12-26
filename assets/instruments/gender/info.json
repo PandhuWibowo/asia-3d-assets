@@ -1,0 +1,30 @@
+{
+  "name": "gender",
+  "category": "instruments",
+  "title": "Gender barung",
+  "style": "fourteen thin bronze bars, slendro",
+  "tuning": "slendro",
+  "size_m": {
+    "length": 0.31,
+    "width": 1.234,
+    "height": 0.475
+  },
+  "triangles": 8964,
+  "triangles_lod1": 4932,
+  "triangles_lod2": 2960,
+  "parts": [
+    "gender"
+  ],
+  "material": [
+    "lacquer",
+    "gilt_frieze",
+    "gilt",
+    "bamboo_dry",
+    "trough_dark",
+    "bronze",
+    "cord_red",
+    "hardwood",
+    "gilt_crest",
+    "felt_cream"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "bonang",
+  "category": "instruments",
+  "title": "Bonang barung",
+  "style": "ten bronze kettles, slendro",
+  "tuning": "slendro",
+  "size_m": {
+    "length": 0.77,
+    "width": 1.839,
+    "height": 0.47
+  },
+  "triangles": 26620,
+  "triangles_lod1": 9656,
+  "triangles_lod2": 2960,
+  "parts": [
+    "bonang"
+  ],
+  "material": [
+    "lacquer",
+    "gilt_frieze",
+    "gilt",
+    "cord_red",
+    "bronze",
+    "trough_dark",
+    "gilt_crest",
+    "hardwood"
+  ]
+}

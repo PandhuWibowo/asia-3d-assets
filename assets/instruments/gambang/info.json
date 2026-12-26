@@ -1,0 +1,27 @@
+{
+  "name": "gambang",
+  "category": "instruments",
+  "title": "Gambang",
+  "style": "twenty wooden bars, slendro",
+  "tuning": "slendro",
+  "size_m": {
+    "length": 0.554,
+    "width": 1.523,
+    "height": 0.371
+  },
+  "triangles": 2848,
+  "triangles_lod1": 1992,
+  "triangles_lod2": 1096,
+  "parts": [
+    "gambang"
+  ],
+  "material": [
+    "lacquer",
+    "gilt_frieze",
+    "gilt",
+    "felt_red",
+    "trough_dark",
+    "hardwood",
+    "pin_iron"
+  ]
+}

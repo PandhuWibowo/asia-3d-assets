@@ -1,0 +1,27 @@
+{
+  "name": "kendang",
+  "category": "instruments",
+  "title": "Kendang and ketipung",
+  "style": "Javanese drums on stands",
+  "tuning": "slendro",
+  "size_m": {
+    "length": 0.557,
+    "width": 1.409,
+    "height": 0.561
+  },
+  "triangles": 26144,
+  "triangles_lod1": 9328,
+  "triangles_lod2": 2256,
+  "parts": [
+    "kendang"
+  ],
+  "material": [
+    "lacquer",
+    "drum_skin",
+    "skin_worn",
+    "cord_tan",
+    "cord_red",
+    "gilt",
+    "gilt_crest"
+  ]
+}

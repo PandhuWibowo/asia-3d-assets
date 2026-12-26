@@ -2,7 +2,7 @@
 
 | Part | Origin | License |
 |---|---|---|
-| Vehicles, helmet, bag, traditional cloths and their motifs, hats, crowns, jewellery, uniform details, apron, conical hat, towel, hairstyles, landmarks, buildings, street furniture, plants, terrain, leaf and window pictures, brands, labels, and signs | made in this project | [CC BY 4.0](LICENSE) |
+| Vehicles, helmet, bag, traditional cloths and their motifs, hats, crowns, jewellery, uniform details, apron, conical hat, towel, hairstyles, landmarks, buildings, street furniture, musical instruments, plants, terrain, leaf and window pictures, brands, labels, and signs | made in this project | [CC BY 4.0](LICENSE) |
 | Photo textures of wood, roof tiles, metal, plaster, concrete, bamboo, thatch, bark, soil, and rock (`tools/textures`, also inside the building and nature files) | [Poly Haven](https://polyhaven.com), some recoloured | CC0 |
 | Build scripts (`tools`) | made in this project | [MIT](tools/LICENSE) |
 | Outlines, positions, and some heights of the landmarks and the Foresta lofts; roads, paths, and roofs around AEON Mall BSD City (`tools/lib/plans.py` and `tools/lib/aeon_site.py` hold the outlines) | [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | ODbL |
