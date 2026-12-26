@@ -1,264 +1,828 @@
-# Asia 3D Assets
+<a href="https://pandhuwibowo.github.io/asia-3d-assets/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/still-night.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/still-day.webp">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/live-night.webp">
+    <img src="docs/live-day.webp" width="100%" alt="A street in Indonesia where everything moves: an angkot and ojol riders drive past, a vendor pushes a bakso cart, and people walk by a warung, a pecel lele tent, and a joglo with a gamelan">
+  </picture>
+</a>
 
-[![A street of models at one scale: a coconut palm, a bakso cart, an ojol rider, a delman, a pecel lele tent, and an angkot on a black and white kerb](docs/street-wiki.webp)](https://pandhuwibowo.github.io/asia-3d-assets/)
+<h1 align="center">Asia 3D Assets</h1>
 
-**[Open the 3D gallery](https://pandhuwibowo.github.io/asia-3d-assets/)** to turn every model around in your browser, read the **[wiki](https://github.com/PandhuWibowo/asia-3d-assets/wiki)** to use one in your engine, or **[add an asset](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Add-an-asset)** of your own.
+<p align="center">
+  Everything on this street is a model you can use in your own game.<br>
+  <!-- count -->187<!-- /count --> of them so far, at real size, free for commercial work.
+</p>
 
-Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, buses, an angkot, a becak, a delman, bakso carts, a farmer, a shopkeeper, people in Indonesian traditional clothing and work uniforms, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, fourteen Indonesian landmarks, Borobudur and Lawang Sewu among them, a full shopping mall you can walk through, street furniture, a Javanese gamelan, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
+<p align="center">
+  <a href="https://pandhuwibowo.github.io/asia-3d-assets/"><b>Open the 3D gallery</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Use-an-asset"><b>Use an asset</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Add-an-asset"><b>Add an asset</b></a>
+</p>
 
-![Village scene](docs/village.png)
+The pack covers everyday life in Asia and starts with Indonesia. An angkot is a shared minivan, an ojol is a motorbike taxi you order by app, and bakso is meatball soup from a pushcart. Pick a category to see its models with sizes, triangle counts, and downloads.
 
-![Traditional clothing](docs/traditional.png)
+<!-- categories -->
+<table>
+  <tr>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Landmarks"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/landmarks-still.webp"><img src="docs/turn/landmarks.webp" width="180" alt=""></picture><br><b>Landmarks</b></a> 17</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Buildings"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/buildings-still.webp"><img src="docs/turn/buildings.webp" width="180" alt=""></picture><br><b>Buildings</b></a> 36</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Vehicles"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/vehicles-still.webp"><img src="docs/turn/vehicles.webp" width="180" alt=""></picture><br><b>Vehicles</b></a> 13</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Characters"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/characters-still.webp"><img src="docs/turn/characters.webp" width="180" alt=""></picture><br><b>Characters</b></a> 23</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Instruments"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/instruments-still.webp"><img src="docs/turn/instruments.webp" width="180" alt=""></picture><br><b>Instruments</b></a> 8</td>
+  </tr>
+  <tr>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Street"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/street-still.webp"><img src="docs/turn/street.webp" width="180" alt=""></picture><br><b>Street</b></a> 4</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Nature"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/nature-still.webp"><img src="docs/turn/nature.webp" width="180" alt=""></picture><br><b>Nature</b></a> 18</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Products"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/products-still.webp"><img src="docs/turn/products.webp" width="180" alt=""></picture><br><b>Products</b></a> 14</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Market"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/market-still.webp"><img src="docs/turn/market.webp" width="180" alt=""></picture><br><b>Market</b></a> 3</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Furniture"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/furniture-still.webp"><img src="docs/turn/furniture.webp" width="180" alt=""></picture><br><b>Furniture</b></a> 9</td>
+  </tr>
+  <tr>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Interiors"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/interiors-still.webp"><img src="docs/turn/interiors.webp" width="180" alt=""></picture><br><b>Interiors</b></a> 16</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Heads"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/heads-still.webp"><img src="docs/turn/heads.webp" width="180" alt=""></picture><br><b>Heads</b></a> 8</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hair"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/hair-still.webp"><img src="docs/turn/hair.webp" width="180" alt=""></picture><br><b>Hair</b></a> 11</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Clothing"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/clothing-still.webp"><img src="docs/turn/clothing.webp" width="180" alt=""></picture><br><b>Clothing</b></a> 5</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Gear"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/gear-still.webp"><img src="docs/turn/gear.webp" width="180" alt=""></picture><br><b>Gear</b></a> 2</td>
+  </tr>
+</table>
+<!-- /categories -->
 
-![Village clothes and work uniforms](docs/work.png)
+## Put one on a web page
 
-![Shops and groceries of invented brands](docs/brands.png)
+Save this as an `.html` file and open it. The becak loads straight from this repository, and you can turn it with the mouse.
 
-![Heads and hairstyles](docs/heads.png)
-
-![Ojol rider](assets/characters/ojol_rider/preview.png)
-
-- GLB files with PBR materials. Loading is tested in Godot 4.8; other tools that read glTF, such as Blender, Unity (with glTFast), and Unreal, should work but are untested.
-- Units are metres, assets face +Z, and the origin sits on the ground at the centre. The helmet's origin is at the chin line, so it is easy to place on a head.
-- Vehicles have separate wheels, except that each rear pair on the two large buses is one part, and the motorbikes have separate steering.
-- Characters are rigged, with walk, run, idle, and talk animations plus facial expressions. The rider also has a seated riding pose.
-- Vehicles, gear, buildings, nature, products, market goods, furniture, and interiors include lighter `_lod1` and `_lod2` versions. Jackets, heads, and hair include `_lod1`.
-- Landmarks are full size. Their lighter versions are modelled separately, so walls stay straight.
-
-## Layout
-
-```
-assets/
-  vehicles/       motorbikes, a van, two buses, an angkot, a pickup truck, a becak, a delman, and bakso carts
-  characters/     rigged people
-  clothing/       jackets, on the same skeleton as the ojol rider
-  heads/          faces with neck, expressions, and a buzz-cut scalp
-  hair/           hairstyles that fit the heads
-  buildings/      houses, stalls, a mosque, a gate, a shophouse, and city towers
-  nature/         trees, plants, rice from seedling to sheaf, water, boulders, and a volcano
-  landmarks/      Borobudur and two of its stupas for close views, Lawang Sewu, Monas, Gedung Sate, Istiqlal Mosque, Ampera Bridge, GBK stadium, three Greater Jakarta malls, the grounds of one of them, and three sites in BSD City
-  interiors/      four floors of AEON Mall BSD City, a furnished office room, floors, glass walls, and office equipment
-  street/         a traffic light, a pedestrian bridge, a utility pole, and a pecel lele banner
-  market/         sacks, a crate, and a parasol
-  instruments/    Javanese gamelan: seven instruments and a full set
-  products/       groceries and phones, most of invented brands, and a stocked shelf
-  furniture/      tables, chairs, a filing cabinet, and a mirror
-  gear/           helmet and delivery bag
-  catalog.json    machine-readable list of every asset
-docs/             pictures for this page, the wiki, and the gallery
-site/             the 3D gallery
-wiki/             the pages of the wiki
-tools/            Blender scripts that build the assets, and the textures they use
-```
-
-Each asset folder holds the `.glb` files, preview images, and an `info.json`. "Ojol" is the Indonesian word for app-based motorbike taxis.
-
-## Traditional clothing and uniforms
-
-| Region | Characters | What they wear |
-|---|---|---|
-| Riau and the Malay coast | `melayu_man` | teluk belanga shirt, songket samping around the hips, songkok |
-| North Sumatra, Batak Toba | `batak_toba_man`, `batak_toba_woman` | ulos over the shoulder, pointed cap or gold headband |
-| North Sumatra, Simalungun | `simalungun_man`, `simalungun_woman` | hiou cloth, gotong cap (men), bulang headcloth (women) |
-| West Sumatra, Minangkabau | `minang_man`, `minang_woman` | embroidered jacket and saluak, suntiang bridal crown |
-| Yogyakarta and Central Java | `javanese_man`, `javanese_woman` | blangkon, parang batik, keris, kebaya with hair bun |
-| Bali | `balinese_man`, `balinese_woman` | udeng, poleng cloth, kebaya with gold flower crown |
-| Javanese villages | `villager_man`, `villager_woman` | striped lurik shirt, checked sarong, plain kebaya, carrying cloth |
-
-Work uniforms: `civil_servant_man`, `civil_servant_woman`, `soldier`, `police_officer`, `tax_officer`, `doctor`, and `pilot`.
-
-- These are simplified game versions. Real traditional dress has many local variants and rules about who wears what and when, so ask people from the region before using them for teaching or ceremony. Corrections are welcome.
-- All motifs are drawn by `tools/characters/fabrics.py`; none is a copy of a particular cloth.
-- The uniforms only suggest a profession. Badges, ranks, name tags, and the camouflage print are invented, and none belongs to a real institution.
-- Cloths, hats, crowns, and jewellery are separate meshes on the character's skeleton, so you can hide or recolour them.
-- The legs under a wrapped cloth are partly removed, so do not hide the cloth on those characters. The cloth follows the legs; on long steps its pattern stretches between them, so walking looks better than running.
-
-## Heads and hair
-
-- Eight heads: four men and four women with Southeast Asian, East Asian, and South Asian features, from their 20s to their 60s. The labels describe the look of one character, not a whole population.
-- The people are fictional. Each face is a blend of several Microsoft Rocketbox faces, reshaped afterwards. No photo of a real person was copied.
-- Eleven hairstyles. The six men's styles fit every `head_man_*` and the five women's styles fit every `head_woman_*`.
-- Heads and hair share one origin (the head bone), so parent the hair to the head at zero offset. On a rigged head, use the `head` bone.
-- To recolour hair, change the base colour factor of the `hair` material.
-- Heads have 18 expressions and visemes as morph targets; `_lod1` keeps four of them.
-- Long styles hang straight down. On a full body, expect to adjust them around the shoulders.
-
-## Buildings and nature
-
-- Every asset is one mesh with a few materials, plus `_lod1` and `_lod2`. Small parts are left out of the lighter versions.
-- `shophouse` is exactly 4.5 m wide, so copies can stand side by side as a row.
-- `foresta_loft_*` are office units from Foresta Business Loft in BSD City, one facade design per phase. `foresta_loft_1` stands for phases 1 and 2. Widths and depths come from OpenStreetMap and floor counts from sale listings. Facades 1, 6, and `signature` follow photos, 5 and 7 follow the developer's drawings, and 3 follows an unlabelled listing photo.
-- To repaint walls, change the base colour factor of the `wall`, `wall_b`, or `wall_white` material.
-- Buildings are exteriors. Most windows are opaque with no rooms behind them; `minimarket`, `coffee_kiosk`, and the open stalls have a simple interior.
-- `rice_plants` is a tuft field of about 1 m, meant to be repeated. `volcano` is 2 km wide and made for the horizon.
-- Leaves use alpha cutout. Turn on MSAA with alpha to coverage, or TAA, for smoother edges.
-- There are no collision shapes. Generate them in your engine.
-- The office tower facades follow the building styles of Buana, a 3D map by the same author.
-
-## Furniture, interiors, and water
-
-![Office room](assets/interiors/office_room/preview_2.png)
-
-- `office_room` is a furnished 8 x 6 m room in one mesh. Its walls and ceiling only have an inside, so with backface culling on you can look in from outside. The ceiling lamps glow but are not light sources; add your own lights.
-- The `floor_*` slabs repeat without a visible join. Each has a colour, normal, and roughness texture you can also use on your own floor.
-- `glass_partition` and `glass_door` are both 1.2 m wide and line up side by side.
-- `standing_mirror` is a polished metal surface. It needs a reflection probe or screen-space reflections in your engine to show the room.
-- `rice_seedlings`, `rice_growing`, and `rice_plants` (ripe) are three stages of a 1 m patch. `paddy_field` is a complete 6 x 6 m plot with water and earth bunds.
-- The water has a still ripple texture. To make it flow, scroll the texture coordinates of the material. `water_surface` repeats every 5 m.
-- `paddy_field` and `pond` reach below ground level, so they need a hole in the terrain or slightly raised ground around them.
-- The buses have doors on the left, for traffic that keeps left, and a simple cabin with seats. The doors do not open.
-- `angkot` is the shared minivan taxi of Indonesian towns. Its side door stands open and two benches face each other inside. `pickup_truck` is a small cab-over truck with an empty wooden bed. `becak` is the Javanese cycle rickshaw, with passengers in front of the driver.
-- `delman` is the Javanese horse cart, with a pony in full harness. The pony, its harness, and the reins are one part named `horse`; hide it to use the cart alone. The pony has no rig. The folder also has a `.blend` file with separately named objects.
-
-## Bakso carts
-
-![Bakso cart](assets/vehicles/bakso_cart/preview.png)
-
-- `bakso_cart` is varnished wood, `bakso_cart_printed` is black and orange with printed panels, and `bakso_cart_aluminium` stands on four casters. `bakso_stall_carved` is a standing stall of dark teak with openwork carving; it is in `assets/buildings`.
-- All four come stocked with noodles, fried wontons, meatballs, a pot of broth, bowls, and condiments.
-- The serving side faces +Z. The two pushcarts roll along X, and their handles are on the +X side. Every wheel is a separate part.
-- Each folder also has a `.blend` file with the full model split into named objects, such as `roof`, `cabinet`, `pot`, and `bowls`, for editing by hand in Blender.
-- The signs only name dishes. No real stall or brand is shown.
-
-## Landmarks
-
-![Gelora Bung Karno main stadium](assets/landmarks/gbk_stadium/preview.png)
-
-| Asset | Size in metres (width x length x height) | Triangles, full / `_lod1` / `_lod2` |
-|---|---|---|
-| `borobudur` | 127 x 127 x 39 | 472,912 / 68,044 / 18,658 |
-| `borobudur_stupa` | 3.6 x 3.6 x 3.5 | 12,204 / 4,164 / 812 |
-| `borobudur_stupa_open` | 3.6 x 3.6 x 2.0 | 11,112 / 3,376 / 728 |
-| `lawang_sewu` | 88 x 68 x 26 | 45,966 / 27,066 / 8,802 |
-| `monas` | 91 x 91 x 132 | 10,422 / 2,130 / 656 |
-| `gedung_sate` | 116 x 88 x 46 | 38,734 / 9,222 / 3,574 |
-| `istiqlal_mosque` | 208 x 194 x 97 | 36,266 / 14,604 / 1,643 |
-| `ampera_bridge` | 27 x 768 x 63 | 35,924 / 14,548 / 2,220 |
-| `gbk_stadium` | 268 x 320 x 33 | 36,592 / 11,368 / 2,670 |
-| `pondok_indah_mall` | 441 x 674 x 121 | 29,249 / 18,633 / 8,279 |
-| `aeon_mall_bsd` | 322 x 303 x 39 | 130,481 / 31,413 / 5,420 |
-| `aeon_mall_bsd_grounds` | 378 x 364 x 10 | 197,265 / 53,575 / 10,999 |
-| `the_breeze_bsd` | 432 x 359 x 32 | 39,337 / 8,837 / 3,337 |
-| `epicon_bsd` | 52 x 43 x 68 | 13,243 / 7,747 / 3,565 |
-| `green_office_park_bsd` | 268 x 243 x 29 | 24,765 / 9,276 / 4,244 |
-| `ice_bsd` | 281 x 703 x 21 | 17,286 / 7,181 / 1,668 |
-
-- To put one on a map, use `location` in its `info.json`: latitude, longitude, and the compass bearing that the front (+Z) faces.
-- These are models made from published dimensions, OpenStreetMap outlines, and photos, not surveys or scans. Small details and dimensions that are not published are estimates.
-- `borobudur` has the published numbers of niches (104, 104, 88, 72, and 64) and stupas (32, 24, and 16), with 504 Buddha figures. The stone top is 35.4 m high; the rest of the height is `lightning_rod`, a part of its own. The front is the east side. The hill, the gardens, and the outer stairs are not included.
-- The outline and the positions of the terraces and stupas of `borobudur` come from OpenStreetMap, made symmetrical. Terrace heights, mouldings, gates, and statues are estimates from photos. The relief panels are invented scenes that repeat, not copies of the real ones. Every statue is shown whole, although many real ones are damaged.
-- `borobudur` and its stupas store shading in vertex colours (`COLOR_0`) and use `KHR_mesh_quantization`. In `borobudur.blend` every niche, statue, and stupa is a separate object.
-- `lawang_sewu` is building A, the one with the twin towers, without the other buildings on the site. Its plan follows the outline in OpenStreetMap; heights, windows, and roofs are measured from photos. The arcades and galleries are open and have floors, but there are no rooms behind the doors, and it does not have the thousand doors of its name. The stained glass has patterns drawn for this project, not a copy of the real panels, and the dark ornament on the gable is only a rough shape.
-- `pondok_indah_mall` holds malls 1, 2, and 3, the street gallery, the skywalks, and four office towers, each as its own part. Few open photos of the outside exist, so much of the facade is an estimate.
-- For `the_breeze_bsd` only the ground plans and the office floor counts come from map data. The facades are an approximation.
-- `epicon_bsd` is the white castle that opened as Froggy Edutography. Its outline comes from OpenStreetMap and its shape from photos. The 68 m height is an estimate; no published figure was found.
-- `green_office_park_bsd` has a detailed Sinarmas Land Plaza, plus Green Office Park 1 and Grha Unilever with plain facades. The other buildings in the park belong to `the_breeze_bsd`, and the two line up on a map.
-- `ice_bsd` follows the mapped outline of the ten halls. The roof heights are an estimate.
-- The Ampera Bridge origin is at water level. Its piers continue 4 m below that.
-
-## AEON Mall BSD City, inside and out
-
-![Main Atrium](assets/interiors/aeon_mall_bsd_gf/preview_2.png)
-
-Six assets make up one place. They share the same origin and `location`, so load them at the same point.
-
-| Asset | What it holds | Triangles, full / `_lod1` / `_lod2` |
-|---|---|---|
-| `landmarks/aeon_mall_bsd` | facades, roofs, the round cafe building, the loading dock, and two parking buildings with cars and solar roofs | in the table above |
-| `landmarks/aeon_mall_bsd_grounds` | parking lot, Sakura Park, five parking gates, covered walk, motorcycle parking, ring road, trees, and hedges | in the table above |
-| `interiors/aeon_mall_bsd_gf` | supermarket, Food Culture, restaurants, active sports, and the event floor of the Main Atrium | 577,067 / 248,718 / 48,919 |
-| `interiors/aeon_mall_bsd_1f` | department store, trendy fashion, and AEON Hall | 591,724 / 238,664 / 43,372 |
-| `interiors/aeon_mall_bsd_2f` | Kids' World, casual fashion, books, and home goods | 566,687 / 252,275 / 44,102 |
-| `interiors/aeon_mall_bsd_3f` | Food Carnival, Ramen Village, a ten-screen cinema, electronics, and a game centre | 444,917 / 197,494 / 42,941 |
-
-- Raise each floor by `floor_level_m` in its `info.json`. Hide `landmarks/aeon_mall_bsd` while you show the floors, because its walls are solid.
-- Each floor has a part named `ceiling`. Hide it for a view from above.
-- **From published plans:** the shape of the floors, the atriums and escalators, and the places of the supermarket, department store, Food Culture, Food Carnival, Ramen Village, and the ten cinema halls follow the floor maps that AEON released in 2015.
-- **From OpenStreetMap:** the outlines of the mall and parking buildings, roads, lanes of the parking lot, paths of Sakura Park, gates, and small roofs.
-- **From aerial photos of 2015 to 2024:** facades, roofs, signs, car park trees, and hedges.
-- **Estimates:** floor heights and roof heights, the position of each single tree, bay, and car, the split of the smaller shops, the layout of the solar roofs, the rear facades, and everything inside the shops. Tenants change, so apart from the areas named above the shops carry invented names.
-- The floors and the two outside models store normals in 8 bits, and the floors store positions in 16 bits (`KHR_mesh_quantization`). Check that your loader supports it.
-
-## Pecel lele tent
-
-![Pecel lele tent at night](assets/buildings/pecel_lele_tent/preview_3.png)
-
-- `pecel_lele_tent` is the evening street stall for fried catfish: a tarpaulin on bamboo poles, painted banners, tables, stools, and a cooking corner. `pecel_lele_banner` is the long banner by itself, 4.8 x 1.35 m, for hanging on another stall.
-- The banner side faces +Z. The lettering names dishes only, and the animals are painted for this pack.
-- The bulbs and the tube are glowing materials, not light sources. The night picture uses extra lights that are not in the files, so add your own.
-- Each GLB is one mesh. The `.blend` file of the tent has 33 separately named objects.
-
-## Gamelan
-
-![Gamelan set](assets/instruments/gamelan_set/preview.png)
-
-- Seven instruments of a Javanese gamelan in `assets/instruments`: `saron`, `bonang`, `kenong`, `gong` (with the kempul), `gambang`, `gender`, and `kendang`. The mallets are included. `gamelan_set` holds eleven instruments arranged on a floor of about 6 x 4.5 m.
-- The number of bars and kettles follows the slendro tuning. Several sizes come from museum pieces; the gong rack, gambang, gender, and drum stands are estimates. Gamelan differ from place to place, so corrections are welcome.
-- The player's side of each instrument faces +Z. In `gamelan_set` the players look towards +Z instead, with the gongs behind them.
-- Each GLB is one mesh. The `.blend` file in each folder has separately named objects.
-- The carving is drawn for this pack and is not a copy of a particular gamelan.
-
-## Street furniture
-
-- `traffic_light` stands on the left kerb with its arm over the lanes, for traffic that keeps left. Drivers see the front (+Z).
-- `pedestrian_bridge` spans 30 m along X between its piers. The stairs run down along both kerbs.
-- `utility_pole` carries 15 m of cable to each side. The cables run along X, and copies placed 30 m apart join up into one line. The road is on the +Z side. The poles, cables, coils, posters, and street lamp are separate parts, and a `.blend` file is in the same folder.
-
-## Swapping jackets
-
-Use `ojol_rider_no_jacket.glb` (rider without a jacket) and attach any `ojol_jacket_*` mesh to its skeleton. The bone names match. In Godot, move the jacket's `MeshInstance3D` under the rider's `Skeleton3D`.
-
-## Rebuilding
-
-Requires Blender 5.3.
-
-```
-tools/build.sh underbone_motorcycle                       # one asset
-LOGO=/path/logo.png tools/build.sh ojol_jacket_chevron    # jacket with your own logo
-LABEL=/path/label.png tools/build.sh tea_bottle           # product or shop sign with your own picture
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
+<model-viewer src="https://raw.githubusercontent.com/PandhuWibowo/asia-3d-assets/main/assets/vehicles/becak/becak.glb"
+  camera-controls auto-rotate style="width: 100%; height: 90vh"></model-viewer>
 ```
 
-Characters and heads also need the raw Rocketbox and BVH files, passed as `SOURCES=/path`. Only use a logo you have the right to use.
+## Put one in your game
 
-## Brands
+The repository is over 1 GB, so let Git fetch only the folders you want:
 
-The shops and groceries use brands invented for this project. They look at home in Southeast Asia, but none of them is a real company:
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/PandhuWibowo/asia-3d-assets.git
+cd asia-3d-assets
+git sparse-checkout set assets/vehicles/becak assets/buildings/joglo
+```
 
-| Brand | What it is | Where to see it |
+In Godot, copy the `assets` folder into your project and load a model like any other scene:
+
+```gdscript
+var becak: Node3D = load("res://assets/vehicles/becak/becak.glb").instantiate()
+add_child(becak)
+```
+
+- **One scale.** A unit is a metre, the front faces +Z, and the origin is on the ground in the middle.
+- **Lighter versions.** Most models come with `_lod1` and `_lod2` for the distance. Characters have none.
+- **People that move.** Characters are rigged and can walk, run, idle, talk, and change their expression.
+- **Wheels that turn.** Wheels are separate parts, and the motorbikes have separate steering.
+
+The files are GLB with PBR materials. They are tested in Godot 4.8, Blender 5.3, and three.js, with one gap: Godot cannot open Borobudur, Lawang Sewu, and AEON Mall yet, because it does not read the compact format of their points. Import those in Blender and export them again. [Use an asset](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Use-an-asset) has the code for LODs, animations, and faces.
+
+> [!NOTE]
+> Nobody has reported a test in Unity or Unreal yet. If you try it, [tell us how it went](https://github.com/PandhuWibowo/asia-3d-assets/discussions/new?category=show-and-tell).
+
+## Landmarks, where they really stand
+
+Each landmark is full size and stores its coordinates and bearing. Click a point to see its name and height.
+
+<!-- map -->
+```geojson
+{"type": "FeatureCollection", "features": [
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.643502, -6.304398]}, "properties": {"name": "AEON Mall BSD City, Tangerang", "height": "39 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.643502, -6.304398]}, "properties": {"name": "Grounds of AEON Mall BSD City, Tangerang", "height": "10.0 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [104.763715, -2.992024]}, "properties": {"name": "Ampera Bridge, Palembang", "height": "63 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [110.203815, -7.607955]}, "properties": {"name": "Borobudur, Magelang", "height": "39 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.640251, -6.297824]}, "properties": {"name": "The Epicon (formerly Froggy Edutography), BSD City", "height": "68 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.802607, -6.218578]}, "properties": {"name": "Gelora Bung Karno main stadium, Jakarta", "height": "33 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [107.618775, -6.902491]}, "properties": {"name": "Gedung Sate, Bandung", "height": "46 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.651394, -6.301414]}, "properties": {"name": "BSD Green Office Park with Sinarmas Land Plaza", "height": "29 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.636917, -6.300675]}, "properties": {"name": "Indonesia Convention Exhibition (ICE), BSD City", "height": "21 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.830904, -6.169794]}, "properties": {"name": "Istiqlal Mosque, Jakarta", "height": "97 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [101.703756, 3.152855]}, "properties": {"name": "Kuala Lumpur Tower (Menara KL)", "height": "421 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [110.41042, -6.98394]}, "properties": {"name": "Lawang Sewu (building A), Semarang", "height": "26 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.827166, -6.175404]}, "properties": {"name": "National Monument (Monas), Jakarta", "height": "132 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.7831, -6.2648]}, "properties": {"name": "Pondok Indah Mall 1, 2, and 3, Jakarta", "height": "121 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.6535, -6.3013]}, "properties": {"name": "The Breeze, BSD City, Tangerang", "height": "32 m"}}
+]}
+```
+<!-- /map -->
+
+<details>
+<summary><b>Turn the Monas around, here on this page</b></summary>
+
+This is its lightest version, without colours. Drag to turn it and scroll to zoom. The [gallery](https://pandhuwibowo.github.io/asia-3d-assets/#monas) shows the marble and the gilded flame.
+
+<!-- turn -->
+```stl
+solid monas
+facet normal 0.0 -1.0 0.0 outer loop vertex -9.2 -9.2 4.5 vertex 9.2 -9.2 4.5 vertex 9.2 -9.2 5.6 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -9.2 -9.2 4.5 vertex 9.2 -9.2 5.6 vertex -9.2 -9.2 5.6 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 9.2 -9.2 4.5 vertex 9.2 9.2 4.5 vertex 9.2 9.2 5.6 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 9.2 -9.2 4.5 vertex 9.2 9.2 5.6 vertex 9.2 -9.2 5.6 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 9.2 9.2 4.5 vertex -9.2 9.2 4.5 vertex -9.2 9.2 5.6 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 9.2 9.2 4.5 vertex -9.2 9.2 5.6 vertex 9.2 9.2 5.6 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -9.2 9.2 4.5 vertex -9.2 -9.2 4.5 vertex -9.2 -9.2 5.6 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -9.2 9.2 4.5 vertex -9.2 -9.2 5.6 vertex -9.2 9.2 5.6 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -9.2 -9.2 5.6 vertex 9.2 -9.2 5.6 vertex 9.2 9.2 5.6 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -9.2 -9.2 5.6 vertex 9.2 9.2 5.6 vertex -9.2 9.2 5.6 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -9.3 -9.3 4.5 vertex -1.6 -9.3 4.5 vertex -1.6 -9.3 7.0 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -9.3 -9.3 4.5 vertex -1.6 -9.3 7.0 vertex -9.3 -9.3 7.0 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -1.6 -9.3 6.3 vertex 1.6 -9.3 6.3 vertex 1.6 -9.3 7.0 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -1.6 -9.3 6.3 vertex 1.6 -9.3 7.0 vertex -1.6 -9.3 7.0 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -1.6 -9.3 4.5 vertex -1.6 -8.7 4.5 vertex 1.6 -8.7 4.5 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -1.6 -9.3 4.5 vertex 1.6 -8.7 4.5 vertex 1.6 -9.3 4.5 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 1.6 -9.3 4.5 vertex 1.6 -8.7 4.5 vertex 1.6 -8.7 6.3 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 1.6 -9.3 4.5 vertex 1.6 -8.7 6.3 vertex 1.6 -9.3 6.3 endloop endfacet
+facet normal 0.0 -0.0 1.0 outer loop vertex 1.6 -9.3 6.3 vertex 1.6 -8.7 6.3 vertex -1.6 -8.7 6.3 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 1.6 -9.3 6.3 vertex -1.6 -8.7 6.3 vertex -1.6 -9.3 6.3 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -1.6 -9.3 6.3 vertex -1.6 -8.7 6.3 vertex -1.6 -8.7 4.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -1.6 -9.3 6.3 vertex -1.6 -8.7 4.5 vertex -1.6 -9.3 4.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 1.6 -9.3 4.5 vertex 9.3 -9.3 4.5 vertex 9.3 -9.3 7.0 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 1.6 -9.3 4.5 vertex 9.3 -9.3 7.0 vertex 1.6 -9.3 7.0 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex 9.3 -9.3 4.5 vertex 9.3 -1.6 4.5 vertex 9.3 -1.6 7.0 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex 9.3 -9.3 4.5 vertex 9.3 -1.6 7.0 vertex 9.3 -9.3 7.0 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 9.3 -1.6 6.3 vertex 9.3 1.6 6.3 vertex 9.3 1.6 7.0 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 9.3 -1.6 6.3 vertex 9.3 1.6 7.0 vertex 9.3 -1.6 7.0 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex 9.3 -1.6 4.5 vertex 8.7 -1.6 4.5 vertex 8.7 1.6 4.5 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex 9.3 -1.6 4.5 vertex 8.7 1.6 4.5 vertex 9.3 1.6 4.5 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 9.3 1.6 4.5 vertex 8.7 1.6 4.5 vertex 8.7 1.6 6.3 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 9.3 1.6 4.5 vertex 8.7 1.6 6.3 vertex 9.3 1.6 6.3 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 9.3 1.6 6.3 vertex 8.7 1.6 6.3 vertex 8.7 -1.6 6.3 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 9.3 1.6 6.3 vertex 8.7 -1.6 6.3 vertex 9.3 -1.6 6.3 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 9.3 -1.6 6.3 vertex 8.7 -1.6 6.3 vertex 8.7 -1.6 4.5 endloop endfacet
+facet normal 0.0 -1.0 -0.0 outer loop vertex 9.3 -1.6 6.3 vertex 8.7 -1.6 4.5 vertex 9.3 -1.6 4.5 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex 9.3 1.6 4.5 vertex 9.3 9.3 4.5 vertex 9.3 9.3 7.0 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex 9.3 1.6 4.5 vertex 9.3 9.3 7.0 vertex 9.3 1.6 7.0 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 9.3 9.3 4.5 vertex 1.6 9.3 4.5 vertex 1.6 9.3 7.0 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 9.3 9.3 4.5 vertex 1.6 9.3 7.0 vertex 9.3 9.3 7.0 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 1.6 9.3 6.3 vertex -1.6 9.3 6.3 vertex -1.6 9.3 7.0 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 1.6 9.3 6.3 vertex -1.6 9.3 7.0 vertex 1.6 9.3 7.0 endloop endfacet
+facet normal 0.0 -0.0 -1.0 outer loop vertex 1.6 9.3 4.5 vertex 1.6 8.7 4.5 vertex -1.6 8.7 4.5 endloop endfacet
+facet normal -0.0 0.0 -1.0 outer loop vertex 1.6 9.3 4.5 vertex -1.6 8.7 4.5 vertex -1.6 9.3 4.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -1.6 9.3 4.5 vertex -1.6 8.7 4.5 vertex -1.6 8.7 6.3 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -1.6 9.3 4.5 vertex -1.6 8.7 6.3 vertex -1.6 9.3 6.3 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -1.6 9.3 6.3 vertex -1.6 8.7 6.3 vertex 1.6 8.7 6.3 endloop endfacet
+facet normal -0.0 0.0 1.0 outer loop vertex -1.6 9.3 6.3 vertex 1.6 8.7 6.3 vertex 1.6 9.3 6.3 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 1.6 9.3 6.3 vertex 1.6 8.7 6.3 vertex 1.6 8.7 4.5 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 1.6 9.3 6.3 vertex 1.6 8.7 4.5 vertex 1.6 9.3 4.5 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex -1.6 9.3 4.5 vertex -9.3 9.3 4.5 vertex -9.3 9.3 7.0 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex -1.6 9.3 4.5 vertex -9.3 9.3 7.0 vertex -1.6 9.3 7.0 endloop endfacet
+facet normal -1.0 -0.0 0.0 outer loop vertex -9.3 9.3 4.5 vertex -9.3 1.6 4.5 vertex -9.3 1.6 7.0 endloop endfacet
+facet normal -1.0 -0.0 0.0 outer loop vertex -9.3 9.3 4.5 vertex -9.3 1.6 7.0 vertex -9.3 9.3 7.0 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -9.3 1.6 6.3 vertex -9.3 -1.6 6.3 vertex -9.3 -1.6 7.0 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -9.3 1.6 6.3 vertex -9.3 -1.6 7.0 vertex -9.3 1.6 7.0 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -9.3 1.6 4.5 vertex -8.7 1.6 4.5 vertex -8.7 -1.6 4.5 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -9.3 1.6 4.5 vertex -8.7 -1.6 4.5 vertex -9.3 -1.6 4.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -9.3 -1.6 4.5 vertex -8.7 -1.6 4.5 vertex -8.7 -1.6 6.3 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -9.3 -1.6 4.5 vertex -8.7 -1.6 6.3 vertex -9.3 -1.6 6.3 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -9.3 -1.6 6.3 vertex -8.7 -1.6 6.3 vertex -8.7 1.6 6.3 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -9.3 -1.6 6.3 vertex -8.7 1.6 6.3 vertex -9.3 1.6 6.3 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex -9.3 1.6 6.3 vertex -8.7 1.6 6.3 vertex -8.7 1.6 4.5 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex -9.3 1.6 6.3 vertex -8.7 1.6 4.5 vertex -9.3 1.6 4.5 endloop endfacet
+facet normal -1.0 -0.0 0.0 outer loop vertex -9.3 -1.6 4.5 vertex -9.3 -9.3 4.5 vertex -9.3 -9.3 7.0 endloop endfacet
+facet normal -1.0 -0.0 0.0 outer loop vertex -9.3 -1.6 4.5 vertex -9.3 -9.3 7.0 vertex -9.3 -1.6 7.0 endloop endfacet
+facet normal 0.0 -0.6 -0.8 outer loop vertex -9.2 -9.2 5.3 vertex 9.2 -9.2 5.3 vertex 15.6 -15.6 10.3 endloop endfacet
+facet normal 0.0 -0.6 -0.8 outer loop vertex -9.2 -9.2 5.3 vertex 15.6 -15.6 10.3 vertex -15.6 -15.6 10.3 endloop endfacet
+facet normal 0.6 0.0 -0.8 outer loop vertex 9.2 -9.2 5.3 vertex 9.2 9.2 5.3 vertex 15.6 15.6 10.3 endloop endfacet
+facet normal 0.6 0.0 -0.8 outer loop vertex 9.2 -9.2 5.3 vertex 15.6 15.6 10.3 vertex 15.6 -15.6 10.3 endloop endfacet
+facet normal 0.0 0.6 -0.8 outer loop vertex 9.2 9.2 5.3 vertex -9.2 9.2 5.3 vertex -15.6 15.6 10.3 endloop endfacet
+facet normal 0.0 0.6 -0.8 outer loop vertex 9.2 9.2 5.3 vertex -15.6 15.6 10.3 vertex 15.6 15.6 10.3 endloop endfacet
+facet normal -0.6 -0.0 -0.8 outer loop vertex -9.2 9.2 5.3 vertex -9.2 -9.2 5.3 vertex -15.6 -15.6 10.3 endloop endfacet
+facet normal -0.6 0.0 -0.8 outer loop vertex -9.2 9.2 5.3 vertex -15.6 -15.6 10.3 vertex -15.6 15.6 10.3 endloop endfacet
+facet normal 0.0 -0.7 -0.7 outer loop vertex -15.9 -15.9 10.6 vertex 15.9 -15.9 10.6 vertex 17.0 -17.0 11.9 endloop endfacet
+facet normal 0.0 -0.7 -0.7 outer loop vertex -15.9 -15.9 10.6 vertex 17.0 -17.0 11.9 vertex -17.0 -17.0 11.9 endloop endfacet
+facet normal 0.7 0.0 -0.7 outer loop vertex 15.9 -15.9 10.6 vertex 15.9 15.9 10.6 vertex 17.0 17.0 11.9 endloop endfacet
+facet normal 0.7 0.0 -0.7 outer loop vertex 15.9 -15.9 10.6 vertex 17.0 17.0 11.9 vertex 17.0 -17.0 11.9 endloop endfacet
+facet normal 0.0 0.7 -0.7 outer loop vertex 15.9 15.9 10.6 vertex -15.9 15.9 10.6 vertex -17.0 17.0 11.9 endloop endfacet
+facet normal 0.0 0.7 -0.7 outer loop vertex 15.9 15.9 10.6 vertex -17.0 17.0 11.9 vertex 17.0 17.0 11.9 endloop endfacet
+facet normal -0.7 -0.0 -0.7 outer loop vertex -15.9 15.9 10.6 vertex -15.9 -15.9 10.6 vertex -17.0 -17.0 11.9 endloop endfacet
+facet normal -0.7 0.0 -0.7 outer loop vertex -15.9 15.9 10.6 vertex -17.0 -17.0 11.9 vertex -17.0 17.0 11.9 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -17.0 -17.0 11.9 vertex 17.0 -17.0 11.9 vertex 17.0 -17.0 12.4 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -17.0 -17.0 11.9 vertex 17.0 -17.0 12.4 vertex -17.0 -17.0 12.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 17.0 -17.0 11.9 vertex 17.0 17.0 11.9 vertex 17.0 17.0 12.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 17.0 -17.0 11.9 vertex 17.0 17.0 12.4 vertex 17.0 -17.0 12.4 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 17.0 17.0 11.9 vertex -17.0 17.0 11.9 vertex -17.0 17.0 12.4 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 17.0 17.0 11.9 vertex -17.0 17.0 12.4 vertex 17.0 17.0 12.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -17.0 17.0 11.9 vertex -17.0 -17.0 11.9 vertex -17.0 -17.0 12.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -17.0 17.0 11.9 vertex -17.0 -17.0 12.4 vertex -17.0 17.0 12.4 endloop endfacet
+facet normal 0.0 -0.8 0.6 outer loop vertex -17.0 -17.0 12.4 vertex 17.0 -17.0 12.4 vertex 16.7 -16.7 12.9 endloop endfacet
+facet normal 0.0 -0.8 0.6 outer loop vertex -17.0 -17.0 12.4 vertex 16.7 -16.7 12.9 vertex -16.7 -16.7 12.9 endloop endfacet
+facet normal 0.8 -0.0 0.6 outer loop vertex 17.0 -17.0 12.4 vertex 17.0 17.0 12.4 vertex 16.7 16.7 12.9 endloop endfacet
+facet normal 0.8 0.0 0.6 outer loop vertex 17.0 -17.0 12.4 vertex 16.7 16.7 12.9 vertex 16.7 -16.7 12.9 endloop endfacet
+facet normal 0.0 0.8 0.6 outer loop vertex 17.0 17.0 12.4 vertex -17.0 17.0 12.4 vertex -16.7 16.7 12.9 endloop endfacet
+facet normal 0.0 0.8 0.6 outer loop vertex 17.0 17.0 12.4 vertex -16.7 16.7 12.9 vertex 16.7 16.7 12.9 endloop endfacet
+facet normal -0.8 0.0 0.6 outer loop vertex -17.0 17.0 12.4 vertex -17.0 -17.0 12.4 vertex -16.7 -16.7 12.9 endloop endfacet
+facet normal -0.8 0.0 0.6 outer loop vertex -17.0 17.0 12.4 vertex -16.7 -16.7 12.9 vertex -16.7 16.7 12.9 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -16.7 -16.7 12.9 vertex 16.7 -16.7 12.9 vertex 16.4 -16.4 12.9 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -16.7 -16.7 12.9 vertex 16.4 -16.4 12.9 vertex -16.4 -16.4 12.9 endloop endfacet
+facet normal 0.0 -0.0 1.0 outer loop vertex 16.7 -16.7 12.9 vertex 16.7 16.7 12.9 vertex 16.4 16.4 12.9 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 16.7 -16.7 12.9 vertex 16.4 16.4 12.9 vertex 16.4 -16.4 12.9 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 16.7 16.7 12.9 vertex -16.7 16.7 12.9 vertex -16.4 16.4 12.9 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 16.7 16.7 12.9 vertex -16.4 16.4 12.9 vertex 16.4 16.4 12.9 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -16.7 16.7 12.9 vertex -16.7 -16.7 12.9 vertex -16.4 -16.4 12.9 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -16.7 16.7 12.9 vertex -16.4 -16.4 12.9 vertex -16.4 16.4 12.9 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex -16.4 -16.4 12.9 vertex 16.4 -16.4 12.9 vertex 16.4 -16.4 12.0 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex -16.4 -16.4 12.9 vertex 16.4 -16.4 12.0 vertex -16.4 -16.4 12.0 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 16.4 -16.4 12.9 vertex 16.4 16.4 12.9 vertex 16.4 16.4 12.0 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 16.4 -16.4 12.9 vertex 16.4 16.4 12.0 vertex 16.4 -16.4 12.0 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 16.4 16.4 12.9 vertex -16.4 16.4 12.9 vertex -16.4 16.4 12.0 endloop endfacet
+facet normal 0.0 -1.0 -0.0 outer loop vertex 16.4 16.4 12.9 vertex -16.4 16.4 12.0 vertex 16.4 16.4 12.0 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -16.4 16.4 12.9 vertex -16.4 -16.4 12.9 vertex -16.4 -16.4 12.0 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -16.4 16.4 12.9 vertex -16.4 -16.4 12.0 vertex -16.4 16.4 12.0 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -16.4 -16.4 12.0 vertex 16.4 -16.4 12.0 vertex 16.4 16.4 12.0 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -16.4 -16.4 12.0 vertex 16.4 16.4 12.0 vertex -16.4 16.4 12.0 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -15.9 15.9 10.6 vertex 15.9 15.9 10.6 vertex 15.9 -15.9 10.6 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -15.9 15.9 10.6 vertex 15.9 -15.9 10.6 vertex -15.9 -15.9 10.6 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -1.6 -8.7 4.5 vertex 1.6 -8.7 4.5 vertex 1.6 -8.7 6.3 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -1.6 -8.7 4.5 vertex 1.6 -8.7 6.3 vertex -1.6 -8.7 6.3 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 8.7 -1.6 4.5 vertex 8.7 1.6 4.5 vertex 8.7 1.6 6.3 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 8.7 -1.6 4.5 vertex 8.7 1.6 6.3 vertex 8.7 -1.6 6.3 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 1.6 8.7 4.5 vertex -1.6 8.7 4.5 vertex -1.6 8.7 6.3 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 1.6 8.7 4.5 vertex -1.6 8.7 6.3 vertex 1.6 8.7 6.3 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -8.7 1.6 4.5 vertex -8.7 -1.6 4.5 vertex -8.7 -1.6 6.3 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -8.7 1.6 4.5 vertex -8.7 -1.6 6.3 vertex -8.7 1.6 6.3 endloop endfacet
+facet normal 0.0 -0.9 -0.4 outer loop vertex -15.5 -15.5 10.3 vertex 15.5 -15.5 10.3 vertex 15.6 -15.6 10.6 endloop endfacet
+facet normal 0.0 -0.9 -0.4 outer loop vertex -15.5 -15.5 10.3 vertex 15.6 -15.6 10.6 vertex -15.6 -15.6 10.6 endloop endfacet
+facet normal 0.9 0.0 -0.4 outer loop vertex 15.5 -15.5 10.3 vertex 15.5 15.5 10.3 vertex 15.6 15.6 10.6 endloop endfacet
+facet normal 0.9 0.0 -0.4 outer loop vertex 15.5 -15.5 10.3 vertex 15.6 15.6 10.6 vertex 15.6 -15.6 10.6 endloop endfacet
+facet normal 0.0 0.9 -0.4 outer loop vertex 15.5 15.5 10.3 vertex -15.5 15.5 10.3 vertex -15.6 15.6 10.6 endloop endfacet
+facet normal 0.0 0.9 -0.4 outer loop vertex 15.5 15.5 10.3 vertex -15.6 15.6 10.6 vertex 15.6 15.6 10.6 endloop endfacet
+facet normal -0.9 -0.0 -0.4 outer loop vertex -15.5 15.5 10.3 vertex -15.5 -15.5 10.3 vertex -15.6 -15.6 10.6 endloop endfacet
+facet normal -0.9 0.0 -0.4 outer loop vertex -15.5 15.5 10.3 vertex -15.6 -15.6 10.6 vertex -15.6 15.6 10.6 endloop endfacet
+facet normal 1.0 0.0 0.1 outer loop vertex 1.8 -0.0 88.4 vertex 1.8 1.3 88.4 vertex 1.5 1.1 90.4 endloop endfacet
+facet normal 0.9 0.4 -0.1 outer loop vertex 1.8 -0.0 88.4 vertex 1.5 1.1 90.4 vertex 1.9 0.0 90.4 endloop endfacet
+facet normal 0.4 0.9 -0.0 outer loop vertex 1.8 1.3 88.4 vertex 0.6 1.8 88.4 vertex 0.6 1.8 90.4 endloop endfacet
+facet normal 0.6 0.8 0.2 outer loop vertex 1.8 1.3 88.4 vertex 0.6 1.8 90.4 vertex 1.5 1.1 90.4 endloop endfacet
+facet normal 0.3 0.9 0.2 outer loop vertex 0.6 1.8 88.4 vertex -0.7 2.2 88.4 vertex -0.5 1.8 90.4 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex 0.6 1.8 88.4 vertex -0.5 1.8 90.4 vertex 0.6 1.8 90.4 endloop endfacet
+facet normal -0.6 0.7 0.2 outer loop vertex -0.7 2.2 88.4 vertex -1.8 1.3 88.4 vertex -1.3 1.0 90.4 endloop endfacet
+facet normal -0.7 0.7 0.2 outer loop vertex -0.7 2.2 88.4 vertex -1.3 1.0 90.4 vertex -0.5 1.8 90.4 endloop endfacet
+facet normal -0.9 0.4 0.2 outer loop vertex -1.8 1.3 88.4 vertex -2.3 0.0 88.4 vertex -1.7 0.0 90.4 endloop endfacet
+facet normal -0.9 0.4 0.2 outer loop vertex -1.8 1.3 88.4 vertex -1.7 0.0 90.4 vertex -1.3 1.0 90.4 endloop endfacet
+facet normal -0.9 -0.4 0.2 outer loop vertex -2.3 0.0 88.4 vertex -1.8 -1.3 88.4 vertex -1.5 -1.1 90.4 endloop endfacet
+facet normal -0.9 -0.2 0.3 outer loop vertex -2.3 0.0 88.4 vertex -1.5 -1.1 90.4 vertex -1.7 0.0 90.4 endloop endfacet
+facet normal -0.6 -0.7 0.2 outer loop vertex -1.8 -1.3 88.4 vertex -0.7 -2.2 88.4 vertex -0.5 -1.7 90.4 endloop endfacet
+facet normal -0.5 -0.8 0.1 outer loop vertex -1.8 -1.3 88.4 vertex -0.5 -1.7 90.4 vertex -1.5 -1.1 90.4 endloop endfacet
+facet normal 0.3 -1.0 0.0 outer loop vertex -0.7 -2.2 88.4 vertex 0.6 -1.8 88.4 vertex 0.6 -1.7 90.4 endloop endfacet
+facet normal -0.0 -1.0 0.2 outer loop vertex -0.7 -2.2 88.4 vertex 0.6 -1.7 90.4 vertex -0.5 -1.7 90.4 endloop endfacet
+facet normal 0.4 -0.9 0.1 outer loop vertex 0.6 -1.8 88.4 vertex 1.8 -1.3 88.4 vertex 1.6 -1.1 90.4 endloop endfacet
+facet normal 0.5 -0.9 0.0 outer loop vertex 0.6 -1.8 88.4 vertex 1.6 -1.1 90.4 vertex 0.6 -1.7 90.4 endloop endfacet
+facet normal 1.0 -0.0 -0.1 outer loop vertex 1.8 -1.3 88.4 vertex 1.8 -0.0 88.4 vertex 1.9 0.0 90.4 endloop endfacet
+facet normal 1.0 -0.3 0.1 outer loop vertex 1.8 -1.3 88.4 vertex 1.9 0.0 90.4 vertex 1.6 -1.1 90.4 endloop endfacet
+facet normal 0.9 0.4 0.1 outer loop vertex 1.9 0.0 90.4 vertex 1.5 1.1 90.4 vertex 1.4 1.0 92.3 endloop endfacet
+facet normal 0.9 0.5 -0.0 outer loop vertex 1.9 0.0 90.4 vertex 1.4 1.0 92.3 vertex 2.0 0.0 92.4 endloop endfacet
+facet normal 0.6 0.8 -0.0 outer loop vertex 1.5 1.1 90.4 vertex 0.6 1.8 90.4 vertex 0.7 1.8 92.3 endloop endfacet
+facet normal 0.7 0.7 0.1 outer loop vertex 1.5 1.1 90.4 vertex 0.7 1.8 92.3 vertex 1.4 1.0 92.3 endloop endfacet
+facet normal -0.0 1.0 -0.0 outer loop vertex 0.6 1.8 90.4 vertex -0.5 1.8 90.4 vertex -0.5 1.8 92.4 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 0.6 1.8 90.4 vertex -0.5 1.8 92.4 vertex 0.7 1.8 92.3 endloop endfacet
+facet normal -0.7 0.7 -0.1 outer loop vertex -0.5 1.8 90.4 vertex -1.3 1.0 90.4 vertex -1.4 1.2 92.4 endloop endfacet
+facet normal -0.6 0.8 0.0 outer loop vertex -0.5 1.8 90.4 vertex -1.4 1.2 92.4 vertex -0.5 1.8 92.4 endloop endfacet
+facet normal -0.9 0.4 0.0 outer loop vertex -1.3 1.0 90.4 vertex -1.7 0.0 90.4 vertex -1.6 0.0 92.3 endloop endfacet
+facet normal -1.0 0.2 -0.1 outer loop vertex -1.3 1.0 90.4 vertex -1.6 0.0 92.3 vertex -1.4 1.2 92.4 endloop endfacet
+facet normal -1.0 -0.2 0.0 outer loop vertex -1.7 0.0 90.4 vertex -1.5 -1.1 90.4 vertex -1.4 -1.1 92.4 endloop endfacet
+facet normal -1.0 -0.2 0.1 outer loop vertex -1.7 0.0 90.4 vertex -1.4 -1.1 92.4 vertex -1.6 0.0 92.3 endloop endfacet
+facet normal -0.5 -0.8 0.1 outer loop vertex -1.5 -1.1 90.4 vertex -0.5 -1.7 90.4 vertex -0.5 -1.6 92.3 endloop endfacet
+facet normal -0.5 -0.9 0.0 outer loop vertex -1.5 -1.1 90.4 vertex -0.5 -1.6 92.3 vertex -1.4 -1.1 92.4 endloop endfacet
+facet normal -0.0 -1.0 0.1 outer loop vertex -0.5 -1.7 90.4 vertex 0.6 -1.7 90.4 vertex 0.6 -1.6 92.3 endloop endfacet
+facet normal 0.1 -1.0 0.0 outer loop vertex -0.5 -1.7 90.4 vertex 0.6 -1.6 92.3 vertex -0.5 -1.6 92.3 endloop endfacet
+facet normal 0.5 -0.8 0.1 outer loop vertex 0.6 -1.7 90.4 vertex 1.6 -1.1 90.4 vertex 1.4 -0.9 92.3 endloop endfacet
+facet normal 0.6 -0.8 0.1 outer loop vertex 0.6 -1.7 90.4 vertex 1.4 -0.9 92.3 vertex 0.6 -1.6 92.3 endloop endfacet
+facet normal 1.0 -0.3 0.0 outer loop vertex 1.6 -1.1 90.4 vertex 1.9 0.0 90.4 vertex 2.0 0.0 92.4 endloop endfacet
+facet normal 0.9 -0.5 0.1 outer loop vertex 1.6 -1.1 90.4 vertex 2.0 0.0 92.4 vertex 1.4 -0.9 92.3 endloop endfacet
+facet normal 0.9 0.5 0.1 outer loop vertex 2.0 0.0 92.4 vertex 1.4 1.0 92.3 vertex 1.2 0.9 94.2 endloop endfacet
+facet normal 0.9 0.5 0.1 outer loop vertex 2.0 0.0 92.4 vertex 1.2 0.9 94.2 vertex 1.7 0.0 94.3 endloop endfacet
+facet normal 0.7 0.6 0.2 outer loop vertex 1.4 1.0 92.3 vertex 0.7 1.8 92.3 vertex 0.5 1.3 94.2 endloop endfacet
+facet normal 0.5 0.9 0.1 outer loop vertex 1.4 1.0 92.3 vertex 0.5 1.3 94.2 vertex 1.2 0.9 94.2 endloop endfacet
+facet normal 0.0 1.0 0.1 outer loop vertex 0.7 1.8 92.3 vertex -0.5 1.8 92.4 vertex -0.5 1.6 94.3 endloop endfacet
+facet normal 0.3 0.9 0.3 outer loop vertex 0.7 1.8 92.3 vertex -0.5 1.6 94.3 vertex 0.5 1.3 94.2 endloop endfacet
+facet normal -0.6 0.8 0.2 outer loop vertex -0.5 1.8 92.4 vertex -1.4 1.2 92.4 vertex -1.1 0.9 94.2 endloop endfacet
+facet normal -0.8 0.7 0.1 outer loop vertex -0.5 1.8 92.4 vertex -1.1 0.9 94.2 vertex -0.5 1.6 94.3 endloop endfacet
+facet normal -1.0 0.2 0.1 outer loop vertex -1.4 1.2 92.4 vertex -1.6 0.0 92.3 vertex -1.4 0.0 94.2 endloop endfacet
+facet normal -0.9 0.3 0.2 outer loop vertex -1.4 1.2 92.4 vertex -1.4 0.0 94.2 vertex -1.1 0.9 94.2 endloop endfacet
+facet normal -1.0 -0.2 0.1 outer loop vertex -1.6 0.0 92.3 vertex -1.4 -1.1 92.4 vertex -1.3 -1.0 94.3 endloop endfacet
+facet normal -1.0 -0.0 0.1 outer loop vertex -1.6 0.0 92.3 vertex -1.3 -1.0 94.3 vertex -1.4 0.0 94.2 endloop endfacet
+facet normal -0.5 -0.9 0.0 outer loop vertex -1.4 -1.1 92.4 vertex -0.5 -1.6 92.3 vertex -0.5 -1.6 94.3 endloop endfacet
+facet normal -0.6 -0.8 0.1 outer loop vertex -1.4 -1.1 92.4 vertex -0.5 -1.6 94.3 vertex -1.3 -1.0 94.3 endloop endfacet
+facet normal 0.1 -1.0 0.1 outer loop vertex -0.5 -1.6 92.3 vertex 0.6 -1.6 92.3 vertex 0.5 -1.4 94.2 endloop endfacet
+facet normal 0.2 -1.0 0.0 outer loop vertex -0.5 -1.6 92.3 vertex 0.5 -1.4 94.2 vertex -0.5 -1.6 94.3 endloop endfacet
+facet normal 0.6 -0.8 -0.0 outer loop vertex 0.6 -1.6 92.3 vertex 1.4 -0.9 92.3 vertex 1.4 -1.0 94.3 endloop endfacet
+facet normal 0.4 -0.9 0.1 outer loop vertex 0.6 -1.6 92.3 vertex 1.4 -1.0 94.3 vertex 0.5 -1.4 94.2 endloop endfacet
+facet normal 0.9 -0.5 0.1 outer loop vertex 1.4 -0.9 92.3 vertex 2.0 0.0 92.4 vertex 1.7 0.0 94.3 endloop endfacet
+facet normal 1.0 -0.3 -0.0 outer loop vertex 1.4 -0.9 92.3 vertex 1.7 0.0 94.3 vertex 1.4 -1.0 94.3 endloop endfacet
+facet normal 0.8 0.5 0.2 outer loop vertex 1.7 0.0 94.3 vertex 1.2 0.9 94.2 vertex 0.9 0.6 96.2 endloop endfacet
+facet normal 0.9 0.3 0.3 outer loop vertex 1.7 0.0 94.3 vertex 0.9 0.6 96.2 vertex 1.1 -0.0 96.2 endloop endfacet
+facet normal 0.5 0.9 0.2 outer loop vertex 1.2 0.9 94.2 vertex 0.5 1.3 94.2 vertex 0.3 1.1 96.2 endloop endfacet
+facet normal 0.6 0.8 0.2 outer loop vertex 1.2 0.9 94.2 vertex 0.3 1.1 96.2 vertex 0.9 0.6 96.2 endloop endfacet
+facet normal 0.3 0.9 0.3 outer loop vertex 0.5 1.3 94.2 vertex -0.5 1.6 94.3 vertex -0.5 1.1 96.2 endloop endfacet
+facet normal 0.1 1.0 0.1 outer loop vertex 0.5 1.3 94.2 vertex -0.5 1.1 96.2 vertex 0.3 1.1 96.2 endloop endfacet
+facet normal -0.8 0.6 0.1 outer loop vertex -0.5 1.6 94.3 vertex -1.1 0.9 94.2 vertex -1.1 0.7 96.2 endloop endfacet
+facet normal -0.6 0.8 0.2 outer loop vertex -0.5 1.6 94.3 vertex -1.1 0.7 96.2 vertex -0.5 1.1 96.2 endloop endfacet
+facet normal -1.0 0.3 0.1 outer loop vertex -1.1 0.9 94.2 vertex -1.4 0.0 94.2 vertex -1.1 -0.0 96.2 endloop endfacet
+facet normal -1.0 0.1 0.0 outer loop vertex -1.1 0.9 94.2 vertex -1.1 -0.0 96.2 vertex -1.1 0.7 96.2 endloop endfacet
+facet normal -1.0 -0.0 0.2 outer loop vertex -1.4 0.0 94.2 vertex -1.3 -1.0 94.3 vertex -1.0 -0.7 96.2 endloop endfacet
+facet normal -1.0 -0.2 0.1 outer loop vertex -1.4 0.0 94.2 vertex -1.0 -0.7 96.2 vertex -1.1 -0.0 96.2 endloop endfacet
+facet normal -0.6 -0.8 0.2 outer loop vertex -1.3 -1.0 94.3 vertex -0.5 -1.6 94.3 vertex -0.5 -1.1 96.2 endloop endfacet
+facet normal -0.6 -0.8 0.2 outer loop vertex -1.3 -1.0 94.3 vertex -0.5 -1.1 96.2 vertex -1.0 -0.7 96.2 endloop endfacet
+facet normal 0.2 -1.0 0.2 outer loop vertex -0.5 -1.6 94.3 vertex 0.5 -1.4 94.2 vertex 0.2 -1.1 96.2 endloop endfacet
+facet normal 0.1 -1.0 0.2 outer loop vertex -0.5 -1.6 94.3 vertex 0.2 -1.1 96.2 vertex -0.5 -1.1 96.2 endloop endfacet
+facet normal 0.4 -0.9 0.3 outer loop vertex 0.5 -1.4 94.2 vertex 1.4 -1.0 94.3 vertex 0.8 -0.7 96.2 endloop endfacet
+facet normal 0.6 -0.8 0.2 outer loop vertex 0.5 -1.4 94.2 vertex 0.8 -0.7 96.2 vertex 0.2 -1.1 96.2 endloop endfacet
+facet normal 0.9 -0.3 0.3 outer loop vertex 1.4 -1.0 94.3 vertex 1.7 0.0 94.3 vertex 1.1 -0.0 96.2 endloop endfacet
+facet normal 0.8 -0.5 0.3 outer loop vertex 1.4 -1.0 94.3 vertex 1.1 -0.0 96.2 vertex 0.8 -0.7 96.2 endloop endfacet
+facet normal 0.9 0.3 0.4 outer loop vertex 1.1 -0.0 96.2 vertex 0.9 0.6 96.2 vertex 0.2 0.2 98.1 endloop endfacet
+facet normal 0.8 0.5 0.3 outer loop vertex 1.1 -0.0 96.2 vertex 0.2 0.2 98.1 vertex 0.5 -0.1 98.1 endloop endfacet
+facet normal 0.5 0.8 0.3 outer loop vertex 0.9 0.6 96.2 vertex 0.3 1.1 96.2 vertex -0.0 0.5 98.1 endloop endfacet
+facet normal 0.6 0.7 0.4 outer loop vertex 0.9 0.6 96.2 vertex -0.0 0.5 98.1 vertex 0.2 0.2 98.1 endloop endfacet
+facet normal 0.1 1.0 0.3 outer loop vertex 0.3 1.1 96.2 vertex -0.5 1.1 96.2 vertex -0.4 0.5 98.1 endloop endfacet
+facet normal 0.1 1.0 0.3 outer loop vertex 0.3 1.1 96.2 vertex -0.4 0.5 98.1 vertex -0.0 0.5 98.1 endloop endfacet
+facet normal -0.6 0.8 0.2 outer loop vertex -0.5 1.1 96.2 vertex -1.1 0.7 96.2 vertex -0.8 0.3 98.1 endloop endfacet
+facet normal -0.5 0.8 0.3 outer loop vertex -0.5 1.1 96.2 vertex -0.8 0.3 98.1 vertex -0.4 0.5 98.1 endloop endfacet
+facet normal -1.0 0.1 0.2 outer loop vertex -1.1 0.7 96.2 vertex -1.1 -0.0 96.2 vertex -0.8 -0.1 98.1 endloop endfacet
+facet normal -1.0 0.0 0.1 outer loop vertex -1.1 0.7 96.2 vertex -0.8 -0.1 98.1 vertex -0.8 0.3 98.1 endloop endfacet
+facet normal -1.0 -0.2 0.1 outer loop vertex -1.1 -0.0 96.2 vertex -1.0 -0.7 96.2 vertex -0.8 -0.5 98.1 endloop endfacet
+facet normal -1.0 -0.0 0.2 outer loop vertex -1.1 -0.0 96.2 vertex -0.8 -0.5 98.1 vertex -0.8 -0.1 98.1 endloop endfacet
+facet normal -0.6 -0.8 0.1 outer loop vertex -1.0 -0.7 96.2 vertex -0.5 -1.1 96.2 vertex -0.5 -0.8 98.1 endloop endfacet
+facet normal -0.6 -0.8 0.1 outer loop vertex -1.0 -0.7 96.2 vertex -0.5 -0.8 98.1 vertex -0.8 -0.5 98.1 endloop endfacet
+facet normal 0.1 -1.0 0.2 outer loop vertex -0.5 -1.1 96.2 vertex 0.2 -1.1 96.2 vertex -0.0 -0.8 98.1 endloop endfacet
+facet normal 0.0 -1.0 0.2 outer loop vertex -0.5 -1.1 96.2 vertex -0.0 -0.8 98.1 vertex -0.5 -0.8 98.1 endloop endfacet
+facet normal 0.6 -0.8 0.2 outer loop vertex 0.2 -1.1 96.2 vertex 0.8 -0.7 96.2 vertex 0.3 -0.5 98.1 endloop endfacet
+facet normal 0.7 -0.7 0.2 outer loop vertex 0.2 -1.1 96.2 vertex 0.3 -0.5 98.1 vertex -0.0 -0.8 98.1 endloop endfacet
+facet normal 0.8 -0.5 0.3 outer loop vertex 0.8 -0.7 96.2 vertex 1.1 -0.0 96.2 vertex 0.5 -0.1 98.1 endloop endfacet
+facet normal 0.8 -0.5 0.3 outer loop vertex 0.8 -0.7 96.2 vertex 0.5 -0.1 98.1 vertex 0.3 -0.5 98.1 endloop endfacet
+facet normal 0.8 0.5 0.3 outer loop vertex 0.5 -0.1 98.1 vertex 0.2 0.2 98.1 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.9 0.2 0.3 outer loop vertex 0.5 -0.1 98.1 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.6 0.7 0.3 outer loop vertex 0.2 0.2 98.1 vertex -0.0 0.5 98.1 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.5 0.8 0.3 outer loop vertex 0.2 0.2 98.1 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.1 1.0 0.3 outer loop vertex -0.0 0.5 98.1 vertex -0.4 0.5 98.1 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.1 1.0 0.3 outer loop vertex -0.0 0.5 98.1 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal -0.5 0.8 0.3 outer loop vertex -0.4 0.5 98.1 vertex -0.8 0.3 98.1 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal -0.7 0.7 0.3 outer loop vertex -0.4 0.5 98.1 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal -1.0 0.0 0.3 outer loop vertex -0.8 0.3 98.1 vertex -0.8 -0.1 98.1 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal -0.9 0.4 0.3 outer loop vertex -0.8 0.3 98.1 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal -1.0 0.0 0.3 outer loop vertex -0.8 -0.1 98.1 vertex -0.8 -0.5 98.1 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal -0.9 -0.4 0.3 outer loop vertex -0.8 -0.1 98.1 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal -0.5 -0.8 0.3 outer loop vertex -0.8 -0.5 98.1 vertex -0.5 -0.8 98.1 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal -0.7 -0.7 0.4 outer loop vertex -0.8 -0.5 98.1 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.0 -0.9 0.3 outer loop vertex -0.5 -0.8 98.1 vertex -0.0 -0.8 98.1 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.1 -0.9 0.3 outer loop vertex -0.5 -0.8 98.1 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.7 -0.7 0.3 outer loop vertex -0.0 -0.8 98.1 vertex 0.3 -0.5 98.1 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.5 -0.8 0.3 outer loop vertex -0.0 -0.8 98.1 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.8 -0.5 0.3 outer loop vertex 0.3 -0.5 98.1 vertex 0.5 -0.1 98.1 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.9 -0.2 0.3 outer loop vertex 0.3 -0.5 98.1 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.0 -0.0 1.0 outer loop vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 vertex -0.2 -0.1 100.0 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -3.3 -3.3 12.0 vertex 3.3 -3.3 12.0 vertex 2.0 -2.0 79.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -3.3 -3.3 12.0 vertex 2.0 -2.0 79.5 vertex -2.0 -2.0 79.5 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex 3.3 -3.3 12.0 vertex 3.3 3.3 12.0 vertex 2.0 2.0 79.5 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.3 -3.3 12.0 vertex 2.0 2.0 79.5 vertex 2.0 -2.0 79.5 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 3.3 3.3 12.0 vertex -3.3 3.3 12.0 vertex -2.0 2.0 79.5 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 3.3 3.3 12.0 vertex -2.0 2.0 79.5 vertex 2.0 2.0 79.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.3 3.3 12.0 vertex -3.3 -3.3 12.0 vertex -2.0 -2.0 79.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.3 3.3 12.0 vertex -2.0 -2.0 79.5 vertex -2.0 2.0 79.5 endloop endfacet
+facet normal 0.0 -1.0 -0.1 outer loop vertex -2.0 -2.0 79.5 vertex 2.0 -2.0 79.5 vertex 2.1 -2.1 80.8 endloop endfacet
+facet normal 0.0 -1.0 -0.1 outer loop vertex -2.0 -2.0 79.5 vertex 2.1 -2.1 80.8 vertex -2.1 -2.1 80.8 endloop endfacet
+facet normal 1.0 0.0 -0.1 outer loop vertex 2.0 -2.0 79.5 vertex 2.0 2.0 79.5 vertex 2.1 2.1 80.8 endloop endfacet
+facet normal 1.0 0.0 -0.1 outer loop vertex 2.0 -2.0 79.5 vertex 2.1 2.1 80.8 vertex 2.1 -2.1 80.8 endloop endfacet
+facet normal 0.0 1.0 -0.1 outer loop vertex 2.0 2.0 79.5 vertex -2.0 2.0 79.5 vertex -2.1 2.1 80.8 endloop endfacet
+facet normal 0.0 1.0 -0.1 outer loop vertex 2.0 2.0 79.5 vertex -2.1 2.1 80.8 vertex 2.1 2.1 80.8 endloop endfacet
+facet normal -1.0 -0.0 -0.1 outer loop vertex -2.0 2.0 79.5 vertex -2.0 -2.0 79.5 vertex -2.1 -2.1 80.8 endloop endfacet
+facet normal -1.0 0.0 -0.1 outer loop vertex -2.0 2.0 79.5 vertex -2.1 -2.1 80.8 vertex -2.1 2.1 80.8 endloop endfacet
+facet normal 0.0 -1.0 -0.2 outer loop vertex -2.1 -2.1 80.8 vertex 2.1 -2.1 80.8 vertex 2.3 -2.3 81.9 endloop endfacet
+facet normal 0.0 -1.0 -0.2 outer loop vertex -2.1 -2.1 80.8 vertex 2.3 -2.3 81.9 vertex -2.3 -2.3 81.9 endloop endfacet
+facet normal 1.0 0.0 -0.2 outer loop vertex 2.1 -2.1 80.8 vertex 2.1 2.1 80.8 vertex 2.3 2.3 81.9 endloop endfacet
+facet normal 1.0 0.0 -0.2 outer loop vertex 2.1 -2.1 80.8 vertex 2.3 2.3 81.9 vertex 2.3 -2.3 81.9 endloop endfacet
+facet normal 0.0 1.0 -0.2 outer loop vertex 2.1 2.1 80.8 vertex -2.1 2.1 80.8 vertex -2.3 2.3 81.9 endloop endfacet
+facet normal 0.0 1.0 -0.2 outer loop vertex 2.1 2.1 80.8 vertex -2.3 2.3 81.9 vertex 2.3 2.3 81.9 endloop endfacet
+facet normal -1.0 -0.0 -0.2 outer loop vertex -2.1 2.1 80.8 vertex -2.1 -2.1 80.8 vertex -2.3 -2.3 81.9 endloop endfacet
+facet normal -1.0 0.0 -0.2 outer loop vertex -2.1 2.1 80.8 vertex -2.3 -2.3 81.9 vertex -2.3 2.3 81.9 endloop endfacet
+facet normal 0.0 -0.9 -0.4 outer loop vertex -2.3 -2.3 81.9 vertex 2.3 -2.3 81.9 vertex 2.8 -2.8 82.9 endloop endfacet
+facet normal 0.0 -0.9 -0.4 outer loop vertex -2.3 -2.3 81.9 vertex 2.8 -2.8 82.9 vertex -2.8 -2.8 82.9 endloop endfacet
+facet normal 0.9 0.0 -0.4 outer loop vertex 2.3 -2.3 81.9 vertex 2.3 2.3 81.9 vertex 2.8 2.8 82.9 endloop endfacet
+facet normal 0.9 0.0 -0.4 outer loop vertex 2.3 -2.3 81.9 vertex 2.8 2.8 82.9 vertex 2.8 -2.8 82.9 endloop endfacet
+facet normal 0.0 0.9 -0.4 outer loop vertex 2.3 2.3 81.9 vertex -2.3 2.3 81.9 vertex -2.8 2.8 82.9 endloop endfacet
+facet normal 0.0 0.9 -0.4 outer loop vertex 2.3 2.3 81.9 vertex -2.8 2.8 82.9 vertex 2.8 2.8 82.9 endloop endfacet
+facet normal -0.9 -0.0 -0.4 outer loop vertex -2.3 2.3 81.9 vertex -2.3 -2.3 81.9 vertex -2.8 -2.8 82.9 endloop endfacet
+facet normal -0.9 0.0 -0.4 outer loop vertex -2.3 2.3 81.9 vertex -2.8 -2.8 82.9 vertex -2.8 2.8 82.9 endloop endfacet
+facet normal 0.0 -0.6 -0.8 outer loop vertex -2.8 -2.8 82.9 vertex 2.8 -2.8 82.9 vertex 3.7 -3.7 83.6 endloop endfacet
+facet normal 0.0 -0.6 -0.8 outer loop vertex -2.8 -2.8 82.9 vertex 3.7 -3.7 83.6 vertex -3.7 -3.7 83.6 endloop endfacet
+facet normal 0.6 0.0 -0.8 outer loop vertex 2.8 -2.8 82.9 vertex 2.8 2.8 82.9 vertex 3.7 3.7 83.6 endloop endfacet
+facet normal 0.6 0.0 -0.8 outer loop vertex 2.8 -2.8 82.9 vertex 3.7 3.7 83.6 vertex 3.7 -3.7 83.6 endloop endfacet
+facet normal 0.0 0.6 -0.8 outer loop vertex 2.8 2.8 82.9 vertex -2.8 2.8 82.9 vertex -3.7 3.7 83.6 endloop endfacet
+facet normal 0.0 0.6 -0.8 outer loop vertex 2.8 2.8 82.9 vertex -3.7 3.7 83.6 vertex 3.7 3.7 83.6 endloop endfacet
+facet normal -0.6 -0.0 -0.8 outer loop vertex -2.8 2.8 82.9 vertex -2.8 -2.8 82.9 vertex -3.7 -3.7 83.6 endloop endfacet
+facet normal -0.6 0.0 -0.8 outer loop vertex -2.8 2.8 82.9 vertex -3.7 -3.7 83.6 vertex -3.7 3.7 83.6 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -0.9 -3.4 12.0 vertex -0.6 -3.4 12.0 vertex -0.6 -3.4 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -0.9 -3.4 12.0 vertex -0.6 -3.4 14.1 vertex -0.9 -3.4 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -0.6 -3.4 13.7 vertex 0.6 -3.4 13.7 vertex 0.6 -3.4 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -0.6 -3.4 13.7 vertex 0.6 -3.4 14.1 vertex -0.6 -3.4 14.1 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -0.6 -3.4 12.0 vertex -0.6 -3.2 12.0 vertex 0.6 -3.2 12.0 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -0.6 -3.4 12.0 vertex 0.6 -3.2 12.0 vertex 0.6 -3.4 12.0 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 0.6 -3.4 12.0 vertex 0.6 -3.2 12.0 vertex 0.6 -3.2 13.7 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 0.6 -3.4 12.0 vertex 0.6 -3.2 13.7 vertex 0.6 -3.4 13.7 endloop endfacet
+facet normal 0.0 -0.0 1.0 outer loop vertex 0.6 -3.4 13.7 vertex 0.6 -3.2 13.7 vertex -0.6 -3.2 13.7 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 0.6 -3.4 13.7 vertex -0.6 -3.2 13.7 vertex -0.6 -3.4 13.7 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -0.6 -3.4 13.7 vertex -0.6 -3.2 13.7 vertex -0.6 -3.2 12.0 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -0.6 -3.4 13.7 vertex -0.6 -3.2 12.0 vertex -0.6 -3.4 12.0 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 0.6 -3.4 12.0 vertex 0.9 -3.4 12.0 vertex 0.9 -3.4 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 0.6 -3.4 12.0 vertex 0.9 -3.4 14.1 vertex 0.6 -3.4 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -0.9 -3.4 12.0 vertex 0.9 -3.4 12.0 vertex 0.9 -3.4 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -0.9 -3.4 12.0 vertex 0.9 -3.4 14.1 vertex -0.9 -3.4 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 0.9 -3.4 12.0 vertex 0.9 -3.0 12.0 vertex 0.9 -3.0 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 0.9 -3.4 12.0 vertex 0.9 -3.0 14.1 vertex 0.9 -3.4 14.1 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 0.9 -3.0 12.0 vertex -0.9 -3.0 12.0 vertex -0.9 -3.0 14.1 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 0.9 -3.0 12.0 vertex -0.9 -3.0 14.1 vertex 0.9 -3.0 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -0.9 -3.0 12.0 vertex -0.9 -3.4 12.0 vertex -0.9 -3.4 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -0.9 -3.0 12.0 vertex -0.9 -3.4 14.1 vertex -0.9 -3.0 14.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -0.9 -3.4 14.1 vertex 0.9 -3.4 14.1 vertex 0.9 -3.0 14.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -0.9 -3.4 14.1 vertex 0.9 -3.0 14.1 vertex -0.9 -3.0 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.4 -0.9 12.0 vertex 3.4 -0.6 12.0 vertex 3.4 -0.6 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.4 -0.9 12.0 vertex 3.4 -0.6 14.1 vertex 3.4 -0.9 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.4 -0.6 13.7 vertex 3.4 0.6 13.7 vertex 3.4 0.6 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.4 -0.6 13.7 vertex 3.4 0.6 14.1 vertex 3.4 -0.6 14.1 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex 3.4 -0.6 12.0 vertex 3.2 -0.6 12.0 vertex 3.2 0.6 12.0 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex 3.4 -0.6 12.0 vertex 3.2 0.6 12.0 vertex 3.4 0.6 12.0 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 3.4 0.6 12.0 vertex 3.2 0.6 12.0 vertex 3.2 0.6 13.7 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 3.4 0.6 12.0 vertex 3.2 0.6 13.7 vertex 3.4 0.6 13.7 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 3.4 0.6 13.7 vertex 3.2 0.6 13.7 vertex 3.2 -0.6 13.7 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 3.4 0.6 13.7 vertex 3.2 -0.6 13.7 vertex 3.4 -0.6 13.7 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 3.4 -0.6 13.7 vertex 3.2 -0.6 13.7 vertex 3.2 -0.6 12.0 endloop endfacet
+facet normal -0.0 -1.0 -0.0 outer loop vertex 3.4 -0.6 13.7 vertex 3.2 -0.6 12.0 vertex 3.4 -0.6 12.0 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.4 0.6 12.0 vertex 3.4 0.9 12.0 vertex 3.4 0.9 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.4 0.6 12.0 vertex 3.4 0.9 14.1 vertex 3.4 0.6 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.4 -0.9 12.0 vertex 3.4 0.9 12.0 vertex 3.4 0.9 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.4 -0.9 12.0 vertex 3.4 0.9 14.1 vertex 3.4 -0.9 14.1 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 3.4 0.9 12.0 vertex 3.0 0.9 12.0 vertex 3.0 0.9 14.1 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 3.4 0.9 12.0 vertex 3.0 0.9 14.1 vertex 3.4 0.9 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 3.0 0.9 12.0 vertex 3.0 -0.9 12.0 vertex 3.0 -0.9 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 3.0 0.9 12.0 vertex 3.0 -0.9 14.1 vertex 3.0 0.9 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 3.0 -0.9 12.0 vertex 3.4 -0.9 12.0 vertex 3.4 -0.9 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 3.0 -0.9 12.0 vertex 3.4 -0.9 14.1 vertex 3.0 -0.9 14.1 endloop endfacet
+facet normal 0.0 -0.0 1.0 outer loop vertex 3.4 -0.9 14.1 vertex 3.4 0.9 14.1 vertex 3.0 0.9 14.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 3.4 -0.9 14.1 vertex 3.0 0.9 14.1 vertex 3.0 -0.9 14.1 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 0.9 3.4 12.0 vertex 0.6 3.4 12.0 vertex 0.6 3.4 14.1 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 0.9 3.4 12.0 vertex 0.6 3.4 14.1 vertex 0.9 3.4 14.1 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 0.6 3.4 13.7 vertex -0.6 3.4 13.7 vertex -0.6 3.4 14.1 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 0.6 3.4 13.7 vertex -0.6 3.4 14.1 vertex 0.6 3.4 14.1 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex 0.6 3.4 12.0 vertex 0.6 3.2 12.0 vertex -0.6 3.2 12.0 endloop endfacet
+facet normal -0.0 0.0 -1.0 outer loop vertex 0.6 3.4 12.0 vertex -0.6 3.2 12.0 vertex -0.6 3.4 12.0 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -0.6 3.4 12.0 vertex -0.6 3.2 12.0 vertex -0.6 3.2 13.7 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -0.6 3.4 12.0 vertex -0.6 3.2 13.7 vertex -0.6 3.4 13.7 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -0.6 3.4 13.7 vertex -0.6 3.2 13.7 vertex 0.6 3.2 13.7 endloop endfacet
+facet normal -0.0 0.0 1.0 outer loop vertex -0.6 3.4 13.7 vertex 0.6 3.2 13.7 vertex 0.6 3.4 13.7 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex 0.6 3.4 13.7 vertex 0.6 3.2 13.7 vertex 0.6 3.2 12.0 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex 0.6 3.4 13.7 vertex 0.6 3.2 12.0 vertex 0.6 3.4 12.0 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex -0.6 3.4 12.0 vertex -0.9 3.4 12.0 vertex -0.9 3.4 14.1 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex -0.6 3.4 12.0 vertex -0.9 3.4 14.1 vertex -0.6 3.4 14.1 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 0.9 3.4 12.0 vertex -0.9 3.4 12.0 vertex -0.9 3.4 14.1 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 0.9 3.4 12.0 vertex -0.9 3.4 14.1 vertex 0.9 3.4 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -0.9 3.4 12.0 vertex -0.9 3.0 12.0 vertex -0.9 3.0 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -0.9 3.4 12.0 vertex -0.9 3.0 14.1 vertex -0.9 3.4 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -0.9 3.0 12.0 vertex 0.9 3.0 12.0 vertex 0.9 3.0 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -0.9 3.0 12.0 vertex 0.9 3.0 14.1 vertex -0.9 3.0 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 0.9 3.0 12.0 vertex 0.9 3.4 12.0 vertex 0.9 3.4 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 0.9 3.0 12.0 vertex 0.9 3.4 14.1 vertex 0.9 3.0 14.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 0.9 3.4 14.1 vertex -0.9 3.4 14.1 vertex -0.9 3.0 14.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 0.9 3.4 14.1 vertex -0.9 3.0 14.1 vertex 0.9 3.0 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.4 0.9 12.0 vertex -3.4 0.6 12.0 vertex -3.4 0.6 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.4 0.9 12.0 vertex -3.4 0.6 14.1 vertex -3.4 0.9 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.4 0.6 13.7 vertex -3.4 -0.6 13.7 vertex -3.4 -0.6 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.4 0.6 13.7 vertex -3.4 -0.6 14.1 vertex -3.4 0.6 14.1 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -3.4 0.6 12.0 vertex -3.2 0.6 12.0 vertex -3.2 -0.6 12.0 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -3.4 0.6 12.0 vertex -3.2 -0.6 12.0 vertex -3.4 -0.6 12.0 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -3.4 -0.6 12.0 vertex -3.2 -0.6 12.0 vertex -3.2 -0.6 13.7 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -3.4 -0.6 12.0 vertex -3.2 -0.6 13.7 vertex -3.4 -0.6 13.7 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -3.4 -0.6 13.7 vertex -3.2 -0.6 13.7 vertex -3.2 0.6 13.7 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -3.4 -0.6 13.7 vertex -3.2 0.6 13.7 vertex -3.4 0.6 13.7 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex -3.4 0.6 13.7 vertex -3.2 0.6 13.7 vertex -3.2 0.6 12.0 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex -3.4 0.6 13.7 vertex -3.2 0.6 12.0 vertex -3.4 0.6 12.0 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.4 -0.6 12.0 vertex -3.4 -0.9 12.0 vertex -3.4 -0.9 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.4 -0.6 12.0 vertex -3.4 -0.9 14.1 vertex -3.4 -0.6 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.4 0.9 12.0 vertex -3.4 -0.9 12.0 vertex -3.4 -0.9 14.1 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.4 0.9 12.0 vertex -3.4 -0.9 14.1 vertex -3.4 0.9 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -3.4 -0.9 12.0 vertex -3.0 -0.9 12.0 vertex -3.0 -0.9 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -3.4 -0.9 12.0 vertex -3.0 -0.9 14.1 vertex -3.4 -0.9 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -3.0 -0.9 12.0 vertex -3.0 0.9 12.0 vertex -3.0 0.9 14.1 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -3.0 -0.9 12.0 vertex -3.0 0.9 14.1 vertex -3.0 -0.9 14.1 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex -3.0 0.9 12.0 vertex -3.4 0.9 12.0 vertex -3.4 0.9 14.1 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex -3.0 0.9 12.0 vertex -3.4 0.9 14.1 vertex -3.0 0.9 14.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -3.4 0.9 14.1 vertex -3.4 -0.9 14.1 vertex -3.0 -0.9 14.1 endloop endfacet
+facet normal -0.0 0.0 1.0 outer loop vertex -3.4 0.9 14.1 vertex -3.0 -0.9 14.1 vertex -3.0 0.9 14.1 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -0.6 -3.2 12.0 vertex 0.6 -3.2 12.0 vertex 0.6 -3.2 13.7 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -0.6 -3.2 12.0 vertex 0.6 -3.2 13.7 vertex -0.6 -3.2 13.7 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.2 -0.6 12.0 vertex 3.2 0.6 12.0 vertex 3.2 0.6 13.7 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.2 -0.6 12.0 vertex 3.2 0.6 13.7 vertex 3.2 -0.6 13.7 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 0.6 3.2 12.0 vertex -0.6 3.2 12.0 vertex -0.6 3.2 13.7 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 0.6 3.2 12.0 vertex -0.6 3.2 13.7 vertex 0.6 3.2 13.7 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.2 0.6 12.0 vertex -3.2 -0.6 12.0 vertex -3.2 -0.6 13.7 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.2 0.6 12.0 vertex -3.2 -0.6 13.7 vertex -3.2 0.6 13.7 endloop endfacet
+facet normal 0.0 -1.0 -0.1 outer loop vertex -4.1 -4.1 83.6 vertex 4.1 -4.1 83.6 vertex 4.3 -4.3 86.1 endloop endfacet
+facet normal 0.0 -1.0 -0.1 outer loop vertex -4.1 -4.1 83.6 vertex 4.3 -4.3 86.1 vertex -4.3 -4.3 86.1 endloop endfacet
+facet normal 1.0 0.0 -0.1 outer loop vertex 4.1 -4.1 83.6 vertex 4.1 4.1 83.6 vertex 4.3 4.3 86.1 endloop endfacet
+facet normal 1.0 0.0 -0.1 outer loop vertex 4.1 -4.1 83.6 vertex 4.3 4.3 86.1 vertex 4.3 -4.3 86.1 endloop endfacet
+facet normal 0.0 1.0 -0.1 outer loop vertex 4.1 4.1 83.6 vertex -4.1 4.1 83.6 vertex -4.3 4.3 86.1 endloop endfacet
+facet normal 0.0 1.0 -0.1 outer loop vertex 4.1 4.1 83.6 vertex -4.3 4.3 86.1 vertex 4.3 4.3 86.1 endloop endfacet
+facet normal -1.0 -0.0 -0.1 outer loop vertex -4.1 4.1 83.6 vertex -4.1 -4.1 83.6 vertex -4.3 -4.3 86.1 endloop endfacet
+facet normal -1.0 0.0 -0.1 outer loop vertex -4.1 4.1 83.6 vertex -4.3 -4.3 86.1 vertex -4.3 4.3 86.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.3 -4.3 86.1 vertex 4.3 -4.3 86.1 vertex 4.1 -4.1 86.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.3 -4.3 86.1 vertex 4.1 -4.1 86.1 vertex -4.1 -4.1 86.1 endloop endfacet
+facet normal 0.0 -0.0 1.0 outer loop vertex 4.3 -4.3 86.1 vertex 4.3 4.3 86.1 vertex 4.1 4.1 86.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 4.3 -4.3 86.1 vertex 4.1 4.1 86.1 vertex 4.1 -4.1 86.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 4.3 4.3 86.1 vertex -4.3 4.3 86.1 vertex -4.1 4.1 86.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 4.3 4.3 86.1 vertex -4.1 4.1 86.1 vertex 4.1 4.1 86.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.3 4.3 86.1 vertex -4.3 -4.3 86.1 vertex -4.1 -4.1 86.1 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.3 4.3 86.1 vertex -4.1 -4.1 86.1 vertex -4.1 4.1 86.1 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex -4.1 -4.1 86.1 vertex 4.1 -4.1 86.1 vertex 4.1 -4.1 85.6 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex -4.1 -4.1 86.1 vertex 4.1 -4.1 85.6 vertex -4.1 -4.1 85.6 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 4.1 -4.1 86.1 vertex 4.1 4.1 86.1 vertex 4.1 4.1 85.6 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 4.1 -4.1 86.1 vertex 4.1 4.1 85.6 vertex 4.1 -4.1 85.6 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 4.1 4.1 86.1 vertex -4.1 4.1 86.1 vertex -4.1 4.1 85.6 endloop endfacet
+facet normal 0.0 -1.0 -0.0 outer loop vertex 4.1 4.1 86.1 vertex -4.1 4.1 85.6 vertex 4.1 4.1 85.6 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -4.1 4.1 86.1 vertex -4.1 -4.1 86.1 vertex -4.1 -4.1 85.6 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -4.1 4.1 86.1 vertex -4.1 -4.1 85.6 vertex -4.1 4.1 85.6 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.1 -4.1 85.6 vertex 4.1 -4.1 85.6 vertex 4.1 4.1 85.6 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.1 -4.1 85.6 vertex 4.1 4.1 85.6 vertex -4.1 4.1 85.6 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -4.1 4.1 83.6 vertex 4.1 4.1 83.6 vertex 4.1 -4.1 83.6 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -4.1 4.1 83.6 vertex 4.1 -4.1 83.6 vertex -4.1 -4.1 83.6 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -4.1 -4.1 87.3 vertex 4.1 -4.1 87.3 vertex 4.1 -4.1 88.8 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -4.1 -4.1 87.3 vertex 4.1 -4.1 88.8 vertex -4.1 -4.1 88.8 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 4.1 -4.1 87.3 vertex 4.1 4.1 87.3 vertex 4.1 4.1 88.8 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 4.1 -4.1 87.3 vertex 4.1 4.1 88.8 vertex 4.1 -4.1 88.8 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 4.1 4.1 87.3 vertex -4.1 4.1 87.3 vertex -4.1 4.1 88.8 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 4.1 4.1 87.3 vertex -4.1 4.1 88.8 vertex 4.1 4.1 88.8 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -4.1 4.1 87.3 vertex -4.1 -4.1 87.3 vertex -4.1 -4.1 88.8 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -4.1 4.1 87.3 vertex -4.1 -4.1 88.8 vertex -4.1 4.1 88.8 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.1 -4.1 88.8 vertex 4.1 -4.1 88.8 vertex 3.9 -3.9 88.8 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.1 -4.1 88.8 vertex 3.9 -3.9 88.8 vertex -3.9 -3.9 88.8 endloop endfacet
+facet normal 0.0 -0.0 1.0 outer loop vertex 4.1 -4.1 88.8 vertex 4.1 4.1 88.8 vertex 3.9 3.9 88.8 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 4.1 -4.1 88.8 vertex 3.9 3.9 88.8 vertex 3.9 -3.9 88.8 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 4.1 4.1 88.8 vertex -4.1 4.1 88.8 vertex -3.9 3.9 88.8 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 4.1 4.1 88.8 vertex -3.9 3.9 88.8 vertex 3.9 3.9 88.8 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.1 4.1 88.8 vertex -4.1 -4.1 88.8 vertex -3.9 -3.9 88.8 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.1 4.1 88.8 vertex -3.9 -3.9 88.8 vertex -3.9 3.9 88.8 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex -3.9 -3.9 88.8 vertex 3.9 -3.9 88.8 vertex 3.9 -3.9 88.4 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex -3.9 -3.9 88.8 vertex 3.9 -3.9 88.4 vertex -3.9 -3.9 88.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 3.9 -3.9 88.8 vertex 3.9 3.9 88.8 vertex 3.9 3.9 88.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 3.9 -3.9 88.8 vertex 3.9 3.9 88.4 vertex 3.9 -3.9 88.4 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 3.9 3.9 88.8 vertex -3.9 3.9 88.8 vertex -3.9 3.9 88.4 endloop endfacet
+facet normal 0.0 -1.0 -0.0 outer loop vertex 3.9 3.9 88.8 vertex -3.9 3.9 88.4 vertex 3.9 3.9 88.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -3.9 3.9 88.8 vertex -3.9 -3.9 88.8 vertex -3.9 -3.9 88.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -3.9 3.9 88.8 vertex -3.9 -3.9 88.4 vertex -3.9 3.9 88.4 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -3.9 -3.9 88.4 vertex 3.9 -3.9 88.4 vertex 3.9 3.9 88.4 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -3.9 -3.9 88.4 vertex 3.9 3.9 88.4 vertex -3.9 3.9 88.4 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -4.1 4.1 87.3 vertex 4.1 4.1 87.3 vertex 4.1 -4.1 87.3 endloop endfacet
+facet normal 0.0 0.0 -1.0 outer loop vertex -4.1 4.1 87.3 vertex 4.1 -4.1 87.3 vertex -4.1 -4.1 87.3 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -4.1 -4.1 85.6 vertex -3.7 -4.1 85.6 vertex -3.7 -4.1 87.4 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -4.1 -4.1 85.6 vertex -3.7 -4.1 87.4 vertex -4.1 -4.1 87.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -3.7 -4.1 85.6 vertex -3.7 -3.7 85.6 vertex -3.7 -3.7 87.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -3.7 -4.1 85.6 vertex -3.7 -3.7 87.4 vertex -3.7 -4.1 87.4 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex -3.7 -3.7 85.6 vertex -4.1 -3.7 85.6 vertex -4.1 -3.7 87.4 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex -3.7 -3.7 85.6 vertex -4.1 -3.7 87.4 vertex -3.7 -3.7 87.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -4.1 -3.7 85.6 vertex -4.1 -4.1 85.6 vertex -4.1 -4.1 87.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -4.1 -3.7 85.6 vertex -4.1 -4.1 87.4 vertex -4.1 -3.7 87.4 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.1 -4.1 87.4 vertex -3.7 -4.1 87.4 vertex -3.7 -3.7 87.4 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.1 -4.1 87.4 vertex -3.7 -3.7 87.4 vertex -4.1 -3.7 87.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 4.1 -4.1 85.6 vertex 4.1 -3.8 85.6 vertex 4.1 -3.8 87.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 4.1 -4.1 85.6 vertex 4.1 -3.8 87.4 vertex 4.1 -4.1 87.4 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 4.1 -3.8 85.6 vertex 3.7 -3.8 85.6 vertex 3.7 -3.8 87.4 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 4.1 -3.8 85.6 vertex 3.7 -3.8 87.4 vertex 4.1 -3.8 87.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 3.7 -3.8 85.6 vertex 3.7 -4.1 85.6 vertex 3.7 -4.1 87.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 3.7 -3.8 85.6 vertex 3.7 -4.1 87.4 vertex 3.7 -3.8 87.4 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 3.7 -4.1 85.6 vertex 4.1 -4.1 85.6 vertex 4.1 -4.1 87.4 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 3.7 -4.1 85.6 vertex 4.1 -4.1 87.4 vertex 3.7 -4.1 87.4 endloop endfacet
+facet normal 0.0 -0.0 1.0 outer loop vertex 4.1 -4.1 87.4 vertex 4.1 -3.8 87.4 vertex 3.7 -3.8 87.4 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 4.1 -4.1 87.4 vertex 3.7 -3.8 87.4 vertex 3.7 -4.1 87.4 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 4.1 4.1 85.6 vertex 3.8 4.1 85.6 vertex 3.8 4.1 87.4 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 4.1 4.1 85.6 vertex 3.8 4.1 87.4 vertex 4.1 4.1 87.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 3.8 4.1 85.6 vertex 3.8 3.7 85.6 vertex 3.8 3.7 87.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 3.8 4.1 85.6 vertex 3.8 3.7 87.4 vertex 3.8 4.1 87.4 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 3.8 3.7 85.6 vertex 4.1 3.7 85.6 vertex 4.1 3.7 87.4 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 3.8 3.7 85.6 vertex 4.1 3.7 87.4 vertex 3.8 3.7 87.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 4.1 3.7 85.6 vertex 4.1 4.1 85.6 vertex 4.1 4.1 87.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 4.1 3.7 85.6 vertex 4.1 4.1 87.4 vertex 4.1 3.7 87.4 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 4.1 4.1 87.4 vertex 3.8 4.1 87.4 vertex 3.8 3.7 87.4 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 4.1 4.1 87.4 vertex 3.8 3.7 87.4 vertex 4.1 3.7 87.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -4.1 4.1 85.6 vertex -4.1 3.7 85.6 vertex -4.1 3.7 87.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -4.1 4.1 85.6 vertex -4.1 3.7 87.4 vertex -4.1 4.1 87.4 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -4.1 3.7 85.6 vertex -3.8 3.7 85.6 vertex -3.8 3.7 87.4 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -4.1 3.7 85.6 vertex -3.8 3.7 87.4 vertex -4.1 3.7 87.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -3.8 3.7 85.6 vertex -3.8 4.1 85.6 vertex -3.8 4.1 87.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -3.8 3.7 85.6 vertex -3.8 4.1 87.4 vertex -3.8 3.7 87.4 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex -3.8 4.1 85.6 vertex -4.1 4.1 85.6 vertex -4.1 4.1 87.4 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex -3.8 4.1 85.6 vertex -4.1 4.1 87.4 vertex -3.8 4.1 87.4 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -4.1 4.1 87.4 vertex -4.1 3.7 87.4 vertex -3.8 3.7 87.4 endloop endfacet
+facet normal -0.0 0.0 1.0 outer loop vertex -4.1 4.1 87.4 vertex -3.8 3.7 87.4 vertex -3.8 4.1 87.4 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -3.4 -3.4 85.6 vertex 3.4 -3.4 85.6 vertex 3.4 -3.4 87.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -3.4 -3.4 85.6 vertex 3.4 -3.4 87.5 vertex -3.4 -3.4 87.5 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.4 -3.4 85.6 vertex 3.4 3.4 85.6 vertex 3.4 3.4 87.5 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 3.4 -3.4 85.6 vertex 3.4 3.4 87.5 vertex 3.4 -3.4 87.5 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 3.4 3.4 85.6 vertex -3.4 3.4 85.6 vertex -3.4 3.4 87.5 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 3.4 3.4 85.6 vertex -3.4 3.4 87.5 vertex 3.4 3.4 87.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.4 3.4 85.6 vertex -3.4 -3.4 85.6 vertex -3.4 -3.4 87.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -3.4 3.4 85.6 vertex -3.4 -3.4 87.5 vertex -3.4 3.4 87.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -24.1 -24.1 0.0 vertex 24.1 -24.1 0.0 vertex 24.1 -24.1 4.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -24.1 -24.1 0.0 vertex 24.1 -24.1 4.5 vertex -24.1 -24.1 4.5 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 24.1 -24.1 0.0 vertex 24.1 24.1 0.0 vertex 24.1 24.1 4.5 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 24.1 -24.1 0.0 vertex 24.1 24.1 4.5 vertex 24.1 -24.1 4.5 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 24.1 24.1 0.0 vertex -24.1 24.1 0.0 vertex -24.1 24.1 4.5 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 24.1 24.1 0.0 vertex -24.1 24.1 4.5 vertex 24.1 24.1 4.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -24.1 24.1 0.0 vertex -24.1 -24.1 0.0 vertex -24.1 -24.1 4.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -24.1 24.1 0.0 vertex -24.1 -24.1 4.5 vertex -24.1 24.1 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -24.1 -24.1 4.5 vertex 24.1 -24.1 4.5 vertex 24.1 24.1 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -24.1 -24.1 4.5 vertex 24.1 24.1 4.5 vertex -24.1 24.1 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -26.8 -31.4 4.5 vertex 26.8 -31.4 4.5 vertex 26.8 -24.1 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -26.8 -31.4 4.5 vertex 26.8 -24.1 4.5 vertex -26.8 -24.1 4.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -26.8 -31.4 0.0 vertex 26.8 -31.4 0.0 vertex 26.8 -31.4 4.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -26.8 -31.4 0.0 vertex 26.8 -31.4 4.5 vertex -26.8 -31.4 4.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 20.1 -34.5 0.0 vertex 34.5 -34.5 0.0 vertex 34.5 -34.5 4.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 20.1 -34.5 0.0 vertex 34.5 -34.5 4.5 vertex 20.1 -34.5 4.5 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 34.5 -34.5 0.0 vertex 34.5 -20.1 0.0 vertex 34.5 -20.1 4.5 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 34.5 -34.5 0.0 vertex 34.5 -20.1 4.5 vertex 34.5 -34.5 4.5 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 34.5 -20.1 0.0 vertex 20.1 -20.1 0.0 vertex 20.1 -20.1 4.5 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 34.5 -20.1 0.0 vertex 20.1 -20.1 4.5 vertex 34.5 -20.1 4.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 20.1 -20.1 0.0 vertex 20.1 -34.5 0.0 vertex 20.1 -34.5 4.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 20.1 -20.1 0.0 vertex 20.1 -34.5 4.5 vertex 20.1 -20.1 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 20.1 -34.5 4.5 vertex 34.5 -34.5 4.5 vertex 34.5 -20.1 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 20.1 -34.5 4.5 vertex 34.5 -20.1 4.5 vertex 20.1 -20.1 4.5 endloop endfacet
+facet normal 0.0 -0.0 1.0 outer loop vertex 31.4 -26.8 4.5 vertex 31.4 26.8 4.5 vertex 24.1 26.8 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 31.4 -26.8 4.5 vertex 24.1 26.8 4.5 vertex 24.1 -26.8 4.5 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex 31.4 -26.8 0.0 vertex 31.4 26.8 0.0 vertex 31.4 26.8 4.5 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex 31.4 -26.8 0.0 vertex 31.4 26.8 4.5 vertex 31.4 -26.8 4.5 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 34.5 20.1 0.0 vertex 34.5 34.5 0.0 vertex 34.5 34.5 4.5 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 34.5 20.1 0.0 vertex 34.5 34.5 4.5 vertex 34.5 20.1 4.5 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 34.5 34.5 0.0 vertex 20.1 34.5 0.0 vertex 20.1 34.5 4.5 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 34.5 34.5 0.0 vertex 20.1 34.5 4.5 vertex 34.5 34.5 4.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 20.1 34.5 0.0 vertex 20.1 20.1 0.0 vertex 20.1 20.1 4.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 20.1 34.5 0.0 vertex 20.1 20.1 4.5 vertex 20.1 34.5 4.5 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 20.1 20.1 0.0 vertex 34.5 20.1 0.0 vertex 34.5 20.1 4.5 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 20.1 20.1 0.0 vertex 34.5 20.1 4.5 vertex 20.1 20.1 4.5 endloop endfacet
+facet normal 0.0 -0.0 1.0 outer loop vertex 34.5 20.1 4.5 vertex 34.5 34.5 4.5 vertex 20.1 34.5 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 34.5 20.1 4.5 vertex 20.1 34.5 4.5 vertex 20.1 20.1 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 26.8 31.4 4.5 vertex -26.8 31.4 4.5 vertex -26.8 24.1 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex 26.8 31.4 4.5 vertex -26.8 24.1 4.5 vertex 26.8 24.1 4.5 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 26.8 31.4 0.0 vertex -26.8 31.4 0.0 vertex -26.8 31.4 4.5 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 26.8 31.4 0.0 vertex -26.8 31.4 4.5 vertex 26.8 31.4 4.5 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex -20.1 34.5 0.0 vertex -34.5 34.5 0.0 vertex -34.5 34.5 4.5 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex -20.1 34.5 0.0 vertex -34.5 34.5 4.5 vertex -20.1 34.5 4.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -34.5 34.5 0.0 vertex -34.5 20.1 0.0 vertex -34.5 20.1 4.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -34.5 34.5 0.0 vertex -34.5 20.1 4.5 vertex -34.5 34.5 4.5 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex -34.5 20.1 0.0 vertex -20.1 20.1 0.0 vertex -20.1 20.1 4.5 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex -34.5 20.1 0.0 vertex -20.1 20.1 4.5 vertex -34.5 20.1 4.5 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex -20.1 20.1 0.0 vertex -20.1 34.5 0.0 vertex -20.1 34.5 4.5 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex -20.1 20.1 0.0 vertex -20.1 34.5 4.5 vertex -20.1 20.1 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -20.1 34.5 4.5 vertex -34.5 34.5 4.5 vertex -34.5 20.1 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -20.1 34.5 4.5 vertex -34.5 20.1 4.5 vertex -20.1 20.1 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -31.4 26.8 4.5 vertex -31.4 -26.8 4.5 vertex -24.1 -26.8 4.5 endloop endfacet
+facet normal -0.0 0.0 1.0 outer loop vertex -31.4 26.8 4.5 vertex -24.1 -26.8 4.5 vertex -24.1 26.8 4.5 endloop endfacet
+facet normal -1.0 -0.0 0.0 outer loop vertex -31.4 26.8 0.0 vertex -31.4 -26.8 0.0 vertex -31.4 -26.8 4.5 endloop endfacet
+facet normal -1.0 -0.0 0.0 outer loop vertex -31.4 26.8 0.0 vertex -31.4 -26.8 4.5 vertex -31.4 26.8 4.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -34.5 -20.1 0.0 vertex -34.5 -34.5 0.0 vertex -34.5 -34.5 4.5 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -34.5 -20.1 0.0 vertex -34.5 -34.5 4.5 vertex -34.5 -20.1 4.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -34.5 -34.5 0.0 vertex -20.1 -34.5 0.0 vertex -20.1 -34.5 4.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -34.5 -34.5 0.0 vertex -20.1 -34.5 4.5 vertex -34.5 -34.5 4.5 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -20.1 -34.5 0.0 vertex -20.1 -20.1 0.0 vertex -20.1 -20.1 4.5 endloop endfacet
+facet normal 1.0 0.0 -0.0 outer loop vertex -20.1 -34.5 0.0 vertex -20.1 -20.1 4.5 vertex -20.1 -34.5 4.5 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex -20.1 -20.1 0.0 vertex -34.5 -20.1 0.0 vertex -34.5 -20.1 4.5 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex -20.1 -20.1 0.0 vertex -34.5 -20.1 4.5 vertex -20.1 -20.1 4.5 endloop endfacet
+facet normal 0.0 0.0 1.0 outer loop vertex -34.5 -20.1 4.5 vertex -34.5 -34.5 4.5 vertex -20.1 -34.5 4.5 endloop endfacet
+facet normal -0.0 0.0 1.0 outer loop vertex -34.5 -20.1 4.5 vertex -20.1 -34.5 4.5 vertex -20.1 -20.1 4.5 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -8.5 -31.8 0.0 vertex -7.7 -31.8 0.0 vertex -7.7 -31.8 0.8 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -8.5 -31.8 0.0 vertex -7.7 -31.8 0.8 vertex -8.5 -31.8 0.8 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -7.7 -31.8 0.0 vertex -7.7 -23.5 0.0 vertex -7.7 -23.5 5.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -7.7 -31.8 0.0 vertex -7.7 -23.5 5.4 vertex -7.7 -31.8 0.8 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex -7.7 -23.5 0.0 vertex -8.5 -23.5 0.0 vertex -8.5 -23.5 5.4 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex -7.7 -23.5 0.0 vertex -8.5 -23.5 5.4 vertex -7.7 -23.5 5.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -8.5 -23.5 0.0 vertex -8.5 -31.8 0.0 vertex -8.5 -31.8 0.8 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -8.5 -23.5 0.0 vertex -8.5 -31.8 0.8 vertex -8.5 -23.5 5.4 endloop endfacet
+facet normal 0.0 -0.5 0.9 outer loop vertex -8.5 -31.8 0.8 vertex -7.7 -31.8 0.8 vertex -7.7 -23.5 5.4 endloop endfacet
+facet normal 0.0 -0.5 0.9 outer loop vertex -8.5 -31.8 0.8 vertex -7.7 -23.5 5.4 vertex -8.5 -23.5 5.4 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 7.7 -31.8 0.0 vertex 8.5 -31.8 0.0 vertex 8.5 -31.8 0.8 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex 7.7 -31.8 0.0 vertex 8.5 -31.8 0.8 vertex 7.7 -31.8 0.8 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 8.5 -31.8 0.0 vertex 8.5 -23.5 0.0 vertex 8.5 -23.5 5.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 8.5 -31.8 0.0 vertex 8.5 -23.5 5.4 vertex 8.5 -31.8 0.8 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 8.5 -23.5 0.0 vertex 7.7 -23.5 0.0 vertex 7.7 -23.5 5.4 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 8.5 -23.5 0.0 vertex 7.7 -23.5 5.4 vertex 8.5 -23.5 5.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 7.7 -23.5 0.0 vertex 7.7 -31.8 0.0 vertex 7.7 -31.8 0.8 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 7.7 -23.5 0.0 vertex 7.7 -31.8 0.8 vertex 7.7 -23.5 5.4 endloop endfacet
+facet normal 0.0 -0.5 0.9 outer loop vertex 7.7 -31.8 0.8 vertex 8.5 -31.8 0.8 vertex 8.5 -23.5 5.4 endloop endfacet
+facet normal 0.0 -0.5 0.9 outer loop vertex 7.7 -31.8 0.8 vertex 8.5 -23.5 5.4 vertex 7.7 -23.5 5.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 31.8 -8.5 0.0 vertex 31.8 -7.7 0.0 vertex 31.8 -7.7 0.8 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 31.8 -8.5 0.0 vertex 31.8 -7.7 0.8 vertex 31.8 -8.5 0.8 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 31.8 -7.7 0.0 vertex 23.5 -7.7 0.0 vertex 23.5 -7.7 5.4 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 31.8 -7.7 0.0 vertex 23.5 -7.7 5.4 vertex 31.8 -7.7 0.8 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 23.5 -7.7 0.0 vertex 23.5 -8.5 0.0 vertex 23.5 -8.5 5.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 23.5 -7.7 0.0 vertex 23.5 -8.5 5.4 vertex 23.5 -7.7 5.4 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 23.5 -8.5 0.0 vertex 31.8 -8.5 0.0 vertex 31.8 -8.5 0.8 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 23.5 -8.5 0.0 vertex 31.8 -8.5 0.8 vertex 23.5 -8.5 5.4 endloop endfacet
+facet normal 0.5 -0.0 0.9 outer loop vertex 31.8 -8.5 0.8 vertex 31.8 -7.7 0.8 vertex 23.5 -7.7 5.4 endloop endfacet
+facet normal 0.5 0.0 0.9 outer loop vertex 31.8 -8.5 0.8 vertex 23.5 -7.7 5.4 vertex 23.5 -8.5 5.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 31.8 7.7 0.0 vertex 31.8 8.5 0.0 vertex 31.8 8.5 0.8 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex 31.8 7.7 0.0 vertex 31.8 8.5 0.8 vertex 31.8 7.7 0.8 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 31.8 8.5 0.0 vertex 23.5 8.5 0.0 vertex 23.5 8.5 5.4 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 31.8 8.5 0.0 vertex 23.5 8.5 5.4 vertex 31.8 8.5 0.8 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 23.5 8.5 0.0 vertex 23.5 7.7 0.0 vertex 23.5 7.7 5.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 23.5 8.5 0.0 vertex 23.5 7.7 5.4 vertex 23.5 8.5 5.4 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 23.5 7.7 0.0 vertex 31.8 7.7 0.0 vertex 31.8 7.7 0.8 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 23.5 7.7 0.0 vertex 31.8 7.7 0.8 vertex 23.5 7.7 5.4 endloop endfacet
+facet normal 0.5 -0.0 0.9 outer loop vertex 31.8 7.7 0.8 vertex 31.8 8.5 0.8 vertex 23.5 8.5 5.4 endloop endfacet
+facet normal 0.5 0.0 0.9 outer loop vertex 31.8 7.7 0.8 vertex 23.5 8.5 5.4 vertex 23.5 7.7 5.4 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex 8.5 31.8 0.0 vertex 7.7 31.8 0.0 vertex 7.7 31.8 0.8 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex 8.5 31.8 0.0 vertex 7.7 31.8 0.8 vertex 8.5 31.8 0.8 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 7.7 31.8 0.0 vertex 7.7 23.5 0.0 vertex 7.7 23.5 5.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex 7.7 31.8 0.0 vertex 7.7 23.5 5.4 vertex 7.7 31.8 0.8 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 7.7 23.5 0.0 vertex 8.5 23.5 0.0 vertex 8.5 23.5 5.4 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex 7.7 23.5 0.0 vertex 8.5 23.5 5.4 vertex 7.7 23.5 5.4 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex 8.5 23.5 0.0 vertex 8.5 31.8 0.0 vertex 8.5 31.8 0.8 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex 8.5 23.5 0.0 vertex 8.5 31.8 0.8 vertex 8.5 23.5 5.4 endloop endfacet
+facet normal 0.0 0.5 0.9 outer loop vertex 8.5 31.8 0.8 vertex 7.7 31.8 0.8 vertex 7.7 23.5 5.4 endloop endfacet
+facet normal 0.0 0.5 0.9 outer loop vertex 8.5 31.8 0.8 vertex 7.7 23.5 5.4 vertex 8.5 23.5 5.4 endloop endfacet
+facet normal 0.0 1.0 0.0 outer loop vertex -7.7 31.8 0.0 vertex -8.5 31.8 0.0 vertex -8.5 31.8 0.8 endloop endfacet
+facet normal 0.0 1.0 -0.0 outer loop vertex -7.7 31.8 0.0 vertex -8.5 31.8 0.8 vertex -7.7 31.8 0.8 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -8.5 31.8 0.0 vertex -8.5 23.5 0.0 vertex -8.5 23.5 5.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -8.5 31.8 0.0 vertex -8.5 23.5 5.4 vertex -8.5 31.8 0.8 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex -8.5 23.5 0.0 vertex -7.7 23.5 0.0 vertex -7.7 23.5 5.4 endloop endfacet
+facet normal -0.0 -1.0 0.0 outer loop vertex -8.5 23.5 0.0 vertex -7.7 23.5 5.4 vertex -8.5 23.5 5.4 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex -7.7 23.5 0.0 vertex -7.7 31.8 0.0 vertex -7.7 31.8 0.8 endloop endfacet
+facet normal 1.0 -0.0 0.0 outer loop vertex -7.7 23.5 0.0 vertex -7.7 31.8 0.8 vertex -7.7 23.5 5.4 endloop endfacet
+facet normal 0.0 0.5 0.9 outer loop vertex -7.7 31.8 0.8 vertex -8.5 31.8 0.8 vertex -8.5 23.5 5.4 endloop endfacet
+facet normal 0.0 0.5 0.9 outer loop vertex -7.7 31.8 0.8 vertex -8.5 23.5 5.4 vertex -7.7 23.5 5.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -31.8 8.5 0.0 vertex -31.8 7.7 0.0 vertex -31.8 7.7 0.8 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -31.8 8.5 0.0 vertex -31.8 7.7 0.8 vertex -31.8 8.5 0.8 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -31.8 7.7 0.0 vertex -23.5 7.7 0.0 vertex -23.5 7.7 5.4 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -31.8 7.7 0.0 vertex -23.5 7.7 5.4 vertex -31.8 7.7 0.8 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -23.5 7.7 0.0 vertex -23.5 8.5 0.0 vertex -23.5 8.5 5.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -23.5 7.7 0.0 vertex -23.5 8.5 5.4 vertex -23.5 7.7 5.4 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex -23.5 8.5 0.0 vertex -31.8 8.5 0.0 vertex -31.8 8.5 0.8 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex -23.5 8.5 0.0 vertex -31.8 8.5 0.8 vertex -23.5 8.5 5.4 endloop endfacet
+facet normal -0.5 0.0 0.9 outer loop vertex -31.8 8.5 0.8 vertex -31.8 7.7 0.8 vertex -23.5 7.7 5.4 endloop endfacet
+facet normal -0.5 0.0 0.9 outer loop vertex -31.8 8.5 0.8 vertex -23.5 7.7 5.4 vertex -23.5 8.5 5.4 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -31.8 -7.7 0.0 vertex -31.8 -8.5 0.0 vertex -31.8 -8.5 0.8 endloop endfacet
+facet normal -1.0 0.0 0.0 outer loop vertex -31.8 -7.7 0.0 vertex -31.8 -8.5 0.8 vertex -31.8 -7.7 0.8 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -31.8 -8.5 0.0 vertex -23.5 -8.5 0.0 vertex -23.5 -8.5 5.4 endloop endfacet
+facet normal 0.0 -1.0 0.0 outer loop vertex -31.8 -8.5 0.0 vertex -23.5 -8.5 5.4 vertex -31.8 -8.5 0.8 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -23.5 -8.5 0.0 vertex -23.5 -7.7 0.0 vertex -23.5 -7.7 5.4 endloop endfacet
+facet normal 1.0 0.0 0.0 outer loop vertex -23.5 -8.5 0.0 vertex -23.5 -7.7 5.4 vertex -23.5 -8.5 5.4 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex -23.5 -7.7 0.0 vertex -31.8 -7.7 0.0 vertex -31.8 -7.7 0.8 endloop endfacet
+facet normal -0.0 1.0 0.0 outer loop vertex -23.5 -7.7 0.0 vertex -31.8 -7.7 0.8 vertex -23.5 -7.7 5.4 endloop endfacet
+facet normal -0.5 0.0 0.9 outer loop vertex -31.8 -7.7 0.8 vertex -31.8 -8.5 0.8 vertex -23.5 -8.5 5.4 endloop endfacet
+facet normal -0.5 0.0 0.9 outer loop vertex -31.8 -7.7 0.8 vertex -23.5 -8.5 5.4 vertex -23.5 -7.7 5.4 endloop endfacet
+endsolid monas
+```
+<!-- /turn -->
+
+</details>
+
+## Add something from where you live
+
+Model it by hand or write it as a Blender script. A check runs on your pull request, and after the merge your model appears in the gallery with your name on the card. These ideas are still free:
+
+<!-- wanted -->
+| Asset | What to model | |
 |---|---|---|
-| Kilato 24 | convenience store | `minimarket` |
-| Baranaga | fuel and cooking gas | `fuel_station`, `gas_cylinder` |
-| Kopi Larung | coffee | `coffee_kiosk`, `coffee_sachets` |
-| Boboru | bubble tea | `bubble_tea_stand` |
-| Gorimba | instant noodles | `instant_noodle_pack`, `instant_noodle_cup` |
-| Seluna | jasmine tea | `tea_bottle` |
-| Toraxa | energy drink | `energy_drink` |
-| Garunga | chilli sauce | `chili_sauce` |
-| Vịnh Ngà | fish sauce | `fish_sauce` |
-| Lembaya | condensed milk | `condensed_milk` |
-| Tirtala | bottled water | `water_gallon` |
-| Velara | smartphone | `smartphone` |
-| Kelanara | intercity coaches | `intercity_bus` |
-| Lintaraya | city buses | `city_bus` |
+| **Kerupuk tin** | the square tin with a round window that stands on every food stall | [Take this one](https://github.com/PandhuWibowo/asia-3d-assets/issues/new?template=asset.yml&title=Asset%3A+Kerupuk+tin&what=Kerupuk+tin) |
+| **Angkringan** | Yogyakarta's night cart with a tarpaulin roof, kettles, and small rice packets | [Take this one](https://github.com/PandhuWibowo/asia-3d-assets/issues/new?template=asset.yml&title=Asset%3A+Angkringan&what=Angkringan) |
+| **Bajaj** | the three-wheeled taxi of Jakarta | [Take this one](https://github.com/PandhuWibowo/asia-3d-assets/issues/new?template=asset.yml&title=Asset%3A+Bajaj&what=Bajaj) |
+| **Rumah gadang** | Minangkabau house with a horn-shaped roof | [Take this one](https://github.com/PandhuWibowo/asia-3d-assets/issues/new?template=asset.yml&title=Asset%3A+Rumah+gadang&what=Rumah+gadang) |
+| **Jeepney** | Philippines, chrome and painted panels | [Take this one](https://github.com/PandhuWibowo/asia-3d-assets/issues/new?template=asset.yml&title=Asset%3A+Jeepney&what=Jeepney) |
+| **Hawker centre stall** | Singapore and Malaysia, with a lit menu board | [Take this one](https://github.com/PandhuWibowo/asia-3d-assets/issues/new?template=asset.yml&title=Asset%3A+Hawker+centre+stall&what=Hawker+centre+stall) |
+<!-- /wanted -->
 
-The names were checked with a web search, not with a trademark search, so check them yourself before using one as a real brand. The barcodes are only decoration.
+There are more on the [wanted list](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Wanted), and [Add an asset](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Add-an-asset) takes you from the idea to the pull request without downloading the whole repository. Wrong size, wrong pattern, wrong name? [Tell us](https://github.com/PandhuWibowo/asia-3d-assets/issues/new?template=problem.yml). Traditional dress and instruments differ from place to place, and people from there know best.
 
-Some assets do show the names of real businesses, because they represent real places: `kopi_tuku`, `fore_coffee`, `pondok_indah_mall`, and everything that starts with `aeon_mall_bsd`, which also carries the XXI sign of its cinema. They use plain lettering, not the companies' logos. The names and trademarks belong to their owners, CC BY 4.0 gives no right to use them, and these models are unofficial. Remove or replace the lettering if you need a neutral version. The same applies to the BSD City buildings, which are named after real places but carry no signs.
+<details>
+<summary><b>What is in which folder</b></summary>
 
-Shapes and colours follow styles that are common on Indonesian streets. The jackets, vehicles, and characters carry no company logos or brand names, the number plates are made up, and the project is not affiliated with any company.
+```
+assets/<category>/<name>/   the GLB files, pictures, and info.json of one asset
+assets/catalog.json         machine-readable list of every asset
+tools/                      Blender scripts that build the assets, and their textures
+docs/                       pictures for this page and the gallery
+site/                       the 3D gallery
+wiki/                       the pages of the wiki
+```
 
-## Contributing
+[CATALOG.md](CATALOG.md) lists everything on one page. To rebuild an asset, install Blender 5.3 and run `tools/build.sh wooden_crate`; [Build scripts](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Build-scripts) explains the rest.
 
-New assets are welcome, modelled by hand or written as a script. [CONTRIBUTING.md](CONTRIBUTING.md) points to the guide, the list of wanted assets, and the rules. You do not need to download the whole repository for it.
+</details>
 
-## License
+## Licence
 
-- **Assets** made in this project: [CC BY 4.0](LICENSE). Use, change, and sell them freely, as long as you give credit and say if you changed them.
-- **Scripts** in `tools/`: [MIT](tools/LICENSE).
-- **Third-party parts** keep their own terms: Microsoft Rocketbox (MIT), Poly Haven textures (CC0), and CMU motion capture. See [CREDITS.md](CREDITS.md).
+Use, change, and sell the assets under [CC BY 4.0](LICENSE). Put this line in your credits, and say if you changed something:
 
-Example credit:
+```
+"Asia 3D Assets" by PandhuWibowo, https://github.com/PandhuWibowo/asia-3d-assets, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+```
 
-> "Asia 3D Assets" by PandhuWibowo, https://github.com/PandhuWibowo/asia-3d-assets, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
-
-If you use the characters, heads, or jackets, also include the notice in [LICENSE-Rocketbox.txt](LICENSE-Rocketbox.txt).
+- Characters, heads, and jackets also need the notice in [LICENSE-Rocketbox.txt](LICENSE-Rocketbox.txt).
+- Landmarks, the mall floors, and the Foresta lofts also need "OpenStreetMap contributors".
+- The scripts in `tools/` are [MIT](tools/LICENSE), and [CREDITS.md](CREDITS.md) lists every source.
+- Most brands are invented. A few models show the name of a real place in plain lettering, and the licence gives [no right to those names](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Licence-and-credit#names-of-real-businesses).

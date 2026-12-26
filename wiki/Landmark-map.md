@@ -10,4 +10,4 @@ The bearing is the compass direction that the front (+Z) of the model looks towa
 model.rotation.y = PI - deg_to_rad(heading_deg)
 ```
 
-Outlines and positions come from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Heights come from published figures or are measured from photos; the [README]({{hub}}#landmarks) says which are estimates.
+Outlines and positions come from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Heights come from published figures or are measured from photos; the [Landmarks]({{hub}}/wiki/Landmarks) page says which are estimates.

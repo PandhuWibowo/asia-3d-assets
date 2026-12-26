@@ -1,0 +1,33 @@
+{
+  "name": "colonial_corner_building",
+  "category": "buildings",
+  "title": "White corner building with a dome",
+  "style": "Jakarta, 1910s office building",
+  "size_m": {
+    "length": 19.616,
+    "width": 28.086,
+    "height": 21.68
+  },
+  "triangles": 24190,
+  "triangles_lod1": 14076,
+  "triangles_lod2": 2838,
+  "parts": [
+    "colonial_corner_building"
+  ],
+  "material": [
+    "rustic_wall",
+    "smooth_white",
+    "dark_room",
+    "iron_black",
+    "paint_white_old",
+    "old_glass",
+    "door_wood",
+    "iron_rust",
+    "court_wall",
+    "roof_felt",
+    "dome_tiles",
+    "lead",
+    "leaf_round",
+    "leaf_fine"
+  ]
+}

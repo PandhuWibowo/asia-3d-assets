@@ -185,7 +185,7 @@ def outdoors(large, res=(1200, 800)):
     N = sc.world.node_tree; N.nodes.clear(); out, bg, sky, ramp, co, sep = (N.nodes.new(x) for x in ("ShaderNodeOutputWorld", "ShaderNodeBackground", "ShaderNodeValToRGB", "ShaderNodeMapRange", "ShaderNodeTexCoord", "ShaderNodeSeparateXYZ")); N.links.new(co.outputs["Generated"], sep.inputs[0]); N.links.new(sep.outputs[2], ramp.inputs[0]); ramp.inputs[1].default_value = -.1; ramp.inputs[2].default_value = .8; N.links.new(ramp.outputs[0], sky.inputs[0]); sky.color_ramp.elements[0].color = (.72, .76, .78, 1); sky.color_ramp.elements[1].color = (.2, .38, .66, 1); N.links.new(sky.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .85; N.links.new(bg.outputs[0], out.inputs[0])
     L = bpy.data.lights.new("_sun", "SUN"); L.energy = 4; L.angle = .02; L.color = (1, .94, .84); o = bpy.data.objects.new("_sun", L); o.rotation_euler = (math.radians(48), 0, math.radians(-38)); sc.collection.objects.link(o); c.data.lens = 50; c.data.clip_end = large * 60; c.data.clip_start = large * .01; f = bpy.data.objects["_floor"].data.materials[0].node_tree.nodes["Principled BSDF"]; f.inputs["Base Color"].default_value = (.3, .28, .25, 1); f.inputs["Roughness"].default_value = 1; return c
 def export_scenery(name, make, info, views=((32, 9), (205, 12)), zoom=1.0, indoor=False, exposure=None, one_sided=(), ground=None):
-    """make(model) adds the parts; it runs again for every LOD."""
+    """make(model) adds the parts; it runs again for every LOD. NOPHOTO=1 keeps the pictures that are already there."""
     folder = f"{sys_assets()}/{info['category']}/{name}"; os.makedirs(folder, exist_ok=True); counts = []; first = None
     for level in range(1 if FAST else 3):
         m = Model(level); make(m); o = m.finish(name); counts.append(triangles(o)); suffix = f"_lod{level}" if level else ""; bpy.ops.object.select_all(action="DESELECT"); o.select_set(True)
@@ -198,7 +198,7 @@ def export_scenery(name, make, info, views=((32, 9), (205, 12)), zoom=1.0, indoo
     hide_backs(one_sided)
     if ground is not None: bpy.data.objects["_floor"].location.z = ground
     if exposure is not None: bpy.context.scene.view_settings.exposure = exposure
-    for i, f in enumerate(views): photo(k, f"{folder}/preview{'_%d' % i if i else ''}.png", f, (lo + hi) / 2 * np.array([1, 1, .96]), max(B * 2.3 / zoom, float(d[2]) * 3.6) if indoor else max(B * 1.62, float(d[2]) * 2.4) / zoom)
+    for i, f in enumerate(() if os.environ.get("NOPHOTO") else views): photo(k, f"{folder}/preview{'_%d' % i if i else ''}.png", f, (lo + hi) / 2 * np.array([1, 1, .96]), max(B * 2.3 / zoom, float(d[2]) * 3.6) if indoor else max(B * 1.62, float(d[2]) * 2.4) / zoom)
     print("ASSETS", name, counts, info["size_m"])
 def sys_assets():
     import sys; return sys.argv[sys.argv.index("--") + 1]

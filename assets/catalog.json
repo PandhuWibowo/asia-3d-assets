@@ -280,6 +280,123 @@
     }
   },
   {
+    "name": "colonial_corner_building",
+    "category": "buildings",
+    "title": "White corner building with a dome",
+    "style": "Jakarta, 1910s office building",
+    "size_m": {
+      "length": 19.616,
+      "width": 28.086,
+      "height": 21.68
+    },
+    "triangles": 24190,
+    "triangles_lod1": 14076,
+    "triangles_lod2": 2838,
+    "parts": [
+      "colonial_corner_building"
+    ],
+    "material": [
+      "rustic_wall",
+      "smooth_white",
+      "dark_room",
+      "iron_black",
+      "paint_white_old",
+      "old_glass",
+      "door_wood",
+      "iron_rust",
+      "court_wall",
+      "roof_felt",
+      "dome_tiles",
+      "lead",
+      "leaf_round",
+      "leaf_fine"
+    ],
+    "folder": "assets/buildings/colonial_corner_building",
+    "files": {
+      "colonial_corner_building.glb": 3885624,
+      "colonial_corner_building_lod1.glb": 3519048,
+      "colonial_corner_building_lod2.glb": 2819040
+    }
+  },
+  {
+    "name": "colonial_house",
+    "category": "buildings",
+    "title": "Old Dutch-era house",
+    "style": "Java, two-tier tiled roof with a verandah",
+    "size_m": {
+      "length": 14.934,
+      "width": 16.068,
+      "height": 8.591
+    },
+    "triangles": 18070,
+    "triangles_lod1": 4266,
+    "triangles_lod2": 1214,
+    "parts": [
+      "colonial_house"
+    ],
+    "material": [
+      "slab_old",
+      "cream_wall",
+      "paint_cream",
+      "old_glass",
+      "door_white",
+      "iron_black",
+      "dark_room",
+      "wood_black",
+      "box_grey",
+      "old_tiles",
+      "wood_grey",
+      "beam_green",
+      "leaf_fine"
+    ],
+    "folder": "assets/buildings/colonial_house",
+    "files": {
+      "colonial_house.glb": 3355592,
+      "colonial_house_lod1.glb": 2725764,
+      "colonial_house_lod2.glb": 2513460
+    }
+  },
+  {
+    "name": "colonial_long_block",
+    "category": "buildings",
+    "title": "Long Dutch-era block with a gallery",
+    "style": "Java, former ward or classrooms",
+    "size_m": {
+      "length": 15.293,
+      "width": 37.759,
+      "height": 7.776
+    },
+    "triangles": 17920,
+    "triangles_lod1": 5888,
+    "triangles_lod2": 1362,
+    "parts": [
+      "colonial_long_block"
+    ],
+    "material": [
+      "ward_slab",
+      "ward_wall",
+      "wood_black",
+      "dark_room",
+      "old_glass",
+      "wood_brown",
+      "door_teal",
+      "iron_black",
+      "tiles_ward",
+      "wood_grey",
+      "post_grey",
+      "roof_rusty",
+      "iron_rust",
+      "timber",
+      "leaf_fine"
+    ],
+    "folder": "assets/buildings/colonial_long_block",
+    "files": {
+      "colonial_long_block.glb": 4244156,
+      "colonial_long_block_lod1.glb": 3636844,
+      "colonial_long_block_lod2.glb": 2760140
+    }
+  },
+  {
     "name": "fore_coffee",
     "title": "Coffee shop, Fore Coffee",
     "style": "glass shopfront with a green fascia; plain lettering, not the brand's logo",
@@ -699,6 +816,43 @@
     }
   },
   {
+    "name": "kerala_gatehouse",
+    "category": "buildings",
+    "title": "Kerala gatehouse (padippura)",
+    "style": "South India, two storeys over a passage",
+    "size_m": {
+      "length": 7.84,
+      "width": 10.087,
+      "height": 9.842
+    },
+    "triangles": 7824,
+    "triangles_lod1": 2962,
+    "triangles_lod2": 1146,
+    "parts": [
+      "kerala_gatehouse"
+    ],
+    "material": [
+      "laterite",
+      "granite",
+      "ochre_low",
+      "dark_room",
+      "shutter_red",
+      "beam_red",
+      "wood_grey",
+      "wood_black",
+      "ochre_wall",
+      "flat_tiles",
+      "leaf_round",
+      "leaf_fine"
+    ],
+    "folder": "assets/buildings/kerala_gatehouse",
+    "files": {
+      "kerala_gatehouse.glb": 3581900,
+      "kerala_gatehouse_lod1.glb": 3350624,
+      "kerala_gatehouse_lod2.glb": 3226192
+    }
+  },
+  {
     "name": "kopi_tuku",
     "title": "Neighbourhood coffee shop, Kopi Tuku",
     "style": "white shopfront; plain lettering, not the brand's logo",
@@ -842,6 +996,102 @@
       "minimarket.glb": 3072208,
       "minimarket_lod1.glb": 682828,
       "minimarket_lod2.glb": 533348
+    }
+  },
+  {
+    "name": "old_trading_house",
+    "category": "buildings",
+    "title": "Old trading house, harbour quarter",
+    "style": "Jakarta, timber storey on iron posts",
+    "size_m": {
+      "length": 13.981,
+      "width": 26.35,
+      "height": 11.319
+    },
+    "triangles": 23618,
+    "triangles_lod1": 8968,
+    "triangles_lod2": 1938,
+    "parts": [
+      "old_trading_house"
+    ],
+    "material": [
+      "stone_grey",
+      "pavement",
+      "harbour_wall",
+      "dark_room",
+      "iron_black",
+      "wood_grey",
+      "door_maroon",
+      "door_green",
+      "old_glass",
+      "harbour_back",
+      "paint_white_old",
+      "paint_green",
+      "floor_boards",
+      "wood_black",
+      "iron_green",
+      "iron_rust",
+      "flaked_white",
+      "flaked_panel",
+      "old_tiles",
+      "leaf_fine"
+    ],
+    "folder": "assets/buildings/old_trading_house",
+    "files": {
+      "old_trading_house.glb": 5221684,
+      "old_trading_house_lod1.glb": 4645240,
+      "old_trading_house_lod2.glb": 4251632
+    }
+  },
+  {
+    "name": "ottoman_house",
+    "category": "buildings",
+    "title": "Old Ottoman town house",
+    "style": "Turkey, timber-framed, upper floor over the street",
+    "size_m": {
+      "length": 12.956,
+      "width": 9.832,
+      "height": 8.672
+    },
+    "triangles": 9571,
+    "triangles_lod1": 3119,
+    "triangles_lod2": 1312,
+    "parts": [
+      "ottoman_house"
+    ],
+    "material": [
+      "stone_grey",
+      "street_plaster",
+      "paint_white_old",
+      "old_glass",
+      "door_red",
+      "iron_black",
+      "wood_black",
+      "dark_room",
+      "box_grey",
+      "iron_rust",
+      "paper_cream",
+      "old_planks",
+      "wood_grey",
+      "red_plaster",
+      "paper_orange",
+      "pane_dusty",
+      "paint_cream",
+      "grey_plaster",
+      "dish",
+      "block_wall",
+      "hollow_brick",
+      "cloth_grey",
+      "terracotta",
+      "tiles_ottoman",
+      "roof_rusty",
+      "leaf_fine"
+    ],
+    "folder": "assets/buildings/ottoman_house",
+    "files": {
+      "ottoman_house.glb": 4624548,
+      "ottoman_house_lod1.glb": 4356408,
+      "ottoman_house_lod2.glb": 4239820
     }
   },
   {
@@ -3584,6 +3834,47 @@
     }
   },
   {
+    "name": "abandoned_corridor",
+    "category": "interiors",
+    "title": "Abandoned corridor",
+    "style": "open gallery with peeling paint and ivy",
+    "size_m": {
+      "length": 24.04,
+      "width": 4.762,
+      "height": 3.81
+    },
+    "triangles": 4114,
+    "triangles_lod1": 2560,
+    "triangles_lod2": 1604,
+    "parts": [
+      "abandoned_corridor"
+    ],
+    "material": [
+      "tile_floor",
+      "border_tiles",
+      "peeling_ceiling",
+      "outer_wall",
+      "mint_wall",
+      "stone_grey",
+      "dark_room",
+      "wood_black",
+      "door_rot",
+      "pane_dusty",
+      "spray_1",
+      "spray_2",
+      "leaf_round",
+      "dust",
+      "iron_rust",
+      "iron_black"
+    ],
+    "folder": "assets/interiors/abandoned_corridor",
+    "files": {
+      "abandoned_corridor.glb": 2742072,
+      "abandoned_corridor_lod1.glb": 2645780,
+      "abandoned_corridor_lod2.glb": 2337436
+    }
+  },
+  {
     "name": "aeon_mall_bsd_1f",
     "title": "AEON Mall BSD City, first floor",
     "style": "department store, trendy fashion, and AEON Hall",
@@ -4883,6 +5174,54 @@
       "istiqlal_mosque.glb": 2665712,
       "istiqlal_mosque_lod1.glb": 1161824,
       "istiqlal_mosque_lod2.glb": 258164
+    }
+  },
+  {
+    "name": "kl_tower",
+    "title": "Kuala Lumpur Tower (Menara KL)",
+    "style": "1996 telecommunication tower, ribbed shaft, round head, and lattice mast",
+    "location": {
+      "lat": 3.152855,
+      "lon": 101.703756,
+      "heading_deg": 180
+    },
+    "category": "landmarks",
+    "triangles_lod2": 4061,
+    "triangles_lod1": 14499,
+    "triangles": 48033,
+    "size_m": {
+      "length": 69.01,
+      "width": 63.24,
+      "height": 421.0
+    },
+    "parts": [
+      "podium",
+      "shaft",
+      "cone",
+      "head",
+      "drums",
+      "mast",
+      "hoist"
+    ],
+    "material": [
+      "band_rose",
+      "band_white",
+      "cladding_grey",
+      "concrete",
+      "cone_pink",
+      "mast_red",
+      "recess",
+      "roof_slab",
+      "shaft_white",
+      "steel_dark",
+      "steel_white",
+      "window_glass"
+    ],
+    "folder": "assets/landmarks/kl_tower",
+    "files": {
+      "kl_tower.glb": 3343680,
+      "kl_tower_lod1.glb": 1127364,
+      "kl_tower_lod2.glb": 396948
     }
   },
   {

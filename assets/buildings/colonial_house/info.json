@@ -1,0 +1,32 @@
+{
+  "name": "colonial_house",
+  "category": "buildings",
+  "title": "Old Dutch-era house",
+  "style": "Java, two-tier tiled roof with a verandah",
+  "size_m": {
+    "length": 14.934,
+    "width": 16.068,
+    "height": 8.591
+  },
+  "triangles": 18070,
+  "triangles_lod1": 4266,
+  "triangles_lod2": 1214,
+  "parts": [
+    "colonial_house"
+  ],
+  "material": [
+    "slab_old",
+    "cream_wall",
+    "paint_cream",
+    "old_glass",
+    "door_white",
+    "iron_black",
+    "dark_room",
+    "wood_black",
+    "box_grey",
+    "old_tiles",
+    "wood_grey",
+    "beam_green",
+    "leaf_fine"
+  ]
+}

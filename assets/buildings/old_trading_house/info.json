@@ -1,0 +1,39 @@
+{
+  "name": "old_trading_house",
+  "category": "buildings",
+  "title": "Old trading house, harbour quarter",
+  "style": "Jakarta, timber storey on iron posts",
+  "size_m": {
+    "length": 13.981,
+    "width": 26.35,
+    "height": 11.319
+  },
+  "triangles": 23618,
+  "triangles_lod1": 8968,
+  "triangles_lod2": 1938,
+  "parts": [
+    "old_trading_house"
+  ],
+  "material": [
+    "stone_grey",
+    "pavement",
+    "harbour_wall",
+    "dark_room",
+    "iron_black",
+    "wood_grey",
+    "door_maroon",
+    "door_green",
+    "old_glass",
+    "harbour_back",
+    "paint_white_old",
+    "paint_green",
+    "floor_boards",
+    "wood_black",
+    "iron_green",
+    "iron_rust",
+    "flaked_white",
+    "flaked_panel",
+    "old_tiles",
+    "leaf_fine"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "kl_tower",
+  "title": "Kuala Lumpur Tower (Menara KL)",
+  "style": "1996 telecommunication tower, ribbed shaft, round head, and lattice mast",
+  "location": {
+    "lat": 3.152855,
+    "lon": 101.703756,
+    "heading_deg": 180
+  },
+  "category": "landmarks",
+  "triangles_lod2": 4061,
+  "triangles_lod1": 14499,
+  "triangles": 48033,
+  "size_m": {
+    "length": 69.01,
+    "width": 63.24,
+    "height": 421.0
+  },
+  "parts": [
+    "podium",
+    "shaft",
+    "cone",
+    "head",
+    "drums",
+    "mast",
+    "hoist"
+  ],
+  "material": [
+    "band_rose",
+    "band_white",
+    "cladding_grey",
+    "concrete",
+    "cone_pink",
+    "mast_red",
+    "recess",
+    "roof_slab",
+    "shaft_white",
+    "steel_dark",
+    "steel_white",
+    "window_glass"
+  ]
+}

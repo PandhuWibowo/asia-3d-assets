@@ -1,0 +1,45 @@
+{
+  "name": "ottoman_house",
+  "category": "buildings",
+  "title": "Old Ottoman town house",
+  "style": "Turkey, timber-framed, upper floor over the street",
+  "size_m": {
+    "length": 12.956,
+    "width": 9.832,
+    "height": 8.672
+  },
+  "triangles": 9571,
+  "triangles_lod1": 3119,
+  "triangles_lod2": 1312,
+  "parts": [
+    "ottoman_house"
+  ],
+  "material": [
+    "stone_grey",
+    "street_plaster",
+    "paint_white_old",
+    "old_glass",
+    "door_red",
+    "iron_black",
+    "wood_black",
+    "dark_room",
+    "box_grey",
+    "iron_rust",
+    "paper_cream",
+    "old_planks",
+    "wood_grey",
+    "red_plaster",
+    "paper_orange",
+    "pane_dusty",
+    "paint_cream",
+    "grey_plaster",
+    "dish",
+    "block_wall",
+    "hollow_brick",
+    "cloth_grey",
+    "terracotta",
+    "tiles_ottoman",
+    "roof_rusty",
+    "leaf_fine"
+  ]
+}

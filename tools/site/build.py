@@ -25,7 +25,7 @@ def load():
             blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), notes=d.get("trademark") or d.get("notes") or "", also=" ".join(t for t, on in (("Outlines and position from OpenStreetMap contributors, ODbL.", d.get("location") or name.startswith("foresta")), ("Contains parts of Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt).", "Rocketbox" in d.get("based_on", ""))) if on)))
     return items
 def category(name):
-    p = ROOT / f"wiki/category/{name}.md"; text = p.read_text().strip() if p.exists() else ""; first, _, rest = text.partition("\n"); return dict(id=name, title=name.capitalize(), about=first.strip(), more=rest.strip())
+    p = ROOT / f"wiki/category/{name}.md"; text = p.read_text().strip() if p.exists() else ""; text, _, notes = text.partition("<!-- below the models -->"); first, _, rest = text.partition("\n"); return dict(id=name, title=name.capitalize(), about=first.strip(), more=rest.strip(), notes=notes.strip())
 
 # ---------------------------------------------------------------- text helpers
 def number(n): return f"{n:,}" if n is not None else ""
@@ -35,7 +35,8 @@ def folder(a): return f"assets/{a['cat']}/{a['name']}"
 def new_asset(title): return f"{HUB}/issues/new?" + urllib.parse.urlencode(dict(template="asset.yml", title=f"Asset: {title}", what=title))
 
 # ---------------------------------------------------------------- a small model as an ASCII STL block, which GitHub shows in 3D
-def stl(path, name):
+def stl(path, name, short=False):
+    """short: one line for each triangle and fewer decimals, for a page that people also edit by hand."""
     data = path.read_bytes(); n = struct.unpack("<I", data[12:16])[0]; g = json.loads(data[20:20 + n]); body = data[28 + n:]; form = {5120: "b", 5121: "B", 5122: "h", 5123: "H", 5125: "I", 5126: "f"}; out = []
     def read(i, width):
         a = g["accessors"][i]; v = g["bufferViews"][a["bufferView"]]; f = "<" + form[a["componentType"]] * width; step = v.get("byteStride") or struct.calcsize(f); at = v.get("byteOffset", 0) + a.get("byteOffset", 0); k = {5122: 32767., 5123: 65535., 5120: 127., 5121: 255.}.get(a["componentType"], 1.) if a.get("normalized") else 1.
@@ -54,7 +55,7 @@ def stl(path, name):
     top = max(abs(q) for t in out for p in t for q in p); k = 100 / top; lines = [f"solid {name}"]
     for t in out:
         a, b, c = [(x * k, -z * k, y * k) for x, y, z in t]; u, v = [[q[i] - a[i] for i in range(3)] for q in (b, c)]; n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; size = math.hypot(*n)
-        if size > 1e-6: lines += ["facet normal " + " ".join(f"{q / size:.2f}" for q in n), "outer loop"] + ["vertex " + " ".join(f"{q:.2f}" for q in p) for p in (a, b, c)] + ["endloop", "endfacet"]
+        if size > 1e-6: d = 1 if short else 2; one = ["facet normal " + " ".join(f"{q / size:.{d}f}" for q in n), "outer loop"] + ["vertex " + " ".join(f"{q:.{d}f}" for q in p) for p in (a, b, c)] + ["endloop", "endfacet"]; lines += [" ".join(one)] if short else one
     return "\n".join(["```stl"] + lines + [f"endsolid {name}", "```"])
 
 # ---------------------------------------------------------------- wiki pages
@@ -120,7 +121,7 @@ def build_wiki(out, items, cats):
         if p.stem == "_Sidebar": text = text.replace("{{browse}}", "\n".join(f'- [{c["title"]}]({HUB}/wiki/{c["title"]}) {sum(a["cat"] == c["id"] for a in items)}' for c in cats))
         (out / p.name).write_text(fill(text, None if p.stem.startswith("_") else f"wiki/{p.name}"))
     for c in cats:
-        mine = [a for a in items if a["cat"] == c["id"]]; parts = [c["about"], c["more"], cards(mine)]; turn = TURN.get(c["id"]); found = [a for a in mine if a["name"] == turn and len(a["steps"]) > 2]
+        mine = [a for a in items if a["cat"] == c["id"]]; parts = [c["about"], c["more"], cards(mine), c["notes"]]; turn = TURN.get(c["id"]); found = [a for a in mine if a["name"] == turn and len(a["steps"]) > 2]
         if found: parts.insert(2, f"### Turn it around\n\nDrag the model. This is `{turn}` at its lowest level of detail, without colours; the [gallery]({GALLERY}/#{turn}) has the full one.\n\n" + stl(ROOT / folder(found[0]) / found[0]["steps"][2]["file"], turn))
         (out / f"{c['title']}.md").write_text(fill("\n\n".join(p for p in parts if p), f"wiki/category/{c['id']}.md"))
 

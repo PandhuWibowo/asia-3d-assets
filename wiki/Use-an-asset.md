@@ -60,6 +60,8 @@ for mesh: MeshInstance3D in rider.find_children("*", "MeshInstance3D"):
 
 The walking speed that matches the feet is in `info.json` under `speed_m_per_s`.
 
+Godot 4.8 refuses {{quantized}} files, all levels of detail of Borobudur, its stupas, Lawang Sewu, and AEON Mall: they store their points with the `KHR_mesh_quantization` extension. Import them in Blender and export them again.
+
 ## Blender
 
 **File > Import > glTF 2.0**, or open the `.blend` where there is one. The front of the asset then faces -Y.
@@ -70,7 +72,7 @@ The [gallery]({{gallery}}) is built with three.js and loads these files as they 
 
 ## Unity and Unreal
 
-These should work through [glTFast](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@latest) and Unreal's own glTF importer, but nobody has reported a test yet. {{quantized}} files, mostly the large landmarks, store their points with the `KHR_mesh_quantization` extension. If your importer refuses one, import it in Blender and export it again.
+These should work through [glTFast](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@latest) and Unreal's own glTF importer, but nobody has reported a test yet. If an importer refuses one of the {{quantized}} files with `KHR_mesh_quantization`, take the same detour through Blender.
 
 > [!NOTE]
 > Got one running in Unity or Unreal? [Tell us how it went]({{hub}}/discussions/new?category=show-and-tell), and we will put your steps here with your name.

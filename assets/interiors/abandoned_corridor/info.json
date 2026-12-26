@@ -1,0 +1,35 @@
+{
+  "name": "abandoned_corridor",
+  "category": "interiors",
+  "title": "Abandoned corridor",
+  "style": "open gallery with peeling paint and ivy",
+  "size_m": {
+    "length": 24.04,
+    "width": 4.762,
+    "height": 3.81
+  },
+  "triangles": 4114,
+  "triangles_lod1": 2560,
+  "triangles_lod2": 1604,
+  "parts": [
+    "abandoned_corridor"
+  ],
+  "material": [
+    "tile_floor",
+    "border_tiles",
+    "peeling_ceiling",
+    "outer_wall",
+    "mint_wall",
+    "stone_grey",
+    "dark_room",
+    "wood_black",
+    "door_rot",
+    "pane_dusty",
+    "spray_1",
+    "spray_2",
+    "leaf_round",
+    "dust",
+    "iron_rust",
+    "iron_black"
+  ]
+}

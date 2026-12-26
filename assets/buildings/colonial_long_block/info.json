@@ -1,0 +1,34 @@
+{
+  "name": "colonial_long_block",
+  "category": "buildings",
+  "title": "Long Dutch-era block with a gallery",
+  "style": "Java, former ward or classrooms",
+  "size_m": {
+    "length": 15.293,
+    "width": 37.759,
+    "height": 7.776
+  },
+  "triangles": 17920,
+  "triangles_lod1": 5888,
+  "triangles_lod2": 1362,
+  "parts": [
+    "colonial_long_block"
+  ],
+  "material": [
+    "ward_slab",
+    "ward_wall",
+    "wood_black",
+    "dark_room",
+    "old_glass",
+    "wood_brown",
+    "door_teal",
+    "iron_black",
+    "tiles_ward",
+    "wood_grey",
+    "post_grey",
+    "roof_rusty",
+    "iron_rust",
+    "timber",
+    "leaf_fine"
+  ]
+}

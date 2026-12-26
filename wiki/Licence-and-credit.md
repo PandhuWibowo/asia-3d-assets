@@ -16,6 +16,8 @@ Put it where your credits are. The button in the [gallery]({{gallery}}) copies t
 
 ## Names of real businesses
 
-Most brands in the pack are invented. A few places are real and show their name in plain lettering: `kopi_tuku`, `fore_coffee`, `pondok_indah_mall`, and everything that starts with `aeon_mall_bsd`. Those names belong to their owners, and the licence gives you no right to use them. Remove or replace the lettering if you need a neutral version.
+Most brands in the pack are invented. A few places are real and show their name in plain lettering: `kopi_tuku`, `fore_coffee`, `pondok_indah_mall`, and everything that starts with `aeon_mall_bsd`. Those names belong to their owners, and the licence gives you no right to use them. They use plain lettering instead of the companies' logos, and the models are unofficial. Remove or replace the lettering if you need a neutral version. The BSD City buildings are named after real places too, but carry no signs.
+
+The jackets, vehicles, and characters carry no company logos, and the number plates are made up. The project is not affiliated with any company.
 
 All sources are listed in [CREDITS.md]({{hub}}/blob/main/CREDITS.md).

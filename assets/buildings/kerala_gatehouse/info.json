@@ -1,0 +1,31 @@
+{
+  "name": "kerala_gatehouse",
+  "category": "buildings",
+  "title": "Kerala gatehouse (padippura)",
+  "style": "South India, two storeys over a passage",
+  "size_m": {
+    "length": 7.84,
+    "width": 10.087,
+    "height": 9.842
+  },
+  "triangles": 7824,
+  "triangles_lod1": 2962,
+  "triangles_lod2": 1146,
+  "parts": [
+    "kerala_gatehouse"
+  ],
+  "material": [
+    "laterite",
+    "granite",
+    "ochre_low",
+    "dark_room",
+    "shutter_red",
+    "beam_red",
+    "wood_grey",
+    "wood_black",
+    "ochre_wall",
+    "flat_tiles",
+    "leaf_round",
+    "leaf_fine"
+  ]
+}
