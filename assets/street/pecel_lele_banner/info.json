@@ -1,0 +1,22 @@
+{
+  "name": "pecel_lele_banner",
+  "category": "street",
+  "title": "Pecel lele banner",
+  "style": "Hand-painted cloth banner",
+  "size_m": {
+    "length": 0.085,
+    "width": 5.041,
+    "height": 1.505
+  },
+  "triangles": 5812,
+  "triangles_lod1": 1092,
+  "triangles_lod2": 176,
+  "parts": [
+    "pecel_lele_banner"
+  ],
+  "material": [
+    "pecel_banner_front",
+    "pecel_banner_front_back",
+    "rope_white"
+  ]
+}

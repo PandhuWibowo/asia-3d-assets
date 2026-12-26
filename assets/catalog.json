@@ -871,6 +871,92 @@
     }
   },
   {
+    "name": "pecel_lele_tent",
+    "category": "buildings",
+    "title": "Pecel lele tent",
+    "style": "Javanese night food stall",
+    "size_m": {
+      "length": 4.359,
+      "width": 7.178,
+      "height": 3.009
+    },
+    "triangles": 84398,
+    "triangles_lod1": 34156,
+    "triangles_lod2": 9304,
+    "parts": [
+      "pecel_lele_tent"
+    ],
+    "material": [
+      "tarp_pecel",
+      "bamboo",
+      "rope_blue",
+      "metal_dark",
+      "pecel_banner_front",
+      "pecel_banner_front_back",
+      "rope_white",
+      "pecel_banner_side",
+      "pecel_banner_side_back",
+      "planks_warm",
+      "oilcloth",
+      "timber",
+      "plastic_red",
+      "plastic_blue",
+      "rattan",
+      "food_paper",
+      "lele_fried",
+      "lava_stone",
+      "sambal",
+      "cucumber_cut",
+      "cucumber",
+      "basil",
+      "enamel_white",
+      "rice_grain",
+      "glass_clear",
+      "tea_brown",
+      "chicken_fried",
+      "bone",
+      "soy_black",
+      "chili_red",
+      "basket_green",
+      "pot_steel",
+      "paper",
+      "cracker",
+      "aluminium",
+      "lele_raw",
+      "chicken_spiced",
+      "tofu_white",
+      "tempeh",
+      "liver",
+      "basket_weave",
+      "cabbage",
+      "cabbage_rib",
+      "long_bean",
+      "teak_dark",
+      "vinegar",
+      "rim_blue",
+      "jar_orange",
+      "gas_flame",
+      "plastic_black",
+      "wok_iron",
+      "frying_oil",
+      "metal",
+      "gas_green",
+      "gas_label",
+      "brass",
+      "rubber_black",
+      "water_blue",
+      "bulb",
+      "neon",
+      "cracker_bag"
+    ],
+    "folder": "assets/buildings/pecel_lele_tent",
+    "files": {
+      "pecel_lele_tent.glb": 6265548,
+      "pecel_lele_tent_lod1.glb": 4644312,
+      "pecel_lele_tent_lod2.glb": 3799324
+    }
+  },
+  {
     "name": "shophouse",
     "category": "buildings",
     "title": "Shophouse (ruko)",
@@ -5812,6 +5898,34 @@
       "water_gallon.glb": 115748,
       "water_gallon_lod1.glb": 91584,
       "water_gallon_lod2.glb": 79788
+    }
+  },
+  {
+    "name": "pecel_lele_banner",
+    "category": "street",
+    "title": "Pecel lele banner",
+    "style": "Hand-painted cloth banner",
+    "size_m": {
+      "length": 0.085,
+      "width": 5.041,
+      "height": 1.505
+    },
+    "triangles": 5812,
+    "triangles_lod1": 1092,
+    "triangles_lod2": 176,
+    "parts": [
+      "pecel_lele_banner"
+    ],
+    "material": [
+      "pecel_banner_front",
+      "pecel_banner_front_back",
+      "rope_white"
+    ],
+    "folder": "assets/street/pecel_lele_banner",
+    "files": {
+      "pecel_lele_banner.glb": 1405136,
+      "pecel_lele_banner_lod1.glb": 1294844,
+      "pecel_lele_banner_lod2.glb": 1270956
     }
   },
   {

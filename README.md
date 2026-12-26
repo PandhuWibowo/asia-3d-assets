@@ -34,7 +34,7 @@ assets/
   nature/         trees, plants, rice from seedling to sheaf, water, boulders, and a volcano
   landmarks/      Monas, Gedung Sate, Istiqlal Mosque, Ampera Bridge, GBK stadium, three Greater Jakarta malls, the grounds of one of them, and three sites in BSD City
   interiors/      four floors of AEON Mall BSD City, a furnished office room, floors, glass walls, and office equipment
-  street/         a traffic light and a pedestrian bridge
+  street/         a traffic light, a pedestrian bridge, a utility pole, and a pecel lele banner
   market/         sacks, a crate, and a parasol
   instruments/    Javanese gamelan: seven instruments and a full set
   products/       groceries and phones, most of invented brands, and a stocked shelf
@@ -164,6 +164,15 @@ Six assets make up one place. They share the same origin and `location`, so load
 - **From aerial photos of 2015 to 2024:** facades, roofs, signs, car park trees, and hedges.
 - **Estimates:** floor heights and roof heights, the position of each single tree, bay, and car, the split of the smaller shops, the layout of the solar roofs, the rear facades, and everything inside the shops. Tenants change, so apart from the areas named above the shops carry invented names.
 - The floors and the two outside models store normals in 8 bits, and the floors store positions in 16 bits (`KHR_mesh_quantization`). Check that your loader supports it.
+
+## Pecel lele tent
+
+![Pecel lele tent at night](assets/buildings/pecel_lele_tent/preview_3.png)
+
+- `pecel_lele_tent` is the evening street stall for fried catfish: a tarpaulin on bamboo poles, painted banners, tables, stools, and a cooking corner. `pecel_lele_banner` is the long banner by itself, 4.8 x 1.35 m, for hanging on another stall.
+- The banner side faces +Z. The lettering names dishes only, and the animals are painted for this pack.
+- The bulbs and the tube are glowing materials, not light sources. The night picture uses extra lights that are not in the files, so add your own.
+- Each GLB is one mesh. The `.blend` file of the tent has 33 separately named objects.
 
 ## Gamelan
 

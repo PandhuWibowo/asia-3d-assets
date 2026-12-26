@@ -27,6 +27,7 @@
 | <img src="assets/buildings/market_stall/preview.png" width="220"> | Market stall | 23,984 | [market_stall.glb](assets/buildings/market_stall/market_stall.glb) (2.0 MB) |
 | <img src="assets/buildings/minimarket/preview.png" width="220"> | Convenience store | 65,982 | [minimarket.glb](assets/buildings/minimarket/minimarket.glb) (3.1 MB) |
 | <img src="assets/buildings/paddy_hut/preview.png" width="220"> | Paddy field hut | 2,132 | [paddy_hut.glb](assets/buildings/paddy_hut/paddy_hut.glb) (1.3 MB) |
+| <img src="assets/buildings/pecel_lele_tent/preview.png" width="220"> | Pecel lele tent | 84,398 | [pecel_lele_tent.glb](assets/buildings/pecel_lele_tent/pecel_lele_tent.glb) (6.3 MB) |
 | <img src="assets/buildings/shophouse/preview.png" width="220"> | Shophouse (ruko) | 4,192 | [shophouse.glb](assets/buildings/shophouse/shophouse.glb) (1.8 MB) |
 | <img src="assets/buildings/small_mosque/preview.png" width="220"> | Neighbourhood mosque (musholla) | 9,268 | [small_mosque.glb](assets/buildings/small_mosque/small_mosque.glb) (2.0 MB) |
 | <img src="assets/buildings/split_gate/preview.png" width="220"> | Split gate (candi bentar) | 1,580 | [split_gate.glb](assets/buildings/split_gate/split_gate.glb) (1.3 MB) |
@@ -227,6 +228,7 @@
 
 | | Name | Triangles | File |
 |---|---|---|---|
+| <img src="assets/street/pecel_lele_banner/preview.png" width="220"> | Pecel lele banner | 5,812 | [pecel_lele_banner.glb](assets/street/pecel_lele_banner/pecel_lele_banner.glb) (1.4 MB) |
 | <img src="assets/street/pedestrian_bridge/preview.png" width="220"> | Pedestrian bridge (JPO) | 5,380 | [pedestrian_bridge.glb](assets/street/pedestrian_bridge/pedestrian_bridge.glb) (0.5 MB) |
 | <img src="assets/street/traffic_light/preview.png" width="220"> | Traffic light with countdown timer | 842 | [traffic_light.glb](assets/street/traffic_light/traffic_light.glb) (0.1 MB) |
 | <img src="assets/street/utility_pole/preview.png" width="220"> | Utility pole with tangled cables | 62,508 | [utility_pole.glb](assets/street/utility_pole/utility_pole.glb) (2.0 MB) |
