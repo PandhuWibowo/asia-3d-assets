@@ -1,30 +1,28 @@
 // The shift: who ordered what, how long is left, and what it pays.
 import * as THREE from 'three'
 
-const PEOPLE = [['Bu Lestari', 'villager_woman'], ['Pak Rahmat', 'villager_man'], ['Mbak Nia', 'villager_woman'], ['Mas Eko', 'villager_man'], ['Bu Wati', 'villager_woman'], ['Pak Surya', 'villager_man'], ['Mbak Dewi', 'villager_woman'], ['Mas Fajar', 'villager_man']]
+const PEOPLE = [['Bu Lestari', 'villager_woman'], ['Pak Rahmat', 'villager_man'], ['Mbak Nia', 'civil_servant_woman'], ['Mas Eko', 'civil_servant_man'], ['Bu Wati', 'javanese_woman'], ['Pak Surya', 'melayu_man'], ['Mbak Dewi', 'civil_servant_woman'], ['Mas Fajar', 'farmer']]
 export const START = 40, NEAR = 3.8, SLOW = 4.6
 export const rupiah = n => 'Rp' + Math.round(n).toLocaleString('id-ID')
 
 export class Shift {
-  constructor(town, people, tell) { this.town = town; this.people = people; this.tell = tell; this.group = new THREE.Group(); for (const p of Object.values(people)) { p.root.visible = false; this.group.add(p.root) } this.over = true; this.target = null }
+  constructor(town, crowd, tell) { this.town = town; this.crowd = crowd; this.tell = tell; this.people = crowd.cast; this.over = true; this.target = null }
   start(from) { Object.assign(this, { clock: START, money: 0, done: 0, hot: 0, heat: 1, over: false, last: null, home: null }); this.next(from, true) }
   /** Seconds for a way of so many metres. Later orders are in more of a hurry. */
   time(long) { return long / 9 * Math.max(.35, 1.15 - this.done * .06) }
   pick(list, from, low, high) { const far = list.filter(p => p !== this.shop && p !== this.home).map(p => ({ p, long: this.town.route(from, p.stop).long })), fit = far.filter(f => f.long > low && f.long < high), all = fit.length ? fit : far.sort((a, b) => Math.abs(a.long - low) - Math.abs(b.long - low)).slice(0, 3); return all[Math.random() * all.length | 0] }
   next(from, first) {
     const { p, long } = first ? { p: this.town.shops[0], long: 0 } : this.pick(this.town.shops, from, 45, 150); this.shop = p; this.phase = 'fetch'; this.dish = p.dishes[Math.random() * p.dishes.length | 0]; this.target = p.stop; if (!first) this.clock += this.time(long) + 3
-    this.stand('shopkeeper', p); this.tell('order', this)
+    this.stand('seller', p); this.tell('order', this)
   }
-  stand(name, p) { const one = this.people[name]; one.root.visible = true; one.root.position.set(p.stand.x, this.town.height(p.stand.x, p.stand.z), p.stand.z); one.root.rotation.y = p.face; this.play(one, 'idle') }
-  play(one, name) { const to = one.clips[name]; if (one.now === to) return; to.reset().fadeIn(.25).play(); one.now?.fadeOut(.25); one.now = to }
+  stand(name, p) { const one = this.people[name]; Object.assign(one, { on: true, x: p.stand.x, z: p.stand.z, turn: p.face, face: p.face }); one.aside.set(0, 0); this.crowd.play(one, 'idle') }
   step(dt, rider) {
-    for (const p of Object.values(this.people)) if (p.root.visible) p.mixer.update(dt)
     if (this.over) return; this.clock -= dt; if (this.phase === 'carry') this.heat = Math.max(0, this.heat - dt / this.cools); if (this.clock <= 0) { this.clock = 0; this.over = true; this.tell('over', this); return }
     const d = Math.hypot(rider.x - this.target.x, rider.z - this.target.z); this.close = d < 14; if (d > NEAR || Math.abs(rider.speed) > SLOW) return
     if (this.phase === 'fetch') {
-      const { p, long } = this.pick(this.town.homes, rider, 80, 130 + Math.min(130, this.done * 14)), [name, who] = PEOPLE[Math.random() * PEOPLE.length | 0], more = this.time(long) + 4; this.home = p; this.phase = 'carry'; this.who = name; this.heat = 1; this.cools = long / 5.2 + 12; this.fare = Math.round((5000 + long * 55) / 500) * 500; this.target = p.stop; this.clock += more; this.play(this.people.shopkeeper, 'talk')
-      this.people.villager_man.root.visible = this.people.villager_woman.root.visible = false; this.stand(who, p); this.guest = this.people[who]; this.tell('taken', { ...this.now(), more })
-    } else { const tip = this.tip(), paid = this.fare + tip; this.money += paid; this.done++; if (this.heat > .5) this.hot++; this.play(this.guest, 'talk'); this.tell('paid', { paid, tip, heat: this.heat }); this.next(rider) }
+      const { p, long } = this.pick(this.town.homes, rider, 80, 130 + Math.min(130, this.done * 14)), [name, who] = PEOPLE[Math.random() * PEOPLE.length | 0], more = this.time(long) + 4; this.home = p; this.phase = 'carry'; this.who = name; this.heat = 1; this.cools = long / 5.2 + 12; this.fare = Math.round((5000 + long * 55) / 500) * 500; this.target = p.stop; this.clock += more; this.crowd.play(this.people.seller, 'talk')
+      for (const [k, g] of Object.entries(this.people)) if (k !== 'seller') g.on = false; this.stand(who, p); this.guest = this.people[who]; this.tell('taken', { ...this.now(), more })
+    } else { const tip = this.tip(), paid = this.fare + tip; this.money += paid; this.done++; if (this.heat > .5) this.hot++; this.crowd.play(this.guest, 'talk'); this.tell('paid', { paid, tip, heat: this.heat }); this.next(rider) }
   }
   now() { return { phase: this.phase, dish: this.dish, shop: this.shop, home: this.home, who: this.who } }
   tip() { return Math.round(this.fare * .7 * this.heat / 500) * 500 }

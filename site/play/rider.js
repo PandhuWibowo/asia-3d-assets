@@ -5,7 +5,7 @@ import { flatten } from './town.js'
 const { clamp, damp, lerp } = THREE.MathUtils, TOP = 15, BACK = 2.6, SEAT = new THREE.Vector3(0, .005, -.2), FORK = new THREE.Vector3(0, .9, -.43).normalize()
 
 /** Bends an arm or a leg so that its end reaches a point. The knee or the elbow turns towards bend. All points are in the world. */
-const reach = (() => {
+export const reach = (() => {
   const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), to = new THREE.Vector3(), pole = new THREE.Vector3(), from = new THREE.Vector3(), q = new THREE.Quaternion(), w = new THREE.Quaternion(), up = new THREE.Quaternion()
   const turn = (bone, was, will) => { q.setFromUnitVectors(was.normalize(), will.normalize()); bone.getWorldQuaternion(w).premultiply(q); bone.parent.getWorldQuaternion(up).invert(); bone.quaternion.copy(up.multiply(w)); bone.updateWorldMatrix(false, true) }
   return (upper, lower, end, goal, bend) => {

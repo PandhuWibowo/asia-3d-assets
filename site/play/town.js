@@ -5,8 +5,10 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 export const ROAD = 7, WALK = 1.8, KERB = .12, XS = [-96, -32, 32, 96], ZS = [-72, -24, 24, 72]
 const FAR = ['volcano', 'tower_glass', 'tower_ribbon', 'tower_fins'], EDGE = ROAD / 2 + WALK, ACROSS = ['Jl. Melati', 'Jl. Kenanga', 'Jl. Cempaka', 'Jl. Flamboyan'], DOWN = ['Jl. Mangga', 'Jl. Rambutan', 'Jl. Manggis', 'Jl. Belimbing']
-const TURN = { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 }, WALLS = ['#ffffff', '#f6e3b0', '#b9dfd0', '#f3c3b0', '#c3d5ee', '#fbf3dc', '#dbe5b0', '#f0d2dd']
-const PAINTED = { kampung_house: ['wall', 'wall_white'], shophouse: ['wall_white', 'wall_b'], cluster_house: ['paint_white', 'wall_cream'] }
+const TURN = { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 }, WALLS = ['#ffffff', '#fff0c8', '#d3f0e6', '#ffdccb', '#dbe8fb', '#fffaf0', '#eef6cf', '#fbe2ea']
+const PAINTED = { kampung_house: ['wall', 'wall_white'], shophouse: ['wall_white', 'wall_b'], cluster_house: ['paint_white', 'wall_cream'], maxi_scooter_elegant: ['paint'], maxi_scooter_sport: ['paint'], underbone_motorcycle_light: ['paint'] }, DYES = ['#f4f4f2', '#23272e', '#a3262a', '#2f5fa8', '#d9d2c3', '#5b2333']
+
+const PEOPLE = /_(man|woman|rider|rider_light|officer)$|^shopkeeper$|^farmer$/, HOUSES = /house|joglo|mosque|kiosk|warung|market|shop|station|post|paddy|tent|stall/, LAMP = { lamp_red: '#ff3524', lamp_amber: '#ffb21a', lamp_green: '#39ff7a' }
 
 /** The same numbers on every visit, so the town never changes. */
 export function dice(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
@@ -16,15 +18,15 @@ export function flatten(root, painted = [], skip) {
   const piles = new Map(); root.updateWorldMatrix(true, true); const home = root.matrixWorld.clone().invert()
   root.traverse(m => {
     if (!m.isMesh || skip?.(m)) return
-    const x = m.material, glows = x.emissiveIntensity * Math.max(...x.emissive) > .05, own = x.map || x.emissiveMap || x.transparent || glows, key = own ? x.uuid : (painted.includes(x.name) ? 'paint' : x.metalness > .5 ? 'metal' : 'plain') + x.side
+    const x = m.material, glows = x.emissiveIntensity * Math.max(...x.emissive) > .05, own = x.map || x.emissiveMap || x.transparent || glows, key = own ? (painted.includes(x.name) ? 'paint' : '') + x.uuid : x.name.startsWith('lamp_') ? x.name : (painted.includes(x.name) ? 'paint' : x.metalness > .5 ? 'metal' : 'plain') + x.side
     // Leaves get a material without shine, or the sky turns them grey
-    if (!piles.has(key)) piles.set(key, { shapes: [], paint: key.startsWith('paint'), material: own ? (x.map && (x.transparent || x.alphaTest) && !glows ? new THREE.MeshLambertMaterial({ map: x.map, alphaTest: .5, side: x.side, color: '#fff' }) : x) : new THREE.MeshStandardMaterial({ vertexColors: true, side: x.side, roughness: x.metalness > .5 ? .4 : .8, metalness: x.metalness > .5 ? .8 : 0 }) })
+    if (!piles.has(key)) piles.set(key, { shapes: [], name: x.name, paint: key.startsWith('paint'), material: own ? (x.map && (x.transparent || x.alphaTest) && !glows ? new THREE.MeshLambertMaterial({ map: x.map, alphaTest: .5, side: x.side, color: '#fff' }) : x) : new THREE.MeshStandardMaterial({ vertexColors: true, side: x.side, roughness: x.metalness > .5 ? .4 : .8, metalness: x.metalness > .5 ? .8 : 0 }) })
     const g = m.geometry.clone().applyMatrix4(home.clone().multiply(m.matrixWorld)), n = g.attributes.position.count; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', ...(own ? ['uv'] : [])].includes(k)) g.deleteAttribute(k)
     if (own && !g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2))
     if (!own) { const c = new Float32Array(n * 3); for (let i = 0; i < n; i++) x.color.toArray(c, i * 3); g.setAttribute('color', new THREE.BufferAttribute(c, 3)) }
     piles.get(key).shapes.push(g.index ? g : g.setIndex([...Array(n).keys()]))
   })
-  return [...piles.values()].map(p => ({ geometry: mergeGeometries(p.shapes), material: p.material, paint: p.paint }))
+  return [...piles.values()].map(p => ({ geometry: mergeGeometries(p.shapes), material: p.material, paint: p.paint, name: p.name }))
 }
 
 /** Boxes around everything a rider would hit: what the model has between the knee and the head. */
@@ -48,8 +50,8 @@ function obstacles(parts) {
 
 export class Town {
   constructor(models) {
-    this.group = new THREE.Group(); this.models = models; this.kinds = {}; this.placed = []; this.shops = []; this.homes = []; this.bumps = []; this.loose = []; this.random = dice(28)
-    for (const [name, scene] of Object.entries(models)) { const parts = flatten(scene, PAINTED[name]), box = new THREE.Box3(); for (const p of parts) { p.geometry.computeBoundingBox(); box.union(p.geometry.boundingBox) } this.kinds[name] = { parts, box, solid: FAR.includes(name) ? [] : obstacles(parts) } }
+    this.group = new THREE.Group(); this.models = models; this.kinds = {}; this.placed = []; this.shops = []; this.homes = []; this.bumps = []; this.loose = []; this.stands = []; this.lamps = []; this.sets = []; this.random = dice(28)
+    for (const [name, scene] of Object.entries(models)) { if (PEOPLE.test(name)) continue; const parts = flatten(scene, PAINTED[name], m => name === 'traffic_light' && (m.name.startsWith('sign') && !m.name.startsWith('signals') || m.parent.name === 'sign')), box = new THREE.Box3(); for (const p of parts) { p.geometry.computeBoundingBox(); box.union(p.geometry.boundingBox) } this.kinds[name] = { parts, box, solid: FAR.includes(name) ? [] : obstacles(parts) } }
     this.streets(); this.plan(); this.ground(); this.build()
   }
   /** Puts the middle of a model's front edge at x, z. */
@@ -128,11 +130,33 @@ export class Town {
     for (const [x, z] of [[-60, -84.5], [-8, -84.5], [44, 85], [-70, 85], [8, 85], [-108.5, -48], [-108.5, 26], [108.5, 60]]) this.near('coconut_palm', x, z)
     // Trees at the corners of the blocks
     for (const i of [0, 1, 2]) for (const j of [0, 1, 2]) if (!(i === 1 && j === 1)) for (const x of [XS[i] + EDGE + 1.6, XS[i + 1] - EDGE - 1.6]) for (const s of [-1, 1]) if (r() < .55) this.near(r() < .5 ? 'mango_tree' : 'banana_plant', x, middle(j) + s * (5.6 + r()), .65, .85)
+    this.porches(); this.parked(); this.signals()
     // Poles stand in one line, so their wires meet
     for (const j of [0, 1, 2, 3]) for (let x = -94; x < 100; x += 30) this.put('utility_pole', x, ZS[j] - ROAD / 2 - .35, 0, { y: KERB })
     // Far away
     this.put('volcano', -260, -1650, .4, { y: -6, scale: 1.05 }); [['tower_glass', 330, 210], ['tower_ribbon', 392, 150], ['tower_fins', 300, 290], ['tower_ribbon', 420, 260], ['tower_glass', 470, 60], ['tower_fins', 455, 190]].forEach(([n, x, z], i) => this.put(n, x, z, i, { y: 0 }))
   }
+
+  /** Leaves out small things that are too far away to be seen. */
+  thin({ position: c }) { for (const m of this.sets) if (m.userData.reach < Infinity) { const { center: o, radius } = m.boundingSphere; m.visible = Math.hypot(o.x - c.x, o.z - c.z) < m.userData.reach + radius } }
+  /** A place given in the measures of a model, on the ground of the town. */
+  spot(p, x, z) { const c = Math.cos(p.turn), s = Math.sin(p.turn); return [p.x + x * c + z * s, p.z - x * s + z * c] }
+  /** Chairs, water, and gas on the porches. */
+  porches() {
+    const r = this.random, set = (p, name, x, z, turn = 0, more = {}) => { const [a, b] = this.spot(p, x, z); this.put(name, a, b, p.turn + turn, { y: KERB + .32, ...more }) }
+    for (const p of this.placed.filter(p => p.name === 'kampung_house')) { const k = r(); if (k < .75) { set(p, 'plastic_chair', -3.3, 4.75, 1.2); if (k < .45) set(p, 'plastic_chair', -2.2, 4.75, -1.1) } if (r() < .6) { set(p, 'water_gallon', 3.7, 3.72); if (r() < .6) set(p, 'gas_cylinder', 3.32, 3.72, 1) } if (r() < .5) set(p, 'potted_plant', -3.75, 5, 0, { scale: .8 }) }
+  }
+  /** Motorcycles that stand in front of the shops, and the place where ojol riders wait. */
+  parked() {
+    const r = this.random, kinds = ['maxi_scooter_elegant', 'maxi_scooter_sport', 'underbone_motorcycle_light'], doors = [...this.shops, ...this.homes].flatMap(p => [p.stand, p.stop]).filter(Boolean), bike = (x, z, turn) => doors.some(d => Math.hypot(d.x - x, d.z - z) < 2.6) || this.put(kinds[r() * 3 | 0], x, z, turn + (r() - .5) * .16, { dye: DYES[r() * DYES.length | 0] })
+    for (const p of this.placed.filter(p => ['shophouse', 'warung', 'minimarket', 'coffee_shop_corner', 'coffee_shop_glass'].includes(p.name))) { const { min, max } = this.kinds[p.name].box, wide = max.x - min.x, n = p.name === 'shophouse' ? +(r() < .55) : 1 + (r() * 2 | 0); for (let i = 0; i < n; i++) { const [x, z] = this.spot(p, (min.x + max.x) / 2 + (p.name === 'shophouse' ? (r() - .5) * 1.4 : wide * .28 + i * .9), max.z + 1.05); bike(x, z, p.turn + .35) } }
+    for (let i = 0; i < 3; i++) this.put('underbone_motorcycle_light', XS[2] - EDGE - 2.4, -5 + i * 1.05, Math.PI / 2, { dye: DYES[[2, 1, 3][i]] }); this.stands.push({ x: XS[2] - EDGE - 1, z: -6.4, turn: 0, clip: 'talk' }, { x: XS[2] - EDGE - .9, z: -5.1, turn: 2.9, clip: 'idle' }, { x: XS[2] - EDGE - 4.2, z: -3.4, turn: 1.2, clip: 'idle' })
+  }
+  /** Traffic lights at the four crossings around the market. */
+  signals() { this.lit = new Set(); for (const i of [1, 2]) for (const j of [1, 2]) { this.lit.add(`${i},${j}`); [[1, 0], [0, 1], [-1, 0], [0, -1]].forEach(([dx, dz], way) => this.put('traffic_light', XS[i] - dx * 7.7 + dz * (ROAD / 2 + .5), ZS[j] - dz * 7.7 - dx * (ROAD / 2 + .5), Math.atan2(-dx, -dz), { way })) } }
+  /** What the light shows to somebody who drives this way (0 east, 1 south, 2 west, 3 north) at this time. */
+  light(way, time) { const t = (time + (way % 2 ? 11 : 0)) % 22; return t < 8.5 ? 'green' : t < 10.5 ? 'amber' : 'red' }
+  show(time) { const now = [0, 1].map(w => this.light(w, time)).join(); if (now === this.shown) return; this.shown = now; const c = new THREE.Color(); for (const { mesh, all, name } of this.lamps) { all.forEach((p, i) => mesh.setColorAt(i, c.set(LAMP[name]).multiplyScalar(name === `lamp_${this.light(p.way, time)}` ? 1 : .09))); mesh.instanceColor.needsUpdate = true } }
 
   /** Streets and alleys, cut into edges where they cross. */
   streets() {
@@ -190,8 +214,9 @@ export class Town {
       const { name } = all[0], far = FAR.includes(name)
       for (const part of this.kinds[name].parts) {
         const mesh = new THREE.InstancedMesh(part.geometry, part.material, all.length); mesh.castShadow = !far && name !== 'paddy_field' && !part.material.transparent; mesh.receiveShadow = !far
-        all.forEach((p, i) => { mesh.setMatrixAt(i, at.compose(new THREE.Vector3(p.x, p.y, p.z), q.setFromAxisAngle(up, p.turn), new THREE.Vector3().setScalar(p.scale).multiply(new THREE.Vector3(...(p.stretch ?? [1, 1, 1]))))); if (part.paint) mesh.setColorAt(i, colour.set(WALLS[Math.abs(Math.round(p.x * 7 + p.z * 3)) % WALLS.length])) })
-        mesh.computeBoundingSphere(); this.group.add(mesh)
+        all.forEach((p, i) => { mesh.setMatrixAt(i, at.compose(new THREE.Vector3(p.x, p.y, p.z), q.setFromAxisAngle(up, p.turn), new THREE.Vector3().setScalar(p.scale).multiply(new THREE.Vector3(...(p.stretch ?? [1, 1, 1]))))); if (part.paint) mesh.setColorAt(i, colour.set(p.dye ?? WALLS[Math.abs(Math.round(p.x * 7 + p.z * 3)) % WALLS.length])) })
+        if (name === 'traffic_light' && part.name.startsWith('lamp_')) { mesh.material = new THREE.MeshBasicMaterial(); mesh.castShadow = false; all.forEach((p, i) => mesh.setColorAt(i, colour.set(LAMP[part.name]))); this.lamps.push({ mesh, all, name: part.name }) }
+        const tall = this.kinds[name].box.max.y; mesh.computeBoundingSphere(); mesh.userData.reach = far || part.paint && tall > 2.5 ? Infinity : tall < 2.5 ? 75 : tall < 14 && !HOUSES.test(name) ? 150 : Infinity; this.sets.push(mesh); this.group.add(mesh)
       }
       if (far) continue
       for (const p of all) for (const [x0, x1, z0, z1] of name === 'paddy_field' ? [[this.kinds[name].box.min.x, this.kinds[name].box.max.x, this.kinds[name].box.min.z, this.kinds[name].box.max.z]] : this.kinds[name].solid) {

@@ -39,7 +39,7 @@ python3 tools/site/build.py /tmp/site
 python3 -m http.server -d /tmp/site/gallery
 ```
 
-The game at [{{gallery}}/play/]({{gallery}}/play/) lives in `site/play`. Its models are light copies that `tools/site/play.py` makes during the build. `site/play/models.json` names each model, its level of detail, its texture size, and the motions to keep; normal maps, facial expressions, and all other motions are left out.
+The game at [{{gallery}}/play/]({{gallery}}/play/) lives in `site/play`. Its models are light copies that `tools/site/play.py` makes during the build. `site/play/models.json` names each model, its level of detail, its texture size, and the motions to keep; normal maps, facial expressions, and all other motions are left out. The people in the streets and the other motorcycles are lighter still: `tools/site/light.py` makes them in Blender, and the results are in `site/play/light`.
 
 The black and white set comes from `tools/monochrome.py`. After a merge that changes a model, GitHub Actions runs it and uploads the new ZIPs to the [release]({{hub}}/releases/tag/monochrome).
 

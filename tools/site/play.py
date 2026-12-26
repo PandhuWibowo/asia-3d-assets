@@ -1,6 +1,6 @@
 """Makes the light copies of the models that the delivery game in site/play loads, and the ground textures.
     python3 tools/site/play.py out/gallery/play
-site/play/models.json names the models, the level of detail, the largest texture, and the motions to keep. Everything the game does not show
+site/play/models.json names the models, the level of detail (or "light" for a copy that tools/site/light.py made), the largest texture, and the motions to keep. Everything the game does not show
 is left out: normal and roughness maps, facial expressions, other motions, and coats of lacquer. Needs cwebp."""
 import json, pathlib, shutil, struct, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -66,9 +66,10 @@ def textures(material): return [t for t in (material.get("pbrMetallicRoughness",
 def build(out):
     """Writes the whole page. Returns the size of the models in bytes."""
     here = ROOT / "site/play"; wanted = json.loads((here / "models.json").read_text()); (out / "models").mkdir(parents=True, exist_ok=True)
-    for f in here.iterdir(): shutil.copy(f, out / f.name)
+    for f in here.iterdir():
+        if f.is_file(): shutil.copy(f, out / f.name)
     def one(job):
-        name, how = job; f = next(ROOT.glob(f"assets/*/{name}/{name}{'_lod%d' % how['lod'] if how['lod'] else ''}.glb")); data = shrink(f, how.get("size", SIZE), how.get("clips", ())); (out / "models" / f"{name}.glb").write_bytes(data); return name, len(data)
+        name, how = job; f = here / f"light/{name.removesuffix('_light')}.glb" if how.get("light") else next(ROOT.glob(f"assets/*/{name}/{name}{'_lod%d' % how['lod'] if how['lod'] else ''}.glb")); data = shrink(f, how.get("size", SIZE), how.get("clips", ())); (out / "models" / f"{name}.glb").write_bytes(data); return name, len(data)
     with ThreadPoolExecutor() as pool: sizes = dict(pool.map(one, wanted.items()))
     shutil.copy(ROOT / "LICENSE-Rocketbox.txt", out / "models")  # the people come from there
     for name, file in GROUND.items(): (out / f"{name}.webp").write_bytes(webp((ROOT / f"tools/textures/{file}_color.jpg").read_bytes(), 512))
