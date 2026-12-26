@@ -77,6 +77,15 @@ These should work through [glTFast](https://docs.unity3d.com/Packages/com.unity.
 > [!NOTE]
 > Got one running in Unity or Unreal? [Tell us how it went]({{hub}}/discussions/new?category=show-and-tell), and we will put your steps here with your name.
 
+## In black and white
+
+`tools/monochrome.py` turns any asset into shades of grey and keeps its shape, animations, glass, and lamps. It needs Python with Pillow and numpy, but no Blender. The copies land in `dist/monochrome/`.
+
+```sh
+python3 -m pip install pillow numpy
+python3 tools/monochrome.py becak joglo
+```
+
 ## Credit
 
 CC BY 4.0 asks you to name the project. The gallery has a button that copies the line for each asset, and [Licence and credit](Licence-and-credit) covers the exceptions.

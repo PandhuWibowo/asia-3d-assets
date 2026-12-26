@@ -1,0 +1,35 @@
+{
+  "name": "head_man_05_parts",
+  "title": "Old man's head in 22 parts",
+  "category": "heads",
+  "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped, with new eyes, wrinkles, and hair; not a real person",
+  "triangles": 77140,
+  "parts": [
+    "beard",
+    "cheek_left",
+    "cheek_right",
+    "ear_left",
+    "ear_right",
+    "eyeball_left",
+    "eyeball_right",
+    "eyebrow_left",
+    "eyebrow_right",
+    "eyelashes_left",
+    "eyelashes_right",
+    "eyelid_left",
+    "eyelid_right",
+    "forehead",
+    "hair",
+    "jaw",
+    "moustache",
+    "mouth",
+    "neck",
+    "nose",
+    "scalp",
+    "teeth"
+  ],
+  "clips": [
+    "take_apart"
+  ],
+  "origin": "every part turns around its own middle; the position of its node puts it back in place"
+}

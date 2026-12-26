@@ -3397,6 +3397,96 @@
     }
   },
   {
+    "name": "head_man_05",
+    "title": "Old man, South Asian, 70s, with hair and beard",
+    "category": "heads",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped, with new eyes, wrinkles, and hair; not a real person",
+    "triangles": 59578,
+    "expressions": [
+      "smile",
+      "pout",
+      "angry",
+      "blink",
+      "brows",
+      "look_left",
+      "look_right",
+      "look_up",
+      "look_down",
+      "v_a",
+      "v_i",
+      "v_u",
+      "v_e",
+      "v_o",
+      "v_m",
+      "v_f",
+      "v_s",
+      "v_n"
+    ],
+    "bones": [
+      "neck_01",
+      "head"
+    ],
+    "origin": "head bone, at the base of the skull",
+    "triangles_lod1": 17072,
+    "objects": [
+      "beard.001",
+      "brow_left",
+      "brow_right",
+      "eye_left",
+      "eye_right",
+      "hair.001",
+      "lashes_left",
+      "lashes_right",
+      "moustache.001",
+      "skin",
+      "teeth.001"
+    ],
+    "folder": "assets/heads/head_man_05",
+    "files": {
+      "head_man_05.glb": 14958584,
+      "head_man_05_lod1.glb": 4870720
+    }
+  },
+  {
+    "name": "head_man_05_parts",
+    "title": "Old man's head in 22 parts",
+    "category": "heads",
+    "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped, with new eyes, wrinkles, and hair; not a real person",
+    "triangles": 77140,
+    "parts": [
+      "beard",
+      "cheek_left",
+      "cheek_right",
+      "ear_left",
+      "ear_right",
+      "eyeball_left",
+      "eyeball_right",
+      "eyebrow_left",
+      "eyebrow_right",
+      "eyelashes_left",
+      "eyelashes_right",
+      "eyelid_left",
+      "eyelid_right",
+      "forehead",
+      "hair",
+      "jaw",
+      "moustache",
+      "mouth",
+      "neck",
+      "nose",
+      "scalp",
+      "teeth"
+    ],
+    "clips": [
+      "take_apart"
+    ],
+    "origin": "every part turns around its own middle; the position of its node puts it back in place",
+    "folder": "assets/heads/head_man_05_parts",
+    "files": {
+      "head_man_05_parts.glb": 5797020
+    }
+  },
+  {
     "name": "head_woman_01",
     "title": "Woman, Southeast Asian, 20s",
     "category": "heads",

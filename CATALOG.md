@@ -125,6 +125,8 @@
 | <img src="assets/heads/head_man_02/preview.png" width="220"> | Man, East Asian, 20s | 18,080 | [head_man_02.glb](assets/heads/head_man_02/head_man_02.glb) (6.6 MB) |
 | <img src="assets/heads/head_man_03/preview.png" width="220"> | Man, South Asian, 30s, bearded | 18,080 | [head_man_03.glb](assets/heads/head_man_03/head_man_03.glb) (6.4 MB) |
 | <img src="assets/heads/head_man_04/preview.png" width="220"> | Man, Southeast Asian, 60s | 18,080 | [head_man_04.glb](assets/heads/head_man_04/head_man_04.glb) (6.8 MB) |
+| <img src="assets/heads/head_man_05/preview.png" width="220"> | Old man, South Asian, 70s, with hair and beard | 59,578 | [head_man_05.glb](assets/heads/head_man_05/head_man_05.glb) (15.0 MB) |
+| <img src="assets/heads/head_man_05_parts/preview.png" width="220"> | Old man's head in 22 parts | 77,140 | [head_man_05_parts.glb](assets/heads/head_man_05_parts/head_man_05_parts.glb) (5.8 MB) |
 | <img src="assets/heads/head_woman_01/preview.png" width="220"> | Woman, Southeast Asian, 20s | 19,004 | [head_woman_01.glb](assets/heads/head_woman_01/head_woman_01.glb) (7.4 MB) |
 | <img src="assets/heads/head_woman_02/preview.png" width="220"> | Woman, East Asian, 20s | 19,004 | [head_woman_02.glb](assets/heads/head_woman_02/head_woman_02.glb) (7.4 MB) |
 | <img src="assets/heads/head_woman_03/preview.png" width="220"> | Woman, South Asian, 30s | 19,004 | [head_woman_03.glb](assets/heads/head_woman_03/head_woman_03.glb) (7.3 MB) |

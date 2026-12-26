@@ -84,3 +84,23 @@ def raster(tris_uv, values, size):
     for _ in range(max(4, size // 128)):
         for ax, s in ((0, 1), (0, -1), (1, 1), (1, -1)): B, b = np.roll(A, s, ax), np.roll(done, s, ax); k = b & ~done; A[k] = B[k]; done |= k
     return A, inside
+
+def _strokes():
+    """Wrinkles of an old face as lines in UV space: (points, width, depth). u is the distance from the middle of the face; every line is drawn on both sides."""
+    out = []; arc = lambda f, a, b, n=9: [f(t) for t in np.linspace(a, b, n)]
+    for i, v in enumerate((.779, .793, .808, .824, .840)): out.append((arc(lambda t: (t, v + .006 * np.cos(t * 26 + i) - .10 * t * t + .0015 * np.sin(t * 95 + 2 * i)), 0, .112 - .008 * i), .0026, .95 - .08 * i))
+    out += [([(.011, .733), (.013, .747), (.010, .764)], .0026, .9), ([(.020, .738), (.022, .752)], .0022, .5), ([(0, .7225), (.016, .7205)], .0020, .55), ([(0, .7155), (.014, .7135)], .0018, .4)]
+    for x, y in ((.158, .752), (.166, .738), (.168, .722), (.163, .706), (.154, .692)): out.append(([(.117, .717 + (y - .72) * .18), ((.117 + x) / 2, .719 + (y - .72) * .62), (x, y)], .0024, .8))
+    for d, k in ((.024, .9), (.033, .6), (.043, .45)): out.append((arc(lambda t: (.070 + (.044 + d * .35) * np.cos(t), .722 - (.004 + d) * np.sin(t)), .25, 2.75), .0024, k))
+    out += [([(.034, .668), (.049, .650), (.061, .627), (.068, .602), (.070, .580)], .0042, 1.25), ([(.080, .668), (.093, .645), (.099, .617), (.099, .590)], .0032, .6), ([(.112, .672), (.121, .650), (.124, .625)], .0028, .4)]
+    return out
+def wrinkle_map(size, seed=11):
+    """Height of the skin in UV space: creases below zero, the folds beside them slightly above."""
+    H = np.zeros((size, size)); rng = np.random.default_rng(seed); wob = (noise(40, seed, size) - .5) * .004, (noise(40, seed + 1, size) - .5) * .004; rub = .55 + .75 * noise(26, seed + 2, size)
+    for pts, w, k in _strokes():
+        for sg in (-1, 1):
+            q = np.array(pts) * (sg, 1) + (.5, 0); k_ = k * rng.uniform(.8, 1.15); lo, hi = np.floor((q.min(0) - .03) * size).astype(int), np.ceil((q.max(0) + .03) * size).astype(int); Y, X = np.mgrid[lo[1]:hi[1], lo[0]:hi[0]]; box = np.s_[lo[1]:hi[1], lo[0]:hi[0]]; U, V = X / size + wob[0][box], Y / size + wob[1][box]; best = np.full(U.shape, 9.); at = np.zeros(U.shape); n = len(q) - 1
+            for i in range(n):
+                d = q[i + 1] - q[i]; t = np.clip(((U - q[i, 0]) * d[0] + (V - q[i, 1]) * d[1]) / (d @ d), 0, 1); r = np.hypot(U - q[i, 0] - t * d[0], V - q[i, 1] - t * d[1]); at = np.where(r < best, (i + t) / n, at); best = np.minimum(best, r)
+            middle = abs(q[0, 0] - .5) < 1e-6; fade = np.clip((1 - at) / .3, 0, 1) * (1 if middle else np.clip(at / .12 + .25, 0, 1)); x = best / w; H[box] = np.minimum(H[box], 0) + np.maximum(H[box], 0) + k_ * fade * rub[box] * (.38 * np.exp(-((x - 2.1) / 1.2) ** 2) - np.exp(-x ** 2)) * (.5 if middle else 1)
+    return H

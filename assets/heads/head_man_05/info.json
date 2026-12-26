@@ -1,0 +1,46 @@
+{
+  "name": "head_man_05",
+  "title": "Old man, South Asian, 70s, with hair and beard",
+  "category": "heads",
+  "based_on": "blend of Microsoft Rocketbox faces (MIT), reshaped, with new eyes, wrinkles, and hair; not a real person",
+  "triangles": 59578,
+  "expressions": [
+    "smile",
+    "pout",
+    "angry",
+    "blink",
+    "brows",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "v_a",
+    "v_i",
+    "v_u",
+    "v_e",
+    "v_o",
+    "v_m",
+    "v_f",
+    "v_s",
+    "v_n"
+  ],
+  "bones": [
+    "neck_01",
+    "head"
+  ],
+  "origin": "head bone, at the base of the skull",
+  "triangles_lod1": 17072,
+  "objects": [
+    "beard.001",
+    "brow_left",
+    "brow_right",
+    "eye_left",
+    "eye_right",
+    "hair.001",
+    "lashes_left",
+    "lashes_right",
+    "moustache.001",
+    "skin",
+    "teeth.001"
+  ]
+}

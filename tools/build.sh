@@ -19,7 +19,7 @@ MARKET="goods_sack wooden_crate market_umbrella"
 INSTRUMENTS="saron bonang kenong gong gambang gender kendang gamelan_set"
 FURNITURE="wooden_table wooden_chair plastic_chair plastic_stool office_desk meeting_table office_chair filing_cabinet standing_mirror"
 OFFICE="glass_partition glass_door desktop_computer water_dispenser potted_plant floor_ceramic floor_parquet floor_cement_tile floor_terrazzo floor_carpet office_room abandoned_corridor"
-HEADS="head_man_01 head_man_02 head_man_03 head_man_04 head_woman_01 head_woman_02 head_woman_03 head_woman_04"
+HEADS="head_man_01 head_man_02 head_man_03 head_man_04 head_man_05 head_woman_01 head_woman_02 head_woman_03 head_woman_04"
 HAIR="hair_curtain hair_textured_fringe hair_side_swept hair_brush_up hair_curly_fringe hair_bowl hair_long_straight hair_long_bangs hair_bob hair_ponytail hair_wavy_long"
 failed=0
 for n in ${@:-$OBJECTS $CHARACTERS $JACKETS $HEADS $HAIR $BUILDINGS $NATURE $PRODUCTS $MARKET $INSTRUMENTS $FURNITURE $OFFICE $LANDMARKS $INTERIORS $STREET}; do
@@ -29,6 +29,7 @@ for n in ${@:-$OBJECTS $CHARACTERS $JACKETS $HEADS $HAIR $BUILDINGS $NATURE $PRO
   elif [[ " $HEADS " == *" $n "* ]]; then
     [ -d "$SOURCES/rb" ] || { echo "SKIP  $n: SOURCES is not set"; continue; }
     "$BLENDER" -b --factory-startup -P tools/heads/head.py -- "$n" "$SOURCES" "$ASSETS" > "$LOGS/$n.log" 2>&1
+    [ "$n" = head_man_05 ] && "$BLENDER" -b --factory-startup -P tools/heads/head_parts.py -- "$n" "$ASSETS" > "$LOGS/$n.log" 2>&1
   elif [[ " $HAIR " == *" $n "* ]]; then
     "$BLENDER" -b --factory-startup -P tools/heads/hair.py -- "$n" "$ASSETS" > "$LOGS/$n.log" 2>&1
   elif [[ " $JACKETS " == *" $n "* ]]; then

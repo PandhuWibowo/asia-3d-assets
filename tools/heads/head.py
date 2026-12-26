@@ -9,6 +9,8 @@ HEADS = {
     "head_man_02": dict(title="Man, East Asian, 20s", group="m", shape={"Male_Adult_10": .75, "Male_Adult_11": .25}, photo={"Male_Adult_10": .7, "Male_Adult_11": .3}, skin="#cf9f7d", hair="#15110f", lid=1.0, bridge=.8, nose=.35, cheek=.9, jaw=-.5, lips=.2),
     "head_man_03": dict(title="Man, South Asian, 30s, bearded", group="m", shape={"Male_Adult_15": .55, "Male_Adult_17": .45}, photo={"Male_Adult_15": 1}, skin="#91623f", hair="#120e0c", lid=0, bridge=-.2, nose=.3, cheek=.1, jaw=0, lips=.4),
     "head_man_04": dict(title="Man, Southeast Asian, 60s", group="m", shape={"Male_Adult_10": .45, "Male_Adult_03": .55}, photo={"Male_Adult_10": 1}, skin="#8f6243", hair="#8d8a86", lid=.7, bridge=.5, nose=1.0, cheek=1.0, jaw=.1, lips=.1, wrinkles=("Male_Adult_03", 1.25), recede=9),
+    # The base of the old man that head_parts.py takes apart; there he also gets his hair, brows, and beard.
+    "head_man_05": dict(title="Old man, South Asian, 70s", group="m", shape={"Male_Adult_15": .45, "Male_Adult_17": .25, "Male_Adult_03": .30}, photo={"Male_Adult_03": 1}, skin="#6b3d2a", hair="#b9b4aa", brow="#2a201b", lid=1.0, bridge=.1, nose=1.3, cheek=.5, jaw=.35, lips=-.2, wrinkles=("Male_Adult_03", 1.35), old=1.0, mood=.80, beard="#8d8780"),
     "head_woman_01": dict(title="Woman, Southeast Asian, 20s", group="f", shape={"Female_Adult_10": .6, "Female_Adult_03": .4}, photo={"Female_Adult_10": 1}, skin="#b98660", hair="#17110f", lid=.4, bridge=.5, nose=.6, cheek=.5, jaw=-.2, lips=.8),
     "head_woman_02": dict(title="Woman, East Asian, 20s", group="f", shape={"Female_Adult_03": .8, "Female_Adult_10": .2}, photo={"Female_Adult_10": .55, "Female_Adult_09": .45}, skin="#cd9a7a", hair="#14100f", lid=.8, bridge=.7, nose=.15, cheek=.6, jaw=-.8, lips=.4),
     "head_woman_03": dict(title="Woman, South Asian, 30s", group="f", shape={"Female_Adult_10": .5, "Female_Adult_06": .5}, photo={"Female_Adult_10": .6, "Female_Adult_06": .4}, skin="#97684a", hair="#120d0c", lid=0, bridge=-.2, nose=.2, cheek=.1, jaw=0, lips=.7),
@@ -32,6 +34,10 @@ push(.013, -.043, .010, (2.2, .2, .3), C["nose"]); push(.000, -.040, .009, (0, -
 push(.017, .003, .006, (0, .5, -2.0), C["lid"]); push(.032, .007, .010, (0, .7, -1.5), C["lid"]); push(.033, .015, .010, (0, 2.0, -.8), C["lid"]); push(.046, .001, .008, (.4, 0, 1.4), C["lid"])
 push(.052, -.028, .022, (1.8, 2.6, 0), C["cheek"]); push(.050, -.088, .026, (3.4, 0, 0), C["jaw"]); push(.0, -.112, .016, (0, 1.4, -1.6), -C["jaw"])
 push(.0, -.069, .012, (0, 1.3, .15), C["lips"]); push(.0, -.084, .012, (0, 1.7, -.2), C["lips"])
+if "old" in C:
+    # Bags under the eyes, folds from the nose to the mouth, full cheeks above them, hollow temples, and a round nose tip.
+    push(.032, -.013, .008, (0, 1.5, -.4), C["old"]); push(.032, -.023, .007, (0, -1.0, 0), C["old"]); push(.033, -.052, .008, (0, -2.4, 0), C["old"]); push(.045, -.036, .014, (1.2, 2.6, .8), C["old"]); push(.062, .022, .018, (-1.8, -1.0, 0), C["old"]); push(.0, -.041, .009, (0, 2.2, -.9), C["old"]); push(.014, -.044, .007, (1.6, .8, 0), C["old"]); push(.033, .017, .008, (0, 1.6, -1.0), C["old"])
+if "mood" in C: P = P + C["mood"] * sum(w * base.key(k) for k, w in (RECIPES["smile"] | {"EyeSquintLeft": .8, "EyeSquintRight": .8, "BrowInnerUp": .15}).items())
 P = drag_mouth(base, P)
 
 # ---------- Mesh: head without hair, plus lashes ----------
@@ -118,8 +124,20 @@ if "wrinkles" in C:
     color *= (1 + (lines ** C["wrinkles"][1] - 1) * k)[..., None]; f_normal = f_normal + (old.image("head_normal", SIZE)[..., :3] - .5) * (k * .9)[..., None]; heads[C["wrinkles"][0]] = old
 hl = hairline(Q, G, C.get("recede", 0)) + 5 * (noise(90, 5, SIZE) - .5) + 4 * (noise(260, 6, SIZE) - .5); buzz = smoothstep(hl, -5, 7) * ~small; stubble = np.random.default_rng(3).random((SIZE, SIZE)); stubble = blur(stubble, 1); stubble = np.clip((stubble - stubble.mean()) / stubble.std() * .5 + .5, 0, 1)
 hair = hex_rgb(C["hair"]); color = color + (hair * (.8 + .6 * stubble)[..., None] - color) * (buzz * (.74 + .24 * stubble))[..., None]
-if C["hair"] > "#5": g = face_weight(UV, .8, 1.1) * smoothstep(-luminance(color), -.26, -.12) * (np.abs(V - .725) > .018) * (V > .5); color = color + (hair * .8 - color) * (g * .55)[..., None]
+if "brow" in C:
+    a, v = np.abs(U - .5), V - .745 - .012 * np.sin(np.clip((np.abs(U - .5) - .03) / .09, 0, 1) * 2.4); g = np.exp(-(v / .0085) ** 4) * smoothstep(a, .022, .040) * (1 - smoothstep(a, .100, .124)); color = color + (hex_rgb(C["brow"]) * (.8 + .6 * stubble)[..., None] - color) * (g * (.35 + .4 * stubble))[..., None]
+elif C["hair"] > "#5": g = face_weight(UV, .8, 1.1) * smoothstep(-luminance(color), -.26, -.12) * (np.abs(V - .725) > .018) * (V > .5); color = color + (hair * .8 - color) * (g * .55)[..., None]
 source_eye = base.image("head_color", SIZE)[..., :3].astype(np.float64); color[small] = source_eye[small]; color[eye & small] = source_eye[eye & small]; iris = smoothstep(-np.hypot(U - EYE_UV[0], V - EYE_UV[1]), -.034, -.026); L = luminance(color)[..., None]; color = color + (L * np.array((.36, .23, .165)) - color) * iris[..., None]
+if "old" in C:
+    H = wrinkle_map(SIZE) * C["old"]; rough_skin = (noise(520, 21, SIZE) - .5) * .30 + (noise(210, 22, SIZE) - .5) * .30; nose_ = np.exp(-(((U - .5) / .035) ** 2 + ((V - .682) / .035) ** 2)); H = H + rough_skin * face_weight(UV, .8, 1.1) * (.55 + 1.5 * nose_); f_normal[..., :2] -= np.stack(np.gradient(H)[::-1], -1) * .62 * (SIZE / 2048); m = (w * ~small)[..., None]
+    red = np.exp(-(((U - .5) / .05) ** 2 + ((V - .69) / .045) ** 2)) + .6 * np.exp(-(((np.abs(U - .5) - .085) / .03) ** 2 + ((V - .665) / .028) ** 2)); blotch = noise(34, 23, SIZE) - .5
+    color = color * (1 + m * (np.clip(blur(H, 1), -1.2, .5) * .34 + blotch * .16)[..., None] * (1.0, 1.12, 1.2)) * (1 + m * red[..., None] * (.05, -.05, -.05)); eyes_ = np.exp(-(((np.abs(U - .5) - .070) / .040) ** 2 + ((V - .712) / .022) ** 2)); color = color * (1 - m * .30 * eyes_[..., None])
+if "old" in C:
+    # The photos have a dark hole where the eye is, and a closed lid would show it: fill it with skin.
+    g = 1 - smoothstep(np.hypot((np.abs(U - .5) - .070) / .036, (V - .721) / .0165), .75, 1.05); color = color + (tone * .62 * pores[..., None] - color) * (g * ~small)[..., None]
+if "beard" in C:
+    # Grey roots and shadow under the beard that head_parts.py grows.
+    a = np.abs(U - .5); g = smoothstep(V, .455, .475 + .55 * np.clip(a - .05, 0, 1)) * (1 - smoothstep(V, .552, .572)) * (a < .2); g = np.maximum(g, np.exp(-((a - .186) / .016) ** 4) * smoothstep(V, .55, .57) * (1 - smoothstep(V, .72, .75))); g = np.maximum(g, np.exp(-(((V - .630) / .014) ** 4 + (a / .062) ** 6))); color = color + (hex_rgb(C["beard"]) * (.55 + .5 * stubble)[..., None] - color) * (blur(g, int(10 * px)) * .62)[..., None]
 flat = np.array((.5, .5, 1.)); normal = flat + (b_normal - flat) * np.maximum(ear, small)[..., None]; normal = normal + (f_normal - normal) * (w * ~small)[..., None]; normal[..., :2] += ((np.stack(np.gradient(stubble)[::-1], -1)) * -.35 * buzz[..., None])
 wet = smoothstep(-np.hypot(U - EYE_UV[0], V - EYE_UV[1]), -.075, -.06); lips = np.exp(-(((U - .5) / .042) ** 2 + ((V - .595) / .014) ** 2)); oil = np.exp(-(((U - .5) / .05) ** 2 + ((V - .70) / .09) ** 2)); rough = .60 - .10 * oil - .14 * lips + .06 * (noise(300, 8, SIZE) - .5); rough = rough + (.78 - rough) * buzz; rough = np.where(small, .55, rough) + (.12 - np.where(small, .55, rough)) * wet
 def save(a, n, srgb=False):
@@ -153,7 +171,7 @@ def export(ob, f):
 def count(ob): return sum(len(p.vertices) - 2 for p in ob.data.polygons)
 export(hd, f"{OUT}/{name}.glb"); info = dict(name=name, title=C["title"], category="heads", fits="male hairstyles" if G == "m" else "female hairstyles", based_on="blend of Microsoft Rocketbox faces (MIT), reshaped; not a real person", triangles=count(hd), expressions=list(RECIPES), bones=["neck_01", "head"], origin="head bone, at the base of the skull")
 cam = K.studio(.62, (900, 900)); cam.data.lens = 85; rig.location.z = .16; rig.hide_render = True
-for i, a in enumerate((28, 0, 90)): K.photo(cam, f"{OUT}/preview{'' if not i else '_%d' % i}.png", (a, 3), (0, -.02, .20), 1.25)
-hd.data.shape_keys.key_blocks["smile"].value = 1; K.photo(cam, f"{OUT}/preview_3.png", (12, 3), (0, -.02, .20), 1.25); hd.data.shape_keys.key_blocks["smile"].value = 0; rig.location.z = 0
+for i, a in enumerate(() if os.environ.get("NOPHOTO") else (28, 0, 90)): K.photo(cam, f"{OUT}/preview{'' if not i else '_%d' % i}.png", (a, 3), (0, -.02, .20), 1.25)
+hd.data.shape_keys.key_blocks["smile"].value = 1; os.environ.get("NOPHOTO") or K.photo(cam, f"{OUT}/preview_3.png", (12, 3), (0, -.02, .20), 1.25); hd.data.shape_keys.key_blocks["smile"].value = 0; rig.location.z = 0
 if not K.FAST: l1 = finish(low, name + "_lod1", {e: keys[e] for e in ("smile", "blink", "v_a", "v_o")}, neck); export(l1, f"{OUT}/{name}_lod1.glb"); info["triangles_lod1"] = count(l1)
 json.dump(info, open(f"{OUT}/info.json", "w"), indent=2, ensure_ascii=False); print("ASSETS", name, info["triangles"], round(time.time() - t0, 1), "s")

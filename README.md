@@ -11,7 +11,7 @@
 
 <p align="center">
   Everything on this street is a model you can use in your own game.<br>
-  <!-- count -->187<!-- /count --> of them so far, at real size, free for commercial work.
+  <!-- count -->189<!-- /count --> of them so far, at real size, free for commercial work.
 </p>
 
 <p align="center">
@@ -40,7 +40,7 @@ The pack covers everyday life in Asia and starts with Indonesia. An angkot is a 
   </tr>
   <tr>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Interiors"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/interiors-still.webp"><img src="docs/turn/interiors.webp" width="180" alt=""></picture><br><b>Interiors</b></a> 16</td>
-    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Heads"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/heads-still.webp"><img src="docs/turn/heads.webp" width="180" alt=""></picture><br><b>Heads</b></a> 8</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Heads"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/heads-still.webp"><img src="docs/turn/heads.webp" width="180" alt=""></picture><br><b>Heads</b></a> 10</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hair"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/hair-still.webp"><img src="docs/turn/hair.webp" width="180" alt=""></picture><br><b>Hair</b></a> 11</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Clothing"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/clothing-still.webp"><img src="docs/turn/clothing.webp" width="180" alt=""></picture><br><b>Clothing</b></a> 5</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Gear"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/gear-still.webp"><img src="docs/turn/gear.webp" width="180" alt=""></picture><br><b>Gear</b></a> 2</td>
