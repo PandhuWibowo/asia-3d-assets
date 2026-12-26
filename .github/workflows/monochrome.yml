@@ -1,0 +1,26 @@
+# Makes the black and white copies of the assets and puts them on the release "monochrome".
+name: Publish the black and white set
+on:
+  push:
+    branches: [main]
+    paths: ["assets/**/*.glb", "assets/**/info.json", "tools/monochrome.py", "tools/site/release.py", ".github/workflows/monochrome.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: monochrome
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Turn the assets grey
+        run: |
+          python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow==13.0.0 numpy==2.5.5
+          /tmp/venv/bin/python tools/monochrome.py
+      - name: Upload what changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/site/release.py --upload

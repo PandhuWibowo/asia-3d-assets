@@ -60,8 +60,6 @@ for mesh: MeshInstance3D in rider.find_children("*", "MeshInstance3D"):
 
 The walking speed that matches the feet is in `info.json` under `speed_m_per_s`.
 
-Godot 4.8 refuses {{quantized}} files, all levels of detail of Borobudur, its stupas, Lawang Sewu, and AEON Mall: they store their points with the `KHR_mesh_quantization` extension. Import them in Blender and export them again.
-
 ## Blender
 
 **File > Import > glTF 2.0**, or open the `.blend` where there is one. The front of the asset then faces -Y.
@@ -72,14 +70,16 @@ The [gallery]({{gallery}}) is built with three.js and loads these files as they 
 
 ## Unity and Unreal
 
-These should work through [glTFast](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@latest) and Unreal's own glTF importer, but nobody has reported a test yet. If an importer refuses one of the {{quantized}} files with `KHR_mesh_quantization`, take the same detour through Blender.
+These should work through [glTFast](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@latest) and Unreal's own glTF importer, but nobody has reported a test yet.
 
 > [!NOTE]
 > Got one running in Unity or Unreal? [Tell us how it went]({{hub}}/discussions/new?category=show-and-tell), and we will put your steps here with your name.
 
 ## In black and white
 
-`tools/monochrome.py` turns any asset into shades of grey and keeps its shape, animations, glass, and lamps. It needs Python with Pillow and numpy, but no Blender. The copies land in `dist/monochrome/`.
+Every asset also comes in shades of grey, with the same shapes, levels of detail, animations, glass, and lamps. Turn on **Black and white** in the [gallery]({{gallery}}/?mono) to see one and download it, or take a [whole category]({{hub}}/releases/tag/monochrome). The files have the same names as the ones in colour, so a grey set can take their place.
+
+To make them yourself, for example from an asset you are working on, you need Python with Pillow and numpy, but no Blender. The copies land in `dist/monochrome/`.
 
 ```sh
 python3 -m pip install pillow numpy

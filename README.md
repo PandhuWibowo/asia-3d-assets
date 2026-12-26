@@ -79,8 +79,9 @@ add_child(becak)
 - **Lighter versions.** Most models come with `_lod1` and `_lod2` for the distance. Characters have none.
 - **People that move.** Characters are rigged and can walk, run, idle, talk, and change their expression.
 - **Wheels that turn.** Wheels are separate parts, and the motorbikes have separate steering.
+- **Also in black and white.** Flip the switch in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/?mono), or download [whole categories in grey](https://github.com/PandhuWibowo/asia-3d-assets/releases/tag/monochrome).
 
-The files are GLB with PBR materials. They are tested in Godot 4.8, Blender 5.3, and three.js, with one gap: Godot cannot open Borobudur, Lawang Sewu, and AEON Mall yet, because it does not read the compact format of their points. Import those in Blender and export them again. [Use an asset](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Use-an-asset) has the code for LODs, animations, and faces.
+The files are GLB with PBR materials. They are tested in Godot 4.8, Blender 5.3, and three.js. [Use an asset](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Use-an-asset) has the code for LODs, animations, and faces.
 
 > [!NOTE]
 > Nobody has reported a test in Unity or Unreal yet. If you try it, [tell us how it went](https://github.com/PandhuWibowo/asia-3d-assets/discussions/new?category=show-and-tell).

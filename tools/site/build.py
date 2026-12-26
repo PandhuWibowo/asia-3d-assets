@@ -110,8 +110,8 @@ def helpers():
     return "\n".join(rows)
 def wanted(line): return re.sub(r"^- (.+?): (.*)$", lambda m: f"| **{m[1]}** | {m[2]} | [Take this one]({new_asset(m[1])}) |", line)
 def build_wiki(out, items, cats):
-    out.mkdir(parents=True, exist_ok=True); quantized = sum("KHR_mesh_quantization" in glb_json(ROOT / folder(a) / s["file"]).get("extensionsUsed", []) for a in items for s in a["steps"])
-    words = {"count": number(len(items)), "categories": str(len(cats)), "gallery": GALLERY, "hub": HUB, "raw": RAW, "repo": REPO, "folder": NAME, "blends": str(sum(a["blend"] for a in items)), "quantized": str(quantized), "index": index(cats, items), "map": world_map(items), "places": places(items), "budget": budget(cats, items), "every": every(items), "helpers": helpers(), "example": (ROOT / "wiki/example.py").read_text().rstrip()}
+    out.mkdir(parents=True, exist_ok=True)
+    words = {"count": number(len(items)), "categories": str(len(cats)), "gallery": GALLERY, "hub": HUB, "raw": RAW, "repo": REPO, "folder": NAME, "blends": str(sum(a["blend"] for a in items)), "index": index(cats, items), "map": world_map(items), "places": places(items), "budget": budget(cats, items), "every": every(items), "helpers": helpers(), "example": (ROOT / "wiki/example.py").read_text().rstrip()}
     edit = lambda path: f"\n\n---\n<sub>[Improve this page]({HUB}/edit/main/{path}). Wiki pages are built from the repository, so edits go there.</sub>\n"
     def fill(text, path):
         text = re.sub(r"\{\{stl (\w+)\}\}", lambda m: turn_block(m[1]), text); text = re.sub(r"(?:^- .+?: .*\n?)+(?=\{\{wanted\}\})", lambda m: "| Asset | What to model | |\n|---|---|---|\n" + "\n".join(wanted(l) for l in m[0].strip().split("\n")) + "\n", text, flags=re.M).replace("{{wanted}}\n", "")

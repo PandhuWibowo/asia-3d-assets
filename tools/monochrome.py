@@ -55,8 +55,9 @@ def convert(source, target):
 def asset(folder):
     """Converts all GLB files of one asset. Returns its name, the sizes before and after, the number of files, and the errors."""
     target = OUT / folder.parent.name / folder.name; target.mkdir(parents=True, exist_ok=True); before = after = done = 0; errors = []
-    for source in sorted(folder.glob("*.glb")):
-        try: convert(source, target / source.name); before += source.stat().st_size; after += (target / source.name).stat().st_size; done += 1
+    for source in sorted(folder.rglob("*.glb")):  # a head in parts has more files in a folder of its own
+        copy = target / source.relative_to(folder); copy.parent.mkdir(exist_ok=True)
+        try: convert(source, copy); before += source.stat().st_size; after += copy.stat().st_size; done += 1
         except Exception as e: errors.append(f"{source.relative_to(ROOT)}: {type(e).__name__}: {e}")
     (target / "info.json").write_text(json.dumps(json.loads((folder / "info.json").read_text()) | {"variant": "monochrome"}, indent=2, ensure_ascii=False) + "\n")
     return folder.name, before, after, done, errors
@@ -65,7 +66,7 @@ if __name__ == "__main__":
     if sys.argv[1:]:
         folders = [f for name in sys.argv[1:] for f in ROOT.glob(f"assets/*/{name}")]; missing = set(sys.argv[1:]) - {f.name for f in folders}
         if missing: sys.exit("not found in assets/: " + ", ".join(sorted(missing)))
-    else: folders = sorted({(ROOT / f).parent for f in subprocess.run(["git", "ls-files", "assets/*.glb"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()})
+    else: folders = sorted({ROOT.joinpath(*f.split("/")[:3]) for f in subprocess.run(["git", "ls-files", "assets/*.glb"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()})
     start = time.time(); results = []
     with multiprocessing.Pool(JOBS) as pool:
         for r in pool.imap_unordered(asset, folders): results.append(r); print(f"{r[0]}: {r[3]} files, {r[1] / 1e6:.1f} MB to {r[2] / 1e6:.1f} MB", *r[4], sep="\n  ", flush=True)

@@ -38,6 +38,7 @@
   <div class="tools">
     <label class="find"><span class="hide">Search the assets</span><input id="find" type="search" placeholder="Search, like becak" autocomplete="off" spellcheck="false"></label>
     <label class="sort"><span>Order</span><select id="sort"><option value="cat">By category</option><option value="light">Fewest triangles</option><option value="heavy">Most triangles</option><option value="tall">Tallest</option></select></label>
+    <label class="grey"><input type="checkbox" id="mono"> Black and white</label>
   </div>
   <div class="shelf">
     <nav id="cats" aria-label="Categories"></nav>
@@ -57,7 +58,7 @@
     <p id="v-style"></p>
     <fieldset id="v-steps"><legend>Level of detail</legend></fieldset>
     <dl id="v-facts"></dl>
-    <div class="set"><label><input type="checkbox" id="v-wire"> Show the mesh</label><label id="v-lid-row" hidden><input type="checkbox" id="v-lid"> Close the ceiling</label><label><input type="checkbox" id="v-kerb" checked> <span id="v-kerb-text">Kerb for scale</span></label></div>
+    <div class="set"><label><input type="checkbox" id="v-mono"> Black and white</label><label><input type="checkbox" id="v-wire"> Show the mesh</label><label id="v-lid-row" hidden><input type="checkbox" id="v-lid"> Close the ceiling</label><label><input type="checkbox" id="v-kerb" checked> <span id="v-kerb-text">Kerb for scale</span></label></div>
     <div class="set" id="v-act"><label>Motion <select id="v-motion"></select></label><label>Face <select id="v-face"></select></label></div>
     <div class="get" id="v-get"></div>
     <button id="v-credit" type="button">Copy the credit line</button>

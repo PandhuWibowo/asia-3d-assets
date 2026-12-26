@@ -10,7 +10,7 @@ export class Viewer {
     this.sun = new THREE.DirectionalLight('#fff4e2', 2.6); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); this.sun.shadow.radius = 3; this.scene.add(this.sun, this.sun.target)
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: .28 })); this.floor.receiveShadow = true; this.scene.add(this.floor)
     this.camera = new THREE.PerspectiveCamera(32, 1, .1, 100); this.orbit = new OrbitControls(this.camera, canvas); this.orbit.enableDamping = true; this.orbit.listenToKeyEvents(canvas); this.orbit.addEventListener('change', () => this.dirty = true)
-    this.clock = new THREE.Timer(); this.loader = new GLTFLoader(); new ResizeObserver(() => this.fit()).observe(canvas.parentElement); this.fit(); this.gl.setAnimationLoop(() => this.tick())
+    this.grey = { value: 0 }; this.clock = new THREE.Timer(); this.loader = new GLTFLoader(); new ResizeObserver(() => this.fit()).observe(canvas.parentElement); this.fit(); this.gl.setAnimationLoop(() => this.tick())
   }
   fit() { const { clientWidth: w, clientHeight: h } = this.canvas.parentElement; if (!w || !h) return; this.gl.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.dirty = true }
   tick() { this.clock.update(); if (!this.model) return; const dt = Math.min(this.clock.getDelta(), .1); this.orbit.update(); if (this.action) { this.mixer.update(dt); this.dirty = true } if (this.dirty) { this.gl.render(this.scene, this.camera); this.dirty = false } }
@@ -22,7 +22,7 @@ export class Viewer {
   async show(url, progress, alive, keep) {
     const file = await this.loader.loadAsync(url, e => progress(e.loaded)); if (!alive()) return null
     this.clear(); this.model = file.scene; this.scene.add(file.scene); this.clips = file.animations; this.mixer = new THREE.AnimationMixer(file.scene); this.faces = []
-    file.scene.traverse(m => { if (!m.isMesh) return; m.castShadow = m.receiveShadow = true; if (m.isSkinnedMesh) m.frustumCulled = false; if (m.morphTargetDictionary) this.faces.push(m) }); this.lid = file.scene.getObjectByName('ceiling')
+    file.scene.traverse(m => { if (!m.isMesh) return; m.castShadow = m.receiveShadow = true; if (m.isSkinnedMesh) m.frustumCulled = false; for (const x of [m.material].flat()) this.greyable(x); if (m.morphTargetDictionary) this.faces.push(m) }); this.lid = file.scene.getObjectByName('ceiling')
     const box = new THREE.Box3().setFromObject(file.scene, true), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3()), r = Math.max(size.length() / 2, .01), wide = Math.max(size.x, size.y, size.z)
     const block = wide < .3 ? .01 : wide < .7 ? .1 : wide < 70 ? 1 : wide < 700 ? 10 : 100; this.ruler = this.blocks(block, size, mid, box); this.scene.add(this.ruler)
     this.floor.position.set(mid.x, box.min.y - r * .0015, mid.z); this.floor.scale.setScalar(r * 12); this.sun.target.position.copy(mid); this.sun.position.copy(mid).add(new THREE.Vector3(.55, 1.15, .8).multiplyScalar(r * 2)); const c = this.sun.shadow.camera; c.left = c.bottom = -r * 1.35; c.right = c.top = r * 1.35; c.near = r * .1; c.far = r * 6; c.updateProjectionMatrix(); this.sun.shadow.normalBias = r * .002; this.sun.shadow.bias = -.0004
@@ -43,6 +43,12 @@ export class Viewer {
     for (let i = 0; i < n; i++) { const m = new THREE.Mesh(g, i % 2 ? black : white); m.position.set(mid.x + (i - (n - 1) / 2) * b, box.min.y + b * .1, box.max.z + b * .45); m.castShadow = m.receiveShadow = true; all.add(m) }
     return all
   }
+  /** Lets a material lose its colours by luminance in linear light, the same sum as tools/monochrome.py. */
+  greyable(material) {
+    const grey = v => `${v} = mix(${v}, vec3(dot(${v}, vec3(.2126, .7152, .0722))), grey);`
+    material.onBeforeCompile = s => { s.uniforms.grey = this.grey; s.fragmentShader = 'uniform float grey;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + grey('diffuseColor.rgb')).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + grey('totalEmissiveRadiance')) }
+  }
+  mono(on) { this.grey.value = +on; this.sun.color.set(on ? '#fff' : '#fff4e2'); this.dirty = true }
   mesh(on) { this.model?.traverse(m => { if (m.isMesh) for (const x of [m.material].flat()) x.wireframe = on }); this.dirty = true }
   ceiling(on) { if (this.lid) this.lid.visible = on; this.dirty = true }
   kerb(on) { if (this.ruler) this.ruler.visible = on; this.dirty = true }
