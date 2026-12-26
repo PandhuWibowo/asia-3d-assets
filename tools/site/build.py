@@ -22,7 +22,7 @@ def load():
         d = json.loads(f.read_text()); here = f.parent; name = d["name"]; sizes = {p.name: p.stat().st_size for p in sorted(here.glob("*.glb"))}; s = d.get("size_m") or {}
         steps = [(name + x + ".glb", d.get("triangles" + x)) for x in ("", "_lod1", "_lod2") if name + x + ".glb" in sizes]
         items.append(dict(name=name, title=d["title"], cat=here.parent.name, style=d.get("style", ""), size=[s.get("width"), s.get("height"), s.get("length")] if s else None, steps=[dict(file=n, tri=t, bytes=sizes[n]) for n, t in steps],
-            blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), notes=d.get("trademark") or d.get("notes") or ""))
+            blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), notes=d.get("trademark") or d.get("notes") or "", also=" ".join(t for t, on in (("Outlines and position from OpenStreetMap contributors, ODbL.", d.get("location") or name.startswith("foresta")), ("Contains parts of Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt).", "Rocketbox" in d.get("based_on", ""))) if on)))
     return items
 def category(name):
     p = ROOT / f"wiki/category/{name}.md"; text = p.read_text().strip() if p.exists() else ""; first, _, rest = text.partition("\n"); return dict(id=name, title=name.capitalize(), about=first.strip(), more=rest.strip())

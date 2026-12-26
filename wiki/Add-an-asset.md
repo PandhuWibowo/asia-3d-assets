@@ -90,7 +90,7 @@ It needs only Python and reads your files the way the check on GitHub does. [Ass
 
 ## 5. Open a pull request
 
-Push your branch and open the pull request. The check runs again there and writes its table into the page. Leave `catalog.json` and `CATALOG.md` alone; they are updated after the merge.
+Push your branch and open the pull request. The check runs again there, and its page shows the result as a table. On your first pull request it waits until a maintainer starts it. Leave `catalog.json` and `CATALOG.md` alone; they are updated after the merge.
 
 Once it is merged, your asset appears in the gallery and on its wiki page within a few minutes, with your name on it.
 

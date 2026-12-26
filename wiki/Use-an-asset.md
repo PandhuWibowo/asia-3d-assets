@@ -15,7 +15,7 @@ Run `git sparse-checkout add assets/<category>/<name>` later to get more.
 | File | What it is |
 |---|---|
 | `bakso_cart.glb` | the full model |
-| `bakso_cart_lod1.glb`, `bakso_cart_lod2.glb` | lighter versions for the distance (characters have none) |
+| `bakso_cart_lod1.glb`, `bakso_cart_lod2.glb` | lighter versions for the distance; characters have none, and heads, hair, and jackets only the first |
 | `bakso_cart.blend` | Blender file with named, separate objects ({{blends}} assets so far) |
 | `info.json` | size, triangles, parts, materials, animations |
 | `preview.png` and more | pictures |

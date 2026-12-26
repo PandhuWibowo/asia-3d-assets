@@ -2,7 +2,7 @@ These rules make sure that a bakso cart from one person fits next to a bus from 
 
 ## Checked automatically
 
-`tools/site/check.py` tests these on every pull request. An error stops the merge, a note is only a hint.
+`tools/site/check.py` tests these on every pull request. An error has to be fixed before the merge, a note is only a hint.
 
 | Rule | Result if not |
 |---|---|

@@ -6,7 +6,7 @@ Ideas nobody has started here. Take one, change it, or [propose something else](
 - Angklung: bamboo rattle on a frame, one instrument or a set of eight
 - Clay water jar: kendi, with its spout and long neck
 - Bamboo bird cage: turned hook, cloth cover, and a perch
-- Rattan carpet beater: one woven pattern, many LOD questions
+- Rattan carpet beater: a woven loop pattern on a long handle
 {{wanted}}
 
 ## Street life
@@ -24,7 +24,7 @@ Ideas nobody has started here. Take one, change it, or [propose something else](
 - Tongkonan: Toraja house with a boat-shaped roof and buffalo horns
 - Pinisi: two-masted schooner from South Sulawesi
 - Commuter railway station: a platform, a roof, and gates, with invented names
-- Prambanan: the three main temples, next to the Borobudur we have
+- Prambanan: the three main temples, to go with the Borobudur we have
 {{wanted}}
 
 ## Beyond Indonesia
