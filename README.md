@@ -1,6 +1,6 @@
 # Asia 3D Assets
 
-Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, buses, an angkot, a becak, a delman, bakso carts, a farmer, a shopkeeper, people in Indonesian traditional clothing and work uniforms, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, eleven Indonesian landmarks, a full shopping mall you can walk through, street furniture, a Javanese gamelan, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
+Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, buses, an angkot, a becak, a delman, bakso carts, a farmer, a shopkeeper, people in Indonesian traditional clothing and work uniforms, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, thirteen Indonesian landmarks, Borobudur among them, a full shopping mall you can walk through, street furniture, a Javanese gamelan, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
 
 ![Village scene](docs/village.png)
 
@@ -32,7 +32,7 @@ assets/
   hair/           hairstyles that fit the heads
   buildings/      houses, stalls, a mosque, a gate, a shophouse, and city towers
   nature/         trees, plants, rice from seedling to sheaf, water, boulders, and a volcano
-  landmarks/      Monas, Gedung Sate, Istiqlal Mosque, Ampera Bridge, GBK stadium, three Greater Jakarta malls, the grounds of one of them, and three sites in BSD City
+  landmarks/      Borobudur and two of its stupas for close views, Monas, Gedung Sate, Istiqlal Mosque, Ampera Bridge, GBK stadium, three Greater Jakarta malls, the grounds of one of them, and three sites in BSD City
   interiors/      four floors of AEON Mall BSD City, a furnished office room, floors, glass walls, and office equipment
   street/         a traffic light, a pedestrian bridge, a utility pole, and a pecel lele banner
   market/         sacks, a crate, and a parasol
@@ -120,6 +120,9 @@ Work uniforms: `civil_servant_man`, `civil_servant_woman`, `soldier`, `police_of
 
 | Asset | Size in metres (width x length x height) | Triangles, full / `_lod1` / `_lod2` |
 |---|---|---|
+| `borobudur` | 127 x 127 x 39 | 472,912 / 68,044 / 18,658 |
+| `borobudur_stupa` | 3.6 x 3.6 x 3.5 | 12,204 / 4,164 / 812 |
+| `borobudur_stupa_open` | 3.6 x 3.6 x 2.0 | 11,112 / 3,376 / 728 |
 | `monas` | 91 x 91 x 132 | 10,422 / 2,130 / 656 |
 | `gedung_sate` | 116 x 88 x 46 | 38,734 / 9,222 / 3,574 |
 | `istiqlal_mosque` | 208 x 194 x 97 | 36,266 / 14,604 / 1,643 |
@@ -135,6 +138,9 @@ Work uniforms: `civil_servant_man`, `civil_servant_woman`, `soldier`, `police_of
 
 - To put one on a map, use `location` in its `info.json`: latitude, longitude, and the compass bearing that the front (+Z) faces.
 - These are models made from published dimensions, OpenStreetMap outlines, and photos, not surveys or scans. Small details and dimensions that are not published are estimates.
+- `borobudur` has the published numbers of niches (104, 104, 88, 72, and 64) and stupas (32, 24, and 16), with 504 Buddha figures. The stone top is 35.4 m high; the rest of the height is `lightning_rod`, a part of its own. The front is the east side. The hill, the gardens, and the outer stairs are not included.
+- The outline and the positions of the terraces and stupas of `borobudur` come from OpenStreetMap, made symmetrical. Terrace heights, mouldings, gates, and statues are estimates from photos. The relief panels are invented scenes that repeat, not copies of the real ones. Every statue is shown whole, although many real ones are damaged.
+- `borobudur` and its stupas store shading in vertex colours (`COLOR_0`) and use `KHR_mesh_quantization`. In `borobudur.blend` every niche, statue, and stupa is a separate object.
 - `pondok_indah_mall` holds malls 1, 2, and 3, the street gallery, the skywalks, and four office towers, each as its own part. Few open photos of the outside exist, so much of the facade is an estimate.
 - For `the_breeze_bsd` only the ground plans and the office floor counts come from map data. The facades are an approximation.
 - `epicon_bsd` is the white castle that opened as Froggy Edutography. Its outline comes from OpenStreetMap and its shape from photos. The 68 m height is an estimate; no published figure was found.

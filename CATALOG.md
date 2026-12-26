@@ -164,6 +164,9 @@
 | <img src="assets/landmarks/aeon_mall_bsd/preview.png" width="220"> | AEON Mall BSD City, Tangerang | 130,481 | [aeon_mall_bsd.glb](assets/landmarks/aeon_mall_bsd/aeon_mall_bsd.glb) (5.5 MB) |
 | <img src="assets/landmarks/aeon_mall_bsd_grounds/preview.png" width="220"> | Grounds of AEON Mall BSD City, Tangerang | 197,265 | [aeon_mall_bsd_grounds.glb](assets/landmarks/aeon_mall_bsd_grounds/aeon_mall_bsd_grounds.glb) (7.6 MB) |
 | <img src="assets/landmarks/ampera_bridge/preview.png" width="220"> | Ampera Bridge, Palembang | 35,924 | [ampera_bridge.glb](assets/landmarks/ampera_bridge/ampera_bridge.glb) (2.6 MB) |
+| <img src="assets/landmarks/borobudur/preview.png" width="220"> | Borobudur, Magelang | 472,912 | [borobudur.glb](assets/landmarks/borobudur/borobudur.glb) (22.8 MB) |
+| <img src="assets/landmarks/borobudur_stupa/preview.png" width="220"> | Pierced stupa of Borobudur, with its Buddha | 12,204 | [borobudur_stupa.glb](assets/landmarks/borobudur_stupa/borobudur_stupa.glb) (3.9 MB) |
+| <img src="assets/landmarks/borobudur_stupa_open/preview.png" width="220"> | Opened stupa of Borobudur, with its Buddha in view | 11,112 | [borobudur_stupa_open.glb](assets/landmarks/borobudur_stupa_open/borobudur_stupa_open.glb) (3.8 MB) |
 | <img src="assets/landmarks/epicon_bsd/preview.png" width="220"> | The Epicon (formerly Froggy Edutography), BSD City | 13,243 | [epicon_bsd.glb](assets/landmarks/epicon_bsd/epicon_bsd.glb) (1.0 MB) |
 | <img src="assets/landmarks/gbk_stadium/preview.png" width="220"> | Gelora Bung Karno main stadium, Jakarta | 36,592 | [gbk_stadium.glb](assets/landmarks/gbk_stadium/gbk_stadium.glb) (2.7 MB) |
 | <img src="assets/landmarks/gedung_sate/preview.png" width="220"> | Gedung Sate, Bandung | 38,734 | [gedung_sate.glb](assets/landmarks/gedung_sate/gedung_sate.glb) (2.7 MB) |

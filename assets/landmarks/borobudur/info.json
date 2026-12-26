@@ -1,0 +1,49 @@
+{
+  "name": "borobudur",
+  "title": "Borobudur, Magelang",
+  "style": "9th-century Buddhist temple of andesite, Sailendra dynasty",
+  "location": {
+    "lat": -7.607955,
+    "lon": 110.203815,
+    "heading_deg": 90
+  },
+  "category": "landmarks",
+  "triangles_lod2": 18658,
+  "triangles_lod1": 68044,
+  "triangles": 472912,
+  "size_m": {
+    "length": 127.12,
+    "width": 127.12,
+    "height": 39.3
+  },
+  "parts": [
+    "stairs",
+    "base",
+    "terrace_1",
+    "niches_1",
+    "buddhas",
+    "gates",
+    "terrace_2",
+    "niches_2",
+    "terrace_3",
+    "niches_3",
+    "terrace_4",
+    "niches_4",
+    "terrace_5",
+    "niches_5",
+    "guardians",
+    "round_terraces",
+    "stupas_1",
+    "stupas_2",
+    "stupas_3",
+    "main_stupa",
+    "lightning_rod"
+  ],
+  "material": [
+    "andesite",
+    "andesite_hollow",
+    "carving",
+    "lightning_rod",
+    "stone"
+  ]
+}

@@ -4495,6 +4495,119 @@
     }
   },
   {
+    "name": "borobudur",
+    "title": "Borobudur, Magelang",
+    "style": "9th-century Buddhist temple of andesite, Sailendra dynasty",
+    "location": {
+      "lat": -7.607955,
+      "lon": 110.203815,
+      "heading_deg": 90
+    },
+    "category": "landmarks",
+    "triangles_lod2": 18658,
+    "triangles_lod1": 68044,
+    "triangles": 472912,
+    "size_m": {
+      "length": 127.12,
+      "width": 127.12,
+      "height": 39.3
+    },
+    "parts": [
+      "stairs",
+      "base",
+      "terrace_1",
+      "niches_1",
+      "buddhas",
+      "gates",
+      "terrace_2",
+      "niches_2",
+      "terrace_3",
+      "niches_3",
+      "terrace_4",
+      "niches_4",
+      "terrace_5",
+      "niches_5",
+      "guardians",
+      "round_terraces",
+      "stupas_1",
+      "stupas_2",
+      "stupas_3",
+      "main_stupa",
+      "lightning_rod"
+    ],
+    "material": [
+      "andesite",
+      "andesite_hollow",
+      "carving",
+      "lightning_rod",
+      "stone"
+    ],
+    "folder": "assets/landmarks/borobudur",
+    "files": {
+      "borobudur.glb": 22789040,
+      "borobudur_lod1.glb": 4381740,
+      "borobudur_lod2.glb": 1093604
+    }
+  },
+  {
+    "name": "borobudur_stupa",
+    "title": "Pierced stupa of Borobudur, with its Buddha",
+    "style": "9th-century Buddhist temple of andesite, Sailendra dynasty",
+    "category": "landmarks",
+    "triangles_lod2": 812,
+    "triangles_lod1": 4164,
+    "triangles": 12204,
+    "size_m": {
+      "length": 3.56,
+      "width": 3.56,
+      "height": 3.46
+    },
+    "parts": [
+      "stupa",
+      "buddha"
+    ],
+    "material": [
+      "andesite",
+      "andesite_hollow",
+      "stone"
+    ],
+    "folder": "assets/landmarks/borobudur_stupa",
+    "files": {
+      "borobudur_stupa.glb": 3850312,
+      "borobudur_stupa_lod1.glb": 898728,
+      "borobudur_stupa_lod2.glb": 167260
+    }
+  },
+  {
+    "name": "borobudur_stupa_open",
+    "title": "Opened stupa of Borobudur, with its Buddha in view",
+    "style": "9th-century Buddhist temple of andesite, Sailendra dynasty",
+    "category": "landmarks",
+    "triangles_lod2": 728,
+    "triangles_lod1": 3376,
+    "triangles": 11112,
+    "size_m": {
+      "length": 3.56,
+      "width": 3.56,
+      "height": 2.0
+    },
+    "parts": [
+      "stupa",
+      "buddha"
+    ],
+    "material": [
+      "andesite",
+      "andesite_hollow",
+      "stone"
+    ],
+    "folder": "assets/landmarks/borobudur_stupa_open",
+    "files": {
+      "borobudur_stupa_open.glb": 3808936,
+      "borobudur_stupa_open_lod1.glb": 864560,
+      "borobudur_stupa_open_lod2.glb": 125968
+    }
+  },
+  {
     "name": "epicon_bsd",
     "title": "The Epicon (formerly Froggy Edutography), BSD City",
     "style": "fairy-tale castle with floating upper storeys",

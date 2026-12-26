@@ -1,4 +1,4 @@
-"""Shrink a GLB with KHR_mesh_quantization: 16-bit positions, 8-bit normals, and no texture coordinates where no texture is used."""
+"""Shrink a GLB with KHR_mesh_quantization: 16-bit positions, 8-bit normals and corner colours, and no texture coordinates where no texture is used."""
 import json, struct, numpy as np
 KIND = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}; WIDE = dict(SCALAR=1, VEC2=2, VEC3=3, VEC4=4)
 def squeeze(path, positions=True):
@@ -18,6 +18,8 @@ def squeeze(path, positions=True):
         for p, pos in zip(prims, box):
             mat = g["materials"][p["material"]]; at = p["attributes"]; q = np.zeros((len(pos), 4), np.uint16); q[:, :3] = np.round((pos - lo) / step); nor = np.zeros((len(pos), 4), np.int8); nor[:, :3] = np.round(read(at["NORMAL"]) * 127); new = dict(POSITION=store(q, 5123, "VEC3", 34962, 8, min=q[:, :3].min(0).tolist(), max=q[:, :3].max(0).tolist()) if positions else store(pos, 5126, "VEC3", 34962, min=pos.min(0).tolist(), max=pos.max(0).tolist()), NORMAL=store(nor, 5120, "VEC3", 34962, 4, normalized=True))
             if "baseColorTexture" in mat.get("pbrMetallicRoughness", {}): new["TEXCOORD_0"] = store(read(at["TEXCOORD_0"]), 5126, "VEC2", 34962)
+            if "COLOR_0" in at:  # shading baked into the corners, as bytes
+                c = read(at["COLOR_0"]); full = {np.uint8: 255, np.uint16: 65535}.get(c.dtype.type, 1); k = np.full((len(c), 4), 255, np.uint8); k[:, :c.shape[1]] = np.round(c.astype(np.float32) / full * 255); new["COLOR_0"] = store(k, 5121, "VEC4", 34962, 4, normalized=True)
             i = read(p["indices"]); small = len(pos) < 65535; p["attributes"] = new; p["indices"] = store(i.astype(np.uint16 if small else np.uint32), 5123 if small else 5125, "SCALAR", 34963)
     g["accessors"], g["bufferViews"] = access, views
     while len(out) % 4: out.append(0)
