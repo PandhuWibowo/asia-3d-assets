@@ -9,6 +9,8 @@ flowchart LR
     D --> E
     E --> F[Open a pull request]
     F --> G[Gallery and wiki<br>update themselves]
+    G ~~~ H["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
+    style H fill:none,stroke:none
 ```
 
 ## 1. Pick an idea
@@ -76,7 +78,7 @@ FAST=1 blender -b --factory-startup -P tools/furniture/bamboo_bench.py -- assets
 blender -b --factory-startup -P tools/furniture/bamboo_bench.py -- assets
 ```
 
-Coordinates are x right, y back, z up, in metres. `m.level` is 0, 1, or 2, so the same function can leave out detail for the LODs. `m.box` and `m.lathe` do most of the work, and [Build scripts](Build-scripts) lists the helpers for walls, trees, wheels, signs, and more.
+Coordinates are x right, y back, z up, in metres. `m.level` is 0, 1, or 2, so the same function can leave out detail for the LODs. `m.box`, `m.tube`, and `m.lathe` do most of the work, and [Build scripts](Build-scripts) lists the helpers for walls, trees, wheels, signs, and more.
 
 ## 4. Run the check
 

@@ -1,7 +1,7 @@
 """Builds the gallery (GitHub Pages) and the wiki from every info.json, the pages in wiki/, and the files in site/.
     python3 tools/site/build.py OUT
 Writes OUT/gallery and OUT/wiki. Needs only Python and cwebp, and only the asset folders that are present."""
-import json, os, pathlib, re, shutil, struct, subprocess, sys, urllib.parse
+import json, math, os, pathlib, re, shutil, struct, subprocess, sys, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
 from statistics import median
@@ -11,7 +11,7 @@ HUB = f"https://github.com/{REPO}"; RAW = f"https://raw.githubusercontent.com/{R
 # Order of the categories in the gallery and the wiki; new folders follow after these.
 ORDER = ["landmarks", "buildings", "vehicles", "characters", "instruments", "street", "nature", "products", "market", "furniture", "interiors", "heads", "hair", "clothing", "gear"]
 # Low models that are shown as a turnable 3D block on their wiki page.
-TURN = dict(landmarks="borobudur_stupa_open", buildings="joglo", instruments="saron", furniture="wooden_chair", products="tea_bottle", street="traffic_light", gear="delivery_bag")
+TURN = dict(landmarks="borobudur_stupa_open", buildings="split_gate", instruments="saron", furniture="wooden_chair", products="tea_bottle", street="traffic_light", gear="delivery_bag")
 
 # ---------------------------------------------------------------- data
 def glb_json(path):
@@ -52,7 +52,9 @@ def stl(path, name):
         for c in o.get("children", ()): walk(c, m)
     for r in g["scenes"][g.get("scene", 0)]["nodes"]: walk(r, [[float(i == j) for j in range(4)] for i in range(4)])
     top = max(abs(q) for t in out for p in t for q in p); k = 100 / top; lines = [f"solid {name}"]
-    for t in out: lines += ["facet normal 0 0 0", "outer loop"] + ["vertex " + " ".join(f"{q * k:.1f}" for q in (x, -z, y)) for x, y, z in t] + ["endloop", "endfacet"]
+    for t in out:
+        a, b, c = [(x * k, -z * k, y * k) for x, y, z in t]; u, v = [[q[i] - a[i] for i in range(3)] for q in (b, c)]; n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; size = math.hypot(*n)
+        if size > 1e-6: lines += ["facet normal " + " ".join(f"{q / size:.2f}" for q in n), "outer loop"] + ["vertex " + " ".join(f"{q:.2f}" for q in p) for p in (a, b, c)] + ["endloop", "endfacet"]
     return "\n".join(["```stl"] + lines + [f"endsolid {name}", "```"])
 
 # ---------------------------------------------------------------- wiki pages
@@ -78,7 +80,7 @@ def index(cats, items, across=5):
     rows = ["<table>"]
     for i in range(0, len(cats), across):
         rows.append("<tr>")
-        for c in cats[i:i + across]: rows.append(f'<td width="{100 // across}%" valign="top"><a href="{HUB}/wiki/{c["title"]}"><img src="{GALLERY}/thumbs/category-{c["id"]}.webp" width="160" alt=""><br><b>{c["title"]}</b></a> <sub>{sum(a["cat"] == c["id"] for a in items)}</sub></td>')
+        for c in cats[i:i + across]: rows.append(f'<td width="{100 // across}%" valign="top"><a href="{HUB}/wiki/{c["title"]}"><img src="{GALLERY}/thumbs/category-{c["id"]}.webp" width="160" alt=""><br><b>{c["title"]}</b></a> {sum(a["cat"] == c["id"] for a in items)}</td>')
         rows.append("</tr>")
     return "\n".join(rows + ["</table>"])
 def world_map(items):
@@ -115,7 +117,7 @@ def build_wiki(out, items, cats):
         text = re.sub(r"\{\{(\w+)\}\}", lambda m: words[m[1]], text); return text.rstrip() + (edit(path) if path else "\n")
     for p in sorted((ROOT / "wiki").glob("*.md")):
         text = p.read_text()
-        if p.stem == "_Sidebar": text = text.replace("{{browse}}", "\n".join(f'- [{c["title"]}]({HUB}/wiki/{c["title"]}) <sub>{sum(a["cat"] == c["id"] for a in items)}</sub>' for c in cats))
+        if p.stem == "_Sidebar": text = text.replace("{{browse}}", "\n".join(f'- [{c["title"]}]({HUB}/wiki/{c["title"]}) {sum(a["cat"] == c["id"] for a in items)}' for c in cats))
         (out / p.name).write_text(fill(text, None if p.stem.startswith("_") else f"wiki/{p.name}"))
     for c in cats:
         mine = [a for a in items if a["cat"] == c["id"]]; parts = [c["about"], c["more"], cards(mine)]; turn = TURN.get(c["id"]); found = [a for a in mine if a["name"] == turn and len(a["steps"]) > 2]

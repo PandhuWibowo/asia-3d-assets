@@ -12,9 +12,9 @@
 
 ## Turn one around
 
-This is a split gate (candi bentar), the kind that stands at the entrance of a Balinese temple. Drag to turn it, scroll to zoom. GitHub draws it from the text of this page.
+This is the joglo, the Javanese pavilion with a steep roof on four main posts, at its lowest level of detail. Drag to turn it, scroll to zoom. GitHub draws it from the text of this page; the [gallery]({{gallery}}/#joglo) shows it with its tiles and wood.
 
-{{stl split_gate}}
+{{stl joglo}}
 
 ## Where the landmarks stand
 
