@@ -3,6 +3,7 @@ name: Check
 on:
   pull_request:
     paths: ["assets/**", "site/**", "wiki/**", "tools/site/**", ".github/workflows/check.yml"]
+  workflow_dispatch: # by hand: checks every asset
 permissions:
   contents: read
 jobs:
@@ -14,7 +15,11 @@ jobs:
         with:
           fetch-depth: 2 # the merge commit and the branch it goes into
       - name: Check the changed assets
+        if: github.event_name == 'pull_request'
         run: python3 tools/site/check.py --since HEAD^1
+      - name: Check every asset
+        if: github.event_name != 'pull_request'
+        run: python3 tools/site/check.py
       - name: Build the gallery and the wiki
         if: ${{ !cancelled() }}
         run: |

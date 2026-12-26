@@ -56,6 +56,8 @@ def stl(path, name):
     return "\n".join(["```stl"] + lines + [f"endsolid {name}", "```"])
 
 # ---------------------------------------------------------------- wiki pages
+def turn_block(name):
+    found = next(ROOT.glob(f"assets/*/{name}/{name}_lod2.glb"), None); return stl(found, name) if found else f"(`{name}` is not in this copy.)"
 def cards(items, across=3):
     """Pictures in rows of three. The picture opens the gallery, the links download."""
     rows = ["<table>"]
@@ -109,7 +111,7 @@ def build_wiki(out, items, cats):
     words = {"count": number(len(items)), "categories": str(len(cats)), "gallery": GALLERY, "hub": HUB, "raw": RAW, "repo": REPO, "folder": NAME, "blends": str(sum(a["blend"] for a in items)), "quantized": str(quantized), "index": index(cats, items), "map": world_map(items), "places": places(items), "budget": budget(cats, items), "every": every(items), "helpers": helpers(), "example": (ROOT / "wiki/example.py").read_text().rstrip()}
     edit = lambda path: f"\n\n---\n<sub>[Improve this page]({HUB}/edit/main/{path}). Wiki pages are built from the repository, so edits go there.</sub>\n"
     def fill(text, path):
-        text = re.sub(r"\{\{stl (\w+)\}\}", lambda m: stl(next(ROOT.glob(f"assets/*/{m[1]}/{m[1]}_lod2.glb")), m[1]), text); text = re.sub(r"(?:^- .+?: .*\n?)+(?=\{\{wanted\}\})", lambda m: "| Asset | What to model | |\n|---|---|---|\n" + "\n".join(wanted(l) for l in m[0].strip().split("\n")) + "\n", text, flags=re.M).replace("{{wanted}}\n", "")
+        text = re.sub(r"\{\{stl (\w+)\}\}", lambda m: turn_block(m[1]), text); text = re.sub(r"(?:^- .+?: .*\n?)+(?=\{\{wanted\}\})", lambda m: "| Asset | What to model | |\n|---|---|---|\n" + "\n".join(wanted(l) for l in m[0].strip().split("\n")) + "\n", text, flags=re.M).replace("{{wanted}}\n", "")
         text = re.sub(r"\{\{(\w+)\}\}", lambda m: words[m[1]], text); return text.rstrip() + (edit(path) if path else "\n")
     for p in sorted((ROOT / "wiki").glob("*.md")):
         text = p.read_text()
@@ -124,7 +126,9 @@ def build_wiki(out, items, cats):
 def build_gallery(out, items, cats):
     for d in ("thumbs", "models"): (out / d).mkdir(parents=True, exist_ok=True)
     for f in (ROOT / "site").iterdir(): shutil.copy(f, out / f.name)
-    for f in ("street.webp", "street.json", "street-wiki.webp", "social.png"): shutil.copy(ROOT / "docs" / f, out / f)
+    for f in ("street.webp", "street.json", "street-wiki.webp", "social.png"):
+        if (ROOT / "docs" / f).exists(): shutil.copy(ROOT / "docs" / f, out / f)
+        else: print(f"docs/{f} is not in this copy, so the gallery goes without it")
     def small(a, name, *how): subprocess.run(["cwebp", "-quiet", "-q", "80", *how, str(ROOT / folder(a) / "preview.png"), "-o", str(out / "thumbs" / f"{name}.webp")], check=True)
     for c, a in faces(cats, items).items():  # cut to one shape, so that the index of the wiki lines up
         w, h = struct.unpack(">II", (ROOT / folder(a) / "preview.png").read_bytes()[16:24]); W, H = min(w, h * 3 // 2), min(h, w * 2 // 3); small(a, f"category-{c}", "-crop", str((w - W) // 2), str((h - H) // 5), str(W), str(H), "-resize", "360", "0")
