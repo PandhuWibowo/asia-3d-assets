@@ -1,0 +1,49 @@
+{
+  "name": "delman",
+  "title": "Delman with a pony",
+  "category": "vehicles",
+  "style": "Javanese horse cart",
+  "size_m": {
+    "length": 3.959,
+    "width": 1.668,
+    "height": 2.23
+  },
+  "triangles": 77790,
+  "triangles_lod1": 29920,
+  "triangles_lod2": 11458,
+  "parts": [
+    "cart",
+    "horse",
+    "wheel_left",
+    "wheel_right"
+  ],
+  "material": [
+    "brass",
+    "chrome_leg",
+    "cushion",
+    "delman_back",
+    "delman_blue",
+    "delman_canopy",
+    "delman_cream",
+    "delman_front",
+    "delman_lining",
+    "delman_red",
+    "delman_side",
+    "dung_canvas",
+    "eye_dark",
+    "glass_clear",
+    "horse_hair",
+    "horse_hide",
+    "horse_hoof",
+    "iron",
+    "lamp_warm",
+    "leather_black",
+    "nostril",
+    "pompom_red",
+    "rein",
+    "strap_red",
+    "strap_yellow",
+    "timber",
+    "tyre"
+  ]
+}
