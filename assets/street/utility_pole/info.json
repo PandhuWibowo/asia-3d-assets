@@ -1,0 +1,46 @@
+{
+  "name": "utility_pole",
+  "title": "Utility pole with tangled cables",
+  "span_m": 30.0,
+  "category": "street",
+  "size_m": {
+    "length": 3.11,
+    "width": 30.002,
+    "height": 9.014
+  },
+  "triangles": 62508,
+  "triangles_lod1": 24690,
+  "triangles_lod2": 3600,
+  "parts": [
+    "poles",
+    "hardware",
+    "boxes",
+    "posters",
+    "lamp",
+    "power_line",
+    "telecom_cables",
+    "cable_coils"
+  ],
+  "material": [
+    "aluminium",
+    "box_grey",
+    "cable_black",
+    "cable_grey",
+    "cap_blue",
+    "cart_white",
+    "closure",
+    "concrete",
+    "lamp_led",
+    "metal",
+    "metal_dark",
+    "pole_danger",
+    "pole_drain",
+    "pole_number",
+    "pole_room",
+    "pole_rust",
+    "pole_steel",
+    "porcelain",
+    "tag_yellow",
+    "tarp_blue"
+  ]
+}

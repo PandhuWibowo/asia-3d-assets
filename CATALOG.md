@@ -216,6 +216,7 @@
 |---|---|---|---|
 | <img src="assets/street/pedestrian_bridge/preview.png" width="220"> | Pedestrian bridge (JPO) | 5,380 | [pedestrian_bridge.glb](assets/street/pedestrian_bridge/pedestrian_bridge.glb) (0.5 MB) |
 | <img src="assets/street/traffic_light/preview.png" width="220"> | Traffic light with countdown timer | 842 | [traffic_light.glb](assets/street/traffic_light/traffic_light.glb) (0.1 MB) |
+| <img src="assets/street/utility_pole/preview.png" width="220"> | Utility pole with tangled cables | 62,508 | [utility_pole.glb](assets/street/utility_pole/utility_pole.glb) (2.0 MB) |
 
 ## Vehicles
 
