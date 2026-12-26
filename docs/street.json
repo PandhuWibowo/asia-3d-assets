@@ -1,0 +1,168 @@
+{
+ "length": 115,
+ "low": -0.42,
+ "high": 12.2,
+ "assets": [
+  {
+   "name": "coconut_palm",
+   "title": "Coconut palm",
+   "x": 0.55,
+   "width": 6.811,
+   "height": 11.482
+  },
+  {
+   "name": "villager_woman",
+   "title": "Village woman, plain kebaya and carrying cloth",
+   "x": 7.911,
+   "width": 0.422,
+   "height": 1.532
+  },
+  {
+   "name": "bakso_cart",
+   "title": "Bakso cart",
+   "x": 8.884,
+   "width": 2.052,
+   "height": 2.018
+  },
+  {
+   "name": "ojol_rider",
+   "title": "Ojol rider",
+   "x": 11.485,
+   "width": 0.507,
+   "height": 1.692
+  },
+  {
+   "name": "underbone_motorcycle",
+   "title": "Underbone motorcycle",
+   "x": 12.542,
+   "width": 1.914,
+   "height": 1.275
+  },
+  {
+   "name": "delman",
+   "title": "Delman with a pony",
+   "x": 15.007,
+   "width": 3.959,
+   "height": 2.23
+  },
+  {
+   "name": "javanese_man",
+   "title": "Javanese man, black jacket, parang batik, and blangkon",
+   "x": 19.515,
+   "width": 0.495,
+   "height": 1.651
+  },
+  {
+   "name": "becak",
+   "title": "Becak",
+   "x": 20.561,
+   "width": 2.526,
+   "height": 1.636
+  },
+  {
+   "name": "pecel_lele_tent",
+   "title": "Pecel lele tent",
+   "x": 23.636,
+   "width": 7.178,
+   "height": 3.005
+  },
+  {
+   "name": "angkot",
+   "title": "Angkot",
+   "x": 31.365,
+   "width": 3.929,
+   "height": 1.86
+  },
+  {
+   "name": "banana_plant",
+   "title": "Banana plants",
+   "x": 35.844,
+   "width": 4.712,
+   "height": 4.826
+  },
+  {
+   "name": "warung",
+   "title": "Food stall (warung)",
+   "x": 41.106,
+   "width": 4.3,
+   "height": 2.98
+  },
+  {
+   "name": "javanese_woman",
+   "title": "Javanese woman, kutubaru kebaya and batik",
+   "x": 45.956,
+   "width": 0.395,
+   "height": 1.542
+  },
+  {
+   "name": "joglo",
+   "title": "Joglo pavilion",
+   "x": 46.901,
+   "width": 11.532,
+   "height": 8.035
+  },
+  {
+   "name": "police_officer",
+   "title": "Police officer, daily service uniform",
+   "x": 58.983,
+   "width": 0.5,
+   "height": 1.7
+  },
+  {
+   "name": "city_bus",
+   "title": "City bus",
+   "x": 60.033,
+   "width": 12.252,
+   "height": 3.293
+  },
+  {
+   "name": "split_gate",
+   "title": "Split gate (candi bentar)",
+   "x": 72.836,
+   "width": 12.24,
+   "height": 6.97
+  },
+  {
+   "name": "balinese_woman",
+   "title": "Balinese woman, gold flower crown",
+   "x": 85.626,
+   "width": 0.414,
+   "height": 1.671
+  },
+  {
+   "name": "small_mosque",
+   "title": "Neighbourhood mosque (musholla)",
+   "x": 86.59,
+   "width": 11.65,
+   "height": 11.39
+  },
+  {
+   "name": "maxi_scooter_sport",
+   "title": "Maxi scooter, sport",
+   "x": 98.79,
+   "width": 1.921,
+   "height": 1.26
+  },
+  {
+   "name": "farmer",
+   "title": "Farmer",
+   "x": 101.261,
+   "width": 0.481,
+   "height": 1.715
+  },
+  {
+   "name": "bamboo_clump",
+   "title": "Bamboo clump",
+   "x": 102.292,
+   "width": 6.946,
+   "height": 9.245
+  },
+  {
+   "name": "guard_post",
+   "title": "Night-watch post (pos ronda)",
+   "x": 109.788,
+   "width": 3.75,
+   "height": 3.808
+  }
+ ]
+}

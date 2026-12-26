@@ -1,0 +1,32 @@
+name: New asset
+description: Propose an asset, or say that you are building one.
+title: "Asset: "
+labels: [asset]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: What is it?
+      placeholder: Kerupuk tin
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where would you see it?
+      description: Country, region, or the kind of street.
+      placeholder: Food stalls all over Java
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos and sizes
+      description: Drop photos here, or link to them. Your own photos or openly licensed ones are best. A width or height helps a lot.
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who builds it?
+      options:
+        - I will, or I already started
+        - Anyone who likes it
+    validations:
+      required: true

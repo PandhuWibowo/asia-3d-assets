@@ -1,0 +1,21 @@
+You can use, change, and sell the assets, also in commercial games. In return, name the project and say if you changed something.
+
+```
+"Asia 3D Assets" by PandhuWibowo, {{hub}},
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+```
+
+Put it where your credits are. If you use one asset by another author, the button in the [gallery]({{gallery}}) copies a line with their name.
+
+| Part | Licence | What to do |
+|---|---|---|
+| Assets | [CC BY 4.0]({{hub}}/blob/main/LICENSE) | the credit above |
+| Characters, heads, and jackets | CC BY 4.0, with parts from Microsoft Rocketbox under MIT | the credit above, plus the notice in [LICENSE-Rocketbox.txt]({{hub}}/blob/main/LICENSE-Rocketbox.txt) |
+| Scripts in `tools/` | [MIT]({{hub}}/blob/main/tools/LICENSE) | keep the notice if you share the scripts |
+| Landmark outlines | from OpenStreetMap, ODbL | name "OpenStreetMap contributors" if you publish the outlines as map data |
+
+## Names of real businesses
+
+Most brands in the pack are invented. A few places are real and show their name in plain lettering: `kopi_tuku`, `fore_coffee`, `pondok_indah_mall`, and everything that starts with `aeon_mall_bsd`. Those names belong to their owners, and the licence gives you no right to use them. Remove or replace the lettering if you need a neutral version.
+
+All sources are listed in [CREDITS.md]({{hub}}/blob/main/CREDITS.md).

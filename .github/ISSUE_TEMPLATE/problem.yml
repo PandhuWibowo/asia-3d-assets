@@ -1,0 +1,24 @@
+name: Problem with an asset
+description: Something looks wrong, has the wrong size, or does not load.
+labels: [bug]
+body:
+  - type: input
+    id: asset
+    attributes:
+      label: Which asset?
+      description: The name under its picture in the gallery or the wiki.
+      placeholder: bakso_cart
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Where did you load it?
+      placeholder: Unity 6 with glTFast, Godot 4.8, the gallery in Firefox

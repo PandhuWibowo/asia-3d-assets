@@ -1,0 +1,68 @@
+const $ = id => document.getElementById(id), make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
+const count = n => n.toLocaleString('en'), size = b => b < 1e5 ? `${Math.round(b / 1e3)} kB` : `${(b / 1e6).toFixed(1)} MB`, long = v => v < .995 ? `${Math.round(v * 100)} cm` : `${v.toFixed(v < 20 ? 1 : 0)} m`
+const WIDE = ['landmarks', 'interiors'], UPRIGHT = ['characters', 'heads', 'hair', 'clothing'], STEPS = ['Full', 'LOD1', 'LOD2']
+let data, shown = [], current, viewer, request = 0
+
+function card(a) {
+  const facts = [a.size?.[1] >= .01 && `${long(a.size[1])} tall`, a.steps[0]?.tri && `${count(a.steps[0].tri)} triangles`].filter(Boolean).join(', ')
+  return make('a', { className: 'card', href: '#' + a.name }, make('img', { src: `thumbs/${a.name}.webp`, alt: '', loading: 'lazy', width: 540, height: 360 }), make('div', {}, make('b', { textContent: a.title }), make('small', { textContent: facts })))
+}
+function group(title, about, items, kind) { return make('section', { id: 'c-' + kind, className: WIDE.includes(kind) ? 'wide' : UPRIGHT.includes(kind) ? 'upright' : '' }, make('h2', { textContent: title }), make('p', { textContent: about }), make('div', { className: 'grid' }, ...items.map(card))) }
+function draw() {
+  const words = $('find').value.toLowerCase().split(/\s+/).filter(Boolean), sort = $('sort').value, title = Object.fromEntries(data.categories.map(c => [c.id, c.title]))
+  const hits = data.assets.filter(a => { const t = [a.name.replaceAll('_', ' '), a.name, a.title, a.style, title[a.cat], a.region, a.author].join(' ').toLowerCase(); return words.every(w => t.includes(w)) })
+  const parts = data.categories.map(c => [c, hits.filter(a => a.cat === c.id)]).filter(p => p[1].length)
+  $('cats').replaceChildren(...parts.map(([c, m]) => make('a', { href: '#c-' + c.id }, c.title, make('span', { textContent: m.length })))); $('cats').hidden = sort !== 'cat'
+  if (!hits.length) {
+    const q = $('find').value.trim(), link = make('a', { href: `${data.hub}/issues/new?${new URLSearchParams({ template: 'asset.yml', title: 'Asset: ' + q, what: q })}`, textContent: 'propose it as a new asset' })
+    shown = []; return $('list').replaceChildren(make('p', { className: 'state' }, `Nothing here matches “${q}” yet. Try a shorter word, or `, link, '.'))
+  }
+  if (sort === 'cat') { shown = parts.flatMap(p => p[1]); $('list').replaceChildren(...parts.map(([c, m]) => group(c.title, c.about, m, c.id))) }
+  else {
+    const tri = a => a.steps[0]?.tri ?? 0; shown = [...hits].sort({ light: (a, b) => tri(a) - tri(b), heavy: (a, b) => tri(b) - tri(a), tall: (a, b) => (b.size?.[1] ?? 0) - (a.size?.[1] ?? 0) }[sort])
+    $('list').replaceChildren(group($('sort').selectedOptions[0].textContent, `${count(shown.length)} assets`, shown, 'all'))
+  }
+}
+async function street() {
+  const s = await (await fetch('street.json')).json(), road = document.querySelector('.road'), tall = s.high - s.low; road.style.setProperty('--ratio', s.length / tall)
+  for (const a of s.assets) {
+    const spot = make('a', { href: '#' + a.name }, make('span', { textContent: `${a.title.split(',')[0]}, ${long(a.height)}` })); spot.style.cssText = `left:${a.x / s.length * 100}%;width:${a.width / s.length * 100}%;bottom:${-s.low / tall * 100}%;height:${Math.min(a.height, s.high) / tall * 100}%`; road.append(spot)
+  }
+}
+
+const url = (a, i) => a.steps[i].here ? `models/${a.steps[i].file}` : `${data.raw}/assets/${a.cat}/${a.name}/${a.steps[i].file}`
+const say = text => { $('v-state').textContent = text }
+function options(select, first, list) { select.replaceChildren(new Option(first, ''), ...list.map(n => new Option(n.replaceAll('_', ' '), n))); select.parentElement.hidden = !list.length }
+async function load(a, i) {
+  const mine = ++request, step = a.steps[i]; $('v-facts').replaceChildren(...[
+    ['Triangles', step.tri && count(step.tri)], ['File', size(step.bytes)], ['Width', a.size && long(a.size[0])], ['Height', a.size && long(a.size[1])], ['Length', a.size && long(a.size[2])], ['Name', a.name], ['Region', a.region], ['Made by', a.author]
+  ].filter(f => f[1]).flatMap(([k, v]) => [make('dt', { textContent: k }), make('dd', { textContent: v })])); say('Loading the model')
+  try {
+    viewer ??= new (await import('./viewer.js')).Viewer($('canvas')); if (mine !== request) return
+    const done = await viewer.show(url(a, i), n => mine === request && say(`Loading ${Math.min(99, Math.round(n / step.bytes * 100))}%`), () => mine === request, current?.framed === a.name); if (!done) return
+    current = { framed: a.name }; $('v-kerb-text').textContent = `Kerb for scale, one block is ${done.block}`; $('v-lid-row').hidden = !done.lid; viewer.ceiling($('v-lid').checked); viewer.mesh($('v-wire').checked); viewer.kerb($('v-kerb').checked)
+    options($('v-motion'), 'Still', done.motions); options($('v-face'), 'Neutral', done.faces); $('v-act').hidden = !done.motions.length && !done.faces.length
+    if (done.motions.includes('idle')) { $('v-motion').value = 'idle'; viewer.play('idle') }
+    say('')
+  } catch (e) { console.error(e); if (mine === request) say(viewer ? 'This model did not load. Check your connection, or download the file.' : 'The 3D view could not start in this browser. The downloads still work.') }
+}
+function open(a) {
+  $('v-title').textContent = a.title; $('v-style').textContent = a.style; $('v-note').textContent = a.notes; document.title = `${a.title}, Asia 3D Assets`
+  const first = a.steps.length > 1 ? 1 : 0; $('v-steps').replaceChildren(make('legend', { textContent: 'Level of detail' }), ...a.steps.map((s, i) => { const r = make('input', { type: 'radio', name: 'step', checked: i === first, onchange: () => load(a, i) }); return make('label', {}, r, make('span', { textContent: STEPS[i] })) }))
+  const at = `${data.raw}/assets/${a.cat}/${a.name}/`, link = (text, href, className = '') => make('a', { href, className, textContent: text })
+  $('v-get').replaceChildren(link(`Download GLB, ${size(a.steps[0].bytes)}`, at + a.steps[0].file, 'main'), ...a.steps.slice(1).map((s, i) => link(`${STEPS[i + 1]}, ${size(s.bytes)}`, at + s.file)), ...a.blend ? [link('Blender file', at + a.name + '.blend')] : [], link('All files', `${data.hub}/tree/main/assets/${a.cat}/${a.name}`))
+  $('v-credit').onclick = async () => { const text = `"${a.title}" from Asia 3D Assets by PandhuWibowo${a.author ? ` and ${a.author}` : ''}, ${data.hub}, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)`; try { await navigator.clipboard.writeText(text); $('v-credit').textContent = 'Copied' } catch { prompt('Copy this credit line:', text) } setTimeout(() => $('v-credit').textContent = 'Copy the credit line', 1600) }
+  if (!$('viewer').open) $('viewer').showModal(); $('viewer').querySelector('aside').scrollTop = 0; $('v-act').hidden = true; load(a, first)
+}
+function step(by) { const list = shown.length ? shown : data.assets, i = list.findIndex(a => '#' + a.name === location.hash); location.replace('#' + list[(i + by + list.length) % list.length].name) }
+function route() { const a = data.assets.find(a => '#' + a.name === location.hash); if (a) open(a); else if ($('viewer').open) $('viewer').close() }
+$('viewer').addEventListener('close', () => { request++; viewer?.clear(); document.title = 'Asia 3D Assets'; if (data.assets.some(a => '#' + a.name === location.hash)) history.replaceState(null, '', location.pathname + location.search) })
+$('v-close').onclick = () => $('viewer').close(); $('v-prev').onclick = () => step(-1); $('v-next').onclick = () => step(1)
+$('v-wire').onchange = e => viewer?.mesh(e.target.checked); $('v-lid').onchange = e => viewer?.ceiling(e.target.checked); $('v-kerb').onchange = e => viewer?.kerb(e.target.checked); $('v-motion').onchange = e => viewer?.play(e.target.value); $('v-face').onchange = e => viewer?.face(e.target.value)
+$('find').oninput = draw; $('sort').onchange = draw; addEventListener('hashchange', route)
+addEventListener('keydown', e => { if (e.key === '/' && !$('viewer').open && !/INPUT|SELECT/.test(e.target.tagName)) { e.preventDefault(); $('find').focus() } })
+const dark = () => (document.documentElement.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark', label = () => { $('theme').textContent = dark() ? 'Light' : 'Dark'; $('theme').ariaLabel = `Switch to ${dark() ? 'light' : 'dark'} colours` }
+$('theme').onclick = () => { const t = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.theme = t } catch {} label() }; label()
+street().catch(console.error)
+try { const r = await fetch('data.json'); if (!r.ok) throw new Error(r.status); data = await r.json(); data.assets = data.assets.filter(a => a.steps.length); $('count').textContent = `${count(data.assets.length)} free`; draw(); route() }
+catch (e) { console.error(e); $('list').replaceChildren(make('p', { className: 'state' }, 'The asset list did not load. Reload the page, or open the ', make('a', { href: 'https://github.com/PandhuWibowo/asia-3d-assets/blob/main/CATALOG.md', textContent: 'catalogue on GitHub' }), '.')) }

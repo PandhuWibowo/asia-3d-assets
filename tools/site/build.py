@@ -1,0 +1,139 @@
+"""Builds the gallery (GitHub Pages) and the wiki from every info.json, the pages in wiki/, and the files in site/.
+    python3 tools/site/build.py OUT
+Writes OUT/gallery and OUT/wiki. Needs only Python and cwebp, and only the asset folders that are present."""
+import json, os, pathlib, re, shutil, struct, subprocess, sys, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+from html import escape
+from statistics import median
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+REPO = os.environ.get("GITHUB_REPOSITORY", "PandhuWibowo/asia-3d-assets"); OWNER, NAME = REPO.split("/")
+HUB = f"https://github.com/{REPO}"; RAW = f"https://raw.githubusercontent.com/{REPO}/main"; GALLERY = f"https://{OWNER.lower()}.github.io/{NAME}"
+# Order of the categories in the gallery and the wiki; new folders follow after these.
+ORDER = ["landmarks", "buildings", "vehicles", "characters", "instruments", "street", "nature", "products", "market", "furniture", "interiors", "heads", "hair", "clothing", "gear"]
+# Low models that are shown as a turnable 3D block on their wiki page.
+TURN = dict(landmarks="borobudur_stupa_open", buildings="joglo", instruments="saron", furniture="wooden_chair", products="tea_bottle", street="traffic_light", gear="delivery_bag")
+
+# ---------------------------------------------------------------- data
+def glb_json(path):
+    with open(path, "rb") as f: f.read(12); n, _ = struct.unpack("<II", f.read(8)); return json.loads(f.read(n))
+def load():
+    items = []
+    for f in sorted((ROOT / "assets").glob("*/*/info.json")):
+        d = json.loads(f.read_text()); here = f.parent; name = d["name"]; sizes = {p.name: p.stat().st_size for p in sorted(here.glob("*.glb"))}; s = d.get("size_m") or {}
+        steps = [(name + x + ".glb", d.get("triangles" + x)) for x in ("", "_lod1", "_lod2") if name + x + ".glb" in sizes]
+        items.append(dict(name=name, title=d["title"], cat=here.parent.name, style=d.get("style", ""), size=[s.get("width"), s.get("height"), s.get("length")] if s else None, steps=[dict(file=n, tri=t, bytes=sizes[n]) for n, t in steps],
+            blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), notes=d.get("trademark") or d.get("notes") or ""))
+    return items
+def category(name):
+    p = ROOT / f"wiki/category/{name}.md"; text = p.read_text().strip() if p.exists() else ""; first, _, rest = text.partition("\n"); return dict(id=name, title=name.capitalize(), about=first.strip(), more=rest.strip())
+
+# ---------------------------------------------------------------- text helpers
+def number(n): return f"{n:,}" if n is not None else ""
+def megabytes(b): return f"{b / 1e6:.1f} MB" if b >= 1e5 else f"{b / 1e3:.0f} kB"
+def metres(v): return f"{v * 100:.0f} cm" if v < .995 else f"{v:.1f} m" if v < 20 else f"{v:.0f} m"
+def folder(a): return f"assets/{a['cat']}/{a['name']}"
+def new_asset(title): return f"{HUB}/issues/new?" + urllib.parse.urlencode(dict(template="asset.yml", title=f"Asset: {title}", what=title))
+
+# ---------------------------------------------------------------- a small model as an ASCII STL block, which GitHub shows in 3D
+def stl(path, name):
+    data = path.read_bytes(); n = struct.unpack("<I", data[12:16])[0]; g = json.loads(data[20:20 + n]); body = data[28 + n:]; form = {5120: "b", 5121: "B", 5122: "h", 5123: "H", 5125: "I", 5126: "f"}; out = []
+    def read(i, width):
+        a = g["accessors"][i]; v = g["bufferViews"][a["bufferView"]]; f = "<" + form[a["componentType"]] * width; step = v.get("byteStride") or struct.calcsize(f); at = v.get("byteOffset", 0) + a.get("byteOffset", 0); k = {5122: 32767., 5123: 65535., 5120: 127., 5121: 255.}.get(a["componentType"], 1.) if a.get("normalized") else 1.
+        return [tuple(x / k for x in struct.unpack_from(f, body, at + step * j)) if width > 1 else struct.unpack_from(f, body, at + step * j)[0] for j in range(a["count"])]
+    def times(a, b): return [[sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+    def local(o):
+        if "matrix" in o: m = o["matrix"]; return [[m[j * 4 + i] for j in range(4)] for i in range(4)]
+        t, (x, y, z, w), s = o.get("translation", (0, 0, 0)), o.get("rotation", (0, 0, 0, 1)), o.get("scale", (1, 1, 1)); r = [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]; return [[r[i][j] * s[j] for j in range(3)] + [t[i]] for i in range(3)] + [[0, 0, 0, 1]]
+    def walk(i, m):
+        o = g["nodes"][i]; m = times(m, local(o))
+        for p in g["meshes"][o["mesh"]]["primitives"] if "mesh" in o else ():
+            pts = [[sum(m[r][c] * q for c, q in enumerate((*v, 1))) for r in range(3)] for v in read(p["attributes"]["POSITION"], 3)]; ids = read(p["indices"], 1) if "indices" in p else range(len(pts))
+            for j in range(0, len(ids) - 2, 3): out.append([pts[ids[j + k]] for k in range(3)])
+        for c in o.get("children", ()): walk(c, m)
+    for r in g["scenes"][g.get("scene", 0)]["nodes"]: walk(r, [[float(i == j) for j in range(4)] for i in range(4)])
+    top = max(abs(q) for t in out for p in t for q in p); k = 100 / top; lines = [f"solid {name}"]
+    for t in out: lines += ["facet normal 0 0 0", "outer loop"] + ["vertex " + " ".join(f"{q * k:.1f}" for q in (x, -z, y)) for x, y, z in t] + ["endloop", "endfacet"]
+    return "\n".join(["```stl"] + lines + [f"endsolid {name}", "```"])
+
+# ---------------------------------------------------------------- wiki pages
+def cards(items, across=3):
+    """Pictures in rows of three. The picture opens the gallery, the links download."""
+    rows = ["<table>"]
+    for i in range(0, len(items), across):
+        rows.append("<tr>")
+        for a in items[i:i + across]:
+            facts = [f"{metres(a['size'][1])} tall" if a["size"] and a["size"][1] >= .01 else "", " / ".join(number(s["tri"]) for s in a["steps"] if s["tri"]) + " triangles"]
+            links = [f'<a href="{RAW}/{folder(a)}/{s["file"]}">{"GLB" if j == 0 else s["file"][:-4].rsplit("_", 1)[1].upper()}</a>' for j, s in enumerate(a["steps"])] + ([f'<a href="{RAW}/{folder(a)}/{a["name"]}.blend">Blend</a>'] if a["blend"] else []) + [f'<a href="{HUB}/tree/main/{folder(a)}">Folder</a>']
+            by = f'<br><sub>by <a href="https://github.com/{a["author"]}">{a["author"]}</a></sub>' if a["author"] else ""
+            rows.append(f'<td width="{100 // across}%" valign="top"><a href="{GALLERY}/#{a["name"]}"><img src="{GALLERY}/thumbs/{a["name"]}.webp" width="270" alt="{escape(a["title"])}"></a><br><b>{escape(a["title"])}</b><br><code>{a["name"]}</code><br><sub>{"<br>".join(f for f in facts if f)}</sub><br><sub>{" · ".join(links)}</sub>{by}</td>')
+        rows.append("</tr>")
+    return "\n".join(rows + ["</table>"])
+def faces(cats, items):
+    """The asset that stands for each category."""
+    best = dict(landmarks="borobudur", buildings="joglo", vehicles="bakso_cart", characters="balinese_woman", instruments="gamelan_set", street="utility_pole", nature="coconut_palm", products="instant_noodle_cup", market="market_umbrella", furniture="wooden_chair", interiors="office_room", heads="head_woman_01", hair="hair_ponytail", clothing="ojol_jacket_chevron", gear="ojol_helmet")
+    return {c["id"]: next((a for a in items if a["name"] == best.get(c["id"])), next(a for a in items if a["cat"] == c["id"])) for c in cats}
+def index(cats, items, across=5):
+    rows = ["<table>"]
+    for i in range(0, len(cats), across):
+        rows.append("<tr>")
+        for c in cats[i:i + across]: rows.append(f'<td width="{100 // across}%" valign="top"><a href="{HUB}/wiki/{c["title"]}"><img src="{GALLERY}/thumbs/category-{c["id"]}.webp" width="160" alt=""><br><b>{c["title"]}</b></a> <sub>{sum(a["cat"] == c["id"] for a in items)}</sub></td>')
+        rows.append("</tr>")
+    return "\n".join(rows + ["</table>"])
+def world_map(items):
+    spots = [a for a in items if a["cat"] == "landmarks" and a["place"]]; points = [dict(type="Feature", geometry=dict(type="Point", coordinates=[a["place"]["lon"], a["place"]["lat"]]), properties={"name": a["title"], "asset": a["name"], "height": metres(a["size"][1]), "front faces": f'{a["place"]["heading_deg"]:.0f} degrees'}) for a in spots]
+    return "```geojson\n" + json.dumps(dict(type="FeatureCollection", features=points), ensure_ascii=False) + "\n```"
+def places(items):
+    rows = ["| Landmark | Latitude, longitude | Front faces | Width x length x height |", "|---|---|---|---|"]
+    for a in items:
+        if a["cat"] == "landmarks" and a["place"]: p = a["place"]; w, h, l = a["size"]; rows.append(f'| [{a["title"]}]({GALLERY}/#{a["name"]}) | {p["lat"]:.6f}, {p["lon"]:.6f} | {p["heading_deg"]:.0f}° | {w:.0f} x {l:.0f} x {h:.0f} m |')
+    return "\n".join(rows)
+def budget(cats, items):
+    rows = ["| Category | Assets | Full | `_lod1` | `_lod2` | Full GLB |", "|---|--:|--:|--:|--:|--:|"]
+    for c in cats:
+        mine = [a for a in items if a["cat"] == c["id"]]; tri = [[a["steps"][i]["tri"] for a in mine if len(a["steps"]) > i and a["steps"][i]["tri"]] for i in range(3)]
+        rows.append(f'| [{c["title"]}]({HUB}/wiki/{c["title"]}) | {len(mine)} | ' + " | ".join(number(round(median(t))) if t else "" for t in tri) + f' | {megabytes(median(a["steps"][0]["bytes"] for a in mine if a["steps"]))} |')
+    return "\n".join(rows)
+def every(items):
+    rows = ["| Asset | Category | Full | `_lod1` | `_lod2` | Full GLB |", "|---|---|--:|--:|--:|--:|"]
+    for a in sorted((a for a in items if a["steps"]), key=lambda a: a["steps"][0]["tri"] or 0): t = [number(s["tri"]) for s in a["steps"]] + ["", ""]; rows.append(f'| [`{a["name"]}`]({GALLERY}/#{a["name"]}) | {a["cat"]} | {t[0]} | {t[1]} | {t[2]} | {megabytes(a["steps"][0]["bytes"])} |')
+    return "\n".join(rows)
+def helpers():
+    """One line for every module in tools/lib, taken from its docstring."""
+    import ast; rows = ["| Module | What it holds |", "|---|---|"]
+    for f in sorted((ROOT / "tools/lib").glob("*.py")):
+        d = " ".join((ast.get_docstring(ast.parse(f.read_text())) or "").split()); s = re.split(r"(?<=[.:]) ", d)[0].rstrip(".:"); rows.append(f"| [`{f.name}`]({HUB}/blob/main/tools/lib/{f.name}) | {s} |")
+    return "\n".join(rows)
+def wanted(line): return re.sub(r"^- (.+?): (.*)$", lambda m: f"| **{m[1]}** | {m[2]} | [Take this one]({new_asset(m[1])}) |", line)
+def build_wiki(out, items, cats):
+    out.mkdir(parents=True, exist_ok=True); quantized = sum("KHR_mesh_quantization" in glb_json(ROOT / folder(a) / s["file"]).get("extensionsUsed", []) for a in items for s in a["steps"])
+    words = {"count": number(len(items)), "categories": str(len(cats)), "gallery": GALLERY, "hub": HUB, "raw": RAW, "repo": REPO, "folder": NAME, "blends": str(sum(a["blend"] for a in items)), "quantized": str(quantized), "index": index(cats, items), "map": world_map(items), "places": places(items), "budget": budget(cats, items), "every": every(items), "helpers": helpers(), "example": (ROOT / "wiki/example.py").read_text().rstrip()}
+    edit = lambda path: f"\n\n---\n<sub>[Improve this page]({HUB}/edit/main/{path}). Wiki pages are built from the repository, so edits go there.</sub>\n"
+    def fill(text, path):
+        text = re.sub(r"\{\{stl (\w+)\}\}", lambda m: stl(next(ROOT.glob(f"assets/*/{m[1]}/{m[1]}_lod2.glb")), m[1]), text); text = re.sub(r"(?:^- .+?: .*\n?)+(?=\{\{wanted\}\})", lambda m: "| Asset | What to model | |\n|---|---|---|\n" + "\n".join(wanted(l) for l in m[0].strip().split("\n")) + "\n", text, flags=re.M).replace("{{wanted}}\n", "")
+        text = re.sub(r"\{\{(\w+)\}\}", lambda m: words[m[1]], text); return text.rstrip() + (edit(path) if path else "\n")
+    for p in sorted((ROOT / "wiki").glob("*.md")):
+        text = p.read_text()
+        if p.stem == "_Sidebar": text = text.replace("{{browse}}", "\n".join(f'- [{c["title"]}]({HUB}/wiki/{c["title"]}) <sub>{sum(a["cat"] == c["id"] for a in items)}</sub>' for c in cats))
+        (out / p.name).write_text(fill(text, None if p.stem.startswith("_") else f"wiki/{p.name}"))
+    for c in cats:
+        mine = [a for a in items if a["cat"] == c["id"]]; parts = [c["about"], c["more"], cards(mine)]; turn = TURN.get(c["id"]); found = [a for a in mine if a["name"] == turn and len(a["steps"]) > 2]
+        if found: parts.insert(2, f"### Turn it around\n\nDrag the model. This is `{turn}` at its lowest level of detail, without colours; the [gallery]({GALLERY}/#{turn}) has the full one.\n\n" + stl(ROOT / folder(found[0]) / found[0]["steps"][2]["file"], turn))
+        (out / f"{c['title']}.md").write_text(fill("\n\n".join(p for p in parts if p), f"wiki/category/{c['id']}.md"))
+
+# ---------------------------------------------------------------- gallery
+def build_gallery(out, items, cats):
+    for d in ("thumbs", "models"): (out / d).mkdir(parents=True, exist_ok=True)
+    for f in (ROOT / "site").iterdir(): shutil.copy(f, out / f.name)
+    for f in ("street.webp", "street.json", "street-wiki.webp", "social.png"): shutil.copy(ROOT / "docs" / f, out / f)
+    def small(a, name, *how): subprocess.run(["cwebp", "-quiet", "-q", "80", *how, str(ROOT / folder(a) / "preview.png"), "-o", str(out / "thumbs" / f"{name}.webp")], check=True)
+    for c, a in faces(cats, items).items():  # cut to one shape, so that the index of the wiki lines up
+        w, h = struct.unpack(">II", (ROOT / folder(a) / "preview.png").read_bytes()[16:24]); W, H = min(w, h * 3 // 2), min(h, w * 2 // 3); small(a, f"category-{c}", "-crop", str((w - W) // 2), str((h - H) // 5), str(W), str(H), "-resize", "360", "0")
+    def one(a):
+        small(a, a["name"], "-resize", "540", "0")
+        for i, s in enumerate(a["steps"]):  # the lighter versions are served here; a full model comes from the repository unless there is nothing lighter
+            if i or len(a["steps"]) == 1: shutil.copy(ROOT / folder(a) / s["file"], out / "models" / s["file"]); s["here"] = True
+    with ThreadPoolExecutor() as pool: list(pool.map(one, items))
+    (out / "data.json").write_text(json.dumps(dict(hub=HUB, raw=RAW, categories=[{k: c[k] for k in ("id", "title", "about")} for c in cats], assets=items), ensure_ascii=False, separators=(",", ":")))
+if __name__ == "__main__":
+    out = pathlib.Path(sys.argv[1]); items = load(); names = {a["cat"] for a in items}; cats = [category(c) for c in [c for c in ORDER if c in names] + sorted(names - set(ORDER))]; items.sort(key=lambda a: ([c["id"] for c in cats].index(a["cat"]), a["title"]))
+    build_gallery(out / "gallery", items, cats); build_wiki(out / "wiki", items, cats); print(len(items), "assets,", len(cats), "categories,", megabytes(sum(p.stat().st_size for p in (out / "gallery").rglob("*") if p.is_file())), "gallery,", len(list((out / "wiki").iterdir())), "wiki pages")

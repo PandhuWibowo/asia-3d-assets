@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asia 3D Assets</title>
+<meta name="description" content="Free, game-ready GLB models of everyday Asia, starting with Indonesia. Turn every model around in your browser.">
+<meta property="og:title" content="Asia 3D Assets">
+<meta property="og:description" content="Free, game-ready GLB models of everyday Asia, starting with Indonesia.">
+<meta property="og:image" content="https://pandhuwibowo.github.io/asia-3d-assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc61a">
+<script>try { const t = localStorage.theme; if (t) document.documentElement.dataset.theme = t } catch {}</script>
+<!-- Plus Jakarta Sans was drawn for the city of Jakarta. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans@6.0.0/index.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#assets">Skip to the assets</a>
+<header class="hero">
+  <nav class="top" aria-label="Project">
+    <a class="name" href="./">Asia 3D Assets</a>
+    <a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki">Wiki</a>
+    <a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Add-an-asset">Add an asset</a>
+    <a href="https://github.com/PandhuWibowo/asia-3d-assets">GitHub</a>
+    <button id="theme" type="button">Dark</button>
+  </nav>
+  <div class="lead">
+    <h1>Everyday Asia, modelled to scale</h1>
+    <p><span id="count">Free</span> models for games, starting with Indonesia. Every block of the kerb is one metre. Pick anything on the street to turn it around.</p>
+  </div>
+  <div class="street" id="street" tabindex="0" role="region" aria-label="Street with models to scale, scrolls sideways"><div class="road"><img src="street.webp" alt="" fetchpriority="high"></div></div>
+</header>
+<main id="assets">
+  <div class="tools">
+    <label class="find"><span class="hide">Search the assets</span><input id="find" type="search" placeholder="Search, like becak" autocomplete="off" spellcheck="false"></label>
+    <label class="sort"><span>Order</span><select id="sort"><option value="cat">By category</option><option value="light">Fewest triangles</option><option value="heavy">Most triangles</option><option value="tall">Tallest</option></select></label>
+  </div>
+  <div class="shelf">
+    <nav id="cats" aria-label="Categories"></nav>
+    <div id="list"><p class="state">Loading the asset list.</p></div>
+  </div>
+  <noscript><p class="state">The gallery needs JavaScript. The <a href="https://github.com/PandhuWibowo/asia-3d-assets/blob/main/CATALOG.md">catalogue on GitHub</a> lists every asset without it.</p></noscript>
+</main>
+<footer>
+  <p>Models are <a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Licence-and-credit">CC BY 4.0</a>: use and sell them freely, and name the project. Build scripts are MIT.</p>
+  <p>Something missing? <a href="https://github.com/PandhuWibowo/asia-3d-assets/issues/new?template=asset.yml">Propose an asset</a> or <a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Add-an-asset">build it yourself</a>.</p>
+</footer>
+<dialog id="viewer" aria-labelledby="v-title">
+  <div class="stage"><canvas id="canvas" tabindex="0" aria-label="3D view. Drag to turn, scroll or pinch to zoom."></canvas><p id="v-state" role="status"></p></div>
+  <aside>
+    <div class="bar"><button id="v-prev" type="button">Previous</button><button id="v-next" type="button">Next</button><button id="v-close" type="button">Close</button></div>
+    <h2 id="v-title" tabindex="-1" autofocus></h2>
+    <p id="v-style"></p>
+    <fieldset id="v-steps"><legend>Level of detail</legend></fieldset>
+    <dl id="v-facts"></dl>
+    <div class="set"><label><input type="checkbox" id="v-wire"> Show the mesh</label><label id="v-lid-row" hidden><input type="checkbox" id="v-lid"> Close the ceiling</label><label><input type="checkbox" id="v-kerb" checked> <span id="v-kerb-text">Kerb for scale</span></label></div>
+    <div class="set" id="v-act"><label>Motion <select id="v-motion"></select></label><label>Face <select id="v-face"></select></label></div>
+    <div class="get" id="v-get"></div>
+    <button id="v-credit" type="button">Copy the credit line</button>
+    <p id="v-note"></p>
+  </aside>
+</dialog>
+</body>
+</html>

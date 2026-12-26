@@ -1,5 +1,9 @@
 # Asia 3D Assets
 
+[![A street of models at one scale: a coconut palm, a bakso cart, an ojol rider, a delman, a pecel lele tent, and an angkot on a black and white kerb](docs/street-wiki.webp)](https://pandhuwibowo.github.io/asia-3d-assets/)
+
+**[Open the 3D gallery](https://pandhuwibowo.github.io/asia-3d-assets/)** to turn every model around in your browser, read the **[wiki](https://github.com/PandhuWibowo/asia-3d-assets/wiki)** to use one in your engine, or **[add an asset](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Add-an-asset)** of your own.
+
 Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, buses, an angkot, a becak, a delman, bakso carts, a farmer, a shopkeeper, people in Indonesian traditional clothing and work uniforms, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, fourteen Indonesian landmarks, Borobudur and Lawang Sewu among them, a full shopping mall you can walk through, street furniture, a Javanese gamelan, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
 
 ![Village scene](docs/village.png)
@@ -41,7 +45,9 @@ assets/
   furniture/      tables, chairs, a filing cabinet, and a mirror
   gear/           helmet and delivery bag
   catalog.json    machine-readable list of every asset
-docs/             pictures for this page
+docs/             pictures for this page, the wiki, and the gallery
+site/             the 3D gallery
+wiki/             the pages of the wiki
 tools/            Blender scripts that build the assets, and the textures they use
 ```
 
@@ -240,6 +246,10 @@ The names were checked with a web search, not with a trademark search, so check 
 Some assets do show the names of real businesses, because they represent real places: `kopi_tuku`, `fore_coffee`, `pondok_indah_mall`, and everything that starts with `aeon_mall_bsd`, which also carries the XXI sign of its cinema. They use plain lettering, not the companies' logos. The names and trademarks belong to their owners, CC BY 4.0 gives no right to use them, and these models are unofficial. Remove or replace the lettering if you need a neutral version. The same applies to the BSD City buildings, which are named after real places but carry no signs.
 
 Shapes and colours follow styles that are common on Indonesian streets. The jackets, vehicles, and characters carry no company logos or brand names, the number plates are made up, and the project is not affiliated with any company.
+
+## Contributing
+
+New assets are welcome, modelled by hand or written as a script. [CONTRIBUTING.md](CONTRIBUTING.md) points to the guide, the list of wanted assets, and the rules. You do not need to download the whole repository for it.
 
 ## License
 

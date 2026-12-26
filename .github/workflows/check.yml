@@ -1,0 +1,22 @@
+# Checks the assets that a pull request adds or changes, and that the gallery and the wiki still build.
+name: Check
+on:
+  pull_request:
+    paths: ["assets/**", "site/**", "wiki/**", "tools/site/**", ".github/workflows/check.yml"]
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2 # the merge commit and the branch it goes into
+      - name: Check the changed assets
+        run: python3 tools/site/check.py --since HEAD^1
+      - name: Build the gallery and the wiki
+        if: ${{ !cancelled() }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq webp
+          python3 tools/site/build.py out
