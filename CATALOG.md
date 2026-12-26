@@ -150,10 +150,10 @@
 | | Name | Triangles | File |
 |---|---|---|---|
 | <img src="assets/interiors/abandoned_corridor/preview.png" width="220"> | Abandoned corridor | 4,114 | [abandoned_corridor.glb](assets/interiors/abandoned_corridor/abandoned_corridor.glb) (2.7 MB) |
-| <img src="assets/interiors/aeon_mall_bsd_1f/preview.png" width="220"> | AEON Mall BSD City, first floor | 591,724 | [aeon_mall_bsd_1f.glb](assets/interiors/aeon_mall_bsd_1f/aeon_mall_bsd_1f.glb) (20.1 MB) |
-| <img src="assets/interiors/aeon_mall_bsd_2f/preview.png" width="220"> | AEON Mall BSD City, second floor | 566,687 | [aeon_mall_bsd_2f.glb](assets/interiors/aeon_mall_bsd_2f/aeon_mall_bsd_2f.glb) (18.8 MB) |
-| <img src="assets/interiors/aeon_mall_bsd_3f/preview.png" width="220"> | AEON Mall BSD City, third floor | 444,917 | [aeon_mall_bsd_3f.glb](assets/interiors/aeon_mall_bsd_3f/aeon_mall_bsd_3f.glb) (15.1 MB) |
-| <img src="assets/interiors/aeon_mall_bsd_gf/preview.png" width="220"> | AEON Mall BSD City, ground floor | 577,067 | [aeon_mall_bsd_gf.glb](assets/interiors/aeon_mall_bsd_gf/aeon_mall_bsd_gf.glb) (19.3 MB) |
+| <img src="assets/interiors/aeon_mall_bsd_1f/preview.png" width="220"> | AEON Mall BSD City, first floor | 591,724 | [aeon_mall_bsd_1f.glb](assets/interiors/aeon_mall_bsd_1f/aeon_mall_bsd_1f.glb) (34.4 MB) |
+| <img src="assets/interiors/aeon_mall_bsd_2f/preview.png" width="220"> | AEON Mall BSD City, second floor | 566,687 | [aeon_mall_bsd_2f.glb](assets/interiors/aeon_mall_bsd_2f/aeon_mall_bsd_2f.glb) (32.5 MB) |
+| <img src="assets/interiors/aeon_mall_bsd_3f/preview.png" width="220"> | AEON Mall BSD City, third floor | 444,917 | [aeon_mall_bsd_3f.glb](assets/interiors/aeon_mall_bsd_3f/aeon_mall_bsd_3f.glb) (25.9 MB) |
+| <img src="assets/interiors/aeon_mall_bsd_gf/preview.png" width="220"> | AEON Mall BSD City, ground floor | 577,067 | [aeon_mall_bsd_gf.glb](assets/interiors/aeon_mall_bsd_gf/aeon_mall_bsd_gf.glb) (33.4 MB) |
 | <img src="assets/interiors/desktop_computer/preview.png" width="220"> | Desktop computer | 4,452 | [desktop_computer.glb](assets/interiors/desktop_computer/desktop_computer.glb) (0.2 MB) |
 | <img src="assets/interiors/floor_carpet/preview.png" width="220"> | Office carpet floor | 10 | [floor_carpet.glb](assets/interiors/floor_carpet/floor_carpet.glb) (1.1 MB) |
 | <img src="assets/interiors/floor_cement_tile/preview.png" width="220"> | Patterned cement tile floor | 10 | [floor_cement_tile.glb](assets/interiors/floor_cement_tile/floor_cement_tile.glb) (0.6 MB) |
@@ -170,12 +170,12 @@
 
 | | Name | Triangles | File |
 |---|---|---|---|
-| <img src="assets/landmarks/aeon_mall_bsd/preview.png" width="220"> | AEON Mall BSD City, Tangerang | 130,481 | [aeon_mall_bsd.glb](assets/landmarks/aeon_mall_bsd/aeon_mall_bsd.glb) (5.5 MB) |
-| <img src="assets/landmarks/aeon_mall_bsd_grounds/preview.png" width="220"> | Grounds of AEON Mall BSD City, Tangerang | 197,265 | [aeon_mall_bsd_grounds.glb](assets/landmarks/aeon_mall_bsd_grounds/aeon_mall_bsd_grounds.glb) (7.6 MB) |
+| <img src="assets/landmarks/aeon_mall_bsd/preview.png" width="220"> | AEON Mall BSD City, Tangerang | 130,481 | [aeon_mall_bsd.glb](assets/landmarks/aeon_mall_bsd/aeon_mall_bsd.glb) (7.4 MB) |
+| <img src="assets/landmarks/aeon_mall_bsd_grounds/preview.png" width="220"> | Grounds of AEON Mall BSD City, Tangerang | 197,265 | [aeon_mall_bsd_grounds.glb](assets/landmarks/aeon_mall_bsd_grounds/aeon_mall_bsd_grounds.glb) (10.6 MB) |
 | <img src="assets/landmarks/ampera_bridge/preview.png" width="220"> | Ampera Bridge, Palembang | 35,924 | [ampera_bridge.glb](assets/landmarks/ampera_bridge/ampera_bridge.glb) (2.6 MB) |
-| <img src="assets/landmarks/borobudur/preview.png" width="220"> | Borobudur, Magelang | 472,912 | [borobudur.glb](assets/landmarks/borobudur/borobudur.glb) (22.8 MB) |
-| <img src="assets/landmarks/borobudur_stupa/preview.png" width="220"> | Pierced stupa of Borobudur, with its Buddha | 12,204 | [borobudur_stupa.glb](assets/landmarks/borobudur_stupa/borobudur_stupa.glb) (3.9 MB) |
-| <img src="assets/landmarks/borobudur_stupa_open/preview.png" width="220"> | Opened stupa of Borobudur, with its Buddha in view | 11,112 | [borobudur_stupa_open.glb](assets/landmarks/borobudur_stupa_open/borobudur_stupa_open.glb) (3.8 MB) |
+| <img src="assets/landmarks/borobudur/preview.png" width="220"> | Borobudur, Magelang | 472,912 | [borobudur.glb](assets/landmarks/borobudur/borobudur.glb) (29.4 MB) |
+| <img src="assets/landmarks/borobudur_stupa/preview.png" width="220"> | Pierced stupa of Borobudur, with its Buddha | 12,204 | [borobudur_stupa.glb](assets/landmarks/borobudur_stupa/borobudur_stupa.glb) (4.0 MB) |
+| <img src="assets/landmarks/borobudur_stupa_open/preview.png" width="220"> | Opened stupa of Borobudur, with its Buddha in view | 11,112 | [borobudur_stupa_open.glb](assets/landmarks/borobudur_stupa_open/borobudur_stupa_open.glb) (3.9 MB) |
 | <img src="assets/landmarks/epicon_bsd/preview.png" width="220"> | The Epicon (formerly Froggy Edutography), BSD City | 13,243 | [epicon_bsd.glb](assets/landmarks/epicon_bsd/epicon_bsd.glb) (1.0 MB) |
 | <img src="assets/landmarks/gbk_stadium/preview.png" width="220"> | Gelora Bung Karno main stadium, Jakarta | 36,592 | [gbk_stadium.glb](assets/landmarks/gbk_stadium/gbk_stadium.glb) (2.7 MB) |
 | <img src="assets/landmarks/gedung_sate/preview.png" width="220"> | Gedung Sate, Bandung | 38,734 | [gedung_sate.glb](assets/landmarks/gedung_sate/gedung_sate.glb) (2.7 MB) |
@@ -183,7 +183,7 @@
 | <img src="assets/landmarks/ice_bsd/preview.png" width="220"> | Indonesia Convention Exhibition (ICE), BSD City | 17,286 | [ice_bsd.glb](assets/landmarks/ice_bsd/ice_bsd.glb) (1.3 MB) |
 | <img src="assets/landmarks/istiqlal_mosque/preview.png" width="220"> | Istiqlal Mosque, Jakarta | 36,266 | [istiqlal_mosque.glb](assets/landmarks/istiqlal_mosque/istiqlal_mosque.glb) (2.7 MB) |
 | <img src="assets/landmarks/kl_tower/preview.png" width="220"> | Kuala Lumpur Tower (Menara KL) | 48,033 | [kl_tower.glb](assets/landmarks/kl_tower/kl_tower.glb) (3.3 MB) |
-| <img src="assets/landmarks/lawang_sewu/preview.png" width="220"> | Lawang Sewu (building A), Semarang | 45,966 | [lawang_sewu.glb](assets/landmarks/lawang_sewu/lawang_sewu.glb) (3.4 MB) |
+| <img src="assets/landmarks/lawang_sewu/preview.png" width="220"> | Lawang Sewu (building A), Semarang | 45,966 | [lawang_sewu.glb](assets/landmarks/lawang_sewu/lawang_sewu.glb) (4.4 MB) |
 | <img src="assets/landmarks/monas/preview.png" width="220"> | National Monument (Monas), Jakarta | 10,422 | [monas.glb](assets/landmarks/monas/monas.glb) (0.8 MB) |
 | <img src="assets/landmarks/pondok_indah_mall/preview.png" width="220"> | Pondok Indah Mall 1, 2, and 3, Jakarta | 29,249 | [pondok_indah_mall.glb](assets/landmarks/pondok_indah_mall/pondok_indah_mall.glb) (2.0 MB) |
 | <img src="assets/landmarks/the_breeze_bsd/preview.png" width="220"> | The Breeze, BSD City, Tangerang | 39,337 | [the_breeze_bsd.glb](assets/landmarks/the_breeze_bsd/the_breeze_bsd.glb) (2.9 MB) |

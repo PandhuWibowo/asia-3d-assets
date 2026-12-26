@@ -54,6 +54,8 @@ def check(here):
         if not f.exists(): continue
         try: g = read(f); n, lo, hi = measure(g)
         except Exception as e: errors.append(f"`{f.name}` cannot be read: {e}"); continue
+        packed = {"KHR_mesh_quantization", "KHR_draco_mesh_compression", "EXT_meshopt_compression"} & set(g.get("extensionsRequired", []))
+        if packed: errors.append(f"`{f.name}` needs {', '.join(sorted(packed))}, which Godot cannot open; export it without compression")
         counts.append(n); said = info.get("triangles" + x)
         if any("uri" in i for i in g.get("images", []) + g.get("buffers", [])): errors.append(f"`{f.name}` links to files outside the GLB; pack them inside")
         if said is None: broken or (errors if not x else notes).append(f"`triangles{x}` is missing in info.json, the GLB has {n:,}")

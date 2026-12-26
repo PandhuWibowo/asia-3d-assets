@@ -130,4 +130,4 @@ def build(m):
     with m.group("arrival_canopy"):
         q = ccw(SITE["arrival"]); m.prism("panel_white", q, 6.2, 7, "roof_grey"); m.slab("steel_white", q, z=6.2, down=True); [m.tube("steel_white", x, y, 0, 6.2, .3, 12) for x, y in ((24.5, 5), (26.5, 14), (33.5, 20), (42.5, 21.5))]
 if __name__ == "__main__":
-    export_landmark(sys.argv[sys.argv.index("--") + 1], "aeon_mall_bsd", build, dict(title="AEON Mall BSD City, Tangerang", style="regional shopping mall opened in 2015, with two parking buildings", location=dict(lat=P["lat"], lon=P["lon"], heading_deg=180)), photo_=((205, 24, 1.55), (150, 24, 1.55), (330, 28, 1.6), (180, 62, 1.8)), make=Mall, small="keep")
+    export_landmark(sys.argv[sys.argv.index("--") + 1], "aeon_mall_bsd", build, dict(title="AEON Mall BSD City, Tangerang", style="regional shopping mall opened in 2015, with two parking buildings", location=dict(lat=P["lat"], lon=P["lon"], heading_deg=180)), photo_=((205, 24, 1.55), (150, 24, 1.55), (330, 28, 1.6), (180, 62, 1.8)), make=Mall, small=True)

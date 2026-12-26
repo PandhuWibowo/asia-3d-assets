@@ -30,4 +30,3 @@ Six assets make up one place. They share the same origin and `location`, so load
 - **From OpenStreetMap:** the outlines of the mall and parking buildings, roads, lanes of the parking lot, paths of Sakura Park, gates, and small roofs.
 - **From aerial photos of 2015 to 2024:** facades, roofs, signs, car park trees, and hedges.
 - **Estimates:** floor heights and roof heights, the position of each single tree, bay, and car, the split of the smaller shops, the layout of the solar roofs, the rear facades, and everything inside the shops. Tenants change, so apart from the areas named above the shops carry invented names.
-- The floors and the two outside models store normals in 8 bits, and the floors store positions in 16 bits (`KHR_mesh_quantization`). Check that your loader supports it.

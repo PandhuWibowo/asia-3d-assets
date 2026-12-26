@@ -4044,9 +4044,9 @@
     ],
     "folder": "assets/interiors/aeon_mall_bsd_1f",
     "files": {
-      "aeon_mall_bsd_1f.glb": 20137236,
-      "aeon_mall_bsd_1f_lod1.glb": 8096436,
-      "aeon_mall_bsd_1f_lod2.glb": 1637556
+      "aeon_mall_bsd_1f.glb": 34405064,
+      "aeon_mall_bsd_1f_lod1.glb": 13895912,
+      "aeon_mall_bsd_1f_lod2.glb": 2683956
     }
   },
   {
@@ -4130,9 +4130,9 @@
     ],
     "folder": "assets/interiors/aeon_mall_bsd_2f",
     "files": {
-      "aeon_mall_bsd_2f.glb": 18769120,
-      "aeon_mall_bsd_2f_lod1.glb": 8558504,
-      "aeon_mall_bsd_2f_lod2.glb": 1658544
+      "aeon_mall_bsd_2f.glb": 32487896,
+      "aeon_mall_bsd_2f_lod1.glb": 14712248,
+      "aeon_mall_bsd_2f_lod2.glb": 2722576
     }
   },
   {
@@ -4226,9 +4226,9 @@
     ],
     "folder": "assets/interiors/aeon_mall_bsd_3f",
     "files": {
-      "aeon_mall_bsd_3f.glb": 15090056,
-      "aeon_mall_bsd_3f_lod1.glb": 6751368,
-      "aeon_mall_bsd_3f_lod2.glb": 1703520
+      "aeon_mall_bsd_3f.glb": 25875536,
+      "aeon_mall_bsd_3f_lod1.glb": 11588452,
+      "aeon_mall_bsd_3f_lod2.glb": 2736624
     }
   },
   {
@@ -4314,9 +4314,9 @@
     ],
     "folder": "assets/interiors/aeon_mall_bsd_gf",
     "files": {
-      "aeon_mall_bsd_gf.glb": 19302908,
-      "aeon_mall_bsd_gf_lod1.glb": 8029784,
-      "aeon_mall_bsd_gf_lod2.glb": 1811568
+      "aeon_mall_bsd_gf.glb": 33392840,
+      "aeon_mall_bsd_gf_lod1.glb": 14193496,
+      "aeon_mall_bsd_gf_lod2.glb": 2998588
     }
   },
   {
@@ -4733,9 +4733,9 @@
     ],
     "folder": "assets/landmarks/aeon_mall_bsd",
     "files": {
-      "aeon_mall_bsd.glb": 5458364,
-      "aeon_mall_bsd_lod1.glb": 1542756,
-      "aeon_mall_bsd_lod2.glb": 477860
+      "aeon_mall_bsd.glb": 7406176,
+      "aeon_mall_bsd_lod1.glb": 2050304,
+      "aeon_mall_bsd_lod2.glb": 564316
     }
   },
   {
@@ -4826,9 +4826,9 @@
     ],
     "folder": "assets/landmarks/aeon_mall_bsd_grounds",
     "files": {
-      "aeon_mall_bsd_grounds.glb": 7637212,
-      "aeon_mall_bsd_grounds_lod1.glb": 2377960,
-      "aeon_mall_bsd_grounds_lod2.glb": 740176
+      "aeon_mall_bsd_grounds.glb": 10644928,
+      "aeon_mall_bsd_grounds_lod1.glb": 3221836,
+      "aeon_mall_bsd_grounds_lod2.glb": 912888
     }
   },
   {
@@ -4925,9 +4925,9 @@
     ],
     "folder": "assets/landmarks/borobudur",
     "files": {
-      "borobudur.glb": 22789040,
-      "borobudur_lod1.glb": 4381740,
-      "borobudur_lod2.glb": 1093604
+      "borobudur.glb": 29441348,
+      "borobudur_lod1.glb": 5607304,
+      "borobudur_lod2.glb": 1453232
     }
   },
   {
@@ -4954,9 +4954,9 @@
     ],
     "folder": "assets/landmarks/borobudur_stupa",
     "files": {
-      "borobudur_stupa.glb": 3850312,
-      "borobudur_stupa_lod1.glb": 898728,
-      "borobudur_stupa_lod2.glb": 167260
+      "borobudur_stupa.glb": 3963768,
+      "borobudur_stupa_lod1.glb": 950436,
+      "borobudur_stupa_lod2.glb": 175848
     }
   },
   {
@@ -4983,9 +4983,9 @@
     ],
     "folder": "assets/landmarks/borobudur_stupa_open",
     "files": {
-      "borobudur_stupa_open.glb": 3808936,
-      "borobudur_stupa_open_lod1.glb": 864560,
-      "borobudur_stupa_open_lod2.glb": 125968
+      "borobudur_stupa_open.glb": 3905408,
+      "borobudur_stupa_open_lod1.glb": 901972,
+      "borobudur_stupa_open_lod2.glb": 133852
     }
   },
   {
@@ -5358,9 +5358,9 @@
     ],
     "folder": "assets/landmarks/lawang_sewu",
     "files": {
-      "lawang_sewu.glb": 3424436,
-      "lawang_sewu_lod1.glb": 1801328,
-      "lawang_sewu_lod2.glb": 534820
+      "lawang_sewu.glb": 4380092,
+      "lawang_sewu_lod1.glb": 2402688,
+      "lawang_sewu_lod2.glb": 728668
     }
   },
   {

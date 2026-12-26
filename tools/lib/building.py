@@ -156,7 +156,7 @@ def daylight(large):
     floor = bpy.data.objects["_floor"]; m = bpy.data.materials.new("_ground"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.33, .34, .28, 1); b.inputs["Roughness"].default_value = 1; floor.data.materials.clear(); floor.data.materials.append(m)
     cam.data.clip_end = large * 60; return cam
 def export_landmark(out, name, build, info, photo_=((32, 14), (0, 5), (62, 24), (205, 18)), spacing=2.3, aim=None, category="landmarks", make=Build, hide=(), eyes=(), small=False):
-    """hide: parts left out of the outside photos, such as a ceiling. eyes: (camera, target, lens) for photos from within, which keep every part. small: store the GLB with quantized meshes; "keep" leaves positions in metres."""
+    """hide: parts left out of the outside photos, such as a ceiling. eyes: (camera, target, lens) for photos from within, which keep every part. small: drop from the GLB what the model does not use."""
     clear_scene(); folder = f"{out}/{category}/{name}"; os.makedirs(folder, exist_ok=True); info = dict(name=name, **info, category=category)
     if os.environ.get("NOPHOTO"): photo_, eyes = (), ()
     for level in (2, 1, 0):
@@ -166,7 +166,7 @@ def export_landmark(out, name, build, info, photo_=((32, 14), (0, 5), (62, 24), 
         bpy.ops.object.select_all(action="DESELECT"); root.select_set(True)
         for o in obs: o.select_set(True)
         bpy.ops.export_scene.gltf(filepath=f"{folder}/{name}{'_lod%d' % level if level else ''}.glb", export_format="GLB", use_selection=True, export_yup=True, export_animations=False, export_image_format="JPEG", export_image_quality=82)
-        if small: from squeeze import squeeze; squeeze(f"{folder}/{name}{'_lod%d' % level if level else ''}.glb", positions=small != "keep")
+        if small: from squeeze import squeeze; squeeze(f"{folder}/{name}{'_lod%d' % level if level else ''}.glb")
         info[f"triangles_lod{level}" if level else "triangles"] = sum(map(triangles, obs))
         if level:
             for o in obs: bpy.data.meshes.remove(o.data)
