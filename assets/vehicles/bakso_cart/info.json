@@ -1,0 +1,49 @@
+{
+  "name": "bakso_cart",
+  "title": "Bakso cart",
+  "category": "vehicles",
+  "style": "varnished wood, bicycle wheels",
+  "size_m": {
+    "length": 0.97,
+    "width": 2.052,
+    "height": 2.018
+  },
+  "triangles": 51298,
+  "triangles_lod1": 22336,
+  "triangles_lod2": 4134,
+  "parts": [
+    "bodywork",
+    "wheel_front",
+    "wheel_back"
+  ],
+  "material": [
+    "bakso_rooster",
+    "bakso_wood_side",
+    "bakso_wood_sign",
+    "basket_green",
+    "broth",
+    "bulb",
+    "cart_white",
+    "chili_red",
+    "chrome_leg",
+    "cracker_bag",
+    "dumpling",
+    "glass_clear",
+    "greens",
+    "jar_orange",
+    "meatball",
+    "metal",
+    "metal_dark",
+    "noodle_white",
+    "noodle_yellow",
+    "pot_steel",
+    "rim_blue",
+    "roof_metal",
+    "soy_black",
+    "teak",
+    "teak_dark",
+    "tofu",
+    "tyre",
+    "vinegar"
+  ]
+}

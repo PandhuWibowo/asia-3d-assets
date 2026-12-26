@@ -36,6 +36,57 @@
     }
   },
   {
+    "name": "bakso_stall_carved",
+    "category": "buildings",
+    "title": "Carved bakso stall",
+    "size_m": {
+      "length": 1.094,
+      "width": 2.394,
+      "height": 2.29
+    },
+    "triangles": 52804,
+    "triangles_lod1": 23038,
+    "triangles_lod2": 3488,
+    "parts": [
+      "bakso_stall_carved"
+    ],
+    "material": [
+      "teak_dark",
+      "bakso_carving",
+      "gold_dome",
+      "chrome_leg",
+      "metal",
+      "teak",
+      "glass_clear",
+      "noodle_yellow",
+      "noodle_white",
+      "dumpling",
+      "meatball",
+      "tofu",
+      "greens",
+      "pot_steel",
+      "broth",
+      "bakso_rooster",
+      "cart_white",
+      "chili_red",
+      "soy_black",
+      "vinegar",
+      "rim_blue",
+      "jar_orange",
+      "basket_green",
+      "metal_dark",
+      "bulb",
+      "teak_shingle",
+      "timber"
+    ],
+    "folder": "assets/buildings/bakso_stall_carved",
+    "files": {
+      "bakso_stall_carved.glb": 2658960,
+      "bakso_stall_carved_lod1.glb": 1738664,
+      "bakso_stall_carved_lod2.glb": 1025672
+    }
+  },
+  {
     "name": "bubble_tea_stand",
     "category": "buildings",
     "title": "Bubble tea stand",
@@ -5604,6 +5655,171 @@
       "angkot.glb": 1028408,
       "angkot_lod1.glb": 542800,
       "angkot_lod2.glb": 194288
+    }
+  },
+  {
+    "name": "bakso_cart",
+    "title": "Bakso cart",
+    "category": "vehicles",
+    "style": "varnished wood, bicycle wheels",
+    "size_m": {
+      "length": 0.97,
+      "width": 2.052,
+      "height": 2.018
+    },
+    "triangles": 51298,
+    "triangles_lod1": 22336,
+    "triangles_lod2": 4134,
+    "parts": [
+      "bodywork",
+      "wheel_front",
+      "wheel_back"
+    ],
+    "material": [
+      "bakso_rooster",
+      "bakso_wood_side",
+      "bakso_wood_sign",
+      "basket_green",
+      "broth",
+      "bulb",
+      "cart_white",
+      "chili_red",
+      "chrome_leg",
+      "cracker_bag",
+      "dumpling",
+      "glass_clear",
+      "greens",
+      "jar_orange",
+      "meatball",
+      "metal",
+      "metal_dark",
+      "noodle_white",
+      "noodle_yellow",
+      "pot_steel",
+      "rim_blue",
+      "roof_metal",
+      "soy_black",
+      "teak",
+      "teak_dark",
+      "tofu",
+      "tyre",
+      "vinegar"
+    ],
+    "folder": "assets/vehicles/bakso_cart",
+    "files": {
+      "bakso_cart.glb": 2585276,
+      "bakso_cart_lod1.glb": 1739656,
+      "bakso_cart_lod2.glb": 1102676
+    }
+  },
+  {
+    "name": "bakso_cart_aluminium",
+    "title": "Aluminium bakso cart",
+    "category": "vehicles",
+    "style": "aluminium profiles and white panels, casters",
+    "size_m": {
+      "length": 0.97,
+      "width": 1.69,
+      "height": 1.932
+    },
+    "triangles": 19916,
+    "triangles_lod1": 8350,
+    "triangles_lod2": 2804,
+    "parts": [
+      "bodywork",
+      "wheel_front_left",
+      "wheel_front_right",
+      "wheel_back_left",
+      "wheel_back_right"
+    ],
+    "material": [
+      "aluminium",
+      "bakso_alu_side",
+      "bakso_alu_sign",
+      "bakso_rooster",
+      "basket_green",
+      "broth",
+      "bulb",
+      "cart_grey",
+      "cart_white",
+      "chili_red",
+      "chrome_leg",
+      "dumpling",
+      "jar_orange",
+      "meatball",
+      "metal",
+      "metal_dark",
+      "noodle_white",
+      "noodle_yellow",
+      "pot_steel",
+      "rim_blue",
+      "soy_black",
+      "teak_dark",
+      "tyre",
+      "vinegar"
+    ],
+    "folder": "assets/vehicles/bakso_cart_aluminium",
+    "files": {
+      "bakso_cart_aluminium.glb": 1322028,
+      "bakso_cart_aluminium_lod1.glb": 983692,
+      "bakso_cart_aluminium_lod2.glb": 199356
+    }
+  },
+  {
+    "name": "bakso_cart_printed",
+    "title": "Printed bakso cart",
+    "category": "vehicles",
+    "style": "black and orange with printed panels",
+    "size_m": {
+      "length": 0.958,
+      "width": 2.142,
+      "height": 2.099
+    },
+    "triangles": 53820,
+    "triangles_lod1": 24614,
+    "triangles_lod2": 3900,
+    "parts": [
+      "bodywork",
+      "wheel_front",
+      "wheel_back"
+    ],
+    "material": [
+      "bakso_menu",
+      "bakso_print_body",
+      "bakso_print_end",
+      "bakso_print_side",
+      "bakso_print_sign",
+      "bakso_rooster",
+      "basket_green",
+      "broth",
+      "bulb",
+      "cart_black",
+      "cart_fringe",
+      "cart_orange",
+      "cart_white",
+      "chili_red",
+      "chrome_leg",
+      "dumpling",
+      "glass_clear",
+      "greens",
+      "jar_orange",
+      "meatball",
+      "metal_dark",
+      "noodle_white",
+      "noodle_yellow",
+      "pot_steel",
+      "rim_blue",
+      "soy_black",
+      "teak_dark",
+      "tofu",
+      "tyre",
+      "vinegar"
+    ],
+    "folder": "assets/vehicles/bakso_cart_printed",
+    "files": {
+      "bakso_cart_printed.glb": 2548584,
+      "bakso_cart_printed_lod1.glb": 1674944,
+      "bakso_cart_printed_lod2.glb": 382752
     }
   },
   {

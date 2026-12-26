@@ -1,6 +1,6 @@
 # Asia 3D Assets
 
-Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, buses, an angkot, a becak, a farmer, a shopkeeper, people in Indonesian traditional clothing and work uniforms, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, eleven Indonesian landmarks, a full shopping mall you can walk through, street furniture, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
+Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (motorbike taxi) riders, motorbikes, a luxury van, buses, an angkot, a becak, bakso carts, a farmer, a shopkeeper, people in Indonesian traditional clothing and work uniforms, a set of Asian faces with swappable hairstyles, buildings from food stalls to office towers, eleven Indonesian landmarks, a full shopping mall you can walk through, street furniture, tropical nature, and shops and groceries of invented Southeast Asian brands. See everything in the [catalogue](CATALOG.md).
 
 ![Village scene](docs/village.png)
 
@@ -25,7 +25,7 @@ Game-ready 3D assets of everyday life in Asia, starting with Indonesia: ojol (mo
 
 ```
 assets/
-  vehicles/       motorbikes, a van, two buses, an angkot, a pickup truck, and a becak
+  vehicles/       motorbikes, a van, two buses, an angkot, a pickup truck, a becak, and bakso carts
   characters/     rigged people
   clothing/       jackets, on the same skeleton as the ojol rider
   heads/          faces with neck, expressions, and a buzz-cut scalp
@@ -101,6 +101,16 @@ Work uniforms: `civil_servant_man`, `civil_servant_woman`, `soldier`, `police_of
 - `paddy_field` and `pond` reach below ground level, so they need a hole in the terrain or slightly raised ground around them.
 - The buses have doors on the left, for traffic that keeps left, and a simple cabin with seats. The doors do not open.
 - `angkot` is the shared minivan taxi of Indonesian towns. Its side door stands open and two benches face each other inside. `pickup_truck` is a small cab-over truck with an empty wooden bed. `becak` is the Javanese cycle rickshaw, with passengers in front of the driver.
+
+## Bakso carts
+
+![Bakso cart](assets/vehicles/bakso_cart/preview.png)
+
+- `bakso_cart` is varnished wood, `bakso_cart_printed` is black and orange with printed panels, and `bakso_cart_aluminium` stands on four casters. `bakso_stall_carved` is a standing stall of dark teak with openwork carving; it is in `assets/buildings`.
+- All four come stocked with noodles, fried wontons, meatballs, a pot of broth, bowls, and condiments.
+- The serving side faces +Z. The two pushcarts roll along X, and their handles are on the +X side. Every wheel is a separate part.
+- Each folder also has a `.blend` file with the full model split into named objects, such as `roof`, `cabinet`, `pot`, and `bowls`, for editing by hand in Blender.
+- The signs only name dishes. No real stall or brand is shown.
 
 ## Landmarks
 

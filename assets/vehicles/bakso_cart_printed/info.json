@@ -1,0 +1,51 @@
+{
+  "name": "bakso_cart_printed",
+  "title": "Printed bakso cart",
+  "category": "vehicles",
+  "style": "black and orange with printed panels",
+  "size_m": {
+    "length": 0.958,
+    "width": 2.142,
+    "height": 2.099
+  },
+  "triangles": 53820,
+  "triangles_lod1": 24614,
+  "triangles_lod2": 3900,
+  "parts": [
+    "bodywork",
+    "wheel_front",
+    "wheel_back"
+  ],
+  "material": [
+    "bakso_menu",
+    "bakso_print_body",
+    "bakso_print_end",
+    "bakso_print_side",
+    "bakso_print_sign",
+    "bakso_rooster",
+    "basket_green",
+    "broth",
+    "bulb",
+    "cart_black",
+    "cart_fringe",
+    "cart_orange",
+    "cart_white",
+    "chili_red",
+    "chrome_leg",
+    "dumpling",
+    "glass_clear",
+    "greens",
+    "jar_orange",
+    "meatball",
+    "metal_dark",
+    "noodle_white",
+    "noodle_yellow",
+    "pot_steel",
+    "rim_blue",
+    "soy_black",
+    "teak_dark",
+    "tofu",
+    "tyre",
+    "vinegar"
+  ]
+}

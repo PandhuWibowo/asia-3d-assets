@@ -6,6 +6,7 @@
 | | Name | Triangles | File |
 |---|---|---|---|
 | <img src="assets/buildings/apartment_block/preview.png" width="220"> | Apartment block | 39,516 | [apartment_block.glb](assets/buildings/apartment_block/apartment_block.glb) (2.8 MB) |
+| <img src="assets/buildings/bakso_stall_carved/preview.png" width="220"> | Carved bakso stall | 52,804 | [bakso_stall_carved.glb](assets/buildings/bakso_stall_carved/bakso_stall_carved.glb) (2.7 MB) |
 | <img src="assets/buildings/bubble_tea_stand/preview.png" width="220"> | Bubble tea stand | 5,136 | [bubble_tea_stand.glb](assets/buildings/bubble_tea_stand/bubble_tea_stand.glb) (0.3 MB) |
 | <img src="assets/buildings/closed_kiosk/preview.png" width="220"> | Closed kiosk | 1,904 | [closed_kiosk.glb](assets/buildings/closed_kiosk/closed_kiosk.glb) (1.1 MB) |
 | <img src="assets/buildings/cluster_gate/preview.png" width="220"> | Housing cluster gate | 1,630 | [cluster_gate.glb](assets/buildings/cluster_gate/cluster_gate.glb) (0.2 MB) |
@@ -221,6 +222,9 @@
 | | Name | Triangles | File |
 |---|---|---|---|
 | <img src="assets/vehicles/angkot/preview.png" width="220"> | Angkot | 32,460 | [angkot.glb](assets/vehicles/angkot/angkot.glb) (1.0 MB) |
+| <img src="assets/vehicles/bakso_cart/preview.png" width="220"> | Bakso cart | 51,298 | [bakso_cart.glb](assets/vehicles/bakso_cart/bakso_cart.glb) (2.6 MB) |
+| <img src="assets/vehicles/bakso_cart_aluminium/preview.png" width="220"> | Aluminium bakso cart | 19,916 | [bakso_cart_aluminium.glb](assets/vehicles/bakso_cart_aluminium/bakso_cart_aluminium.glb) (1.3 MB) |
+| <img src="assets/vehicles/bakso_cart_printed/preview.png" width="220"> | Printed bakso cart | 53,820 | [bakso_cart_printed.glb](assets/vehicles/bakso_cart_printed/bakso_cart_printed.glb) (2.5 MB) |
 | <img src="assets/vehicles/becak/preview.png" width="220"> | Becak | 14,244 | [becak.glb](assets/vehicles/becak/becak.glb) (0.4 MB) |
 | <img src="assets/vehicles/city_bus/preview.png" width="220"> | City bus | 49,528 | [city_bus.glb](assets/vehicles/city_bus/city_bus.glb) (1.7 MB) |
 | <img src="assets/vehicles/intercity_bus/preview.png" width="220"> | Intercity bus | 50,934 | [intercity_bus.glb](assets/vehicles/intercity_bus/intercity_bus.glb) (1.7 MB) |

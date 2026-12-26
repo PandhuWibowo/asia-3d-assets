@@ -1,0 +1,45 @@
+{
+  "name": "bakso_stall_carved",
+  "category": "buildings",
+  "title": "Carved bakso stall",
+  "size_m": {
+    "length": 1.094,
+    "width": 2.394,
+    "height": 2.29
+  },
+  "triangles": 52804,
+  "triangles_lod1": 23038,
+  "triangles_lod2": 3488,
+  "parts": [
+    "bakso_stall_carved"
+  ],
+  "material": [
+    "teak_dark",
+    "bakso_carving",
+    "gold_dome",
+    "chrome_leg",
+    "metal",
+    "teak",
+    "glass_clear",
+    "noodle_yellow",
+    "noodle_white",
+    "dumpling",
+    "meatball",
+    "tofu",
+    "greens",
+    "pot_steel",
+    "broth",
+    "bakso_rooster",
+    "cart_white",
+    "chili_red",
+    "soy_black",
+    "vinegar",
+    "rim_blue",
+    "jar_orange",
+    "basket_green",
+    "metal_dark",
+    "bulb",
+    "teak_shingle",
+    "timber"
+  ]
+}

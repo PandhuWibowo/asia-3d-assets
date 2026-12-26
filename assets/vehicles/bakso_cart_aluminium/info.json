@@ -1,0 +1,47 @@
+{
+  "name": "bakso_cart_aluminium",
+  "title": "Aluminium bakso cart",
+  "category": "vehicles",
+  "style": "aluminium profiles and white panels, casters",
+  "size_m": {
+    "length": 0.97,
+    "width": 1.69,
+    "height": 1.932
+  },
+  "triangles": 19916,
+  "triangles_lod1": 8350,
+  "triangles_lod2": 2804,
+  "parts": [
+    "bodywork",
+    "wheel_front_left",
+    "wheel_front_right",
+    "wheel_back_left",
+    "wheel_back_right"
+  ],
+  "material": [
+    "aluminium",
+    "bakso_alu_side",
+    "bakso_alu_sign",
+    "bakso_rooster",
+    "basket_green",
+    "broth",
+    "bulb",
+    "cart_grey",
+    "cart_white",
+    "chili_red",
+    "chrome_leg",
+    "dumpling",
+    "jar_orange",
+    "meatball",
+    "metal",
+    "metal_dark",
+    "noodle_white",
+    "noodle_yellow",
+    "pot_steel",
+    "rim_blue",
+    "soy_black",
+    "teak_dark",
+    "tyre",
+    "vinegar"
+  ]
+}
