@@ -1,0 +1,43 @@
+{
+  "name": "lawang_sewu",
+  "title": "Lawang Sewu (building A), Semarang",
+  "style": "1907 railway head office in the Indies style",
+  "location": {
+    "lat": -6.98394,
+    "lon": 110.41042,
+    "heading_deg": 272
+  },
+  "category": "landmarks",
+  "triangles_lod2": 8802,
+  "triangles_lod1": 27066,
+  "triangles": 45966,
+  "size_m": {
+    "length": 68.38,
+    "width": 88.28,
+    "height": 26.35
+  },
+  "parts": [
+    "wing_north",
+    "roofs",
+    "steps",
+    "wing_south",
+    "front_hall",
+    "stair_hall",
+    "porch",
+    "towers"
+  ],
+  "material": [
+    "clay_tiles",
+    "cobble",
+    "copper_red",
+    "floor_tiles",
+    "frieze",
+    "glazed_brick",
+    "iron",
+    "joinery",
+    "plaster",
+    "stained_glass",
+    "stone_trim",
+    "wood_brown"
+  ]
+}

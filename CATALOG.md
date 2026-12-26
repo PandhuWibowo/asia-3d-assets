@@ -173,6 +173,7 @@
 | <img src="assets/landmarks/green_office_park_bsd/preview.png" width="220"> | BSD Green Office Park with Sinarmas Land Plaza | 24,765 | [green_office_park_bsd.glb](assets/landmarks/green_office_park_bsd/green_office_park_bsd.glb) (1.8 MB) |
 | <img src="assets/landmarks/ice_bsd/preview.png" width="220"> | Indonesia Convention Exhibition (ICE), BSD City | 17,286 | [ice_bsd.glb](assets/landmarks/ice_bsd/ice_bsd.glb) (1.3 MB) |
 | <img src="assets/landmarks/istiqlal_mosque/preview.png" width="220"> | Istiqlal Mosque, Jakarta | 36,266 | [istiqlal_mosque.glb](assets/landmarks/istiqlal_mosque/istiqlal_mosque.glb) (2.7 MB) |
+| <img src="assets/landmarks/lawang_sewu/preview.png" width="220"> | Lawang Sewu (building A), Semarang | 45,966 | [lawang_sewu.glb](assets/landmarks/lawang_sewu/lawang_sewu.glb) (3.4 MB) |
 | <img src="assets/landmarks/monas/preview.png" width="220"> | National Monument (Monas), Jakarta | 10,422 | [monas.glb](assets/landmarks/monas/monas.glb) (0.8 MB) |
 | <img src="assets/landmarks/pondok_indah_mall/preview.png" width="220"> | Pondok Indah Mall 1, 2, and 3, Jakarta | 29,249 | [pondok_indah_mall.glb](assets/landmarks/pondok_indah_mall/pondok_indah_mall.glb) (2.0 MB) |
 | <img src="assets/landmarks/the_breeze_bsd/preview.png" width="220"> | The Breeze, BSD City, Tangerang | 39,337 | [the_breeze_bsd.glb](assets/landmarks/the_breeze_bsd/the_breeze_bsd.glb) (2.9 MB) |
