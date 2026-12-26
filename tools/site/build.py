@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from html import escape
 from statistics import median
 from check import offered
+import play
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 REPO = os.environ.get("GITHUB_REPOSITORY", "PandhuWibowo/asia-3d-assets"); OWNER, NAME = REPO.split("/")
 HUB = f"https://github.com/{REPO}"; RAW = f"https://raw.githubusercontent.com/{REPO}/main"; GALLERY = f"https://{OWNER.lower()}.github.io/{NAME}"
@@ -134,7 +135,9 @@ def build_wiki(out, items, cats):
 # ---------------------------------------------------------------- gallery
 def build_gallery(out, items, cats):
     for d in ("thumbs", "models"): (out / d).mkdir(parents=True, exist_ok=True)
-    for f in (ROOT / "site").iterdir(): shutil.copy(f, out / f.name)
+    for f in (ROOT / "site").iterdir():
+        if f.is_file(): shutil.copy(f, out / f.name)
+    play.build(out / "play")
     for f in ("street.webp", "street.json", "street-wiki.webp", "social.png"):
         if (ROOT / "docs" / f).exists(): shutil.copy(ROOT / "docs" / f, out / f)
         else: print(f"docs/{f} is not in this copy, so the gallery goes without it")

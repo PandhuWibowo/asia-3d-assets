@@ -21,6 +21,8 @@ button, select, input { font: inherit; color: inherit }
 .lead { padding: clamp(1.5rem, 5vh, 4rem) clamp(1rem, 4vw, 3.5rem) 0 }
 h1 { margin: 0; max-width: 13ch; font-size: clamp(2.5rem, 6.4vw, 5.25rem); font-weight: 800; line-height: .98; letter-spacing: -.045em; text-wrap: balance }
 .lead p { max-width: 54ch; margin: 1.25rem 0 0; font-size: 1.075rem; font-weight: 500 }
+.play { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.25rem; padding: 0 1.25rem; background: var(--ink); color: #fff; border-radius: var(--round); font-weight: 700; text-decoration: none }
+.play:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em }
 .street { overflow-x: auto; overflow-y: hidden; padding-top: 2.75rem; scrollbar-width: none; overscroll-behavior-x: contain }
 .street::-webkit-scrollbar { display: none }
 .road { position: relative; height: clamp(250px, 42vh, 440px); aspect-ratio: var(--ratio, 9.11) }

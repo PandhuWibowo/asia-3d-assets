@@ -16,6 +16,7 @@
 
 <p align="center">
   <a href="https://pandhuwibowo.github.io/asia-3d-assets/"><b>Open the 3D gallery</b></a> &nbsp;·&nbsp;
+  <a href="https://pandhuwibowo.github.io/asia-3d-assets/play/"><b>Play the game</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Use-an-asset"><b>Use an asset</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Add-an-asset"><b>Add an asset</b></a>
 </p>
@@ -85,6 +86,14 @@ The files are GLB with PBR materials. They are tested in Godot 4.8, Blender 5.3,
 
 > [!NOTE]
 > Nobody has reported a test in Unity or Unreal yet. If you try it, [tell us how it went](https://github.com/PandhuWibowo/asia-3d-assets/discussions/new?category=show-and-tell).
+
+## Play a game made with them
+
+<a href="https://pandhuwibowo.github.io/asia-3d-assets/play/"><img src="docs/game.webp" width="100%" alt="The delivery game: an ojol rider follows a yellow arrow past a bakso cart and a mosque, with the order, the clock, and a map on the screen"></a>
+
+[Keburu Dingin](https://pandhuwibowo.github.io/asia-3d-assets/play/) runs in your browser, on a computer or a phone. You ride for an ojol app: pick up the food, take it through the kampung, and hand it over before it gets cold. Every model in it comes from this pack.
+
+It is also an example to take apart. The [source](site/play) is plain JavaScript with three.js, without a build step, and [play.py](tools/site/play.py) shows how to make the models light enough for the web.
 
 ## Landmarks, where they really stand
 

@@ -6,6 +6,8 @@
 |:--|:--|:--|
 | Turn every model around in your browser, play its animations, and compare its levels of detail. | Download only the folders you need, then load them in Godot, Blender, or three.js. | Model it by hand or with a script. A check runs on your pull request, and your name goes on the card. |
 
+There is a game too. In [Keburu Dingin]({{gallery}}/play/) you deliver food by motorbike through a small town built from these models. It runs in the browser, and its [source]({{hub}}/tree/main/site/play) is there to read.
+
 ## Browse by category
 
 {{index}}

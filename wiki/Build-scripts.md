@@ -39,6 +39,8 @@ python3 tools/site/build.py /tmp/site
 python3 -m http.server -d /tmp/site/gallery
 ```
 
+The game at [{{gallery}}/play/]({{gallery}}/play/) lives in `site/play`. Its models are light copies that `tools/site/play.py` makes during the build. `site/play/models.json` names each model, its level of detail, its texture size, and the motions to keep; normal maps, facial expressions, and all other motions are left out.
+
 The black and white set comes from `tools/monochrome.py`. After a merge that changes a model, GitHub Actions runs it and uploads the new ZIPs to the [release]({{hub}}/releases/tag/monochrome).
 
 `tools/site/build.py` needs `cwebp` (`brew install webp` or `apt install webp`) and lists only the asset folders you have.

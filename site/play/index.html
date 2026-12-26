@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keburu Dingin, a delivery game made with Asia 3D Assets</title>
+<meta name="description" content="Pick up the food, ride it through the kampung, and hand it over before it gets cold. A small browser game made with the free models of Asia 3D Assets.">
+<meta property="og:title" content="Keburu Dingin, a small ojol game">
+<meta property="og:description" content="Pick up the food, ride it through the kampung, and hand it over before it gets cold. Plays in the browser.">
+<meta property="og:image" content="https://pandhuwibowo.github.io/asia-3d-assets/play/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141414">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans@6.0.0/index.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body data-show="load">
+<canvas id="game" aria-label="The town in 3D, seen from behind the motorcycle"></canvas>
+
+<div id="hud" hidden>
+  <section class="order" aria-label="Your order">
+    <p class="step"><span id="o-step">Pick up</span> <span id="o-far"></span></p>
+    <h2 id="o-what"></h2>
+    <p id="o-where"></p>
+    <div id="heat" hidden><div class="bar" role="img" aria-label="How hot the food is"><i id="heat-bar"></i></div><p id="tip"></p></div>
+  </section>
+  <div class="score"><p id="clock"></p><p id="money"></p><button id="pause" type="button">Pause</button></div>
+  <div class="radar"><canvas id="map" aria-hidden="true"></canvas><p id="street"></p></div>
+  <p id="speed"></p>
+  <p id="say" role="status"></p>
+  <div id="touch" hidden><div id="steer" aria-hidden="true"><i id="knob"></i></div><button id="t-horn" type="button">Horn</button><button id="t-brake" type="button">Brake</button></div>
+</div>
+
+<main id="panel">
+  <section id="load">
+    <h1>Keburu Dingin</h1>
+    <p id="load-text" role="status">Loading the town.</p>
+    <div class="kerb" id="load-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Loading"></div>
+    <noscript><p>The game needs JavaScript.</p></noscript>
+  </section>
+  <section id="title">
+    <h1>Keburu Dingin</h1>
+    <p>Pick up the food, ride it through the kampung, and hand it over before it gets cold. The name is Indonesian for &ldquo;cold before it gets there&rdquo;.</p>
+    <button id="start" type="button" class="go">Start the shift</button>
+    <p id="best-line" hidden></p>
+    <dl class="keys">
+      <div><dt>Arrows or WASD</dt><dd>drive</dd></div><div><dt>Space</dt><dd>brake</dd></div><div><dt>H</dt><dd>horn</dd></div><div><dt>P</dt><dd>pause</dd></div><div><dt>R</dt><dd>back on the road</dd></div>
+    </dl>
+    <p class="thumbs">The motorcycle drives by itself. Slide your left thumb to steer and hold Brake to slow down. Keep holding it to go backwards.</p>
+    <p>Slow down inside the yellow ring to pick up and to deliver. Alleys are shorter, but their speed bumps spill the soup.</p>
+  </section>
+  <section id="paused">
+    <h2>Paused</h2>
+    <button id="resume" type="button" class="go">Back to the road</button>
+    <button id="restart" type="button">Start again</button>
+  </section>
+  <section id="over">
+    <h2>Shift over</h2>
+    <p class="total" id="total"></p>
+    <dl class="sums"><div><dt>Deliveries</dt><dd id="s-done"></dd></div><div><dt>Still hot</dt><dd id="s-hot"></dd></div><div><dt>Best shift</dt><dd id="s-best"></dd></div></dl>
+    <button id="again" type="button" class="go">Ride another shift</button>
+    <h3>Take these home</h3>
+    <p>Everything on the road is in the pack, free to use in your own game.</p>
+    <ul id="seen"></ul>
+  </section>
+  <section id="failed">
+    <h2>The town did not load</h2>
+    <p id="why"></p>
+    <button id="retry" type="button" class="go">Load it again</button>
+  </section>
+  <footer><label id="sound-row"><input type="checkbox" id="sound" checked> Sound</label><a href="../">All models</a><a href="https://github.com/PandhuWibowo/asia-3d-assets/tree/main/site/play">Source code</a></footer>
+</main>
+</body>
+</html>

@@ -66,7 +66,7 @@ The walking speed that matches the feet is in `info.json` under `speed_m_per_s`.
 
 ## three.js
 
-The [gallery]({{gallery}}) is built with three.js and loads these files as they are. Its [viewer.js]({{hub}}/blob/main/site/viewer.js) is a short, complete example with shadows, animations, expressions, and cleaning up.
+The [gallery]({{gallery}}) is built with three.js and loads these files as they are. Its [viewer.js]({{hub}}/blob/main/site/viewer.js) is a short, complete example with shadows, animations, expressions, and cleaning up. For a whole game, read the source of [Keburu Dingin]({{hub}}/tree/main/site/play): it draws a town with instanced meshes, sits a character on a motorbike, and loads small copies of the models.
 
 ## Unity and Unreal
 

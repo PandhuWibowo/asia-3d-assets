@@ -1,0 +1,98 @@
+/* The same street signs and painted kerbs as the gallery. The view fills the page, so everything over it is solid: ink for the ride, sign yellow for the panel. */
+:root { --sign: #ffc61a; --ink: #141414; --soft: #c9c9c4; --round: 8px; --gap: clamp(.75rem, 2vw, 1.25rem) }
+* { box-sizing: border-box }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #cfdbe2; overscroll-behavior: none }
+body { color: #fff; font: 500 1rem/1.45 "Plus Jakarta Sans Variable", system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0 }
+button { font: inherit; font-weight: 700; min-height: 48px; padding: 0 1.1rem; border: 0; border-radius: var(--round); cursor: pointer }
+[hidden] { display: none !important }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none }
+
+/* While riding */
+#hud { position: fixed; inset: max(var(--gap), env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right)) max(var(--gap), env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left)); pointer-events: none }
+#hud button { pointer-events: auto; background: var(--ink); color: #fff }
+#hud button:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px }
+.order, .score > p { background: var(--ink); border-radius: var(--round) }
+.order { position: absolute; top: 0; left: 0; width: min(21rem, calc(100% - 8.5rem)); padding: .7rem 1rem .85rem }
+.order .step { display: flex; justify-content: space-between; color: var(--sign); font-weight: 700 }
+.order h2 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance }
+#o-where { margin-top: .15rem; color: var(--soft); font-size: .95rem }
+#o-far, #clock, #money, #speed, #tip { font-variant-numeric: tabular-nums }
+#heat { display: flex; align-items: center; gap: .75rem; margin-top: .55rem }
+#heat .bar { flex: 1; height: 10px; border-radius: 3px; background: #4a4a47; overflow: hidden }
+#heat i { display: block; height: 100%; background: var(--sign); transform-origin: left }
+#tip { font-size: .9rem; font-weight: 700; white-space: nowrap }
+.score { position: absolute; top: 0; right: 0; display: grid; justify-items: end; gap: .4rem }
+.score > p { padding: .35rem .85rem; font-weight: 800 }
+#clock { font-size: 2.3rem; line-height: 1.1; letter-spacing: -.03em }
+#clock.late { background: var(--sign); color: var(--ink) }
+#hud #pause { min-height: 44px }
+.radar { position: absolute; left: 0; bottom: 0; width: 11rem }
+#map { display: block; width: 11rem; height: 11rem; border-radius: var(--round); background: var(--ink) }
+#street { position: absolute; left: .5rem; bottom: .5rem; padding: .05rem .5rem; border-radius: 4px; background: #fff; color: var(--ink); font-size: .85rem; font-weight: 700 }
+#speed { position: absolute; right: 0; bottom: 0; padding: .3rem .85rem; border-radius: var(--round); background: var(--ink); font-size: 1.3rem; font-weight: 800 }
+#say { position: absolute; left: 50%; top: 13%; max-width: min(30rem, 92%); padding: .5rem 1.1rem; border-radius: var(--round); background: var(--sign); color: var(--ink); font-size: 1.3rem; font-weight: 800; line-height: 1.25; text-align: center; text-wrap: balance; opacity: 0; transform: translate(-50%, 10px) }
+#say.on { opacity: 1; transform: translate(-50%, 0); transition: opacity .12s, transform .18s }
+#touch { position: absolute; inset: auto 0 0 0; height: 8.5rem }
+#steer { position: absolute; left: 0; bottom: 0; width: 11rem; height: 5.5rem; border-radius: var(--round); background: rgb(20 20 20 / .72); pointer-events: auto; touch-action: none }
+#steer::before { content: ""; position: absolute; left: 1.4rem; right: 1.4rem; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: #6d6d68 }
+#knob { position: absolute; left: 50%; top: 50%; width: 3.4rem; height: 3.4rem; margin: -1.7rem; border-radius: var(--round); background: #fff }
+#touch button { position: absolute; right: 0; bottom: 0; width: 7rem; height: 5.5rem; font-size: 1.1rem; touch-action: none }
+#touch #t-horn { bottom: 6.1rem; height: 3.1rem }
+#touch button.down { background: #fff; color: var(--ink) }
+.touch .radar { bottom: auto; top: 9.2rem; width: 7rem }
+.touch #map { width: 7rem; height: 7rem }
+.touch #speed { display: none }
+
+/* The yellow panel, with a kerb along its top */
+#panel { position: fixed; left: max(clamp(1rem, 4vw, 3.5rem), env(safe-area-inset-left)); bottom: max(clamp(1rem, 4vw, 3.5rem), env(safe-area-inset-bottom)); width: min(27rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; padding: 1.6rem 1.5rem 1rem; border-radius: var(--round); background: var(--sign); color: var(--ink) }
+#panel::before { content: ""; position: absolute; inset: 0 0 auto; height: 12px; background: repeating-linear-gradient(90deg, #141414 0 40px, #fff 40px 80px) }
+#panel section { display: none }
+[data-show=ride] #panel { display: none }
+[data-show=load] #load, [data-show=title] #title, [data-show=paused] #paused, [data-show=over] #over, [data-show=failed] #failed { display: grid; gap: .9rem; justify-items: start }
+#panel h1 { font-size: clamp(2.5rem, 8vw, 3.6rem); font-weight: 800; line-height: .95; letter-spacing: -.045em }
+#panel h2 { font-size: 2rem; font-weight: 800; line-height: 1.05; letter-spacing: -.035em }
+#panel h3 { margin-top: .5rem; font-size: 1.1rem; font-weight: 800 }
+#panel button { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink) }
+#panel button.go { background: var(--ink); color: #fff; font-size: 1.1rem; min-height: 54px; padding: 0 1.5rem }
+#panel button:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px }
+#panel :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px }
+.kerb { width: 100%; height: 26px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px }
+.kerb i { background: rgb(20 20 20 / .16) }
+.kerb i.on:nth-child(odd) { background: var(--ink) }
+.kerb i.on:nth-child(even) { background: #fff }
+.keys { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem }
+.keys div { display: flex; gap: .4rem }
+.keys dt { font-weight: 800 }
+.thumbs { display: none }
+.touch .keys { display: none }
+.touch .thumbs { display: block }
+.total { font-size: clamp(2.6rem, 11vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums }
+.sums { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem }
+.sums dt { font-size: .9rem }
+.sums dd { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums }
+#seen { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; width: 100%; list-style: none }
+#seen a { display: block; color: inherit; font-size: .82rem; font-weight: 600; line-height: 1.25; text-decoration: none }
+#seen a:hover { text-decoration: underline }
+#seen img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: .25rem; border-radius: 4px; background: #e9e9e6 }
+#panel footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin-top: .9rem; border-top: 2px solid var(--ink); padding-top: .25rem }
+#panel footer a, #sound-row { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: inherit; font-weight: 600 }
+#sound { width: 20px; height: 20px; margin: 0; accent-color: var(--ink) }
+
+@media (max-width: 640px) {
+  #panel { left: 0; right: 0; bottom: 0; width: 100%; max-height: 88%; padding-bottom: max(.75rem, env(safe-area-inset-bottom)); border-radius: 0 }
+  .order { width: calc(100% - 7.6rem); padding: .55rem .8rem .7rem }
+  .order h2 { font-size: 1.1rem }
+  #clock { font-size: 1.8rem }
+  #say { font-size: 1.1rem; top: 31%; width: max-content }
+  .touch #say { top: 16.9rem }
+  #steer { width: 10rem }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #panel { max-height: calc(100% - 1rem); bottom: .5rem; padding-top: 1.4rem }
+  .touch .radar { left: calc(100% - 15.6rem); top: 0 }
+  #touch { height: 7rem }
+  .touch #say { left: 0; top: 8.4rem; max-width: 21rem; font-size: 1.1rem; transform: translate(0, 10px) }
+  .touch #say.on { transform: none }
+}
+@media (prefers-reduced-motion: reduce) { #say.on { transition: none } }
