@@ -110,7 +110,7 @@ def disc_down(r, z, seg): t = np.linspace(0, 2 * np.pi, max(8, seg), endpoint=Fa
 def plate_art():
     c = Canvas(512, 176, "#ece9e0"); c.rect(8, 8, 504, 168, "#1a1a1a"); c.rect(14, 14, 498, 162, "#f0c419"); c.text("XX 7025 YZ", 256, 105, 74, "#141414", .02, fit=450); c.text("12.29", 256, 36, 24, "#141414", .01); return c
 label("bus_plate", plate_art, .5)
-def export_bus(name, b, extra, info, views=((38, 8), (-142, 12), (0, 5), (90, 4))):
+def export_bus(name, b, extra, info, views=((38, 8), (-142, 12), (0, 5), (90, 4)), zoom=1.0):
     folder = f"{sys_assets()}/vehicles/{name}"; os.makedirs(folder, exist_ok=True); half = b.width / 2 - .19; P_ = [("bodywork", lambda m: (b.body(m), extra(m)), (0, 0, 0)), ("cabin", b.cabin, (0, 0, 0))]
     for part, loc in getattr(b, "wheel_places", ()): P_.append((part, b.wheel, loc))
     for w, y in () if hasattr(b, "wheel_places") else zip(("front", "rear"), getattr(b, "wheel_axles", b.axles)):
@@ -128,7 +128,7 @@ def export_bus(name, b, extra, info, views=((38, 8), (-142, 12), (0, 5), (90, 4)
         if level: [bpy.data.objects.remove(o) for o in obs + [root]]
     bpy.context.view_layer.update(); v = np.array([tuple(o.matrix_world @ q.co) for o in obs for q in o.data.vertices]); lo, hi = v.min(0), v.max(0); d = hi - lo; info = dict(name=name, **info, size_m=dict(length=round(float(d[1]), 3), width=round(float(d[0]), 3), height=round(float(d[2]), 3)), triangles=counts[0], **{f"triangles_lod{i}": c for i, c in enumerate(counts) if i}, parts=names, material=sorted({x.name for o in obs for x in o.data.materials}))
     json.dump(info, open(f"{folder}/info.json", "w"), indent=2, ensure_ascii=False); B = float(np.linalg.norm(d)); k = outdoors(B)
-    for i, f in enumerate(views): photo(k, f"{folder}/preview{'_%d' % i if i else ''}.png", f, (lo + hi) / 2, B * (1.05 if f[0] == 0 else 1.48))
+    for i, f in enumerate(views): photo(k, f"{folder}/preview{'_%d' % i if i else ''}.png", f, (lo + hi) / 2, B * (1.05 if f[0] == 0 else 1.48) / zoom)
     print("ASSETS", name, counts, info["size_m"])
 def bus_details(m, b):
     """Lamps, bumpers, mirrors, wipers, plates, and the air conditioner."""
