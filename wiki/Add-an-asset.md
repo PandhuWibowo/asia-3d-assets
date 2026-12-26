@@ -9,8 +9,8 @@ flowchart LR
     D --> E
     E --> F[Open a pull request]
     F --> G[Gallery and wiki<br>update themselves]
-    G ~~~ H["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
-    style H fill:none,stroke:none
+    G ~~~ H["room for the buttons"]
+    style H fill:none,stroke:none,color:transparent
 ```
 
 ## 1. Pick an idea
