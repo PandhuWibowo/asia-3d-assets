@@ -37,9 +37,18 @@ def boards(w, c, paint, wood, seed=0, metres=4., width=.16, flake=.4, grime="#4a
 def bricks(w, c, metres, wide, high, colour, mortar, seed=0, joint=.012, grooves=0, spread=.35, rough=.90):
     """Brickwork, paving, or blocks without plaster: stained, chipped, with sand and lime in the joints."""
     s0 = int(seed) * 60; b, h, ao = masonry(w, colour, mortar, wide, high, joint, s0, spread, grooves); cloud, run = 2 * w.noise(.7, s0 + 20, 4, .6), 2 * w.noise(.04, s0 + 21, 3, .6, 20.); b = b * (1 + .045 * cloud)[..., None]; b = mix(b, hexa("#2f2b24"), ss(run + .7 * cloud, .7, 3.) * .38); b = mix(b, hexa("#4a5130"), ss(2 * w.noise(.14, s0 + 22, 5, .66) + .6 * cloud - .8 * ao, .9, 2.6) * .40); return b, h, ao, rough + 0 * h, 0.
+def blocks(w, c, metres, wide, high, colour, seed=0, look="stone", rough=.80):
+    """Cut stone, marble slabs, or panels of a facade in broken courses, all flat, with thin joints. Each one has its own tone, and rain draws streaks below the joints."""
+    s0 = int(seed) * 60; n = lambda size, i, o=4, r=.6, along=1.: 2 * w.noise(size, s0 + i, o, r, along); joint = dict(stone=.010, marble=.006, panel=.014)[look]; k, (t, a, d, e), u, v = bond(w, wide, high, joint, s0, dict(stone=.0010, marble=.0002, panel=0.)[look]); mid, broad, fine, sand = n(.05, 1), n(.7, 2), n(.012, 3, 3), n(.0034, 4, 2, .7); base = hexa(colour); run = .7 * n(.04, 5, 3, .6, 30.) + .5 * n(.18, 6, 3, .6, 9.)
+    spread, grit = dict(stone=(.20, 1.), marble=(.07, .25), panel=(.05, .10))[look]; b = shaded(base, (1 - spread / 2 + spread * t) * (1 + .035 * mid * grit + .030 * broad + .030 * fine * grit + .035 * sand * grit)); b = mix(b, tone(base, -.42), ss(run + 1.1 * v - .55, .9, 2.4) * dict(stone=.34, marble=.13, panel=.16)[look]); h = .010 * k + (a - .5) * .0016 * k * grit + (.0009 * mid + .0004 * fine + .00018 * sand) * grit; ro = rough + .04 * fine * grit + .06 * (d - .5)
+    if look == "marble": s = np.abs(n(.55, 7, 5, .62, .6) + (e - .5) * 5.); vein = ss(s, .10, .0) * ss(n(.8, 8), -.4, 1.); b = mix(b, hexa("#a9a59c"), vein * .34); b = mix(b, tone(base, .25), ss(n(.22, 9), .5, 1.8) * .25)
+    if look == "stone": pit, _ = specks(w, .016, s0 + 10, .45, (.04, .16)); b = mix(b, tone(base, -.55), pit * .55); h = h - .0011 * pit; b = mix(b, hexa("#5a6040"), ss(n(.20, 11, 5, .66) + .5 * broad, 1.0, 2.6) * .30)
+    if look == "panel": h = h + .0012 * np.sin(np.pi * u) * np.sin(np.pi * v) * (a - .3); ro = ro + .05 * ss(run, .2, 2.)
+    return mix(shaded(hexa("#55524c"), 1 + .1 * mid), b, k), h, .45 + .55 * k, np.clip(ro, .2, 1), 0.
+def brick(name, colour): """New bricks for a material that is only called brick: thin, rubbed smooth, with hardly any mortar."""; return bricks, 2., 2., None, dict(metres=2., wide=.222, high=.0556, colour=colour, mortar="#8d7a69", joint=.0045, spread=.30, rough=.88), name
 def spec(name, note):
-    """(painter, wide, long, colour, options, name) from a note of heritage.py: (function, its arguments, metres one picture covers). A colour of None leaves the picture as it is painted."""
+    """(painter, wide, long, colour, options, name) from a note of heritage.py or building.py: (function, its arguments, metres one picture covers). A colour of None leaves the picture as it is painted."""
     f, a, metres = note; a = dict(a)
     if f == "old_tiles": return surfaces.roof, 4., 4., a["tint"], dict(old=min(.35 + a["moss"], .95), fresh=a["fresh"], vary=.62), name
     if f == "bricks": a["wide"], a["high"] = a.pop("w"), a.pop("h")
-    a["metres"] = metres; return dict(plaster=plaster, boards=boards, bricks=bricks)[f], float(metres), float(metres), None, a, name
+    a["metres"] = metres; return dict(plaster=plaster, boards=boards, bricks=bricks, blocks=blocks)[f], float(metres), float(metres), None, a, name

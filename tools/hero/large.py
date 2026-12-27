@@ -5,8 +5,9 @@ import aged, shape, surfaces
 from bake import say
 from shape import dot, ids, labels, unit
 AREA = 45.  # square metres; with more than that, one 8K picture has less than a pixel per millimetre
-R_EDGE = dict(plaster=.006, boards=.003, bricks=.005, concrete=.010, timber=.0045, planks=.003, coated=.0025, tiles=.004, shingles=.004)  # how round the edges of boxes are, in metres
+R_EDGE = dict(plaster=.006, boards=.003, bricks=.005, blocks=.008, concrete=.010, timber=.0045, planks=.003, coated=.0025, tiles=.004, shingles=.004)  # how round the edges of boxes are, in metres
 linear = lambda c: np.where(np.asarray(c, float) <= .04045, np.asarray(c, float) / 12.92, ((np.asarray(c, float) + .055) / 1.055) ** 2.4)
+hexed = lambda c: "#" + "".join(f"{round(255 * float(v)):02x}" for v in np.where(np.asarray(c) <= .0031308, np.asarray(c) * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055).clip(0, 1))
 def ss(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def solid(q):
     """Without triangles that have two corners in the same place. Blender falls over them."""
@@ -153,7 +154,8 @@ def prepare(A, own):
     main = np.array([l.group == "main" for l in A.looks]); total = share[main].sum(); big = {}; tiled = own.get("tiled", total > AREA)
     for i, l in enumerate(A.looks):
         if l.group != "main" or l.screen or l.glow.max() > 0 or l.kind in ("print", "paper", "lamp") or not share[i]: continue
-        v = own.get("surfaces", {}).get(l.name) or getattr(l, "wood", None); old = l.name in notes and v in (None, "roof_clay"); spec = aged.spec(l.name, notes[l.name]) if old else surfaces.spec(v) if v else surfaces.choose(l.name, l.kind, bool(l.color))
+        v = own.get("surfaces", {}).get(l.name) or getattr(l, "wood", None); old = l.name in notes and v in (None, "roof_clay"); spec = aged.spec(l.name, notes[l.name]) if old else surfaces.spec(v) if v else aged.brick(l.name, hexed(tint(l))) if l.name.startswith("brick") else surfaces.choose(l.name, l.kind, bool(l.color), float(np.mean(tint(l))))
+        if spec and tiled and A.size > 50 and spec[0] in (surfaces.plaster, surfaces.concrete, surfaces.coated): spec = (spec[0], 12., 12., *spec[3:5], spec[5] + "_wide")  # a tower is seen from far away, where a pattern of four metres would show
         if spec and tiled and (old or share[i] > max(.6, total * .005)): big[i] = spec; l.group = "tile"
         elif spec and l.kind == "wood": l.skin = spec  # small wooden things: the same painters, but in the one shared picture
     edge = np.array([R_EDGE.get(big[i][0].__name__, 0.) if i in big else 0. for i in range(len(A.looks))])
@@ -233,7 +235,7 @@ def dressed(look, spec, px, shade=None):
     from ground import skin
     painter, wide, long, ref, options, name = spec
     if name not in MADE: c, n, o = surfaces.painted(painter, wide, long, ref, options, min(px, 4 * px / max(wide, long))); MADE[name] = linear(c.astype(np.float32)[::3, ::3]).mean((0, 1)), skin(name, c.astype(np.float32), n.astype(np.float32), o.astype(np.float32)); MADE[name][1].name += "_base"; del c, n, o; say("surface", name, f"{wide:g} x {long:g} m")
-    mean, base = MADE[name]; m = base.copy(); m.name = look.name; N = m.node_tree; b = N.nodes["Principled BSDF"]; f = np.clip(tint(look) / np.maximum(mean, 1e-4), 0, 1) if ref else np.ones(3)
+    mean, base = MADE[name]; m = base.copy(); m.name = look.name; N = m.node_tree; b = N.nodes["Principled BSDF"]; f = np.clip(tint(look) / np.maximum(mean * getattr(look, "dim", 1.), 1e-4), 0, 1) if ref else np.ones(3)
     def times(socket, value):
         l = b.inputs[socket].links[0]; s = l.from_socket; N.links.remove(l)
         if np.ndim(value): x = N.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1; N.links.new(s, x.inputs[6]); x.inputs[7].default_value = (*map(float, value), 1); N.links.new(x.outputs[2], b.inputs[socket])
@@ -259,6 +261,12 @@ def cloud(P, size, seed):
 def soil(q, open_, thing):
     """Vertex colours: clouds of tone, dark corners, and the band of dirt that rain throws against the foot of a wall."""
     P = q["P"].astype(float); up = q["N"][..., 2].astype(float); h = P[..., 2] - thing.low; side = ss(np.abs(up), .6, .2); k = .96 + .040 * cloud(P, 2.3, 1) + .025 * cloud(P, .8, 2); k *= 1 - (.16 + .16 * thing.dirt) * (1 - open_); foot = ss(h + .10 * cloud(P, .30, 3), .62, .04) * side * thing.dirt * 1.1 if thing.outside else 0 * h; c = k[..., None] * (1 - foot[..., None] * (1 - np.array((.56, .46, .34)))); return np.clip(c, 0, 1).astype(np.float32)
+def same_tone(parts, looks, big):
+    """Dark corners and dirt make a wall darker. Its colour gets lighter by as much, so that from a distance the hero is as light as the normal model."""
+    for i, s in big.items():
+        c, a = zip(*((q["C"][q["M"] == i].mean(1), flats({"P": q["P"][q["M"] == i]})[2]) for q in parts.values() if "C" in q)); a = np.concatenate(a); dim = (np.concatenate(c) * a[:, None]).sum(0) / max(a.sum(), 1e-9) if len(a) else np.ones(3); looks[i].dim = np.clip(dim, .5, 1)
+        if s[3] is None and 0 < dim.mean() < .94:  # painted in its final colours: less of the darkness instead
+            for q in (q for q in parts.values() if "C" in q): on = q["M"] == i; q["C"][on] = q["C"][on] ** (np.log(.94) / np.log(dim.mean()))
 def sample(a, V):
     """Values of a picture (rows from the bottom) at texture coordinates, a little inside of every triangle."""
     n = len(a); u = V * .94 + V.mean(1, keepdims=True) * .06; x, y = np.clip(u[..., 0] * n - .5, 0, n - 1.001), np.clip(u[..., 1] * n - .5, 0, n - 1.001); i, j = x.astype(int), y.astype(int); f, g = x - i, y - j; return (a[j, i] * (1 - f) + a[j, i + 1] * f) * (1 - g) + (a[j + 1, i] * (1 - f) + a[j + 1, i + 1] * f) * g

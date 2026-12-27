@@ -156,6 +156,9 @@ def daylight(large):
     L = bpy.data.lights.new("_sun", "SUN"); L.energy = 3.4; L.angle = .012; L.color = (1, .93, .82); x = bpy.data.objects.new("_sun", L); x.rotation_euler = (math.radians(50), 0, math.radians(-42)); sc.collection.objects.link(x)
     floor = bpy.data.objects["_floor"]; m = bpy.data.materials.new("_ground"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.33, .34, .28, 1); b.inputs["Roughness"].default_value = 1; floor.data.materials.clear(); floor.data.materials.append(m)
     cam.data.clip_end = large * 60; return cam
+def cut_stone(names):
+    """Notes for tools/hero/aged.py: the size of the blocks and panels, so that a hero model gets the same joints."""
+    return {n: ["blocks", dict(wide=SURFACES[n][4] / 4, high=SURFACES[n][4] / 8, colour=SURFACES[n][0], seed=i, look="marble" if n.startswith("marble") else "stone" if n.startswith("stone") else "panel", rough=SURFACES[n][2]), SURFACES[n][4]] for i, n in enumerate(names) if n in SURFACES and SURFACES[n][3] == "blocks"}
 def export_landmark(out, name, build, info, photo_=((32, 14), (0, 5), (62, 24), (205, 18)), spacing=2.3, aim=None, category="landmarks", make=Build, hide=(), eyes=(), small=False):
     """hide: parts left out of the outside photos, such as a ceiling. eyes: (camera, target, lens) for photos from within, which keep every part. small: drop from the GLB what the model does not use."""
     clear_scene(); folder = f"{out}/{category}/{name}"; os.makedirs(folder, exist_ok=True); info = dict(name=name, **info, category=category)
@@ -172,7 +175,7 @@ def export_landmark(out, name, build, info, photo_=((32, 14), (0, 5), (62, 24), 
         if level:
             for o in obs: bpy.data.meshes.remove(o.data)
             bpy.data.objects.remove(root)
-    q = np.concatenate([np.array([v.co[:] for v in o.data.vertices]) for o in obs]); lo, hi = q.min(0), q.max(0); dims = hi - lo; info["size_m"] = dict(length=round(float(dims[1]), 2), width=round(float(dims[0]), 2), height=round(float(hi[2]), 2)); info["parts"] = [o.name for o in obs]; info["material"] = sorted({m.name for o in obs for m in o.data.materials}); large = float(np.linalg.norm(dims)) * .88; cam = daylight(large); bpy.data.objects["_floor"].location.z = min(0, float(lo[2]) - .02); c = Vector(aim) if aim else Vector((lo + hi) / 2)
+    q = np.concatenate([np.array([v.co[:] for v in o.data.vertices]) for o in obs]); lo, hi = q.min(0), q.max(0); dims = hi - lo; info["size_m"] = dict(length=round(float(dims[1]), 2), width=round(float(dims[0]), 2), height=round(float(hi[2]), 2)); info["parts"] = [o.name for o in obs]; info["material"] = sorted({m.name for o in obs for m in o.data.materials}); info.update(dict(aged=cut_stone(info["material"])) if FINE else {}); large = float(np.linalg.norm(dims)) * .88; cam = daylight(large); bpy.data.objects["_floor"].location.z = min(0, float(lo[2]) - .02); c = Vector(aim) if aim else Vector((lo + hi) / 2)
     cover = [o for o in obs if o.name.split(".")[0] in hide]
     for o in cover: o.hide_render = True
     for i, p in enumerate(photo_[:2] if FAST else photo_): photo(cam, f"{folder}/preview{'_%d' % i if i else ''}.png", p[:2], p[3] if len(p) > 3 else c, large * (p[2] if len(p) > 2 else spacing))

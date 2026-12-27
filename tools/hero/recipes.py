@@ -174,6 +174,7 @@ KINDS = dict(anodized=anodized, slick=slick, greasy=greasy, rotor=rotor, paint=p
 SHARPER = dict(print=1.7, paper=1.2, glass=.7, clear=.8, mirror=.6, stone=.8, liquid=.6)
 # Settings of single assets for make.py: kinds = {material: kind}, sharper = {material: factor}, budget = triangles, reach, tol, keep_hidden, ground
 OWN_SHAPE = {
+    "ampera_bridge": dict(surfaces=dict(paint_red="coated", paint_teal="coated")), "pedestrian_bridge": dict(surfaces=dict(paint_red="coated")),
     "market_stall": dict(budget=420000),
     "warung": dict(kinds=dict(cloth_red="paint", tarp_blue="plastic")), "fuel_station": dict(kinds=dict(violet="paint", amber="paint")), "bubble_tea_stand": dict(kinds=dict(lavender="paint")),
     "coffee_kiosk": dict(kinds=dict(coffee_dark="paint", cream="paint", terracotta="paint"), surfaces=dict(cream="coated", terracotta="coated")), "coffee_shop_corner": dict(kinds=dict(sign_white="paint")), "coffee_shop_glass": dict(kinds=dict(sign_white="paint")),

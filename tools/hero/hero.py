@@ -18,7 +18,7 @@ def source(name, work):
     if not glb: sys.exit(r.stdout[-4000:])
     return glb, glb.with_name("info.json")
 def make(name, work, out, size): blender("make.py", name, *source(name, work), work, out, size)
-def paints_itself(name): return name not in MADE and re.search(r"^from (broken_road|water|plants) import", script(name).read_text(), re.M)
+def paints_itself(name): return name not in MADE and re.search(r"^from (broken_road|water|plants|floors) import", script(name).read_text(), re.M)
 def paint(name, work, out, size):
     """Roads, water, and plants paint their large pictures themselves, straight from the simulated ground, the waves, and the drawn leaves."""
     r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", script(name), "--", work], env={**ENV, "HERO": str(out), "SHARP": str(size // 1024), "FAST": "1", "CPU": "1", "DETAIL": "0"}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); print("\n".join(l for l in r.stdout.splitlines() if l.startswith(("HERO", "PARTS"))), flush=True)

@@ -68,6 +68,7 @@ def stuff(group, finish, title):
 final, slot = [], {}; green.redraw(A)
 if BIG:
     shade = bpy.data.images.load(write(f"{WORK}/shade", np.full((4, 4, 3), .5))); shade.name = "shade"; shade.colorspace_settings.name = "Non-Color"
+    large.same_tone(parts, LOOKS, BIG)
     for m in list(bpy.data.materials): m.name += "_before" if any(m.name == LOOKS[i].name for i in BIG) else ""
 for i, l in enumerate(LOOKS):
     key = (l.group, l.name) if l.group in ("leaf", "tile") else (l.group, l.finish)
