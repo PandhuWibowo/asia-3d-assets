@@ -8504,6 +8504,18 @@
       "air_bubbles.glb": 4191000,
       "air_bubbles_lod1.glb": 989160,
       "air_bubbles_lod2.glb": 220300
+    },
+    "hero": {
+      "triangles": 363760,
+      "release": "hero",
+      "files": {
+        "8k": 20211704,
+        "4k": 17806412,
+        "2k": 17205272,
+        "1k": 17054396
+      },
+      "web": 1537692,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/air_bubbles_hero_{size}.glb"
     }
   },
   {
@@ -8529,6 +8541,18 @@
       "water_crown.glb": 2348448,
       "water_crown_lod1.glb": 747092,
       "water_crown_lod2.glb": 316756
+    },
+    "hero": {
+      "triangles": 455577,
+      "release": "hero",
+      "files": {
+        "8k": 23687384,
+        "4k": 19669732,
+        "2k": 18554108,
+        "1k": 18232364
+      },
+      "web": 1206900,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_crown_hero_{size}.glb"
     }
   },
   {
@@ -8554,6 +8578,18 @@
       "water_drop.glb": 1080920,
       "water_drop_lod1.glb": 317348,
       "water_drop_lod2.glb": 102064
+    },
+    "hero": {
+      "triangles": 166180,
+      "release": "hero",
+      "files": {
+        "8k": 11903624,
+        "4k": 7733152,
+        "2k": 6574288,
+        "1k": 6235644
+      },
+      "web": 358516,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_drop_hero_{size}.glb"
     }
   },
   {
@@ -8579,6 +8615,18 @@
       "water_jet.glb": 1293704,
       "water_jet_lod1.glb": 401736,
       "water_jet_lod2.glb": 141208
+    },
+    "hero": {
+      "triangles": 209464,
+      "release": "hero",
+      "files": {
+        "8k": 14956148,
+        "4k": 9916364,
+        "2k": 8464060,
+        "1k": 8025164
+      },
+      "web": 519208,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_jet_hero_{size}.glb"
     }
   },
   {
@@ -8606,6 +8654,18 @@
       "water_pour.glb": 4378348,
       "water_pour_lod1.glb": 1206624,
       "water_pour_lod2.glb": 576300
+    },
+    "hero": {
+      "triangles": 725680,
+      "release": "hero",
+      "files": {
+        "8k": 40899772,
+        "4k": 31690648,
+        "2k": 28810036,
+        "1k": 27788916
+      },
+      "web": 2088480,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_pour_hero_{size}.glb"
     }
   },
   {
@@ -8656,6 +8716,18 @@
       "water_teardrop.glb": 1225800,
       "water_teardrop_lod1.glb": 315856,
       "water_teardrop_lod2.glb": 87472
+    },
+    "hero": {
+      "triangles": 217456,
+      "release": "hero",
+      "files": {
+        "8k": 14138296,
+        "4k": 9762988,
+        "2k": 8525196,
+        "1k": 8169224
+      },
+      "web": 355312,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_teardrop_hero_{size}.glb"
     }
   }
 ]
