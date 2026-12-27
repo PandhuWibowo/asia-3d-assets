@@ -5,7 +5,7 @@ import aged, shape, surfaces
 from bake import say
 from shape import dot, ids, labels, unit
 AREA = 45.  # square metres; with more than that, one 8K picture has less than a pixel per millimetre
-R_EDGE = dict(plaster=.006, boards=.003, bricks=.005, blocks=.008, concrete=.010, timber=.0045, planks=.003, coated=.0025, tiles=.004, shingles=.004)  # how round the edges of boxes are, in metres
+R_EDGE = dict(plaster=.006, boards=.003, bricks=.005, blocks=.008, andesite=.016, rock=.012, rubble=.02, corridor=.002, concrete=.010, timber=.0045, planks=.003, coated=.0025, tiles=.004, shingles=.004)  # how round the edges of boxes are, in metres
 linear = lambda c: np.where(np.asarray(c, float) <= .04045, np.asarray(c, float) / 12.92, ((np.asarray(c, float) + .055) / 1.055) ** 2.4)
 hexed = lambda c: "#" + "".join(f"{round(255 * float(v)):02x}" for v in np.where(np.asarray(c) <= .0031308, np.asarray(c) * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055).clip(0, 1))
 def ss(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
@@ -121,7 +121,7 @@ def parts_of(q):
 def layout(q, i, look, spec, info):
     """Texture coordinates of the material i for a picture that covers wide x long metres. The layout of the asset stays if it is even; beams get their grain along the beam, round poles are unrolled, roofs get their rows across the slope."""
     on = np.flatnonzero(q["M"] == i); P, F, area = flats({"P": q["P"][on]}); U = q["U"][on].astype(float); kind, wide, long = spec[0].__name__, spec[1], spec[2]
-    if kind == "panes": return
+    if kind in ("panes", "carved"): return  # their pictures have a fixed place on the wall
     d1, d2 = U[:, 1] - U[:, 0], U[:, 2] - U[:, 0]; k = even(U, area, np.abs(d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]) / 2) if look.color else 0.; up = np.array((0, 0, 1.)); t = np.cross(up, F); level = np.linalg.norm(t, axis=1) < (.04 if kind in UPRIGHT else .30); t = np.where(level[:, None], (1., 0, 0), t); t = unit(t - F * dot(t, F)[:, None]); w = np.cross(F, t); box = lambda t, w: np.stack([np.einsum("nki,ni->nk", P, t), np.einsum("nki,ni->nk", P, w)], -1)
     if kind in ALONG or spec[5] in ("boards", "timber_old"):
         part, mid, ways, size, round_ = info; r = part[on]; a = ways[r, 0]; a = a * np.sign(a[np.arange(len(a)), np.abs(a).argmax(1)])[:, None]; cap = np.abs(dot(a, F)) > .85; w1 = unit(np.where(cap[:, None], ways[r, 1], a) - F * dot(np.where(cap[:, None], ways[r, 1], a), F)[:, None]); V = box(np.cross(w1, F), w1); g = grained(look.color) if k else 1; R = np.random.default_rng(7).random((len(mid), 2))

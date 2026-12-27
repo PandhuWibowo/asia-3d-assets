@@ -7,6 +7,7 @@ import openvdb, mathutils
 ANDESITE, CARVING, STONE, FAR, ROD, HOLLOW = "andesite", "carving", "stone", "far", "lightning_rod", "andesite_hollow"
 TILE = {ANDESITE: 8.0, HOLLOW: 8.0, STONE: 2.0, CARVING: 16.0, FAR: 1.0, ROD: 1.0}  # metres covered by one repeat
 PANELS = 8  # relief panels in one strip of the carving picture, each 2 m wide
+NOTES.update({ANDESITE: ["andesite", dict(rows=16, seed=3), 4.0], HOLLOW: ["andesite", dict(rows=16, seed=3), 4.0], STONE: ["rock", dict(seed=4), 2.0], CARVING: ["carved", dict(rows=16, seed=6), 16.0]})  # for the hero models: the same stones, painted a millimetre fine
 
 # ---------------------------------------------------------------- pictures
 def wave(size, power, seed):
@@ -21,12 +22,13 @@ def normals(height, px):
 def blur(a, r):
     fy = np.fft.fftfreq(a.shape[0])[:, None]; fx = np.fft.rfftfreq(a.shape[1])[None]
     return np.fft.irfft2(np.fft.rfft2(a) * np.exp(-2 * (np.pi * r) ** 2 * (fx ** 2 + fy ** 2)), a.shape)
-def courses(size, rows, seed, wide=(1.1, 2.5)):
-    """Blocks of random length in even courses: the block number and the distance to the nearest joint, in pixels."""
-    r = np.random.default_rng(seed); ids = np.zeros((size, size), int); gap = np.zeros((size, size)); n = 0; X = np.arange(size)
+def courses(size, rows, seed, wide=(1.1, 2.5), tall=None):
+    """Blocks of random length in even courses: the block number and the distance to the nearest joint, in pixels. tall = only that many rows of pixels."""
+    r = np.random.default_rng(seed); tall = tall or size; ids = np.zeros((tall, size), np.int32); gap = np.zeros((tall, size), np.float32); n = 0; X = np.arange(size)
     for j in range(rows):
         y0, y1 = j * size // rows, (j + 1) * size // rows; w = r.uniform(*wide, int(rows * 2 / sum(wide))); c = np.concatenate([[0], np.cumsum(w)]) / w.sum() * size
         x = (X + r.uniform(0, size)) % size; k = np.clip(np.searchsorted(c, x, "right") - 1, 0, len(w) - 1); y = np.arange(y0, y1)
+        if y0 >= tall: n += len(w); continue
         ids[y0:y1] = n + k; gap[y0:y1] = np.minimum(np.minimum(x - c[k], c[k + 1] - x)[None], np.minimum(y - y0, y1 - 1 - y)[:, None]); n += len(w)
     return ids, gap, n
 GREYS = np.array([[.45, .445, .43], [.53, .52, .495], [.385, .385, .38], [.29, .29, .295], [.61, .575, .50], [.64, .585, .48], [.56, .515, .445]]) * (1.05, 1.0, .93); SHARE = [.27, .22, .19, .10, .11, .06, .05]
@@ -82,8 +84,8 @@ class Relief:
         for u in (-.16, .16): self.limb((x + u, .22), (x + u, .86), .014); self.plate(x + u - .15, x + u + .13, .50, .84, .022)
         for i in range(12): self.limb((x - .65 + .11 * i, .09), (x - .59 + .11 * i, .115), .018)
         for u in (-.3, -.02, .3): self.standing(x + u, .24, 1, .24)
-def carving(px):
-    """Four strips of relief, 16 x 1 m each: two of stories, one of seated figures between pillars, one of scrollwork."""
+def story(px):
+    """Four strips of relief, 16 x 1 m each: two of stories, one of seated figures between pillars, one of scrollwork. Gives the height in metres."""
     strips = []
     for k in range(2):
         row = []
@@ -116,12 +118,15 @@ def carving(px):
         for a, b in zip(wave_, wave_[1:]): p.limb(a, b, .026)
         for u, v, w, h in ((-.20, .30, -.10, .36), (.20, .30, .10, .36), (.13, -.24, .22, -.33), (-.13, -.24, -.22, -.33), (0, -.24, 0, -.35)): p.limb((x + u, .5 + s * v), (x + w, .5 + s * h), .038, .012)
         for q in range(4): p.dot(x - .1875 + .125 * q, .965, .05, 0, .8)
-    p.plate(0, 16, 0, .10, .045); p.plate(0, 16, .90, .945, .04); strips.append(p.H); H = np.concatenate(strips, 0)
-    size = H.shape[1]; g = lambda power, seed: wave(size, power, seed)[:H.shape[0]]; ids, gap, n = courses(size, 64, 8); ids, gap = ids[:H.shape[0]], gap[:H.shape[0]] * 256 / px; r = np.random.default_rng(9)
-    base = np.array([[.60, .56, .48], [.67, .59, .46], [.51, .49, .46], [.56, .53, .47], [.44, .43, .42]])[r.choice(5, n, p=[.28, .24, .22, .16, .10])] * r.uniform(.92, 1.08, (n, 1))
-    big, fine = g(1.4, 41), g(.4, 42); hole = np.clip((blur(H, px * .035) - H) / .03, 0, 1); joint = np.clip(gap / 3, 0, 1); lift = np.clip(H / .06, 0, 1)
-    c = base[ids] * (1 + .09 * big + .05 * fine)[..., None] * (.80 + .28 * lift - .50 * hole)[..., None] * (.70 + .30 * joint)[..., None]; k = np.clip((big - .7) / .9, 0, 1)[..., None] * .5; c = c * (1 - k) + np.array([.20, .20, .205]) * k
-    return c, blur(H, px / 256 * .8) * .8 + .004 * joint + .0012 * fine
+    p.plate(0, 16, 0, .10, .045); p.plate(0, 16, .90, .945, .04); strips.append(p.H); return np.concatenate(strips, 0).astype(np.float32)
+def carving(px):
+    """The picture of the relief: colour and height."""
+    H = story(px)
+    size = H.shape[1]; g = lambda power, seed: np.tile(wave(size // 2, power, seed)[:H.shape[0]], (1, 2)).astype(np.float32) if FINE else wave(size, power, seed)[:H.shape[0]].astype(np.float32); ids, gap, n = courses(size, 64, 8, tall=H.shape[0]); gap = gap * 256 / px; r = np.random.default_rng(9)
+    base = np.array([[.60, .56, .48], [.67, .59, .46], [.51, .49, .46], [.56, .53, .47], [.44, .43, .42]])[r.choice(5, n, p=[.28, .24, .22, .16, .10])] * r.uniform(.92, 1.08, (n, 1)); base = base.astype(np.float32)
+    big, fine = g(1.4, 41), g(.4, 42); hole = np.clip((blur(H, px * .035).astype(np.float32) - H) / .03, 0, 1); joint = np.clip(gap / 3, 0, 1); lift = np.clip(H / .06, 0, 1)
+    c = base[ids] * (1 + .09 * big + .05 * fine)[..., None] * (.80 + .28 * lift - .50 * hole)[..., None] * (.70 + .30 * joint)[..., None]; k = np.clip((big - .7) / .9, 0, 1)[..., None] * .5; c = c * (1 - k) + np.array([.20, .20, .205], np.float32) * k
+    return c, blur(H, px / 256 * .8).astype(np.float32) * .8 + .004 * joint + .0012 * fine
 def distant(px):
     """Two strips for the simpler models: lattice stones, and one Buddha niche, both with their shadows painted in."""
     y, x = np.mgrid[0:px, 0:4 * px] / px; g = 1 + .10 * wave(4 * px, 1.2, 51)[:px] + .06 * wave(4 * px, .4, 52)[:px]; stone_ = np.array([.42, .41, .385]); c = np.ones((px, 4 * px, 1)) * stone_ * g[..., None]
@@ -139,10 +144,10 @@ def surfaces(level):
         t = T.nodes.new("ShaderNodeTexImage"); t.image = colour; v = T.nodes.new("ShaderNodeVertexColor"); v.layer_name = "Color"; x = T.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1
         T.links.new(t.outputs[0], x.inputs[6]); T.links.new(v.outputs[0], x.inputs[7]); T.links.new(x.outputs[2], b.inputs["Base Color"])
         if height is not None: q = T.nodes.new("ShaderNodeTexImage"); q.image = height; N = T.nodes.new("ShaderNodeNormalMap"); T.links.new(q.outputs[0], N.inputs["Color"]); T.links.new(N.outputs[0], b.inputs["Normal"])
-    size = (2048, 1024, 512)[level]; c, h = masonry(size); a = image("andesite", c); n = image("andesite_normal", normals(h, 8 / size), True) if level < 2 else None; make(ANDESITE, a, n)
+    size = 1024 if FINE else (2048, 1024, 512)[level]; c, h = masonry(size); a = image("andesite", c); n = image("andesite_normal", normals(h, 8 / size), True) if level < 2 else None; make(ANDESITE, a, n)
     if level < 2: make(HOLLOW, a, n, both=True)
     size = (1024, 512, 256)[level]; c, h = plain(size); make(STONE, image("stone", c), image("stone_normal", normals(h, 2 / size), True) if level < 2 else None)
-    size = (256, 128, 64)[level]; c, h = carving(size); make(CARVING, image("carving", c), image("carving_normal", normals(h, 1 / size), True) if level < 2 else None)
+    size = 512 if FINE and not level else (256, 128, 64)[level]; c, h = carving(size); make(CARVING, image("carving", c), image("carving_normal", normals(h, 1 / size), True) if level < 2 else None)
     if level: make(FAR, image("far", distant(256 if level == 1 else 128)))
     m = bpy.data.materials.new(ROD); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.10, .10, .11, 1); b.inputs["Metallic"].default_value = .8; b.inputs["Roughness"].default_value = .5; m.use_backface_culling = True
 

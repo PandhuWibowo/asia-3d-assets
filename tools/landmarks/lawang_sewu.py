@@ -5,6 +5,8 @@ import candi
 from candi import *
 PLASTER, TRIM, BRICK, ROOF, COPPER, WOOD, JOINERY, FLOOR, GLASS, FRIEZE, COBBLE, IRON = MATS = ("plaster", "stone_trim", "glazed_brick", "clay_tiles", "copper_red", "wood_brown", "joinery", "floor_tiles", "stained_glass", "frieze", "cobble", "iron")
 TILE.clear(); TILE.update({PLASTER: 6.0, TRIM: 3.0, BRICK: 1.6, ROOF: 4.0, COPPER: 4.0, WOOD: 1.0, JOINERY: 1.0, FLOOR: 3.0, GLASS: 1.0, FRIEZE: 1.92, COBBLE: 2.5, IRON: 1.0})
+PANE, FIGURE = "window_glass", "bronze_dark"  # only in the hero model, which has real frames and slats
+NOTES.clear(); NOTES.update({BRICK: ["bricks", dict(w=.2, h=.0667, colour="#c98a35", mortar="#6d5a40", seed=7, joint=.006, spread=.28, rough=.38), 1.6], COBBLE: ["rubble", dict(seed=5), 2.5], FLOOR: ["corridor", dict(seed=6), 3.0], TRIM: ["blocks", dict(wide=1.0, high=.5, colour="#8b8377", seed=8, look="stone", rough=.85), 3.0]})
 # Parts of the joinery picture (u0, v0, u1, v1).
 DOOR, SASH, ATTIC, ARCHED, SLIT, GLAZED = (0, 0, .5, .875), (.5, .5, .75, .95), (.5, 0, .75, .2), (.75, .5, 1, .95), (.75, 0, .85, .45), (.5, .22, .75, .48)
 F0, F1, W, OFF = 1.25, 6.05, 21.4, 18.36  # floors, width of a wing, distance of the street wall from the crossing
@@ -76,14 +78,44 @@ def surfaces(level):
         px = S(512, 256); y, x = (np.mgrid[0:px, 0:px] + .5) / px; q = np.minimum(x, 1 - x) * 3.0; c = np.ones((px, px, 3)) * hexed("#d9d4c4"); k = (np.floor(y * 20) % 2 == 0)  # corridor floor: cream tiles between stepped red and black borders
         c[q < 1.0] = hexed("#8f9088"); c[(q < 1.0) & (q > .85) & k] = hexed("#e4dfd0"); c[(q < .85) & (q > .70) & ~k] = hexed("#e4dfd0"); c[(q < .85) & (q > .70) & k] = hexed("#a9482c"); c[q < .70] = hexed("#a9482c"); c[(q < .58) & (q > .53)] = hexed("#9d9c94"); c[(q < .38) & (q > .23) & k] = hexed("#2c2826"); c[q < .23] = hexed("#2c2826"); c[q < .08] = hexed("#7d766b")
         j = np.minimum(np.abs((x * 20) % 1 - .5), np.abs((y * 20) % 1 - .5)); j = np.clip((.5 - np.maximum(np.abs((x * 20) % 1 - .5), np.abs((y * 20) % 1 - .5))) * 20, 0, 1); make(FLOOR, c * (.72 + .28 * j)[..., None] * (1 + .03 * wave(px, .9, 14))[..., None], None, 3, .3)
-    make(GLASS, stained(S(1024, 512, 128)), rough=.2, glow=.30); px = S(256, 128, 64); y, x = (np.mgrid[0:px, 0:px] + .5) / px; c = np.ones((px, px, 3)) * hexed("#ece9e0"); c[(np.abs((x * 8) % 1 - .5) < .24) & (np.abs(y - .5) < .24)] = hexed("#2b3036"); c[(y < .13) | (y > .87)] = hexed("#c98a35"); make(FRIEZE, c, rough=.4)
+    make(GLASS, stained(4096 if FINE and not level else S(1024, 512, 128)), rough=.2, glow=.30); px = 1024 if FINE and not level else S(256, 128, 64); y, x = (np.mgrid[0:px, 0:px] + .5) / px; c = np.ones((px, px, 3)) * hexed("#ece9e0"); c[(np.abs((x * 8) % 1 - .5) < .24) & (np.abs(y - .5) < .24)] = hexed("#2b3036"); c[(y < .13) | (y > .87)] = hexed("#c98a35"); make(FRIEZE, c, rough=.4)
     px = S(384, 192, 96); y, x = (np.mgrid[0:px, 0:px] + .5) / px; q = np.random.default_rng(15).random((85, 2)); D = np.full((px, px), 9.); D2 = D.copy(); at = np.zeros((px, px), int)
     for n, (a, b) in enumerate(q): t = np.hypot(np.abs((x - a + .5) % 1 - .5), np.abs((y - b + .5) % 1 - .5)); m = t < D; D2 = np.where(m, D, np.minimum(D2, t)); at[m] = n; D = np.where(m, t, D)
     e = np.clip((D2 - D) * 22, 0, 1); c = hexed("#6b665f") * (np.random.default_rng(16).uniform(.65, 1.25, 85)[at] * (1 + .06 * wave(px, .6, 17)))[..., None]; make(COBBLE, c * e[..., None] + hexed("#3b3833") * (1 - e[..., None]), .04 * e ** .5, 2.5, .85)
+    if FINE: make(PANE, None, rough=.06, flat="#1b2326"); make(FIGURE, None, rough=.55, metal=.6, flat="#34383a"); TILE.update({PANE: 1.0, FIGURE: 1.0})
     make(COPPER, None, rough=.5, metal=.15, flat="#a3493a"); make(WOOD, None, rough=.6, flat="#3f2d20"); make(IRON, None, rough=.6, metal=.2, flat="#7f7d78")
 class House(Temple):
     def __init__(self, level): self.level, self.parts, self.copies = level, {}, []; surfaces(level)
 
+# ---------------------------------------------------------------- windows and doors of the hero model
+def joiner(k, part, cx, w, b, t, rise, y, n):
+    """A window or door made of wood and glass, in place of its picture. y = the plane of the picture."""
+    l, r, half, spring = cx - w / 2, cx + w / 2, w / 2, t - rise; roof = lambda x: spring + rise * math.sqrt(max(0, 1 - ((x - cx) / half) ** 2)) if rise else t; side = lambda z: half * math.sqrt(max(0, 1 - ((z - spring) / rise) ** 2)) if rise and z > spring else half
+    beam = lambda x0, x1, z0, z1, out=.05, back=.03, m=WOOD: k.box(m, x0, x1, y - out, y + back, z0, z1, "b") if x1 - x0 > .004 and z1 - z0 > .004 else None; f = min(.075, w * .09)
+    top = curve(cx, w, t, rise, n); pts = [(l, y + .012, b), (r, y + .012, b)] + [(p[0], y + .012, p[1]) for p in top]; k.tri(PANE, [(pts[0], pts[i], pts[i + 1]) for i in range(1, len(pts) - 1)])
+    beam(l, l + f, b, spring if rise else t); beam(r - f, r, b, spring if rise else t); beam(l + f, r - f, b, b + f * 1.2)
+    if rise: band(k, cx, w - 2 * f, t - f, rise - f, 0, f, y + .03, WOOD, n, out=.08); i = curve(cx, w - 2 * f, t - f, rise - f, n); k.quad(WOOD, [[(p[0], y - .05, p[1]), (q[0], y - .05, q[1]), (q[0], y + .03, q[1]), (p[0], y + .03, p[1])][::-1] for p, q in zip(i, i[1:])], T=.8)
+    else: beam(l + f, r - f, t - f, t)
+    x0, x1, z0, z1 = l + f, r - f, b + f * 1.2, t - f
+    def panes(a, c, lo, hi, nx, nz, bar=.032):
+        for i in range(1, nx): x = a + (c - a) * i / nx; beam(x - bar / 2, x + bar / 2, lo, min(hi, roof(x) - f * .5), .030, .012)
+        for j in range(1, nz): z = lo + (hi - lo) * j / nz; s = side(z) - f * .5; beam(max(a, cx - s), min(c, cx + s), z - bar / 2, z + bar / 2, .028, .012)
+    def rail(z, high=.07): s = side(z) - f * .5; beam(max(x0, cx - s), min(x1, cx + s), z - high / 2, z + high / 2, .055, .02)
+    def slats(a, c, lo, hi, pitch=.052):
+        m = max(1, round((hi - lo) / pitch)); d = (hi - lo) / m; Q = []
+        for i in range(m): z = lo + i * d; Q += [[(a, y - .036, z + .004), (c, y - .036, z + .004), (c, y - .036, z + .013), (a, y - .036, z + .013)], [(a, y - .036, z + .013), (c, y - .036, z + .013), (c, y + .004, z + d + .006), (a, y + .004, z + d + .006)]]
+        k.quad(WOOD, Q, T=[(1, 1, 1, 1), (.95, .95, .45, .45)] * m)
+    H = z1 - z0; at = lambda v: z0 + H * v
+    if part == DOOR:
+        cut = at(.722); rail(cut, .10); panes(x0, x1, cut + .05, z1, 4, 2)
+        for a, c in ((x0, cx - .004), (cx + .004, x1)):
+            s = .085; beam(a, a + s, z0, cut - .05, .044); beam(c - s, c, z0, cut - .05, .044); beam(a + s, c - s, z0, z0 + .10, .044); beam(a + s, c - s, at(.315) - .05, at(.315) + .05, .044); beam(a + s, c - s, cut - .14, cut - .05, .044); slats(a + s, c - s, at(.315) + .05, cut - .14); beam(a + s, c - s, z0 + .10, at(.315) - .05, .012); beam(a + s + .05, c - s - .05, z0 + .15, at(.315) - .10, .026)
+        k.box(IRON, cx + .05, cx + .075, y - .085, y - .044, at(.36), at(.40), "b")
+    elif part == SASH: rail(at(.635)); panes(x0, x1, z0, at(.635), 2, 2); panes(x0, x1, at(.635), z1, 4, 1); beam(cx - .035, cx + .035, z0, at(.635), .045)
+    elif part == ARCHED: rail(at(.58)); panes(x0, x1, z0, at(.58), 3, 3); panes(x0, x1, at(.58), t, 3, 3)
+    elif part == ATTIC: panes(x0, x1, z0, z1, 2, 1, .045)
+    elif part == GLAZED: panes(x0, x1, z0, z1, 4, 3, .026)
+    else: slats(x0, x1, z0, z1, .06)
 # ---------------------------------------------------------------- walls; everything faces -Y at y = 0, with the inside at +y
 def curve(cx, w, zt, rise, n): return [(cx + w / 2 * math.cos(t), zt - rise + rise * math.sin(t)) for t in np.linspace(0, math.pi, n + 1)] if rise else [(cx + w / 2, zt), (cx - w / 2, zt)]
 def wall(k, x0, x1, z0, z1, holes=(), y=0.0, depth=.3, mat=PLASTER, n=8, T=(.92, 1), rim=None):
@@ -93,7 +125,8 @@ def wall(k, x0, x1, z0, z1, holes=(), y=0.0, depth=.3, mat=PLASTER, n=8, T=(.92,
         l, r = cx - w / 2, cx + w / 2; q(x, l, z0, z1); q(l, r, z0, b); top = curve(cx, w, t, rise, n)
         k.quad(mat, [[(p[0], y, p[1]), (s[0], y, s[1]), (s[0], y, z1), (p[0], y, z1)][::-1] for p, s in zip(top, top[1:])]); edge = [(l, b), (r, b)] + top; edge = [p for i, p in enumerate(edge) if math.dist(p, edge[i - 1]) > 1e-6]; pairs = [(p, s) for p, s in zip(edge, edge[1:] + edge[:1]) if b > z0 + 1e-4 or p[1] + s[1] > 2 * b + 1e-4]  # no sill where the floor runs through
         k.quad(rim or mat, [[(p[0], y, p[1]), (s[0], y, s[1]), (s[0], y + depth, s[1]), (p[0], y + depth, p[1])][::-1] for p, s in pairs], T=[(.95, .95, .6, .6)[::-1]] * len(pairs))
-        if fill is not None:
+        if FINE and isinstance(fill, tuple): joiner(k, fill, cx, w, b, t, rise, y + depth, n)
+        elif fill is not None:
             pts = np.array([(p[0], y + depth, p[1]) for p in edge]); mt, rc = (JOINERY, fill) if isinstance(fill, tuple) else (fill, None); tri = np.array([(0, i, i + 1) for i in range(1, len(pts) - 1)]); u = (pts[:, 0] - l) / w; v = (pts[:, 2] - b) / (t - b); UV = np.stack([rc[0] + u * (rc[2] - rc[0]), rc[1] + v * (rc[3] - rc[1])], 1) if rc else None; k.tri(mt, pts[tri], None if UV is None else UV[tri], T=.9)
         x = r
     q(x, x1, z0, z1)
@@ -275,7 +308,7 @@ def crest(L):
     """Dark carved block on top of the gable: a drum of leaves with a winged wheel, seen here only as a rough relief."""
     if L == 2: return Kit().lathe(IRON, [(.60, 0), (.66, 1.5), (.3, 2.0)], 6)
     c = Clay().cone((0, 0, .45), (0, 0, 1.40), .56, .60, .02).cone((0, 0, .1), (0, 0, .2), .60, .58, .03).cone((0, -.40, 1.0), (0, -.52, 1.0), .30, .24, .02).pair((.25, -.42, 1.05), (.55, -.20, 1.35), .12, .07, .03).cone((0, 0, 1.75), (0, 0, 1.92), .34, .16, .05)
-    return c.kit(1400 if L == 0 else 200, .03, 0.0, lambda x, y, z: -.045 * np.sin(np.arctan2(y, x) * 9) * np.sin(z * 11), .4, IRON)
+    return c.kit(1400 if L == 0 else 200, .03, 0.0, lambda x, y, z: -.045 * np.sin(np.arctan2(y, x) * 9) * np.sin(z * 11), .4, FIGURE if FINE else IRON)
 def hall(b):
     L = b.level; n = (16, 8, 4)[L]; g = b.part("front_hall"); yf = -21.0; h = 4.9; roof = b.part("roofs")
     # Gabled front with the great arch.
@@ -287,7 +320,7 @@ def hall(b):
     if L < 2:
         band(f, 0, 6.7, 13.0, 3.35, .0, .22, 0, PLASTER, n, .10, 3.3); band(f, 0, 6.7, 13.0, 3.35, .34, .12, 0, PLASTER, n, .06, 3.3); band(f, 0, 6.7, 13.0, 3.35, .24, .05, 0, BRICK, n, .03, 3.3); band(f, 0, 5.9, 12.6, 2.95, 0, .05, .35, BRICK, n, .02)
         for x in (-3.05, -1.025, 1.025, 3.05): f.box(TRIM, x - (.3 if abs(x) < 2 else .28), x + (.3 if abs(x) < 2 else .28), .29, .35, 8.55, 9.15, "bu")
-        for x in xs: band(f, x, w3, 9.75, w3 / 2, .02, .16, .35, TRIM, max(4, n // 2), .05); f.box(BRICK, x - w3 / 2 - .12, x + w3 / 2 + .12, .32, .35, 8.42, 8.5, "bu")
+        for x in xs: band(f, x, w3, 9.75, w3 / 2, .02, .16, .35, TRIM, max(4, n // 2), .05); [f.box(BRICK, *sorted(e), .32, .35, 8.42, 8.5, "bu") for e in (((x - w3 / 2 - .12, x - w3 / 2), (x + w3 / 2, x + w3 / 2 + .12)) if FINE else ((x - w3 / 2 - .12, x + w3 / 2 + .12),))]
         f.box(TRIM, -h, -3.45, -.04, 0, 8.2, 8.75, "bu"); f.box(TRIM, 3.45, h, -.04, 0, 8.2, 8.75, "bu")
         for i in range(7):  # stepped frieze under the gable
             for s in (-1, 1): x = .45 + .62 * i; z = line(x) - 1.42; f.box(PLASTER, *sorted((s * (x - .31), s * (x + .31))), -.10, 0, z, z + .30, "b", foot=.65); f.box(PLASTER, *sorted((s * (x - .13 + .18), s * (x + .13 + .18))), -.10, 0, z - .30, z, "bt", foot=.7)

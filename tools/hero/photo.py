@@ -22,16 +22,25 @@ class Own:
     def __init__(s, path, size): sys.path.append(os.path.join(HERE, "..", "lib")); q = importlib.util.spec_from_file_location("own", path); m = importlib.util.module_from_spec(q); os.environ["CPU"] = "1"; q.loader.exec_module(m); s.views, s.size = [*m.VIEWS, *([m.CLOSE] if hasattr(m, "CLOSE") else [])], size; s.near = hasattr(m, "CLOSE"); s.cam = m.STAGE(size, (WIDTH, WIDTH * 2 // 3)); r = bpy.context.scene.render; c = bpy.context.scene.cycles; c.samples = SAMPLES * 2; c.adaptive_threshold = .008; r.threads_mode, r.threads, r.image_settings.file_format = "FIXED", int(os.environ.get("THREADS", os.cpu_count())), "PNG"; s.W, s.H = WIDTH, WIDTH * 2 // 3
     def place(s, view, near=1.): v = s.views[view]; t = Vector(v[2:5]) if len(v) > 2 else Vector((*((lo + hi) / 2)[:2], (lo + hi)[2] / 4)); a, e = math.radians(v[0]), math.radians(v[1]); out = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); s.cam.location = t + out * (v[5] if len(v) > 2 else s.size * 1.25) * near; s.cam.rotation_euler = (-out).to_track_quat("-Z", "Y").to_euler()
     shoot = Stage.shoot; sc = property(lambda s: bpy.context.scene)
+class Room(Stage):
+    """The inside of a room, seen with a wide lens in the light of its own lamps and of a pale sky behind its openings."""
+    def __init__(s, *a, light=.9):
+        super().__init__(*a); s.back.hide_render = True; N = s.sc.world.node_tree; b = N.nodes["Background"]; [N.links.remove(l) for l in list(b.inputs[0].links)]; b.inputs[0].default_value, b.inputs[1].default_value = (.78, .88, 1., 1.), 1.1; s.sc.view_settings.exposure = light; s.sc.cycles.adaptive_threshold = .008
+        for o, _ in s.lights: o.hide_render = True
+    def stand(s, at, to, lens): s.cam.location = at; s.cam.rotation_euler = (Vector(to) - Vector(at)).to_track_quat("-Z", "Y").to_euler(); D = s.cam.data; D.lens, D.clip_start, D.dof.use_dof = lens, .02, False
 own = next((p for p in [*sorted(pathlib.Path(HERE).glob(f"shapes/{name}.py")), *sorted(pathlib.Path(HERE).parent.glob(f"*/{name}.py"))] if "\nVIEWS, STAGE = " in p.read_text()), None)
 def show(i):
     for k, s in enumerate(sets):
         for o in s: o.hide_render = k != i
 def shot(i, path, *size): show(i); st.shoot(path, *size); a = bpy.data.images.load(path); p = np.empty(len(a.pixels), np.float32); a.pixels.foreach_get(p); w, h = a.size; bpy.data.images.remove(a); return p.reshape(h, w, 4)
 def write(path, p): h, w = p.shape[:2]; im = bpy.data.images.new("out", w, h, alpha=False); im.pixels.foreach_set(p.ravel()); im.filepath_raw = path; im.file_format = "WEBP"; im.save(quality=90); bpy.data.images.remove(im); print("HERO picture", os.path.basename(path), f"{w} x {h}, {os.path.getsize(path) / 1e3:.0f} kB", flush=True)
+V = views.view(name); room = "inside" in V
 if own: st = Own(own, float(np.linalg.norm(hi - lo))); st.place(0)
+elif room: st = Room(float(np.linalg.norm(hi - lo)), float(lo[2]), WIDTH, WIDTH * 2 // 3, SAMPLES * 3, light=V["light"]); st.stand(*V["inside"], V["lens"][0])
 else: st = Stage(float(np.linalg.norm(hi - lo)), float(lo[2]), WIDTH, WIDTH * 2 // 3, SAMPLES); st.middle = (lo + hi) / 2; way = views.view(name)["whole"]; st.place(way, *st.fit(P.reshape(-1, 3)[:: max(1, len(P) // 7000)], way))
 write(f"{out}/hero.webp", shot(1, f"{out}/_a.png"))
 if own: st.place(*(-1,) if st.near else (0, .62))
+elif room: st.stand(*V["near"], V["lens"][1])
 else: st.place(*views.closeup(st, name, lo, hi, P, M, bonus), focus=True)
 side = WIDTH // 2; left, right = (shot(i, f"{out}/_{i}.png", side, side) for i in (0, 1)); right[:, :max(2, WIDTH // 450), :3] = 1; write(f"{out}/hero_closeup.webp", np.concatenate([left, right], 1))
 for x in "_a", "_0", "_1": os.remove(f"{out}/{x}.png")
