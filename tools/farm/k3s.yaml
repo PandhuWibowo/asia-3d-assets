@@ -1,0 +1,42 @@
+# The render farm on a k3s cluster: a namespace without network access that gives way to everything else on the servers.
+# farm.py applies this file and adds one storage claim and one job per server.
+apiVersion: v1
+kind: Namespace
+metadata: { name: render, labels: { pod-security.kubernetes.io/enforce: restricted } }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: render, namespace: render }
+automountServiceAccountToken: false
+---
+# Rendering can wait: these pods never push others out, and are the first to go when a server runs short.
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata: { name: render }
+value: -100
+preemptionPolicy: Never
+description: Batch rendering, gives way to everything else
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata: { name: render, namespace: render }
+spec: { hard: { pods: "8", limits.cpu: "8", limits.memory: 16Gi, persistentvolumeclaims: "8" } }
+---
+# No traffic in or out. Scenes and pictures travel through kubectl exec.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: default-deny, namespace: render }
+spec: { podSelector: {}, policyTypes: [Ingress, Egress] }
+---
+# Only the install job may download, and only from public addresses.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: install-downloads, namespace: render }
+spec:
+  podSelector: { matchLabels: { role: install } }
+  policyTypes: [Egress]
+  egress:
+    - to: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } }, podSelector: { matchLabels: { k8s-app: kube-dns } } }]
+      ports: [{ port: 53, protocol: UDP }, { port: 53, protocol: TCP }]
+    - to: [{ ipBlock: { cidr: 0.0.0.0/0, except: [10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16] } }]
+      ports: [{ port: 80 }, { port: 443 }]

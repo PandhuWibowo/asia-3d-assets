@@ -1,0 +1,32 @@
+# Puts hero models that a run of "Make hero models" made on the release "hero", from machine to machine.
+#   gh workflow run hero-release.yml -f run=1234567890 -f assets="angkot becak"
+name: Publish hero models
+run-name: "Publish hero: ${{ inputs.assets }}"
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Number of the run that made them
+        required: true
+      assets:
+        description: Names of the assets, separated by spaces
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Move the files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ASSETS: ${{ inputs.assets }}
+          RUN: ${{ inputs.run }}
+        run: |
+          gh release view hero > /dev/null 2>&1 || gh release create hero --title "Hero models, 8K to 1K" --notes "Close-up versions of the assets, with rounder shapes and textures in 8K, 4K, 2K, and 1K. Pick a size in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/) or on the [wiki](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models). License: CC BY 4.0." --latest=false || gh release view hero > /dev/null
+          for name in $ASSETS; do
+            gh run download "$RUN" --name "hero-$name" --dir "out/$name"
+            ls -lh "out/$name"; gh release upload hero "out/$name"/*.glb --clobber; rm -r "out/$name"
+          done

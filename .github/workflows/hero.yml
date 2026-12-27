@@ -1,0 +1,57 @@
+# Makes the hero version of assets, with textures up to 8K. Every asset gets its own machine, up to 20 at once.
+# Run it by hand: Actions > Make hero models > Run workflow, or  gh workflow run hero.yml -f assets="angkot becak"
+# The files wait here for five days. When the pictures are good, "Publish hero models" puts them on the release.
+name: Make hero models
+run-name: "Hero: ${{ inputs.assets }}"
+on:
+  workflow_dispatch:
+    inputs:
+      assets:
+        description: Names of the assets, separated by spaces
+        required: true
+      size:
+        description: Largest texture size in pixels
+        default: "8192"
+        type: choice
+        options: ["8192", "4096", "2048"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.names.outputs.names }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: tools, filter: "blob:none" }
+      - id: names
+        env:
+          ASSETS: ${{ inputs.assets }}
+        run: python3 tools/hero/hero.py --check $ASSETS >> "$GITHUB_OUTPUT"
+      - id: kept
+        uses: actions/cache@v6
+        with: { path: /tmp/tools, key: "blender-${{ hashFiles('tools/farm/install.py') }}", lookup-only: true }
+      - if: steps.kept.outputs.cache-hit != 'true'
+        run: python3 tools/farm/install.py /tmp/tools
+  make:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(needs.plan.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: tools, filter: "blob:none" }
+      - uses: actions/cache/restore@v6
+        with: { path: /tmp/tools, key: "blender-${{ hashFiles('tools/farm/install.py') }}", fail-on-cache-miss: true }
+      - name: Shape, textures, and GLB files
+        env:
+          NAME: ${{ matrix.name }}
+          SIZE: ${{ inputs.size }}
+          BLENDER: /tmp/tools/blender/blender
+          LD_LIBRARY_PATH: /tmp/tools/lib
+        run: python3 tools/hero/hero.py "$NAME" --size "$SIZE" --out out
+      - uses: actions/upload-artifact@v7
+        with: { name: "hero-${{ matrix.name }}", path: out, compression-level: 0, retention-days: 5 }
