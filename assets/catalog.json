@@ -7005,6 +7005,18 @@
       "broken_concrete_road.glb": 9372932,
       "broken_concrete_road_lod1.glb": 1487200,
       "broken_concrete_road_lod2.glb": 412004
+    },
+    "hero": {
+      "triangles": 699023,
+      "release": "hero",
+      "files": {
+        "8k": 259223020,
+        "4k": 110516724,
+        "2k": 62901464,
+        "1k": 49147404
+      },
+      "web": 8243812,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/broken_concrete_road_hero_{size}.glb"
     }
   },
   {
@@ -7047,6 +7059,18 @@
       "collapsed_road.glb": 13559624,
       "collapsed_road_lod1.glb": 2561824,
       "collapsed_road_lod2.glb": 924144
+    },
+    "hero": {
+      "triangles": 907729,
+      "release": "hero",
+      "files": {
+        "8k": 376310192,
+        "4k": 155843332,
+        "2k": 88203044,
+        "1k": 68734824
+      },
+      "web": 11523760,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/collapsed_road_hero_{size}.glb"
     }
   },
   {
@@ -7081,6 +7105,18 @@
       "cracked_road.glb": 11537704,
       "cracked_road_lod1.glb": 1727856,
       "cracked_road_lod2.glb": 476168
+    },
+    "hero": {
+      "triangles": 1026661,
+      "release": "hero",
+      "files": {
+        "8k": 363194956,
+        "4k": 169688712,
+        "2k": 111071184,
+        "1k": 94972532
+      },
+      "web": 14508872,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/cracked_road_hero_{size}.glb"
     }
   },
   {
@@ -7116,6 +7152,18 @@
       "muddy_road.glb": 12718608,
       "muddy_road_lod1.glb": 2075792,
       "muddy_road_lod2.glb": 594080
+    },
+    "hero": {
+      "triangles": 1450577,
+      "release": "hero",
+      "files": {
+        "8k": 397982560,
+        "4k": 199810660,
+        "2k": 139082752,
+        "1k": 122040356
+      },
+      "web": 17171832,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/muddy_road_hero_{size}.glb"
     }
   },
   {
@@ -7228,6 +7276,18 @@
       "potholed_road.glb": 10003788,
       "potholed_road_lod1.glb": 1610948,
       "potholed_road_lod2.glb": 440420
+    },
+    "hero": {
+      "triangles": 846359,
+      "release": "hero",
+      "files": {
+        "8k": 298678628,
+        "4k": 138305908,
+        "2k": 88646168,
+        "1k": 74674608
+      },
+      "web": 11318680,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/potholed_road_hero_{size}.glb"
     }
   },
   {
@@ -7379,6 +7439,18 @@
       "washed_out_road.glb": 13575892,
       "washed_out_road_lod1.glb": 2692564,
       "washed_out_road_lod2.glb": 837480
+    },
+    "hero": {
+      "triangles": 1002346,
+      "release": "hero",
+      "files": {
+        "8k": 351816080,
+        "4k": 151566884,
+        "2k": 90550864,
+        "1k": 73331428
+      },
+      "web": 11272164,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/washed_out_road_hero_{size}.glb"
     }
   },
   {
