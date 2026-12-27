@@ -1,6 +1,5 @@
-const $ = id => document.getElementById(id), make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
-const count = n => n.toLocaleString('en'), size = b => b < 1e5 ? `${Math.round(b / 1e3)} kB` : `${(b / 1e6).toFixed(1)} MB`, long = v => v < .995 ? `${Math.round(v * 100)} cm` : `${v.toFixed(v < 20 ? 1 : 0)} m`
-const WIDE = ['landmarks', 'interiors'], UPRIGHT = ['characters', 'heads', 'hair', 'clothing'], STEPS = ['Full', 'LOD1', 'LOD2'], SIZES = ['8k', '4k', '2k', '1k']
+import { $, make, count, size, long, STEPS, assets, views, url as address_, theme, swatches as list_ } from './common.js'
+const WIDE = ['landmarks', 'interiors'], UPRIGHT = ['characters', 'heads', 'hair', 'clothing'], SIZES = ['8k', '4k', '2k', '1k']
 let data, shown = [], current, viewer, opened, request = 0, mono = new URLSearchParams(location.search).has('mono'), only = new URLSearchParams(location.search).has('hero'), sharp = '4k', view, paint, colours = '', all = false
 
 function card(a) {
@@ -32,9 +31,7 @@ async function street() {
   }
 }
 
-/** What the 3D view can show: the hero first, in a light copy, then the levels of detail. */
-const views = a => [...a.hero?.web ? [{ label: 'Hero', hero: true, here: true, file: `${a.name}_hero_web.glb`, tri: a.hero.tri, bytes: a.hero.web }] : [], ...a.steps.map((s, i) => ({ ...s, label: STEPS[i] }))]
-const url = (a, v) => v.here ? `models/${v.file}` : `${data.raw}/assets/${a.cat}/${a.name}/${v.file}`
+const url = (a, v) => address_(data.raw, a, v)
 const say = text => { $('v-state').textContent = text }
 /** The address holds the name of the asset and, after a wave, its new colours. */
 const asked = () => { const [name, code = ''] = decodeURIComponent(location.hash.slice(1)).split('~'); return { name, code } }
@@ -56,15 +53,10 @@ async function load(a, v) {
     say('')
   } catch (e) { console.error(e); if (mine === request) say(viewer ? 'This model did not load. Check your connection, or download the file.' : 'The 3D view could not start in this browser. The downloads still work.') }
 }
-/** A swatch for every colour of the model. The largest ones come first, the rest waits behind a button. */
+/** The swatches of the open model, and the buttons under them. */
 function swatches() {
-  const FEW = 8, list = paint.parts, few = all ? list : list.slice(0, list.length > FEW + 2 ? FEW : list.length); $('v-paint').hidden = mono || !list.length
-  $('v-swatches').replaceChildren(...few.map(p => {
-    const input = make('input', { type: 'color', value: paint.changed.get(p.id) ?? p.hex, id: `paint-${p.id}` }), back = make('button', { type: 'button', textContent: 'Undo', ariaLabel: `Original colour for ${p.text}`, hidden: !paint.changed.has(p.id) }), row = make('div', { className: 'swatch' }, make('label', {}, input, make('span', { textContent: p.text })), back)
-    const show = on => { paint.mark(on ? p.id : null); viewer.dirty = true }; row.onpointerenter = e => e.pointerType === 'mouse' && show(true); row.onpointerleave = () => show(false); input.onfocus = () => input.matches(':focus-visible') && show(true); input.onblur = input.onclick = () => show(false)
-    input.oninput = () => { show(false); paint.set(p.id, input.value); back.hidden = !paint.changed.has(p.id); viewer.dirty = true; coloured() }; back.onclick = () => { paint.set(p.id); input.value = p.hex; back.hidden = true; input.focus(); viewer.dirty = true; coloured() }; return row
-  }))
-  $('v-more').hidden = few.length === list.length; $('v-more').textContent = `All ${list.length} colours`; $('v-shuffle').hidden = !paint.lively.length; coloured()
+  const n = list_($('v-swatches'), paint, all, () => viewer.dirty = true, coloured); $('v-paint').hidden = mono || !n.all
+  $('v-more').hidden = n.shown === n.all; $('v-more').textContent = `All ${n.all} colours`; $('v-shuffle').hidden = !paint.lively.length; coloured()
 }
 /** Keeps the address, the download, and the way to the mixer in step with the colours. */
 function coloured() {
@@ -125,8 +117,7 @@ $('v-more').onclick = () => { all = true; swatches(); $(`paint-${paint.parts[8].
 $('mono').onchange = $('v-mono').onchange = e => drain(e.target.checked); drain(mono); $('only').checked = only; $('only').onchange = e => narrow(e.target.checked)
 $('find').oninput = draw; $('sort').onchange = draw; addEventListener('hashchange', route)
 addEventListener('keydown', e => { if (e.key === '/' && !$('viewer').open && !/INPUT|SELECT/.test(e.target.tagName)) { e.preventDefault(); $('find').focus() } })
-const dark = () => (document.documentElement.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark', label = () => { $('theme').textContent = dark() ? 'Light' : 'Dark'; $('theme').ariaLabel = `Switch to ${dark() ? 'light' : 'dark'} colours` }
-$('theme').onclick = () => { const t = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.theme = t } catch {} label() }; label()
+theme($('theme'))
 street().catch(console.error)
-try { const r = await fetch('data.json'); if (!r.ok) throw new Error(r.status); data = await r.json(); data.assets = data.assets.filter(a => a.steps.length); $('count').textContent = `${count(data.assets.length)} free`; $('only-row').hidden = !data.assets.some(a => a.hero); draw(); route() }
+try { data = await assets(); $('count').textContent = `${count(data.assets.length)} free`; $('only-row').hidden = !data.assets.some(a => a.hero); draw(); route() }
 catch (e) { console.error(e); $('list').replaceChildren(make('p', { className: 'state' }, 'The asset list did not load. Reload the page, or open the ', make('a', { href: 'https://github.com/PandhuWibowo/asia-3d-assets/blob/main/CATALOG.md', textContent: 'catalogue on GitHub' }), '.')) }

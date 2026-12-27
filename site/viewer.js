@@ -17,7 +17,7 @@ export class Viewer {
     this.grey = { value: 0 }; this.clock = new THREE.Timer(); this.loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/draco/gltf/')); new ResizeObserver(() => this.fit()).observe(canvas.parentElement); this.fit(); this.gl.setAnimationLoop(() => this.tick())
   }
   fit() { const { clientWidth: w, clientHeight: h } = this.canvas.parentElement; if (!w || !h) return; this.gl.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.dirty = true }
-  tick() { this.clock.update(); if (!this.model) return; const dt = Math.min(this.clock.getDelta(), .1); this.orbit.update(); if (this.action) { this.mixer.update(dt); this.dirty = true } if (this.dirty) { this.gl.render(this.scene, this.camera); this.dirty = false } }
+  tick() { this.clock.update(); if (!this.model) return; const dt = Math.min(this.clock.getDelta(), .1); this.orbit.update(); if (this.action) { this.mixer.update(dt); this.dirty = true } if (this.dirty) { this.before?.(); this.gl.render(this.scene, this.camera); this.dirty = false } }
   clear() {
     for (const o of [this.model, this.ruler]) if (o) { this.scene.remove(o); o.traverse(m => { if (!m.isMesh) return; m.geometry.dispose(); for (const x of [m.material].flat()) { for (const v of Object.values(x)) if (v?.isTexture) { v.dispose(); v.image?.close?.() } x.dispose() } }) }
     this.model = this.ruler = this.action = this.mixer = null; this.gl.renderLists.dispose(); this.gl.clear()
@@ -31,16 +31,20 @@ export class Viewer {
     file.scene.traverse(m => { if (!m.isMesh) return; m.castShadow = m.receiveShadow = true; if (m.isSkinnedMesh) m.frustumCulled = false; for (const x of [m.material].flat()) this.greyable(x); if (m.morphTargetDictionary) this.faces.push(m) }); this.lid = file.scene.getObjectByName('ceiling')
     const box = new THREE.Box3().setFromObject(file.scene, true), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3()), r = Math.max(size.length() / 2, .01), wide = Math.max(size.x, size.y, size.z)
     const block = wide < .3 ? .01 : wide < 2.5 ? .1 : wide < 70 ? 1 : wide < 700 ? 10 : 100; this.ruler = this.blocks(block, size, mid, box); this.scene.add(this.ruler)
-    this.floor.position.set(mid.x, box.min.y - r * .0015, mid.z); this.floor.scale.setScalar(r * 12); this.sun.target.position.copy(mid); this.sun.position.copy(mid).add(new THREE.Vector3(.55, 1.15, .8).multiplyScalar(r * 2)); const c = this.sun.shadow.camera; c.left = c.bottom = -r * 1.35; c.right = c.top = r * 1.35; c.near = r * .1; c.far = r * 6; c.updateProjectionMatrix(); this.sun.shadow.normalBias = r * .002; this.sun.shadow.bias = -.0004
+    this.lit(mid, r, box.min.y)
     if (!keep) this.frame(box.clone().expandByObject(this.ruler), mid, r)
     this.dirty = true; return { lid: !!this.lid, block: block < 1 ? `${block * 100} cm` : `${block} m`, motions: this.clips.map(c => c.name).sort(), faces: [...new Set(this.faces.flatMap(m => Object.keys(m.morphTargetDictionary)))] }
   }
-  /** Moves the camera so that the box just fits. The model keeps turning around its own middle. */
-  frame(box, mid, r) {
-    const back = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(77), THREE.MathUtils.degToRad(30)), right = new THREE.Vector3(0, 1, 0).cross(back).normalize(), up = back.clone().cross(right), v = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)), h = v * this.camera.aspect, look = mid.clone(), p = new THREE.Vector3(); let far = 0
+  /** Sun, shadow, and floor for things of radius r around mid that stand at the height low. */
+  lit(mid, r, low) {
+    this.floor.position.set(mid.x, low - r * .0015, mid.z); this.floor.scale.setScalar(r * 12); this.sun.target.position.copy(mid); this.sun.position.copy(mid).add(new THREE.Vector3(.55, 1.15, .8).multiplyScalar(r * 2)); const c = this.sun.shadow.camera; c.left = c.bottom = -r * 1.35; c.right = c.top = r * 1.35; c.near = r * .1; c.far = r * 6; c.updateProjectionMatrix(); this.sun.shadow.normalBias = r * .002; this.sun.shadow.bias = -.0004
+  }
+  /** Moves the camera so that the box, or a list of boxes, just fits. back = from the model to the camera. The model keeps turning around its own middle, unless aside lets the camera move to the side as well. */
+  frame(box, mid, r, back = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(77), THREE.MathUtils.degToRad(30)), aside) {
+    const right = new THREE.Vector3(0, 1, 0).cross(back).normalize(), up = back.clone().cross(right), v = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)), h = v * this.camera.aspect, look = mid.clone(), p = new THREE.Vector3(), boxes = [box].flat(); let far = 0
     for (let pass = 0; pass < 4; pass++) {
-      let low = Infinity, high = -Infinity; const each = f => { for (let i = 0; i < 8; i++) f(p.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(look)) }
-      far = 0; each(p => far = Math.max(far, p.dot(back) + Math.max(Math.abs(p.dot(right)) / h, Math.abs(p.dot(up)) / v) / .9)); each(p => { const y = p.dot(up) / (far - p.dot(back)); low = Math.min(low, y); high = Math.max(high, y) }); if (pass < 3) look.y += (low + high) / 2 * far
+      let low = Infinity, high = -Infinity, first = Infinity, last = -Infinity; const each = f => { for (const b of boxes) for (let i = 0; i < 8; i++) f(p.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).sub(look)) }
+      far = 0; each(p => far = Math.max(far, p.dot(back) + Math.max(Math.abs(p.dot(right)) / h, Math.abs(p.dot(up)) / v) / .9)); each(p => { const d = far - p.dot(back), y = p.dot(up) / d, x = p.dot(right) / d; low = Math.min(low, y); high = Math.max(high, y); first = Math.min(first, x); last = Math.max(last, x) }); if (pass < 3) { look.y += (low + high) / 2 * far; if (aside) look.addScaledVector(right, (first + last) / 2 * far) }
     }
     this.orbit.target.copy(look); this.camera.position.copy(look).addScaledVector(back, far); this.camera.near = far / 400; this.camera.far = far * 12; this.camera.updateProjectionMatrix(); this.orbit.maxDistance = far * 4; this.orbit.minDistance = r * .05
   }

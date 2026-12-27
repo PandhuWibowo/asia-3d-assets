@@ -87,6 +87,18 @@ Open an asset in the [gallery]({{gallery}}) and look under **Colours**. Each swa
 
 Your browser paints the file, so nothing is uploaded.
 
+## Mix models into one scene
+
+The [scene mixer]({{gallery}}/mix.html) puts several models into one file. Open it directly, or press **Mix with other models** next to an asset in the gallery.
+
+- Press a picture to add that model. **Goes with** lists what has a place on the one you chose: people for the seats of an angkot, a becak, or a chair, a helmet and a jacket for a rider, a box for the motorcycle, hair for a head.
+- Drag a model to move it. Pull the yellow dot on its ring to turn it. Small things stay on top of a table, and move with it.
+- With the keyboard: arrows move, Q and E turn, Page Up and Page Down lift, Delete removes, and Ctrl or Cmd with Z goes back.
+- **Take it apart** swaps a model for its [spare parts](Parts), and **Lay the parts out** spreads them on the floor.
+- **Copy the link** keeps the whole scene in the address, with the places and the colours.
+- **Download the scene** makes one GLB. Every model is an object with its own name, so you can still take the scene apart in Blender or Godot. People who stand keep their motions, and people who sit keep their pose. A hero comes with 2K textures.
+- **Copy the credit line** gives you one line that names everything in the scene.
+
 ## For close-ups
 
 Some assets also have a [hero version](Hero-models): the same thing with rounder shapes and its own textures in 8K, 4K, 2K, or 1K. The files are on the [release]({{hub}}/releases/tag/hero), not in the folders, because they are large.

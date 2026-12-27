@@ -53,9 +53,10 @@ function join_(bins) { if (bins.length === 1) return bins[0]; const all = new Ui
 
 const LISTS = ['accessors', 'bufferViews', 'images', 'samplers', 'textures', 'materials', 'meshes', 'cameras', 'skins', 'nodes', 'animations']
 /** One file with several models in it. things = [{file, name, matrix (16 numbers, columns first), key, pose, wears}].
-    Things with the same key share shapes and pictures. pose = {name of a node: {rotation, translation, scale}} replaces where the bones rest.
-    wears = place in the list of the thing whose skeleton this one uses, for clothes; the bones are matched by name. */
-export function join(things, title = 'Asia 3D Assets') {
+    Things with the same key share shapes and pictures. pose = {name of a node: {rotation, translation, scale}} replaces where the bones rest, still = leave the motions out.
+    on = [place in the list of an earlier thing, name of one of its nodes or nothing] hangs this one there. wears = place in the list of the thing whose skeleton this one uses, for clothes; the bones are matched by name.
+    credit = text for everybody who has a share in it. */
+export function join(things, title = 'Asia 3D Assets', credit = 'CC BY 4.0, Asia 3D Assets by PandhuWibowo') {
   const out = Object.fromEntries(LISTS.map(k => [k, []])), bins = [], once = new Map(), used = new Set(), needed = new Set(), roots = [], at = []; let long = 0, lights
   for (const [n, t] of things.entries()) {
     const { json, bin } = t.file; let base = once.get(t.key ?? t.file)
@@ -72,10 +73,11 @@ export function join(things, title = 'Asia 3D Assets') {
     for (const o of nodes) { if (o.children) o.children = o.children.map(i => i + first); if (o.mesh !== undefined) o.mesh += base.meshes; if (o.skin !== undefined) o.skin += skin; if (o.camera !== undefined) o.camera += base.cameras; const l = o.extensions?.KHR_lights_punctual; if (l) l.light += base.lights; const p = t.pose?.[o.name]; if (p) { delete o.matrix; Object.assign(o, p) } }
     const bone = i => worn ? worn.get(json.nodes[i].name) ?? at[t.wears].first : i + first
     for (const s of json.skins ?? []) out.skins.push({ ...s, joints: s.joints.map(bone), ...s.inverseBindMatrices === undefined ? {} : { inverseBindMatrices: s.inverseBindMatrices + base.accessors }, ...s.skeleton === undefined ? {} : { skeleton: bone(s.skeleton) } })
-    if (!t.pose && !worn) for (const a of json.animations ?? []) out.animations.push({ ...a, name: things.length > 1 ? `${t.name}_${a.name}` : a.name, samplers: a.samplers.map(s => ({ ...s, input: s.input + base.accessors, output: s.output + base.accessors })), channels: a.channels.map(c => ({ ...c, target: { ...c.target, node: c.target.node + first } })) })
+    if (!t.still && !worn) for (const a of json.animations ?? []) out.animations.push({ ...a, name: things.length > 1 ? `${t.name}_${a.name}` : a.name, samplers: a.samplers.map(s => ({ ...s, input: s.input + base.accessors, output: s.output + base.accessors })), channels: a.channels.map(c => ({ ...c, target: { ...c.target, node: c.target.node + first } })) })
     out.nodes.push(...nodes); const top = (worn ? nodes.map((_, i) => i) : json.scenes[json.scene ?? 0].nodes).map(i => i + first), still = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
-    out.nodes.push({ name: t.name, children: top, ...t.matrix && t.matrix.some((v, i) => Math.abs(v - still[i]) > 1e-9) ? { matrix: [...t.matrix] } : {} }); roots.push(out.nodes.length - 1);
+    out.nodes.push({ name: t.name, children: top, ...t.matrix && t.matrix.some((v, i) => Math.abs(v - still[i]) > 1e-9) ? { matrix: [...t.matrix] } : {} }); const root = out.nodes.length - 1; at[n].root = root
+    if (t.on) { const to = out.nodes[at[t.on[0]].names.get(t.on[1]) ?? at[t.on[0]].root]; (to.children ??= []).push(root) } else roots.push(root)
   }
-  const json = { asset: { version: '2.0', generator: 'Asia 3D Assets, mixed in the gallery', copyright: 'CC BY 4.0, Asia 3D Assets by PandhuWibowo' }, scene: 0, scenes: [{ name: title, nodes: roots }], ...lights ? { extensions: { KHR_lights_punctual: { lights } } } : {} }
+  const json = { asset: { version: '2.0', generator: 'Asia 3D Assets, mixed in the gallery', copyright: credit }, scene: 0, scenes: [{ name: title, nodes: roots }], ...lights ? { extensions: { KHR_lights_punctual: { lights } } } : {} }
   for (const k of LISTS) if (out[k].length) json[k] = out[k]; if (used.size) json.extensionsUsed = [...used]; if (needed.size) json.extensionsRequired = [...needed]; return { json, bin: join_(bins) }
 }

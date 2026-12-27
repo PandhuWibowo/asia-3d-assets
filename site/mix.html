@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mix a scene, Asia 3D Assets</title>
+<meta name="description" content="Put free models of everyday Asia together, give them your own colours, and download the scene as one GLB file.">
+<meta property="og:title" content="Mix a scene with Asia 3D Assets">
+<meta property="og:description" content="Put free models of everyday Asia together, give them your own colours, and download the scene as one GLB file.">
+<meta property="og:image" content="https://pandhuwibowo.github.io/asia-3d-assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc61a">
+<script>try { const t = localStorage.theme; if (t) document.documentElement.dataset.theme = t } catch {}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans@6.0.0/index.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module" src="mix.js"></script>
+</head>
+<body class="mixer">
+<div class="stage" id="stage">
+  <canvas id="canvas" tabindex="0" aria-label="3D view of your scene. Arrow keys move the chosen model, Q and E turn it, Delete removes it." aria-describedby="m-keys"></canvas>
+  <p id="v-state" role="status">Loading the asset list</p>
+  <div class="start" id="m-start" hidden><p>Your scene is empty. Pick a model from the list, or start with one of these:</p><div id="m-examples"></div></div>
+</div>
+<aside>
+  <nav class="bar" aria-label="Scene"><a class="button" href="./">Gallery</a><button id="m-undo" type="button" disabled>Undo</button><button id="m-redo" type="button" disabled>Redo</button><button id="theme" type="button">Dark</button></nav>
+  <h1>Mix a scene</h1>
+  <div class="find-row"><label><span class="hide">Search the models</span><input id="m-find" type="search" placeholder="Add a model, like becak" autocomplete="off" spellcheck="false"></label><label><span class="hide">Category</span><select id="m-cat"><option value="">All</option></select></label></div>
+  <div class="picks" id="m-picks" tabindex="0" role="region" aria-label="Models to add"></div>
+  <section class="one" id="m-one" hidden aria-labelledby="m-title">
+    <h2 id="m-title" tabindex="-1"></h2>
+    <p class="on" id="m-on" hidden></p>
+    <fieldset id="v-steps"><legend>Level of detail</legend></fieldset>
+    <div class="set" id="m-place"><label>Turn <input id="m-turn" type="range" min="0" max="355" step="5"><output id="m-angle" for="m-turn"></output></label><label><span id="m-over">Height above the ground</span> <span><input id="m-height" type="number" min="-5" max="60" step="0.05" inputmode="decimal"> m</span></label></div>
+    <div class="paint" id="v-paint" role="group" aria-labelledby="v-paint-title"><h3 id="v-paint-title">Colours</h3><div class="swatches" id="v-swatches"></div><div class="row"><button id="v-more" type="button"></button><button id="v-shuffle" type="button">Shuffle</button><button id="v-original" type="button" hidden>Original colours</button></div></div>
+    <div class="row"><button id="m-apart" type="button" hidden>Take it apart</button><button id="m-lay" type="button" hidden>Lay the parts out</button><button id="m-down" type="button" hidden>Put on the ground</button><button id="m-twin" type="button">Duplicate</button><button id="m-gone" type="button">Remove</button></div>
+  </section>
+  <section id="m-all" hidden><h2>In this scene</h2><div id="m-list"></div><p id="m-sum"></p><div class="row"><button id="m-look" type="button">Show everything</button><button id="m-link" type="button">Copy the link</button><button id="v-credit" type="button">Copy the credit line</button><button id="m-clear" type="button">Start over</button></div></section>
+  <details id="m-keys"><summary>Mouse, touch, and keys</summary><p>Drag a model to move it, and the yellow dot to turn it. Things can stand on tables, floors, and roads. Drag empty ground to turn the view, scroll or pinch to zoom.</p><p>By touch, press a model to choose it first. Then drag it.</p><dl><dt>Arrows</dt><dd>Move by 10 cm, with Shift by 1 m</dd><dt>Q, E</dt><dd>Turn by 15°</dd><dt>Page up, Page down</dt><dd>Higher, lower</dd><dt>Ctrl D</dt><dd>Duplicate</dd><dt>Delete</dt><dd>Remove</dd><dt>Ctrl Z</dt><dd>Undo, with Shift redo</dd></dl></details>
+  <div class="take"><p id="v-making" role="status"></p><button class="main" id="m-save" type="button" disabled>Download the scene</button></div>
+</aside>
+<noscript><p class="state">Mixing needs JavaScript. The <a href="https://github.com/PandhuWibowo/asia-3d-assets/blob/main/CATALOG.md">catalogue on GitHub</a> lists every model without it.</p></noscript>
+</body>
+</html>
