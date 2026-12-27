@@ -5206,6 +5206,18 @@
       "bike_brake_disc.glb": 162996,
       "bike_brake_disc_lod1.glb": 120376,
       "bike_brake_disc_lod2.glb": 40392
+    },
+    "hero": {
+      "triangles": 48846,
+      "release": "hero",
+      "files": {
+        "8k": 18378372,
+        "4k": 7276140,
+        "2k": 3933572,
+        "1k": 2856968
+      },
+      "web": 456696,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_{size}.glb"
     }
   },
   {
@@ -5260,6 +5272,18 @@
       "bike_brake_front.glb": 907600,
       "bike_brake_front_lod1.glb": 457024,
       "bike_brake_front_lod2.glb": 194216
+    },
+    "hero": {
+      "triangles": 253016,
+      "release": "hero",
+      "files": {
+        "8k": 40413192,
+        "4k": 22507304,
+        "2k": 17249388,
+        "1k": 15756456
+      },
+      "web": 1966908,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_{size}.glb"
     }
   },
   {
@@ -5314,6 +5338,18 @@
       "bike_brake_rear.glb": 1193020,
       "bike_brake_rear_lod1.glb": 577452,
       "bike_brake_rear_lod2.glb": 245168
+    },
+    "hero": {
+      "triangles": 317214,
+      "release": "hero",
+      "files": {
+        "8k": 48980104,
+        "4k": 27723352,
+        "2k": 21443000,
+        "1k": 19675348
+      },
+      "web": 2438572,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_rear_hero_{size}.glb"
     }
   },
   {
@@ -5357,6 +5393,18 @@
       "bike_cassette.glb": 367128,
       "bike_cassette_lod1.glb": 212176,
       "bike_cassette_lod2.glb": 26764
+    },
+    "hero": {
+      "triangles": 135890,
+      "release": "hero",
+      "files": {
+        "8k": 33699384,
+        "4k": 16085400,
+        "2k": 10249584,
+        "1k": 8258660
+      },
+      "web": 1253648,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_cassette_hero_{size}.glb"
     }
   },
   {
@@ -5400,6 +5448,18 @@
       "bike_chain.glb": 822316,
       "bike_chain_lod1.glb": 416696,
       "bike_chain_lod2.glb": 13620
+    },
+    "hero": {
+      "triangles": 49608,
+      "release": "hero",
+      "files": {
+        "8k": 49270356,
+        "4k": 18507176,
+        "2k": 8212896,
+        "1k": 4718344
+      },
+      "web": 1132364,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_chain_hero_{size}.glb"
     }
   },
   {
@@ -5444,6 +5504,18 @@
       "bike_chain_guide.glb": 373184,
       "bike_chain_guide_lod1.glb": 157320,
       "bike_chain_guide_lod2.glb": 61852
+    },
+    "hero": {
+      "triangles": 150536,
+      "release": "hero",
+      "files": {
+        "8k": 35727428,
+        "4k": 16433004,
+        "2k": 10826748,
+        "1k": 9341684
+      },
+      "web": 1271852,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_chain_guide_hero_{size}.glb"
     }
   },
   {
@@ -5491,6 +5563,18 @@
       "bike_crankset.glb": 731996,
       "bike_crankset_lod1.glb": 387868,
       "bike_crankset_lod2.glb": 159312
+    },
+    "hero": {
+      "triangles": 216968,
+      "release": "hero",
+      "files": {
+        "8k": 38331904,
+        "4k": 20721884,
+        "2k": 15510096,
+        "1k": 14018464
+      },
+      "web": 1769864,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_crankset_hero_{size}.glb"
     }
   },
   {
@@ -5540,6 +5624,18 @@
       "bike_derailleur.glb": 558648,
       "bike_derailleur_lod1.glb": 272172,
       "bike_derailleur_lod2.glb": 118300
+    },
+    "hero": {
+      "triangles": 185732,
+      "release": "hero",
+      "files": {
+        "8k": 38562188,
+        "4k": 19057856,
+        "2k": 13299632,
+        "1k": 11692340
+      },
+      "web": 1541448,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_derailleur_hero_{size}.glb"
     }
   },
   {
@@ -5594,6 +5690,18 @@
       "bike_fork.glb": 1574848,
       "bike_fork_lod1.glb": 735308,
       "bike_fork_lod2.glb": 291468
+    },
+    "hero": {
+      "triangles": 472426,
+      "release": "hero",
+      "files": {
+        "8k": 56283964,
+        "4k": 38414240,
+        "2k": 33056724,
+        "1k": 31399292
+      },
+      "web": 3630692,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_fork_hero_{size}.glb"
     }
   },
   {
@@ -5648,6 +5756,18 @@
       "bike_frame.glb": 2473976,
       "bike_frame_lod1.glb": 1136192,
       "bike_frame_lod2.glb": 452092
+    },
+    "hero": {
+      "triangles": 909998,
+      "release": "hero",
+      "files": {
+        "8k": 91597172,
+        "4k": 70529496,
+        "2k": 63794748,
+        "1k": 61532676
+      },
+      "web": 7077580,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_frame_hero_{size}.glb"
     }
   },
   {
@@ -5754,6 +5874,18 @@
       "bike_pedal.glb": 366672,
       "bike_pedal_lod1.glb": 170364,
       "bike_pedal_lod2.glb": 91640
+    },
+    "hero": {
+      "triangles": 160796,
+      "release": "hero",
+      "files": {
+        "8k": 35656944,
+        "4k": 15984012,
+        "2k": 10315260,
+        "1k": 8869440
+      },
+      "web": 1144712,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_pedal_hero_{size}.glb"
     }
   },
   {
@@ -5819,6 +5951,18 @@
       "bike_rim.glb": 117436,
       "bike_rim_lod1.glb": 65748,
       "bike_rim_lod2.glb": 32600
+    },
+    "hero": {
+      "triangles": 30240,
+      "release": "hero",
+      "files": {
+        "8k": 26882544,
+        "4k": 8466140,
+        "2k": 3370508,
+        "1k": 1996932
+      },
+      "web": 357452,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_rim_hero_{size}.glb"
     }
   },
   {
@@ -5866,6 +6010,18 @@
       "bike_saddle.glb": 354072,
       "bike_saddle_lod1.glb": 126336,
       "bike_saddle_lod2.glb": 54976
+    },
+    "hero": {
+      "triangles": 122706,
+      "release": "hero",
+      "files": {
+        "8k": 38569404,
+        "4k": 15763784,
+        "2k": 8016100,
+        "1k": 6056064
+      },
+      "web": 681852,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_saddle_hero_{size}.glb"
     }
   },
   {
@@ -5912,6 +6068,18 @@
       "bike_seatpost.glb": 319456,
       "bike_seatpost_lod1.glb": 178552,
       "bike_seatpost_lod2.glb": 77176
+    },
+    "hero": {
+      "triangles": 101198,
+      "release": "hero",
+      "files": {
+        "8k": 33507584,
+        "4k": 13567304,
+        "2k": 7725108,
+        "1k": 6190648
+      },
+      "web": 882372,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_seatpost_hero_{size}.glb"
     }
   },
   {
@@ -5960,6 +6128,18 @@
       "bike_shifter.glb": 362436,
       "bike_shifter_lod1.glb": 160080,
       "bike_shifter_lod2.glb": 78792
+    },
+    "hero": {
+      "triangles": 81162,
+      "release": "hero",
+      "files": {
+        "8k": 33108044,
+        "4k": 13171720,
+        "2k": 7256520,
+        "1k": 5645312
+      },
+      "web": 822768,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_shifter_hero_{size}.glb"
     }
   },
   {
@@ -6011,6 +6191,18 @@
       "bike_shock.glb": 481912,
       "bike_shock_lod1.glb": 259432,
       "bike_shock_lod2.glb": 124196
+    },
+    "hero": {
+      "triangles": 204342,
+      "release": "hero",
+      "files": {
+        "8k": 33973452,
+        "4k": 17546956,
+        "2k": 12493680,
+        "1k": 11002860
+      },
+      "web": 1361088,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_shock_hero_{size}.glb"
     }
   },
   {
@@ -6074,6 +6266,18 @@
       "bike_tyre.glb": 807268,
       "bike_tyre_lod1.glb": 367444,
       "bike_tyre_lod2.glb": 99604
+    },
+    "hero": {
+      "triangles": 143136,
+      "release": "hero",
+      "files": {
+        "8k": 56341376,
+        "4k": 25138844,
+        "2k": 15006060,
+        "1k": 11466740
+      },
+      "web": 2094232,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_tyre_hero_{size}.glb"
     }
   },
   {
@@ -6127,6 +6331,18 @@
       "bike_wheel_front.glb": 1454348,
       "bike_wheel_front_lod1.glb": 632076,
       "bike_wheel_front_lod2.glb": 220468
+    },
+    "hero": {
+      "triangles": 270450,
+      "release": "hero",
+      "files": {
+        "8k": 62177452,
+        "4k": 31471888,
+        "2k": 21326512,
+        "1k": 17597700
+      },
+      "web": 2650416,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_front_hero_{size}.glb"
     }
   },
   {
@@ -6180,6 +6396,18 @@
       "bike_wheel_rear.glb": 1463984,
       "bike_wheel_rear_lod1.glb": 638884,
       "bike_wheel_rear_lod2.glb": 222512
+    },
+    "hero": {
+      "triangles": 273036,
+      "release": "hero",
+      "files": {
+        "8k": 62519728,
+        "4k": 31666468,
+        "2k": 21466476,
+        "1k": 17716192
+      },
+      "web": 2659356,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_rear_hero_{size}.glb"
     }
   },
   {

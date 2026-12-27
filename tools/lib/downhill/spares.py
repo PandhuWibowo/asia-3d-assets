@@ -64,15 +64,15 @@ def seen(points, way, fill, res):
         q = points - look; b, x, y = q @ back, q @ right, q @ up; far = max((b + np.abs(x) / (h * fill)).max(), (b + np.abs(y) / (v * fill)).max()); px, py = x / (far - b), y / (far - b); look = look + right * (px.min() + px.max()) / 2 * far + up * (py.min() + py.max()) / 2 * far
     return look, far
 def make(name):
-    title, style, build, up, front, lying, mounts, views = SPARES[name]; folder = f"{sys.argv[sys.argv.index('--') + 1]}/parts/{name}"; os.makedirs(folder, exist_ok=True); first = LEVEL[0]; pose = []
+    title, style, build, up, front, lying, mounts, views = SPARES[name]; folder = f"{sys.argv[sys.argv.index('--') + 1]}/parts/{name}"; os.makedirs(folder, exist_ok=True); first = LEVEL[0]
+    def lie():
+        """All levels of detail lie the same way, the hero too: like the light version, because a finer shape can come to rest on another side."""
+        LEVEL[0] = 2; clear_scene(); P = np.concatenate([p.P for _, _, p, _ in build()]); u = unit(resting(P, up) if lying else np.asarray(up, float)); f = np.asarray(front, float); f = unit(f - u * (f @ u)); M = np.array([f, np.cross(u, f), u]); Q = P.reshape(-1, 3) @ M.T; lo, hi = Q.min(0), Q.max(0); return M, np.array((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))
     def write(level):
-        LEVEL[0] = level; clear_scene(); parts = build()
-        if not pose:  # all levels of detail lie the same way
-            P = np.concatenate([p.P for _, _, p, _ in parts]); u = unit(resting(P, up) if lying else np.asarray(up, float)); f = np.asarray(front, float); f = unit(f - u * (f @ u)); M = np.array([f, np.cross(u, f), u]); Q = P.reshape(-1, 3) @ M.T; lo, hi = Q.min(0), Q.max(0); pose.extend((M, np.array((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))))
-        M, o = pose; obs = bike.objects([(n, on, p.to(o, *M.T), np.asarray(at, float) @ M.T + o, None) for n, on, p, at in parts], {}); top = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(top); obs[0].parent = top; bpy.context.view_layer.update()
+        LEVEL[0] = level; clear_scene(); parts = build(); obs = bike.objects([(n, on, p.to(o, *M.T), np.asarray(at, float) @ M.T + o, None) for n, on, p, at in parts], {}); top = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(top); obs[0].parent = top; bpy.context.view_layer.update()
         for x in [top, *obs]: x.select_set(True)
         bpy.ops.export_scene.gltf(filepath=f"{folder}/{name}{f'_lod{level - 1}' if level > 1 else ''}.glb", export_format="GLB", use_selection=True, export_yup=True, export_animations=False); return obs
-    lighter = {} if FAST else {f"triangles_lod{k - 1}": sum(map(triangles, write(k))) for k in (2, 3)}; obs = write(first); q = np.concatenate([np.array([o.matrix_world @ v.co for v in o.data.vertices]) for o in obs]); lo, hi = q.min(0), q.max(0); d = hi - lo; M, o = pose; D = np.array([(0, 1, 0), (0, 0, 1), (1, 0, 0)], float); where = []
+    M, o = lie(); lighter = {} if FAST else {f"triangles_lod{k - 1}": sum(map(triangles, write(k))) for k in (2, 3)}; obs = write(first); q = np.concatenate([np.array([o.matrix_world @ v.co for v in o.data.vertices]) for o in obs]); lo, hi = q.min(0), q.max(0); d = hi - lo; D = np.array([(0, 1, 0), (0, 0, 1), (1, 0, 0)], float); where = []
     for spot, R, t in mounts:
         turn_ = D @ R @ M.T @ D.T; at = D @ (R @ (-M.T @ o) + t); r = Matrix(turn_.tolist()).to_quaternion(); where.append(dict(on="downhill_bike", **dict(spot=spot) if spot else {}, position=[round(float(x), 5) for x in at], rotation=[round(float(x), 6) for x in (r.x, r.y, r.z, r.w)]))
     info = dict(name=name, title=title, category="parts", style=style, size_m=dict(length=round(float(d[1]), 3), width=round(float(d[0]), 3), height=round(float(d[2]), 3)), triangles=sum(map(triangles, obs)), parts=[x.name for x in obs], material=sorted({m.name for x in obs for m in x.data.materials if m}), mounts=where, **(dict(inside=INSIDE[name]) if name in INSIDE else {}), **lighter); json.dump(info, open(f"{folder}/info.json", "w"), indent=2, ensure_ascii=False); print("ASSETS", name, info["triangles"], info["size_m"])
