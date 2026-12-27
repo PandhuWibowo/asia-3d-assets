@@ -2637,6 +2637,18 @@
       "office_desk.glb": 220044,
       "office_desk_lod1.glb": 85116,
       "office_desk_lod2.glb": 10608
+    },
+    "hero": {
+      "triangles": 9288,
+      "release": "hero",
+      "files": {
+        "8k": 34266120,
+        "4k": 9810368,
+        "2k": 2850588,
+        "1k": 1066624
+      },
+      "web": 272016,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/office_desk_hero_{size}.glb"
     }
   },
   {
@@ -2839,6 +2851,18 @@
       "ojol_helmet.glb": 1034548,
       "ojol_helmet_lod1.glb": 249944,
       "ojol_helmet_lod2.glb": 105108
+    },
+    "hero": {
+      "triangles": 85644,
+      "release": "hero",
+      "files": {
+        "8k": 40375764,
+        "4k": 14640908,
+        "2k": 6624072,
+        "1k": 4538556
+      },
+      "web": 895880,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_{size}.glb"
     }
   },
   {
@@ -4073,6 +4097,18 @@
       "water_dispenser.glb": 212704,
       "water_dispenser_lod1.glb": 142480,
       "water_dispenser_lod2.glb": 82576
+    },
+    "hero": {
+      "triangles": 27798,
+      "release": "hero",
+      "files": {
+        "8k": 28292344,
+        "4k": 8204600,
+        "2k": 2822376,
+        "1k": 1547932
+      },
+      "web": 311484,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_dispenser_hero_{size}.glb"
     }
   },
   {

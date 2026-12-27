@@ -81,7 +81,7 @@
 | <img src="assets/furniture/filing_cabinet/preview.png" width="220"> | Filing cabinet | 5,432 | [filing_cabinet.glb](assets/furniture/filing_cabinet/filing_cabinet.glb) (0.2 MB) |
 | <img src="assets/furniture/meeting_table/preview.png" width="220"> | Meeting table | 3,912 | [meeting_table.glb](assets/furniture/meeting_table/meeting_table.glb) (0.1 MB) |
 | <img src="assets/furniture/office_chair/preview.png" width="220"> | Office chair | 16,056 | [office_chair.glb](assets/furniture/office_chair/office_chair.glb) (0.4 MB) |
-| <img src="assets/furniture/office_desk/preview.png" width="220"> | Office desk | 7,768 | [office_desk.glb](assets/furniture/office_desk/office_desk.glb) (0.2 MB) |
+| <img src="assets/furniture/office_desk/preview.png" width="220"> | Office desk | 7,768 | [office_desk.glb](assets/furniture/office_desk/office_desk.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/office_desk_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/office_desk_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/office_desk_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/office_desk_hero_1k.glb) |
 | <img src="assets/furniture/plastic_chair/preview.png" width="220"> | Plastic chair | 2,692 | [plastic_chair.glb](assets/furniture/plastic_chair/plastic_chair.glb) (0.1 MB) |
 | <img src="assets/furniture/plastic_stool/preview.png" width="220"> | Plastic stool | 4,604 | [plastic_stool.glb](assets/furniture/plastic_stool/plastic_stool.glb) (0.2 MB) |
 | <img src="assets/furniture/standing_mirror/preview.png" width="220"> | Standing mirror | 3,256 | [standing_mirror.glb](assets/furniture/standing_mirror/standing_mirror.glb) (0.9 MB) |
@@ -93,7 +93,7 @@
 | | Name | Triangles | File |
 |---|---|---|---|
 | <img src="assets/gear/delivery_bag/preview.png" width="220"> | Food delivery bag | 9,500 | [delivery_bag.glb](assets/gear/delivery_bag/delivery_bag.glb) (0.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_1k.glb) |
-| <img src="assets/gear/ojol_helmet/preview.png" width="220"> | Ojol helmet | 23,300 | [ojol_helmet.glb](assets/gear/ojol_helmet/ojol_helmet.glb) (1.0 MB) |
+| <img src="assets/gear/ojol_helmet/preview.png" width="220"> | Ojol helmet | 23,300 | [ojol_helmet.glb](assets/gear/ojol_helmet/ojol_helmet.glb) (1.0 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_1k.glb) |
 
 ## Hair
 
@@ -154,7 +154,7 @@
 | <img src="assets/interiors/glass_partition/preview.png" width="220"> | Glass partition | 88 | [glass_partition.glb](assets/interiors/glass_partition/glass_partition.glb) (0.0 MB) |
 | <img src="assets/interiors/office_room/preview.png" width="220"> | Office room | 143,412 | [office_room.glb](assets/interiors/office_room/office_room.glb) (5.3 MB) |
 | <img src="assets/interiors/potted_plant/preview.png" width="220"> | Potted plant | 848 | [potted_plant.glb](assets/interiors/potted_plant/potted_plant.glb) (0.0 MB) |
-| <img src="assets/interiors/water_dispenser/preview.png" width="220"> | Water dispenser | 5,218 | [water_dispenser.glb](assets/interiors/water_dispenser/water_dispenser.glb) (0.2 MB) |
+| <img src="assets/interiors/water_dispenser/preview.png" width="220"> | Water dispenser | 5,218 | [water_dispenser.glb](assets/interiors/water_dispenser/water_dispenser.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_dispenser_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_dispenser_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_dispenser_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_dispenser_hero_1k.glb) |
 
 ## Landmarks
 
