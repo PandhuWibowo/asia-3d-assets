@@ -2551,6 +2551,18 @@
       "filing_cabinet.glb": 155412,
       "filing_cabinet_lod1.glb": 84840,
       "filing_cabinet_lod2.glb": 5440
+    },
+    "hero": {
+      "triangles": 5544,
+      "release": "hero",
+      "files": {
+        "8k": 20032604,
+        "4k": 6048088,
+        "2k": 1878420,
+        "1k": 713112
+      },
+      "web": 143876,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/filing_cabinet_hero_{size}.glb"
     }
   },
   {
@@ -5260,6 +5272,18 @@
       "feature_phone.glb": 292604,
       "feature_phone_lod1.glb": 151552,
       "feature_phone_lod2.glb": 38140
+    },
+    "hero": {
+      "triangles": 30026,
+      "release": "hero",
+      "files": {
+        "8k": 26926940,
+        "4k": 8331216,
+        "2k": 3004492,
+        "1k": 1669836
+      },
+      "web": 271032,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/feature_phone_hero_{size}.glb"
     }
   },
   {
@@ -5675,6 +5699,18 @@
       "traffic_light.glb": 101996,
       "traffic_light_lod1.glb": 69796,
       "traffic_light_lod2.glb": 56512
+    },
+    "hero": {
+      "triangles": 2528,
+      "release": "hero",
+      "files": {
+        "8k": 24992996,
+        "4k": 7721876,
+        "2k": 2324692,
+        "1k": 785152
+      },
+      "web": 283804,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/traffic_light_hero_{size}.glb"
     }
   },
   {
