@@ -23,7 +23,7 @@ class Stage:
         return t, d
     def place(s, direction, target, distance, focus=False):
         """The camera looks at target from distance; the lights go with it."""
-        out, right, up = s.axes(direction); c = np.asarray(target, float) + out * distance; s.cam.location = c; s.cam.rotation_euler = Vector(-out).to_track_quat("-Z", "Y").to_euler(); D = s.cam.data; D.clip_start, D.clip_end = distance / 500, s.size * 40; D.dof.use_dof = focus; D.dof.focus_distance = distance; D.dof.aperture_fstop = 5.5 / distance; mid = np.array((0., 0., s.low + s.size * .22)) + np.r_[s.middle[:2], 0]
+        out, right, up = s.axes(direction); c = np.asarray(target, float) + out * distance; s.cam.location = c; s.cam.rotation_euler = Vector(-out).to_track_quat("-Z", "Y").to_euler(); D = s.cam.data; D.clip_start, D.clip_end = distance / 500, s.size * 40; D.dof.use_dof = focus and s.size < 30; D.dof.focus_distance = distance; D.dof.aperture_fstop = 5.5 / distance; mid = np.array((0., 0., s.low + s.size * .22)) + np.r_[s.middle[:2], 0]
         for o, where in s.lights:
             if where is None: far, aim = mid - np.r_[out[:2] / np.linalg.norm(out[:2]), 0] * s.size * 2.2 + (0, 0, s.size * 2.6), mid - np.r_[out[:2] / np.linalg.norm(out[:2]), 0] * s.size * 6.5 + (0, 0, s.size * .8)
             else: a, _, _ = s.axes((direction[0] + where[0], where[1])); far, aim = mid + a * where[2] * s.size, mid
