@@ -6885,6 +6885,18 @@
       "utility_pole.glb": 1975044,
       "utility_pole_lod1.glb": 1011172,
       "utility_pole_lod2.glb": 341372
+    },
+    "hero": {
+      "triangles": 70360,
+      "release": "hero",
+      "files": {
+        "8k": 38042096,
+        "4k": 17840440,
+        "2k": 10009568,
+        "1k": 6731112
+      },
+      "web": 1413932,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/utility_pole_hero_{size}.glb"
     }
   },
   {
