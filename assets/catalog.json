@@ -3114,6 +3114,18 @@
       "wooden_table.glb": 957600,
       "wooden_table_lod1.glb": 877720,
       "wooden_table_lod2.glb": 829112
+    },
+    "hero": {
+      "triangles": 75100,
+      "release": "hero",
+      "files": {
+        "8k": 42299348,
+        "4k": 15371524,
+        "2k": 6523932,
+        "1k": 3810072
+      },
+      "web": 584172,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/wooden_table_hero_{size}.glb"
     }
   },
   {
