@@ -3669,6 +3669,18 @@
       "gong.glb": 1203264,
       "gong_lod1.glb": 702308,
       "gong_lod2.glb": 457188
+    },
+    "hero": {
+      "triangles": 93652,
+      "release": "hero",
+      "files": {
+        "8k": 44818708,
+        "4k": 17258400,
+        "2k": 8546344,
+        "1k": 5837512
+      },
+      "web": 1088808,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gong_hero_{size}.glb"
     }
   },
   {
@@ -5160,15 +5172,15 @@
       "chili_sauce_lod2.glb": 79504
     },
     "hero": {
-      "triangles": 31074,
+      "triangles": 18484,
       "release": "hero",
       "files": {
-        "8k": 17258044,
-        "4k": 5846368,
-        "2k": 2420996,
-        "1k": 1472096
+        "8k": 13811748,
+        "4k": 4421420,
+        "2k": 1716556,
+        "1k": 964860
       },
-      "web": 248452,
+      "web": 140556,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/chili_sauce_hero_{size}.glb"
     }
   },
@@ -5235,6 +5247,18 @@
       "condensed_milk.glb": 112424,
       "condensed_milk_lod1.glb": 98284,
       "condensed_milk_lod2.glb": 91668
+    },
+    "hero": {
+      "triangles": 9694,
+      "release": "hero",
+      "files": {
+        "8k": 15548936,
+        "4k": 4788000,
+        "2k": 1671824,
+        "1k": 794156
+      },
+      "web": 158320,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/condensed_milk_hero_{size}.glb"
     }
   },
   {
@@ -5263,6 +5287,18 @@
       "energy_drink.glb": 107768,
       "energy_drink_lod1.glb": 96748,
       "energy_drink_lod2.glb": 91520
+    },
+    "hero": {
+      "triangles": 17358,
+      "release": "hero",
+      "files": {
+        "8k": 14668792,
+        "4k": 4693312,
+        "2k": 1786592,
+        "1k": 965152
+      },
+      "web": 146308,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/energy_drink_hero_{size}.glb"
     }
   },
   {
@@ -5336,6 +5372,18 @@
       "fish_sauce.glb": 99352,
       "fish_sauce_lod1.glb": 85920,
       "fish_sauce_lod2.glb": 79484
+    },
+    "hero": {
+      "triangles": 16494,
+      "release": "hero",
+      "files": {
+        "8k": 12532988,
+        "4k": 4112136,
+        "2k": 1640160,
+        "1k": 919360
+      },
+      "web": 136452,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/fish_sauce_hero_{size}.glb"
     }
   },
   {
@@ -5367,15 +5415,15 @@
       "gas_cylinder_lod2.glb": 39848
     },
     "hero": {
-      "triangles": 45858,
+      "triangles": 33174,
       "release": "hero",
       "files": {
-        "8k": 26844068,
-        "4k": 9546260,
-        "2k": 4011596,
-        "1k": 2359828
+        "8k": 16369192,
+        "4k": 5615020,
+        "2k": 2485292,
+        "1k": 1585164
       },
-      "web": 521304,
+      "web": 253296,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gas_cylinder_hero_{size}.glb"
     }
   },
@@ -5622,6 +5670,18 @@
       "water_gallon.glb": 115748,
       "water_gallon_lod1.glb": 91584,
       "water_gallon_lod2.glb": 79788
+    },
+    "hero": {
+      "triangles": 35894,
+      "release": "hero",
+      "files": {
+        "8k": 12372472,
+        "4k": 4318948,
+        "2k": 2128708,
+        "1k": 1521164
+      },
+      "web": 179464,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_gallon_hero_{size}.glb"
     }
   },
   {
@@ -6055,15 +6115,15 @@
       "becak_lod2.glb": 116656
     },
     "hero": {
-      "triangles": 72310,
+      "triangles": 72554,
       "release": "hero",
       "files": {
-        "8k": 36796820,
-        "4k": 13228800,
-        "2k": 6094772,
-        "1k": 4086256
+        "8k": 65870644,
+        "4k": 21911988,
+        "2k": 8562820,
+        "1k": 4768376
       },
-      "web": 929236,
+      "web": 1312632,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/becak_hero_{size}.glb"
     }
   },
@@ -6174,6 +6234,18 @@
       "delman.glb": 4481728,
       "delman_lod1.glb": 2214200,
       "delman_lod2.glb": 1281192
+    },
+    "hero": {
+      "triangles": 228668,
+      "release": "hero",
+      "files": {
+        "8k": 78205228,
+        "4k": 33144012,
+        "2k": 18840696,
+        "1k": 13995348
+      },
+      "web": 2747128,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delman_hero_{size}.glb"
     }
   },
   {
@@ -6236,6 +6308,18 @@
       "downhill_bike.glb": 9168996,
       "downhill_bike_lod1.glb": 4362432,
       "downhill_bike_lod2.glb": 1770756
+    },
+    "hero": {
+      "triangles": 1167770,
+      "release": "hero",
+      "files": {
+        "8k": 131056452,
+        "4k": 89088096,
+        "2k": 73214232,
+        "1k": 67174732
+      },
+      "web": 9161888,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/downhill_bike_hero_{size}.glb"
     }
   },
   {
