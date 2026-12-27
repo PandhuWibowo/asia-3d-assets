@@ -5,7 +5,7 @@ VIEWS = dict(
     angkot=dict(close=(52, 8), at=(.98, .16, .36), span=.27),
     potholed_road=dict(whole=(28, 24), close=(-20, 24), at=(.56, .37, .46), span=.17), muddy_road=dict(whole=(28, 24), close=(12, 24), at=(.50, .30, .46), span=.17), cracked_road=dict(whole=(28, 26), close=(-20, 28), at=(.55, .50, .47), span=.17),
     broken_concrete_road=dict(whole=(24, 26), close=(-14, 20), at=(.42, .52, .50), span=.19), washed_out_road=dict(whole=(38, 24), close=(60, 22), at=(.64, .50, .42), span=.21), collapsed_road=dict(whole=(-38, 30), close=(-72, 26), at=(.42, .50, .50), span=.21),
-    office_room=dict(inside=((3.7, -2.75, 1.75), (-1.6, 1.0, .85)), near=((1.15, -2.2, 1.45), (-1.35, -.35, .72)), lens=(21, 34), light=.9),
+    office_room=dict(inside=((3.7, -2.75, 1.75), (-1.6, 1.0, .85)), near=((1.15, -2.2, 1.45), (-1.35, -.35, .72)), lens=(21, 34), light=1.9),
     downhill_bike=dict(whole=(-46, 11), close=(-62, 15), at=(.5, .52, .50), span=.25),
     **{f"bike_{n}": dict(whole=w) for n, w in dict(frame=(-62, 12), fork=(40, 26), shock=(-38, 28), handlebar=(32, 24), brake_front=(-40, 24), brake_rear=(62, 20), shifter=(62, 20), saddle=(38, 22), seatpost=(40, 26), crankset=(30, 42), pedal=(38, 30), chain=(28, 40), cassette=(35, 32), chain_guide=(30, 44), derailleur=(25, 40), wheel_front=(58, 9), wheel_rear=(-58, 9), tyre=(52, 12), rim=(52, 12), brake_disc=(30, 40)).items()},
 )
