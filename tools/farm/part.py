@@ -29,7 +29,8 @@ s = r.image_settings; s.media_type = "MULTI_LAYER_IMAGE"; s.file_format = "OPEN_
 os.makedirs(job["out"], exist_ok=True)
 state = {"name": "", "at": 0}
 def progress(text, *_):
-    if (m := re.search(r"Sample (\d+/\d+)", text)) and time.time() - state["at"] > 10: state["at"] = time.time(); print(f'FARM at {state["name"]} {m[1]}', flush=True)
+    m, t = re.search(r"Sample (\d+)/(\d+)", text), re.search(r"Rendered (\d+)/(\d+) Tiles", text); done, all_ = map(int, t.groups()) if t else (0, 1)
+    if m and time.time() - state["at"] > 10: state["at"] = time.time(); print(f'FARM at {state["name"]} {done * int(m[2]) + int(m[1])}/{all_ * int(m[2])}', flush=True)
 bpy.app.handlers.render_stats.append(progress)
 for name in job["cameras"] or [""]:
     if name: sc.camera = bpy.data.objects[name]

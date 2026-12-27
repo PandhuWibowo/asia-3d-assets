@@ -27,10 +27,10 @@ def textures(name, folder, color, orm, normal, cover, ao, sizes, alpha=False, gl
 def split(path):
     d = open(path, "rb").read(); n = struct.unpack("<I", d[12:16])[0]; return json.loads(d[20:20 + n]), d[28 + n:]
 def swap(source, target, files):
-    """Copies a GLB and puts other pictures into it: files = {name of the picture in the GLB: path}."""
+    """Copies a GLB and puts other pictures into it: files = {name of the picture in the GLB: path}. Pictures without a file stay."""
     j, data = split(source); pictures = {im["bufferView"]: im for im in j.get("images", [])}; blob, views = bytearray(), []
     for i, v in enumerate(j["bufferViews"]):
-        if i in pictures: im = pictures[i]; p = files[im["name"]]; b = open(p, "rb").read(); im["mimeType"] = "image/jpeg" if p.endswith("jpg") else "image/png"
+        if i in pictures and pictures[i]["name"] in files: im = pictures[i]; p = files[im["name"]]; b = open(p, "rb").read(); im["mimeType"] = "image/jpeg" if p.endswith("jpg") else "image/png"
         else: b = data[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]]
         blob += b"\0" * (-len(blob) % 4); views.append({**v, "byteOffset": len(blob), "byteLength": len(b)}); blob += b
     blob += b"\0" * (-len(blob) % 4); j["bufferViews"] = views; j["buffers"] = [{"byteLength": len(blob)}]; t = json.dumps(j, separators=(",", ":")).encode(); t += b" " * (-len(t) % 4)

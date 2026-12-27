@@ -66,8 +66,26 @@ class G:
         n = s.node("TexVoronoi", feature=feature); s.put(n.inputs["Vector"], s.shifted(at or s.pos(), (seed, seed * 2, seed * 3))); n.inputs["Scale"].default_value = scale; return X(s, n.outputs["Distance"]), (s.rgb(X(s, n.outputs["Color"]))[0] if feature == "F1" else None)
     def uv(s, name="UVMap"): return s.once("uv" + name, lambda: X(s, s.node("UVMap", uv_map=name).outputs[0]))
     def tex(s, im, at=None, smooth="Linear", edge="REPEAT"): n = s.node("TexImage", image=im, interpolation=smooth, extension=edge); s.put(n.inputs[0], at or s.uv()); return X(s, n.outputs[0]), X(s, n.outputs[1])
+    def bumped(s, im, k): """A normal map of the asset, turned into the new texture layout."""; n = s.shifted(s.scaled(s.tex(im, smooth="Cubic")[0], (2 * k, 2 * k, 0)), (-k, -k, 0)); return s.vec(s.dot(s.attr("tilt_x"), n), s.dot(s.attr("tilt_y"), n))
     def finish(s, q):
-        """q = color, rough, metal, height in metres, and maybe alpha and glow. The graph hands them over as passes of one picture."""
+        """q = color, rough, metal, height in metres, and maybe alpha, glow, and tilt. The graph hands them over as passes of one picture."""
         o, e = s.node("OutputMaterial"), s.node("Emission"); s.put(e.inputs[0], q["color"]); s.t.links.new(e.outputs[0], o.inputs[0]); unit = lambda v: v.clamp() if isinstance(v, X) else v
         a = s.node("OutputAOV", aov_name="orm"); c = s.node("CombineColor"); [s.put(c.inputs[i], unit(v)) for i, v in enumerate((q.get("alpha", 1.), q["rough"], q["metal"]))]; s.t.links.new(c.outputs[0], a.inputs[0])
+        if "tilt" in q: a = s.node("OutputAOV", aov_name="tilt"); s.put(a.inputs[0], q["tilt"])
         for name, v in (("height", q["height"] * 1000.), ("scale", s.attr("scale", "Fac")), ("glow", q.get("glow", 0.))): a = s.node("OutputAOV", aov_name=name); s.put(a.inputs[1], v)
+class Live(G):
+    """The same language on the real model, with rays instead of masks: for try.py, which shows a recipe without baking it."""
+    size = .0035, .05, .55
+    def pos(s): return s.once("pos", lambda: X(s, s.node("NewGeometry").outputs["Position"]))
+    def nrm(s): return s.once("nrm", lambda: X(s, s.node("NewGeometry").outputs["Normal"]))
+    def bevel(s): return s.once("bevel", lambda: s._bevel())
+    def _bevel(s): b = s.node("Bevel", samples=4); b.inputs["Radius"].default_value = s.size[0]; return X(s, b.outputs[0])
+    def hollow(s):
+        def ao(d): a = s.node("AmbientOcclusion", samples=3); a.inputs["Distance"].default_value = d; return X(s, a.outputs["AO"])
+        return s.once("masks", lambda: [ao(s.size[1]), ao(s.size[2]), s.dot(s.bevel(), s.nrm())])
+    def bumped(s, im, k): n = s.node("NormalMap"); s.put(n.inputs["Color"], s.tex(im, smooth="Cubic")[0]); n.inputs["Strength"].default_value = k; return X(s, n.outputs[0])
+    def finish(s, q):
+        o, p, b = s.node("OutputMaterial"), s.node("BsdfPrincipled"), s.node("Bump"); s.put(b.inputs["Height"], q["height"]); b.inputs["Distance"].default_value = 1.; s.put(b.inputs["Normal"], q.get("tilt") or s.bevel())
+        for k, v in (("Base Color", q["color"]), ("Roughness", q["rough"]), ("Metallic", q["metal"]), ("Alpha", q.get("alpha", 1.)), ("Normal", X(s, b.outputs[0]))): s.put(p.inputs[k], v)
+        s.t.links.new(p.outputs[0], o.inputs[0])
+

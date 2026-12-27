@@ -1,15 +1,36 @@
 """Makes the hero version of an asset: the same thing for a close camera, with rounder shapes and textures up to 8K.
-    python3 tools/hero/hero.py angkot --size 4096 --out dist/hero     writes angkot_hero_4k.glb, _2k, _1k, and angkot_hero.json
+    python3 tools/hero/hero.py becak --size 4096 --out dist/hero      writes becak_hero_4k.glb, _2k, _1k, and a folder look with pictures
     python3 tools/hero/hero.py --check angkot becak                   only looks whether the names are right (for the workflow)
+The angkot has a shape of its own (MADE). Everything else is built again by its own script with sharper labels, and make.py rounds and paints it.
 BLENDER names the program if it is not on the path, THREADS limits the processor."""
 import argparse, json, os, pathlib, shutil, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent.parent; MADE = {"angkot": HERE / "angkot.sh"}  # assets with a shape of their own
-BLENDER = os.environ.get("BLENDER") or shutil.which("blender") or "/Applications/Blender.app/Contents/MacOS/Blender"
+BLENDER = os.environ.get("BLENDER") or shutil.which("blender") or "/Applications/Blender.app/Contents/MacOS/Blender"; ENV = {**os.environ, "BLENDER": BLENDER, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONWARNINGS": "ignore"}
+def blender(script, *args):
+    r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", HERE / script, "--", *map(str, args)], env=ENV, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); print("\n".join(l for l in r.stdout.splitlines() if l.startswith("HERO")), flush=True)
+    if r.returncode: sys.exit(r.stdout[-4000:])
+def script(name): return next((p for p in sorted(ROOT.glob(f"tools/*/{name}.py")) if p.parent.name not in ("hero", "lib", "farm", "site", "characters", "heads", "clothing")), None)
+def make(name, work, out, size):
+    """Builds the asset again with labels four times as sharp, then gives it the hero treatment."""
+    src = work / "src"; r = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", script(name), "--", src], env={**ENV, "SHARP": "4", "FAST": "1", "CPU": "1", "DETAIL": "0"}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); glb = next(src.glob(f"*/{name}/{name}.glb"), None)
+    if not glb: sys.exit(r.stdout[-4000:])
+    blender("make.py", name, glb, glb.with_name("info.json"), work, out, size)
+def look(name, out):
+    """The light copy for the gallery, the pictures, and hero.json with everything the lists need."""
+    glb = lambda k: out / f"{name}_hero_{k}.glb"; to = out / "look" / name; to.mkdir(parents=True, exist_ok=True); made = json.loads((out / f"{name}_hero.json").read_text()); blender("web.py", glb("2k"), glb("web"))
+    files = {k: glb(k).stat().st_size for k in ("8k", "4k", "2k", "1k") if glb(k).exists()}; (to / "hero.json").write_text(json.dumps(dict(triangles=made["triangles"], release="hero", files=files, web=glb("web").stat().st_size), indent=1) + "\n")
+    normal = next(ROOT.glob(f"assets/*/{name}/{name}.glb"), None)
+    if normal: blender("photo.py", name, normal, glb("4k" if "4k" in files else "2k"), to)
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("names", nargs="+"); p.add_argument("--size", type=int, default=8192); p.add_argument("--out", default="dist/hero"); p.add_argument("--work", help="keep the steps in between in this folder"); p.add_argument("--check", action="store_true"); a = p.parse_args()
-    wrong = [n for n in a.names if n not in MADE]
-    if wrong: sys.exit(f"No hero version for: {', '.join(wrong)}. There is one for: {', '.join(MADE)}")
+    wrong = [n for n in a.names if n not in MADE and not script(n)]
+    if wrong: sys.exit(f"No hero version for: {', '.join(wrong)}. Characters, heads, hair, and clothes are not supported yet.")
     if a.check: return print("names=" + json.dumps(list(dict.fromkeys(a.names))))
+    out = pathlib.Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     for n in a.names:
-        with tempfile.TemporaryDirectory() as t: subprocess.run(["bash", MADE[n], a.work or t, a.out, str(a.size)], check=True, env={**os.environ, "BLENDER": BLENDER})
+        with tempfile.TemporaryDirectory() as t:
+            work = pathlib.Path(a.work or t).resolve()
+            if n in MADE: subprocess.run(["bash", MADE[n], work, out, str(a.size)], check=True, env=ENV)
+            else: make(n, work, out, a.size)
+        look(n, out)
 if __name__ == "__main__": main()

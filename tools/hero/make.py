@@ -1,0 +1,73 @@
+"""Makes a hero model from the normal build of an asset: rounds the shape, lays it out flat, paints it by the kind of each material (recipes.py), and writes a GLB for every texture size.
+    blender -b --factory-startup -P make.py -- gas_cylinder source.glb info.json work out 8192"""
+import bpy, json, os, sys, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from asset import Asset
+from bake import as_image, corners, flat, masks, normals, say
+from nodes import G, X
+from pack import split, swap, textures, write
+import recipes, shape
+NAME, SOURCE, INFO, WORK, OUT, K = sys.argv[sys.argv.index("--") + 1:][:6]; K = int(K); os.makedirs(WORK, exist_ok=True); os.makedirs(OUT, exist_ok=True)
+A = Asset(NAME, SOURCE, INFO); sc = bpy.context.scene; own, LOOKS, nodes, first, parts, lo, hi, D, low, high, thing = A.own, A.looks, A.nodes, A.first, A.parts, A.lo, A.hi, A.size, A.low, A.high, A.thing; radius, near, far = A.radius, A.near, A.far
+stand = [bpy.data.materials.new(l.name + "_stand") for l in LOOKS]; W = {}
+for me, q in parts.items(): o = bpy.data.objects.new(first[me].name + "_hero", shape.build(me.name + "_hero", q, stand)); sc.collection.objects.link(o); W[me] = o
+for o in nodes: o.hide_render = o.data in first and first[o.data] == o; o.hide_set(True)
+if own.get("ground", True): bpy.ops.mesh.primitive_plane_add(size=D * 12, location=(*((lo + hi) / 2)[:2], low - D * 1e-4)); bpy.context.object.name = "ground"
+# ---------------------------------------------------------------- textures, one set for all that is solid and one for what is clear
+SETS, sizes = {}, {}
+def tilts(c):
+    """How the directions of the old texture layout lie in the new one."""
+    def frame(u): e1, e2 = c["P"][:, 1] - c["P"][:, 0], c["P"][:, 2] - c["P"][:, 0]; d1, d2 = u[:, 1] - u[:, 0], u[:, 2] - u[:, 0]; det = d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]; det = np.where(np.abs(det) < 1e-14, 1e-14, det)[:, None]; return shape.unit((e1 * d2[:, 1:] - e2 * d1[:, 1:]) / det), shape.unit((e2 * d1[:, :1] - e1 * d2[:, :1]) / det)
+    (a, b), (t, s) = frame(c["UVMap"].astype(float)), frame(c["Hero"].astype(float)); z = np.zeros(len(a)); return [np.repeat(np.stack([shape.dot(a, x), shape.dot(b, x), z], 1)[:, None], 3, 1) for x in (t, s)]
+for group, size in (("main", K), ("clear", K // 2)):
+    ids = [i for i, l in enumerate(LOOKS) if l.group == group]; use = {}
+    for me, o in W.items():
+        keep = np.isin(parts[me]["M"], ids)
+        if keep.any(): q = {k: a[keep] for k, a in parts[me].items()}; x = bpy.data.objects.new(f"{o.name}_{group}", shape.build(f"{o.name}_{group}", q, stand)); sc.collection.objects.link(x); use[me] = x
+    if not use: continue
+    for o in W.values(): o.hide_render = True
+    others = [o for o in sc.objects if o.name.endswith("_other")]; [bpy.data.objects.remove(o) for o in others]
+    for me, o in W.items():  # the rest of the same part still throws its shade
+        rest = ~np.isin(parts[me]["M"], ids) & ~np.isin(parts[me]["M"], [i for i, l in enumerate(LOOKS) if l.group != "main"])
+        if rest.any(): x = bpy.data.objects.new(f"{o.name}_other", shape.build(f"{o.name}_other", {k: a[rest] for k, a in parts[me].items()}, stand)); sc.collection.objects.link(x)
+    obs = list(use.values()); sharp = np.array([recipes.SHARPER.get(l.kind, 1.) * own.get("sharper", {}).get(l.name, 1.) for l in LOOKS])
+    def weight(o): c = corners(o, ()); hide = np.concatenate([parts[me]["H"][np.isin(parts[me]["M"], ids)] for me, x in use.items() if x == o]); n = shape.unit(np.cross(c["P"][:, 1] - c["P"][:, 0], c["P"][:, 2] - c["P"][:, 0]).astype(float)); under = (n[:, 2] < -.7) & (c["P"][:, :, 2].mean(1) < low + (high - low) * .35); return sharp[c["M"]] * np.where(under, .5, 1.) * np.where(hide, .15, 1.)
+    shape.unwrap(obs, weight); hollows, rounded = masks(obs, size, radius, near, far); G.masks = as_image("masks", hollows); C = [corners(o) for o in obs]; axis, part = (np.concatenate(x) for x in zip(*(shape.traits(dict(P=c["P"])) for c in C))); tilted = any(LOOKS[i].bump for i in ids); extra = [("axis", np.repeat(axis[:, None], 3, 1)), ("part", np.repeat(np.repeat(part[:, None, None], 3, 1), 3, 2))]
+    if tilted: tx, ty = zip(*(tilts(c) for c in C)); extra += [("tilt_x", np.concatenate(tx)), ("tilt_y", np.concatenate(ty))]
+    for i in ids: LOOKS[i].dress(G(stand[i]), thing)
+    R = flat(C, stand, size, extra=extra, tilt=tilted); bpy.data.images.remove(G.masks); n = normals(rounded, R["height"], R["scale"], R["cover"], R.get("tilt")); del rounded; ks = [size >> i for i in range(4)]
+    SETS[group] = textures(group, WORK, R["color"], R["orm"], n, R["cover"], hollows[..., 1:2], ks, alpha=group == "clear"); sizes[group] = ks; del R, n, hollows
+    for me, x in use.items(): parts[me].setdefault("sets", {})[group] = shape.get(x)
+    for x in use.values(): bpy.data.objects.remove(x)
+# ---------------------------------------------------------------- the finished model
+if "glTF Material Output" not in bpy.data.node_groups: g = bpy.data.node_groups.new("glTF Material Output", "ShaderNodeTree"); g.interface.new_socket("Occlusion", in_out="INPUT", socket_type="NodeSocketFloat"); g.nodes.new("NodeGroupInput")
+def stuff(group, finish, title):
+    """A material with stand-in pictures. swap() exchanges them for the real ones of every size."""
+    m = bpy.data.materials.new(title); m.use_nodes = True; N = m.node_tree; b = N.nodes["Principled BSDF"]; L = N.links.new; T = []
+    for k in "color", "orm", "normal":
+        key = f"{group}_{k}"; im = bpy.data.images.get(key)
+        if not im: im = bpy.data.images.load(write(f"{WORK}/{key}", np.full((4, 4, 4 if k == "color" and group == "clear" else 3), .5))); im.name = key; im.colorspace_settings.name = "sRGB" if k == "color" else "Non-Color"
+        t = N.nodes.new("ShaderNodeTexImage"); t.image = im; T.append(t)
+    p, n, g = N.nodes.new("ShaderNodeSeparateColor"), N.nodes.new("ShaderNodeNormalMap"), N.nodes.new("ShaderNodeGroup"); g.node_tree = bpy.data.node_groups["glTF Material Output"]; L(T[0].outputs[0], b.inputs["Base Color"]); L(T[1].outputs[0], p.inputs[0]); L(p.outputs[1], b.inputs["Roughness"]); L(p.outputs[2], b.inputs["Metallic"]); L(p.outputs[0], g.inputs[0]); L(T[2].outputs[0], n.inputs[1]); L(n.outputs[0], b.inputs["Normal"]); m.use_backface_culling = True
+    if group == "clear": L(T[0].outputs[1], b.inputs["Alpha"]); m.surface_render_method = "BLENDED"
+    if finish and max(finish[0]) > 0: top = max(max(finish[0]), 1.); b.inputs["Emission Color"].default_value = (*(v / top for v in finish[0]), 1); b.inputs["Emission Strength"].default_value = top
+    if finish and finish[1] > 0: b.inputs["Coat Weight"].default_value = finish[1]; b.inputs["Coat Roughness"].default_value = .06
+    return m
+final, slot = [], {}
+for i, l in enumerate(LOOKS):
+    key = ("leaf", l.name) if l.group == "leaf" else (l.group, l.finish)
+    if key not in slot: slot[key] = len(final); plain_ = l.group != "main" or l.finish == ((0., 0., 0.), 0.); final.append(next(m for m in bpy.data.materials if m.name == l.name) if l.group == "leaf" else stuff(l.group, l.finish, f"{NAME}_{l.group if plain_ else l.name}"))
+    l.slot = slot[key]
+for me, q in parts.items():
+    M = q["M"]; U = q["U"].astype(np.float32).copy()
+    for group, u in q.pop("sets", {}).items(): U[np.isin(M, [i for i, l in enumerate(LOOKS) if l.group == group])] = u
+    o = first[me]; inv = np.array(o.matrix_world.inverted()); lin = np.array(o.matrix_world)[:3, :3]; P = q["P"].astype(float) @ inv[:3, :3].T + inv[:3, 3]; N = shape.unit(q["N"].astype(float) @ lin); new = shape.build(me.name, dict(P=P.astype(np.float32), N=N.astype(np.float32), U=U, M=np.array([l.slot for l in LOOKS])[M]), final); new.uv_layers.remove(new.uv_layers["Hero"])
+    for x in nodes:
+        if x.data == me: x.data = new
+for o in list(sc.objects):
+    if o not in nodes and o.type == "MESH": bpy.data.objects.remove(o)
+bpy.ops.object.select_all(action="DESELECT")
+for o in sc.objects: o.hide_set(False); o.hide_render = False; o.select_set(True)
+plain = f"{WORK}/plain.glb"; bpy.ops.export_scene.gltf(filepath=plain, export_format="GLB", use_selection=True, export_yup=True, export_animations=False, export_image_format="AUTO", export_tangents=True, export_vertex_color="NONE", export_copyright="PandhuWibowo, CC BY 4.0"); out = {}
+kept = {im["name"] for im in split(plain)[0].get("images", [])}
+for i in range(4): k = f"{K // 1024 >> i}k"; out[k] = swap(plain, f"{OUT}/{NAME}_hero_{k}.glb", {f"{s}_{c}": SETS[s][sizes[s][i]][c] for s in SETS for c in ("color", "orm", "normal") if f"{s}_{c}" in kept})
+json.dump(dict(name=NAME, triangles=sum(len(o.data.polygons) for o in nodes), bytes=out), open(f"{OUT}/{NAME}_hero.json", "w"), indent=1); say("GLB", {k: f"{v / 1e6:.1f} MB" for k, v in out.items()})

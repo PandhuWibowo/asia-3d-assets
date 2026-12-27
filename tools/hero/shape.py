@@ -1,0 +1,92 @@
+"""Shape of a hero model, made from the finished GLB of an asset: rounds what is meant to be round, takes out what nobody can see, and lays the surface out flat."""
+import bpy, math, numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
+from bake import corners, say
+unit = lambda a: a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-12)
+dot = lambda a, b: (a * b).sum(-1)
+def ids(P): q = (P.reshape(-1, 3).astype(np.float32) + 0.).copy(); return np.unique(q.view(np.dtype((np.void, 12))).ravel(), return_index=True, return_inverse=True)[1:]
+def labels(T, n):
+    """Number of the connected piece for every triangle; T holds the point numbers of its corners."""
+    lab = np.arange(n)
+    while True:
+        new = lab.copy(); np.minimum.at(new, T.ravel(), np.repeat(lab[T].min(1), 3)); new = new[new]
+        if (new == lab).all(): return np.unique(lab[T[:, 0]], return_inverse=True)[1].ravel()
+        lab = new
+def split(q, tol):
+    """One round of refinement. Every edge follows the arc that the normals at its ends ask for; where two smooth faces meet at a crease, the arc runs along the crease."""
+    P, N, U, M = q["P"].astype(float), q["N"].astype(float), q["U"].astype(float), q["M"]; n = len(P); first, v = ids(P); v = v.reshape(n, 3); nv = len(first); F = unit(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]))
+    a, b = v, np.roll(v, -1, 1); turn = a > b; lo, hi = np.where(turn, b, a), np.where(turn, a, b); eid, e0, e, count = np.unique(lo.ravel() * nv + hi.ravel(), return_index=True, return_inverse=True, return_counts=True); e = e.ravel()
+    N2 = np.roll(N, -1, 1); NA, NB = np.where(turn[..., None], N2, N).reshape(-1, 3), np.where(turn[..., None], N, N2).reshape(-1, 3); trust = (np.minimum(dot(NA, np.repeat(F, 3, 0)), dot(NB, np.repeat(F, 3, 0))) > .64); order = np.argsort(e, kind="stable"); ends = np.cumsum(count); one, two = order[ends - count], order[ends - 1]
+    A, B = P.reshape(-1, 3)[first][lo.ravel()[one]], P.reshape(-1, 3)[first][hi.ravel()[one]]; d = B - A; L = np.linalg.norm(d, axis=1); dh = d / np.maximum(L, 1e-12)[:, None]
+    def bulge(n1, n2, sign):
+        c = np.cross(n1, n2); s = np.linalg.norm(c, axis=1); crease = s > .035; c = c / np.maximum(s, 1e-12)[:, None]; m = unit(n1 + n2); t = np.where(crease[:, None], c * dot(dh, c)[:, None], dh - m * dot(dh, m)[:, None]); t = unit(t); co = dot(t, dh); side = t - dh * co[:, None]; si = np.linalg.norm(side, axis=1); ok = (co > .70) & (si > 1e-5)
+        return np.where(ok[:, None], side / np.maximum(si, 1e-12)[:, None] * (si / (1 + co) * L / 2)[:, None] * sign, 0), co > .70
+    pa, oka = bulge(NA[one], NA[two], 1); pb, okb = bulge(NB[one], NB[two], -1); out = (pa + pb) / 2; good = oka & okb & (count <= 2) & (np.bincount(e, ~trust, len(count)) == 0); far = np.linalg.norm(out, axis=1); cut = good & (far > tol) & (far < L * .30)
+    loose = np.flatnonzero(cut & (count == 1))  # an open edge stays straight if another point lies on it, or a gap would open there
+    if len(loose):
+        pts = P.reshape(-1, 3)[first]; k = KDTree(nv); [k.insert(p, i) for i, p in enumerate(pts)]; k.balance()
+        for i in loose:
+            for p, _, r in k.find_range(Vector((A[i] + B[i]) / 2), L[i] * .49):
+                w = np.array(p) - A[i]; s = w @ dh[i]
+                if np.linalg.norm(w - dh[i] * s) < max(1e-5, L[i] * 1e-3): cut[i] = False; break
+    if not cut.any(): return q, 0
+    mid = (A + B) / 2 + out; s = cut[e].reshape(n, 3); pick = lambda a: np.concatenate([a, a[:, [1, 2, 0]]], 1); PM = mid[e].reshape(n, 3, 3); NM = unit(N + N2); UM = (U + np.roll(U, -1, 1)) / 2; C = [np.concatenate(x, 1) for x in ((P, PM), (N, NM), (U, UM))]  # corners 0 1 2, middles 3 (0-1) 4 (1-2) 5 (2-0)
+    code = s @ np.array([1, 2, 4]); tri, src = [], []
+    def add(rows, *faces): [(tri.append(np.tile(f, (len(rows), 1)) if np.ndim(f) == 1 else f), src.append(rows)) for f in faces]
+    for r in range(3):
+        c0, c1, c2, m0, m1, m2 = r, (r + 1) % 3, (r + 2) % 3, 3 + r, 3 + (r + 1) % 3, 3 + (r + 2) % 3
+        rows = np.flatnonzero(code == 1 << r); add(rows, (c0, m0, c2), (m0, c1, c2)); rows = np.flatnonzero(code == (1 << r | 1 << (r + 1) % 3)); short = np.linalg.norm(C[0][rows, c0] - C[0][rows, m1], axis=1) < np.linalg.norm(C[0][rows, m0] - C[0][rows, c2], axis=1); add(rows, (m0, c1, m1)); add(rows[short], (c0, m0, m1), (c0, m1, c2)); add(rows[~short], (c0, m0, c2), (m0, m1, c2))
+    add(np.flatnonzero(code == 7), (0, 3, 5), (3, 1, 4), (5, 4, 2), (3, 4, 5)); add(np.flatnonzero(code == 0), (0, 1, 2)); T, S = np.concatenate(tri), np.concatenate(src); keep = np.argsort(S, kind="stable"); T, S = T[keep], S[keep]; g = lambda c: np.take_along_axis(c[S], T[..., None], 1)
+    return dict(P=g(C[0]).astype(np.float32), N=unit(g(C[1])).astype(np.float32), U=g(C[2]).astype(np.float32), M=M[S], **({"H": q["H"][S]} if "H" in q else {})), int(cut.sum())
+def rounded(q, tol, budget, rounds=5):
+    """Refines until no arc is further than tol metres from its chord. When that takes more triangles than the budget allows, the smallest arcs stay as they are."""
+    for _ in range(rounds):
+        t = tol
+        while True:
+            new, k = split(q, t)
+            if len(new["P"]) <= budget: break
+            t *= 1.6
+        if not k: break
+        q = new
+    return q
+def hidden(q, block, reach, seed=3):
+    """True for triangles that cannot see further than `reach`: the backs of plates, and all that is buried in other parts. block = a BVHTree of the whole model. Large triangles are looked at in many places."""
+    P = q["P"].astype(float); c = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); area = np.linalg.norm(c, axis=1) / 2; F = unit(c); r = np.random.default_rng(seed); D = unit(r.normal(size=(6000, 3))); a, b = r.random((2, 6000)); f = a + b > 1; a[f], b[f] = 1 - a[f], 1 - b[f]; out = np.ones(len(P), bool); rays = np.clip(64 + area / reach ** 2 * 9000, 64, 6000).astype(int); W = np.column_stack([1 - a - b, a, b]) * .96 + .04 / 3; lift = reach * 2e-3
+    for i in range(len(P)):
+        if area[i] < 1e-14: continue
+        for j in range(rays[i]):
+            k = D[j] @ F[i]
+            if abs(k) < .06: continue
+            if block.ray_cast(Vector(W[j] @ P[i] + F[i] * lift), Vector(D[j] if k > 0 else -D[j]), reach)[0] is None: out[i] = False; break
+    return out
+def traits(q):
+    """For every triangle: the long direction of its part (for wood grain) and a random number of the part."""
+    first, v = ids(q["P"]); T = v.reshape(-1, 3); key = labels(T, len(first)); n = key.max() + 1; P = q["P"].astype(float); c = P.mean(1); w = np.maximum(np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1), 1e-12); tot = np.bincount(key, w, n); m = np.stack([np.bincount(key, w * c[:, i], n) for i in range(3)], 1) / tot[:, None]; X = (P - m[key][:, None]).reshape(-1, 3); k3, w3 = np.repeat(key, 3), np.repeat(w, 3)
+    C = np.stack([np.stack([np.bincount(k3, w3 * X[:, i] * X[:, j], n) for j in range(3)], 1) for i in range(3)], 1); _, E = np.linalg.eigh(C); axis = E[:, :, 2]; axis *= np.sign(axis[np.arange(n), np.abs(axis).argmax(1)])[:, None]; return axis[key], np.random.default_rng(5).random(n)[key]
+def build(name, q, materials):
+    n = len(q["P"]); first, v = ids(q["P"]); me = bpy.data.meshes.new(name); me.vertices.add(len(first)); me.vertices.foreach_set("co", q["P"].reshape(-1, 3)[first].astype(np.float32).ravel()); me.loops.add(n * 3); me.loops.foreach_set("vertex_index", v.astype(np.int32).ravel()); me.polygons.add(n); me.polygons.foreach_set("loop_start", np.arange(0, n * 3, 3, dtype=np.int32))
+    for m in materials: me.materials.append(m)
+    me.polygons.foreach_set("material_index", q["M"].astype(np.int32)); me.polygons.foreach_set("use_smooth", np.ones(n, bool)); me.update(calc_edges=True); u = me.uv_layers.new(name="UVMap"); u.uv.foreach_set("vector", q["U"].astype(np.float32).ravel()); me.uv_layers.new(name="Hero"); me.normals_split_custom_set(q["N"].reshape(-1, 3).astype(np.float32)); return me
+def clean(q):
+    """Without triangles that have no surface, and without doubles."""
+    P = q["P"].astype(float); area = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1); ok = area > 1e-12; _, v = ids(P); T = np.sort(v.reshape(-1, 3), 1); ok &= (T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]); key = np.column_stack([v.reshape(-1, 3)[np.arange(len(T))[:, None], (np.argmin(v.reshape(-1, 3), 1)[:, None] + np.arange(3)) % 3]]); _, i = np.unique(key, axis=0, return_index=True); one = np.zeros(len(T), bool); one[i] = True; ok &= one; return {k: a[ok] for k, a in q.items()}
+
+# ---------------------------------------------------------------- texture layout
+def get(o, layer="Hero"): a = np.empty(len(o.data.loops) * 2, np.float32); o.data.uv_layers[layer].uv.foreach_get("vector", a); return a.reshape(-1, 3, 2).astype(float)
+def put(o, u, layer="Hero"): o.data.uv_layers[layer].uv.foreach_set("vector", u.astype(np.float32).ravel()); o.data.update()
+def islands(o, u): _, v = ids(corners(o, ())["P"]); key = np.column_stack([v, np.round(u.reshape(-1, 2) * 1e6)]).astype(np.int64); k = np.unique(key, axis=0, return_inverse=True)[1].ravel(); return labels(k.reshape(-1, 3), k.max() + 1)
+def unwrap(objects, weight, margin=.0016, angle=66):
+    """Cuts the surface into flat pieces and packs them into one square. weight(object) = how much sharper than usual each triangle should be; a piece takes the average.
+    The materials are away meanwhile: Blender corrects for the shape of the picture in the active material, and that stretches every piece it rotates."""
+    kept = {o: list(o.data.materials) for o in objects}; [o.data.materials.__setitem__(i, None) for o in objects for i in range(len(o.data.materials))]; bpy.ops.object.select_all(action="DESELECT")
+    for o in objects: o.select_set(True); o.data.uv_layers.active = o.data.uv_layers["Hero"]
+    bpy.context.view_layer.objects.active = objects[0]; ts = bpy.context.scene.tool_settings; ts.use_uv_select_sync = True; ts.mesh_select_mode = (False, False, True)
+    def edit(*steps): bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.uv.select_all(action="SELECT"); [s() for s in steps]; bpy.ops.object.mode_set(mode="OBJECT")
+    edit(lambda: bpy.ops.uv.smart_project(angle_limit=math.radians(angle), island_margin=0, area_weight=0, correct_aspect=False, scale_to_bounds=False), lambda: bpy.ops.uv.average_islands_scale()); total = 0
+    for o in objects:
+        u = get(o); k = islands(o, u); n = k.max() + 1; total += n; P = corners(o, ())["P"].astype(float); a = np.maximum(np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1), 1e-12); w = np.bincount(k, a * weight(o), n) / np.bincount(k, a, n); put(o, u * w[k][:, None, None])
+    edit(lambda: bpy.ops.uv.pack_islands(rotate=True, rotate_method="CARDINAL", scale=True, margin_method="FRACTION", margin=margin, shape_method="CONCAVE" if total < 2500 else "AABB"))
+    for o, m in kept.items(): [o.data.materials.__setitem__(i, x) for i, x in enumerate(m)]
+    d = [(lambda u, P: (np.abs(np.cross(u[:, 1] - u[:, 0], u[:, 2] - u[:, 0])), np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1)))(get(o), corners(o, ())["P"].astype(float)) for o in objects]; s, a = (np.concatenate(x) for x in zip(*d)); say(f"layout: {total} pieces, {s.sum() / 2:.0%} of the texture used, {math.sqrt(s.sum() / a.sum()):.3f} of its width a metre"); return math.sqrt(s.sum() / a.sum())

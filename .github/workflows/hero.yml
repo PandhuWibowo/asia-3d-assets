@@ -44,6 +44,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { sparse-checkout: tools, filter: "blob:none" }
+      - name: Also fetch the normal model, for the comparison
+        env:
+          NAME: ${{ matrix.name }}
+        run: git sparse-checkout add "$(git ls-tree -r -d --name-only HEAD assets | grep "/$NAME$")"
       - uses: actions/cache/restore@v6
         with: { path: /tmp/tools, key: "blender-${{ hashFiles('tools/farm/install.py') }}", fail-on-cache-miss: true }
       - name: Shape, textures, and GLB files
@@ -54,4 +58,6 @@ jobs:
           LD_LIBRARY_PATH: /tmp/tools/lib
         run: python3 tools/hero/hero.py "$NAME" --size "$SIZE" --out out
       - uses: actions/upload-artifact@v7
-        with: { name: "hero-${{ matrix.name }}", path: out, compression-level: 0, retention-days: 5 }
+        with: { name: "look-${{ matrix.name }}", path: "out/look/${{ matrix.name }}", retention-days: 5 }
+      - uses: actions/upload-artifact@v7
+        with: { name: "hero-${{ matrix.name }}", path: "out/*.glb", compression-level: 0, retention-days: 5 }

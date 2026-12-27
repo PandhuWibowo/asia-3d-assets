@@ -1,0 +1,127 @@
+"""What each material is made of and what use does to it. sort() finds the kind of a material by its name and values, and every kind has a recipe that adds
+grain, scratches, dust, and dirt to the colour the asset already has. Lengths are metres; g.k makes the pattern finer on small things."""
+import re
+from nodes import G, X, lin
+DUST, GRIME = "#98907f", "#211e1a"
+RULES = [  # the first line that fits decides
+    ("leaf", r"^(leaf|rice_(green|ripe|growing|seedling)|panicle|spray_|bakso_carving)"), ("mirror", r"^mirror"), ("tyre", r"^tyre"), ("water", r"(_water$|^water$|^water_ripples)"),
+    ("liquid", r"^(tea|broth|soy_black|vinegar|milk_tea|tea_brown|frying_oil|chili|fish_amber|sambal|coffee_dark)$"), ("gilt", r"^(gilt|gold|cap_gold|brass|bronze|copper)"),
+    ("paper", r"(paper|folder|card)"), ("print", r"(label|sign$|sign_|_menu|poster|totem|banner|_art$|print|panel$|livery|plate$|plate_text|pump_face|keypad|calendar|notice|whiteboard|screen_sheet|phone_home|bakso_(alu|wood|rooster)|kilato_(sign|pole)|delman_(side|front|back)|band_|^frieze|pole_(danger|drain|number|room))"),
+    ("food", r"^(bakso|chicken|cabbage|coconut|cracker$|cream$|cucumber|dumpling|greens|lele|liver|long_bean|meatball|noodle_(white|yellow)|pearl$|tempeh|tofu|basil|banana|lily|lavender|rice_grain|violet|chili_red|food)"),
+    ("lens", r"^(red|orange|lamp_(red|amber|green)(_bus)?|amber)$"), ("glass", r"(glass|^pane_|^screen|^lens$|lamp_lens|eye_dark|spandrel)"), ("chrome", r"^(chrome|lamp_chrome|tin$|pot_steel|bus_rim|brake_disc|phone_frame|steel_bright)"),
+    ("stone", r"^(rustic|roof_(felt|slab|tiles|rusty)|volcano|carving|flaked|harbour|ochre|post_grey|smooth_white|shaft|track_red)"), ("fur", r"^(horse_hide|horse_hair)"), ("rust", r"(rust|^pin_iron)"),
+    ("cloth", r"(cloth|fabric|^felt|burlap|carpet|cord_|rope|tarp|umbrella|canvas|canopy|lining|hood$|pompom|bus_seat|^seat$|fringe|cushion|closure|straw|rein)"), ("leather", r"(leather|vinyl|becak_seat|drum_skin|skin_worn|strap)"),
+    ("laminate", r"(laminate_(white|grey|black|beige)|melamine|formica)"),
+    ("wood", r"(wood|timber|planks|teak|lacquer|laminate|door_|^frame$|joinery|rattan|trough|boards|basket_weave|parquet|bamboo|beam_)"),
+    ("rubber", r"(rubber|cable|arch_dark|mesh_black|bus_floor)"), ("bare", r"^(steel$|metal$|aluminium|lead$|engine|iron$|wok|reflective|lightning)"),
+    ("stone", r"(concrete|plaster|wall|stone|marble|tiles|tile|brick|asphalt|cobble|pavement|paving|granite|andesite|slab|floor|ceiling|terra|porcelain|ceramic|pot_clay|soil|mud|rock|laterite|dust|skirting|shingles|thatch|bark|bone|hoof|grass|hedge)"),
+    ("paint", r"(paint|powder|steel_|metal_|iron_|pole_|frame_white|delman|bus_(roof|black|inner)|rim|gas_green|cart_|box_|rail_|shutter|shelf|mast|kilato|cladding|dish|dome|enamel|pearl_white|becak|roof_|tube_black|plastic_smooth|phone_back|line_white|seat_(red|white))"),
+]
+def sort(name, metal, alpha, glow, cut):
+    """leaf = picture with holes, lamp = shines by itself, clear = see-through"""
+    if cut: return "leaf"
+    if glow > .3: return "lamp"
+    if alpha < 1 and not re.search(r"_water$|water_ripples|tea_brown", name): return "clear"
+    for kind, rule in RULES:
+        if re.search(rule, name): return kind
+    return "bare" if metal > .6 else "plastic"
+# How much a kind of thing is used: 0 = from the shop, 1 = years in the street. dirt = dust and mud from outside.
+USE = dict(vehicles=(.5, .55), street=(.65, .6), market=(.7, .55), buildings=(.6, .5), instruments=(.28, .12), furniture=(.32, .15), interiors=(.22, .12), gear=(.25, .15), products=(.12, .05), landmarks=(.5, .4), nature=(.3, .3))
+OWN = dict(luxury_mpv=(.06, .10), maxi_scooter_elegant=(.14, .2), maxi_scooter_sport=(.14, .2), underbone_motorcycle=(.32, .35), becak=(.62, .6), delman=(.42, .4), city_bus=(.4, .55), intercity_bus=(.35, .5), pickup_truck=(.62, .65), gas_cylinder=(1., .45), water_gallon=(.35, .1), office_desk=(.14, .05), office_chair=(.2, .1), meeting_table=(.12, .05),
+    filing_cabinet=(.4, .12), plastic_chair=(.6, .35), plastic_stool=(.6, .35), wooden_crate=(.8, .5), delivery_bag=(.45, .35), ojol_helmet=(.35, .2), desktop_computer=(.18, .1), smartphone=(.1, .02), feature_phone=(.5, .1), bubble_tea_stand=(.2, .15))
+class Thing:
+    """Masks that all recipes of one model share. low = height up to which the road splashes."""
+    def __init__(s, name, category, size, low, high): s.wear, s.dirt = OWN.get(name, USE.get(category, (.4, .3))); s.outside = category in ("vehicles", "street", "market", "buildings", "landmarks", "nature"); s.k = min(max((2.2 / size) ** .6, 1.), 6.); s.low, s.high = low, high
+    def masks(s, g):
+        def make():
+            g.k = s.k; z = g.sep(g.pos())[2]; nz = g.sep(g.nrm())[2]; big, mid, fine = g.fine(2.1, 3, gain=1.8), g.fine(10, 5, .6, gain=1.7), g.fine(80, 4, .65, gain=1.5); cav = g.ss(g.ao(.05), .88, .36); wide = g.ss(g.ao(.5), .75, .15); up = g.ss(nz, .3, .95); down = g.ss(nz, -.3, -.9); side = g.ss(nz.abs(), .55, .2); h = (z - s.low) / max(s.high - s.low, 1e-3); splash = g.ss(z, s.low + .75, s.low + .12) if s.outside else 0. * z
+            edge = g.edge() * (1. - cav); foot = g.ss(h, .16, .02); run = g.ss(g.fine(15, 4, .62, stretch=(1, 1, .055), seed=14, gain=1.9), .60, .92) * side; prone = (foot * .75 + edge * .55 + cav * .25).clamp()
+            return dict(z=z, big=big, mid=mid, fine=fine, cav=cav, wide=wide, up=up, down=down, side=side, h=h, splash=splash, edge=edge, foot=foot, run=run, prone=prone)
+        return g.once("shared", make)
+def fine(g, scale, *a, **q): return g.noise(scale * g.k, *a, **q)
+G.fine = fine
+def grain(g, across=90., along=3.5, seed=0., **q):
+    """Noise stretched along the long side of the part, for wood and brushed metal."""
+    def frame(): a = g.attr("axis"); r = g.attr("part", "Fac"); p = g.pos(); s = g.dot(p, a); rest = g.shifted_by(p, a, s); return a, r, s, rest
+    a, r, s, rest = g.once("grain", frame); at = g.shifted_by(g.scaled(rest, (across * g.k,) * 3), a, s * (-along * g.k)); n = g.node("VectorMath", operation="ADD"); g.put(n.inputs[0], at); g.put(n.inputs[1], g.vec(r * 91., r * 37., r * 53. + seed)); return g.noise(1., at=X(g, n.outputs[0]), **q)
+def shifted_by(g, p, a, s):
+    """p - a * s"""
+    n = g.node("VectorMath", operation="SCALE"); g.put(n.inputs[0], a); g.put(n.inputs["Scale"], s); m = g.node("VectorMath", operation="SUBTRACT"); g.put(m.inputs[0], p); g.put(m.inputs[1], X(g, n.outputs[0])); return X(g, m.outputs[0])
+G.shifted_by = shifted_by
+def light(g, c): return g.dot(c, (.2126, .7152, .0722))
+def soiled(g, m, q, t, film=1., mud=1., cav=.6):
+    """Dust that lies in patches on top and in hollows, streaks that the rain draws, then what the road throws up."""
+    d = t.dirt; top = g.ss(m["up"] * .42 + (m["big"] - .5) * .55 + (m["mid"] - .5) * .45, .24, .74); f = ((top * .62 + m["splash"] * .30).clamp() * film).max(m["cav"] * cav * g.ss(m["mid"], .12, .62)) * min(d * 1.35, 1.); w = 0.
+    if t.outside: x, r = g.dots(95, 1.7); y, r2 = g.dots(230, 4.1); spots = (g.ss(x, .30, .18) * g.ss(m["splash"] * .55 + (m["big"] - .5) * .25 - r, 0., .02)).max(g.ss(y, .33, .22) * g.ss(m["splash"] * .60 + (m["big"] - .5) * .3 - r2, 0., .02)) * m["side"]; crust = g.ss(m["splash"] * .55 + (m["mid"] - .5) * .55 + (m["fine"] - .5) * .28 + m["cav"] * .10, .60, .82); w = ((crust * .85).max(spots * .75) * mud * min(d * 1.5, 1.)).clamp()
+    f = f.clamp(); run = m["run"] * g.ss(m["big"], .35, .7) * min(d * .9 + t.wear * .25, .8) * film; c = g.mix(run * .40, q["color"], GRIME); c = g.mix(f * (.62 + (m["fine"] - .5) * .5), c, DUST); r = g.lerp(f.min(.9), q["rough"] + run * .12, .80); h = q["height"]; k = q["metal"]; k = k * (1. - f * .8) if isinstance(k, X) or k else 0.
+    if t.outside: c = g.mix(w, c, g.mix(m["fine"], "#51483c", "#7d7262")); r = g.lerp(w, r, .92); h = h + w * (.00030 + m["fine"] * .0005); k = k * (1. - w) if isinstance(k, X) else 0.
+    return {**q, "color": c, "rough": r, "metal": k, "height": h}
+def rusty(g): n = g.fine(150, 5, .7, gain=1.6); return g.mix(g.fine(38, 4, .6, gain=1.8), g.mix(n, "#2c150c", "#6e3517"), g.mix(n, "#5a2a13", "#a4602c"))
+def scratches(g, amount, seed=0):
+    """Thin lines in a few directions, in groups where something rubbed along. Some are long and deep, most are hair-thin."""
+    out = 0.
+    for i, (a, b, c, wide_, dense) in enumerate(((.8, .5, .3, 420., 7.), (-.4, .9, .2, 640., 11.), (.3, -.5, .8, 520., 9.), (.6, .7, -.4, 260., 4.))):
+        s = g.dot(g.pos(), (a, b, c)); u = g.sep(g.pos()); bend = (g.fine(3., 2, seed=21 + i + seed) - .5) * .05 / g.k; n = g.noise(1., 2, .5, at=g.vec((s + bend) * wide_ * g.k, (u[i % 3] + u[(i + 1) % 3]) * dense * g.k, i * 9.7 + seed), gain=1.); line = g.ss(n, .700, .735) * g.ss(g.fine(4.5, 3, seed=11 + i + seed, gain=1.9), .42, .78); out = line if i == 0 else out.max(line * (1. if i < 3 else .9))
+    return (out * amount).clamp()
+
+def paint(g, t, b, under="#9b988b", iron=1.):
+    """Paint on metal: faded in patches, scratched, chipped to the primer and the bare sheet, with rust that starts at the foot and the rims. iron = 0 for aluminium, which does not rust."""
+    m = t.masks(g); w = t.wear; c0 = b["color"]; fade = g.ss(m["up"] * .34 + (m["big"] - .5) * .8 + (m["mid"] - .5) * .35, .10, .70) * w; c = g.mix(fade * .34, c0, g.mix(.55, c0, "#cfd0c8")); c = g.mix((((g.fine(5.5, 2, seed=3, gain=2.) - .5) * .8).abs() * (.25 + w * .4)).clamp(), c, g.mix(.6, c0, "#0c0f0e"))
+    stain = g.ss(m["prone"] * .62 + (m["mid"] - .5) * .75 + (m["fine"] - .5) * .3 + m["run"] * .22, .74 - .30 * w, 1.14 - .30 * w) * iron; c = g.mix(stain * .58, c, g.mix(m["fine"], "#5e3317", "#93602f"))
+    chip = g.fine(34, 6, .72, gain=1.35) + m["edge"] * .13 + m["prone"] * .06 + (g.fine(6, 2, seed=2, gain=1.6) - .5) * .16; lo = .842 - .180 * w; bare, core = g.ss(chip, lo, lo + .014), g.ss(chip, lo + .024, lo + .048); s = scratches(g, .35 + w * .75); deep = g.ss(s, .55, .85) * g.ss(m["mid"], .40, .62)
+    c = g.mix(s * .55, c, g.mix(.62, c0, "#d2d4cc")); c = g.mix(deep * .75, c, under); c = g.mix(bare, c, under); metal_ = rusty(g) if iron else "#a7abad"; c = g.mix(core, c, metal_); r = b["rough"] + (m["mid"] - .5) * .12 + fade * .14 + s * .20 + stain * .30; r = g.lerp(bare, r, .62); r = g.lerp(core, r, .9 if iron else .42); k = b["metal"] if isinstance(b["metal"], X) or b["metal"] else 0.; k = g.lerp(core, k, 0. if iron else .9)
+    return soiled(g, m, dict(color=c, rough=r, metal=k, height=(g.fine(150, 2, seed=5) * .000035 + g.fine(16, 2, seed=6) * .00022 - bare * .00013 + core * (g.fine(260, 3, seed=7) * .0003 - .0001) * iron - s * .00004 - deep * .00006) / g.k), t, .8, .9, .55)
+def laminate(g, t, b):
+    """Plastic-coated board: plain, with the fine pebble of the press plate, scuffs, and dark lines where two boards meet."""
+    m = t.masks(g); w = t.wear; s = scratches(g, .25 + w * .8); scuff = g.ss(g.fine(12, 4, .6, stretch=(1, 2.2, 1), seed=4, gain=1.7, warp=.8), 1.02 - .30 * w, 1.12 - .30 * w); ring = g.ss(m["big"] * .6 + m["mid"] * .4, .56, .74); worn = (m["edge"] * (.25 + .5 * w) * g.ss(m["mid"], .42, .70)).clamp(); chip = g.ss(g.fine(40, 5, .7, seed=6, gain=1.4) + m["edge"] * .17, .95 - .16 * w, .965 - .16 * w) * m["edge"]
+    c = g.mix(ring * .07 + w * .03, b["color"], g.mix(.6, b["color"], "#b9a57f")); c = g.mix((scuff * .20 + s * .16).clamp(), c, g.mix(.55, b["color"], "#6d6a64")); c = g.mix((m["cav"] * .72).clamp(), c, "#26221d"); c = g.mix(worn * .22, c, "#8d8577"); c = g.mix(chip, c, g.mix(m["fine"], "#8a6a45", "#b8966a"))
+    return soiled(g, m, dict(color=c, rough=b["rough"] + (m["mid"] - .5) * .10 + s * .12 + scuff * .1 + chip * .3, metal=0., height=(g.fine(520, 2, seed=1) * .00006 - s * .00003 - chip * .00030) / g.k), t, .6, .4, .4)
+def bare(g, t, b, shiny=0.):
+    m = t.masks(g); w = t.wear; br = grain(g, 420., 5., detail=3.); pit = g.ss(g.fine(70, 6, .75, gain=1.6) + m["cav"] * .16, .90 - .20 * w, 1.0 - .20 * w); red = g.ss(g.fine(24, 6, .7, seed=3, gain=1.7) + m["cav"] * .25, 1.10 - .36 * w, 1.24 - .36 * w) * (1. - shiny); s = scratches(g, .35 + w * .5)
+    c = g.mix((m["big"] * .22 * w).clamp(), b["color"], g.mix(.5, b["color"], "#6b675d")); c = g.mix(pit * .65, c, "#5d5a52"); c = g.mix(red, c, rusty(g)); r = b["rough"] + (m["mid"] - .5) * .16 + (br - .5) * .12 * (1. - shiny) + pit * .35 + s * .15 + m["big"] * .06 * w
+    return soiled(g, m, dict(color=c, rough=g.lerp(red, r.max(.05), .9), metal=g.math("MULTIPLY", (1. - pit * .5) * (1. - red), b["metal"] if isinstance(b["metal"], X) or b["metal"] else .9), height=((br - .5) * .000025 * (1. - shiny) - pit * .00008 - s * .00002 + red * g.fine(200, 4) * .0004) / g.k), t, .8, .7, .7)
+def chrome(g, t, b): return bare(g, t, b, .85)
+def gilt(g, t, b):
+    """Brass, bronze, and gold: bright where hands touch, brown in the hollows."""
+    m = t.masks(g); w = t.wear; old = (m["cav"] * .85 + (m["mid"] - .42) * .55 * (w + .25) + m["wide"] * .3 - m["edge"] * .3).clamp(); green = g.ss(g.fine(28, 5, .65, seed=4, gain=1.8) + m["cav"] * .35, .88, 1.08) * w; c = g.mix(old * .62, b["color"], g.mix(.72, b["color"], "#2b1c0e")); c = g.mix(green * .55, c, "#5d7a66"); s = scratches(g, .5); br = grain(g, 380., 6., detail=3.)
+    return soiled(g, m, dict(color=c, rough=(b["rough"] + old * .28 + (m["fine"] - .5) * .14 + s * .12).max(.06), metal=g.math("MULTIPLY", 1. - old * .25 - green * .5, b["metal"]), height=((br - .5) * .00002 + g.fine(60, 3) * .00005 - s * .00002 + b["height"]) / g.k), t, .5, .4, .35)
+def rust(g, t, b): m = t.masks(g); return soiled(g, m, dict(color=g.mix(.55, b["color"], rusty(g)), rough=.82 + (m["fine"] - .5) * .2, metal=.10, height=g.fine(180, 5, .7) * .0007 / g.k), t, .6, .6, .4)
+def plastic(g, t, b):
+    m = t.masks(g); w = t.wear; pale = (m["up"] * .45 + m["big"] * .32 + m["edge"] * .35 - .15).clamp() * w; scuff = g.ss(g.fine(17, 4, .6, stretch=(1, 1, 2.4), seed=4, gain=1.7, warp=.8), .98 - .16 * w, 1.08 - .16 * w); s = scratches(g, .3 + w * .7); c = g.mix(pale * .42, b["color"], g.mix(.55, b["color"], "#c9c8c0")); c = g.mix((scuff * .22 + s * .30).clamp(), c, g.mix(.6, b["color"], "#d6d5ce"))
+    return soiled(g, m, dict(color=c, rough=b["rough"] + pale * .20 + (m["mid"] - .5) * .12 + s * .18 + scuff * .1, metal=b["metal"], height=(g.fine(900, 2, seed=1) * .00005 - scuff * .00004 - s * .00003) / g.k), t, .8, .7, .55)
+def rubber(g, t, b): m = t.masks(g); f = (m["up"] * .4 + m["big"] * .3 + m["edge"] * .35 - .1).clamp() * t.wear; return soiled(g, m, dict(color=g.mix(f * .6, b["color"], "#4c4b47"), rough=b["rough"] + f * .12 + (m["mid"] - .5) * .12, metal=0., height=g.fine(700, 3) * .00010 / g.k), t, 1., .8, .7)
+def tyre(g, t, b): m = t.masks(g); q = rubber(g, t, b); d = g.ss(m["mid"] + m["big"] * .3 - .15, .45, .85) * .4 * min(t.dirt * 1.8, 1.) + m["cav"] * .45 * t.dirt; return {**q, "color": g.mix(d.clamp(), q["color"], g.mix(m["fine"], "#574f44", "#857a69"))}
+def wood(g, t, b):
+    m = t.masks(g); w = t.wear; coated = g.ss(b["rough"], .62, .42) if isinstance(b["rough"], X) else max(0., min(1., (.62 - b["rough"]) / .2)); fib = grain(g, 160., 2.2, detail=5., rough=.6); ring = grain(g, 26., .9, seed=7., detail=3., warp=.6); pore = g.ss(grain(g, 520., 7., seed=3., detail=2.), .60, .74); part = g.attr("part", "Fac"); show = .5 if b["picture"] else 1.
+    c = g.mix(((ring - .5) * 1.7).abs().clamp() * .42 * show, b["color"], g.mix(.55, b["color"], "#1d0f06")); c = g.mix(((fib - .5) * 2.2).abs().clamp() * .28 * show, c, g.mix(.5, b["color"], "#e8c79a")); c = g.mix(pore * .35 * show, c, "#1a0f08"); c = g.mix(.12 * show, c, g.mix(part, "#2a1508", "#f0cd9c"))
+    worn = (m["edge"] * (.35 + .5 * w) * g.ss(m["mid"], .30, .62) + g.ss(g.fine(9, 5, .65, seed=5, gain=1.7), 1.02 - .22 * w, 1.16 - .22 * w)).clamp(); dent = g.ss(g.fine(48, 3, seed=8, gain=1.7), .97 - .12 * w, 1.05 - .12 * w); s = scratches(g, .3 + w * .5); c = g.mix(worn * .5, c, g.mix(.5, b["color"], "#d9b98c")); c = g.mix((m["cav"] * .55 + dent * .3).clamp(), c, "#1c120b"); c = g.mix(s * .3, c, g.mix(.5, b["color"], "#e6cfa8"))
+    return soiled(g, m, dict(color=c, rough=b["rough"] + (fib - .5) * .16 + pore * .1 + worn * .22 + s * .1, metal=0., height=(b["height"] + (fib - .5) * .00022 * (1. - coated * .75) - pore * .00016 * (1. - coated * .8) - dent * .00025 - s * .00005) / g.k), t, .8, .6, .5)
+def cloth(g, t, b):
+    m = t.masks(g); w = t.wear; p = g.pos(); x, y, z = g.sep(p); a, c_, d = (v.abs() for v in g.sep(g.nrm())); f = 2200. * min(g.k, 3.); u = g.lerp(g.ss(a, .45, .75), x, y); v = g.lerp(g.ss(d, .45, .75), z, y); weave = (u * f).sin() * (v * f).sin(); fold = g.fine(7, 4, .5, gain=1.5, warp=.8); fuzz = g.fine(420, 4, .7); stain = g.ss(g.fine(5, 5, .6, seed=9, gain=1.8), .92 - .2 * w, 1.15 - .2 * w); pale = (m["up"] * .4 + m["big"] * .3 - .1 + m["edge"] * .3).clamp() * w
+    c = g.mix((weave * .5 + .5) * .16, b["color"], g.mix(.6, b["color"], "#000000")); c = g.mix(pale * .45, c, g.mix(.55, b["color"], "#d8d3c6")); c = g.mix(stain * .30, c, g.mix(.6, b["color"], "#4d3f2c")); c = g.mix((m["cav"] * .45).clamp(), c, g.mix(.7, b["color"], "#0b0908"))
+    return soiled(g, m, dict(color=c, rough=(b["rough"] + .06 + (fuzz - .5) * .15).max(.35), metal=0., height=(weave * .00006 + fold * .0016 + fuzz * .00012) / g.k), t, .8, .5, .4)
+def leather(g, t, b):
+    m = t.masks(g); w = t.wear; cell, _ = g.dots(420 * g.k, feature="DISTANCE_TO_EDGE"); fold = g.fine(24, 5, .55, stretch=(1, 2.2, 1), warp=1.2, gain=1.6); crack = g.ss((g.fine(60, 4, .6, seed=2) - .5).abs(), .012, .002) * g.ss(m["mid"], .72 - .2 * w, .90 - .2 * w); rub = (m["edge"] * .5 + g.ss(m["big"], .45, .8) * .4 * m["up"]).clamp() * w
+    c = g.mix(rub * .45, b["color"], g.mix(.55, b["color"], "#b49a7c")); c = g.mix(crack * .4, c, "#7d6a55"); c = g.mix(m["cav"] * .5, c, g.mix(.75, b["color"], "#0a0705")); return soiled(g, m, dict(color=c, rough=b["rough"] - rub * .12 + (m["mid"] - .5) * .16 + crack * .3, metal=0., height=(g.ss(cell, 0., .12) * .00009 + fold * .0011 - crack * .0004) / g.k), t, .7, .5, .4)
+def printed(g, t, b):
+    m = t.masks(g); w = t.wear; gone = g.ss(g.fine(60, 6, .72, gain=1.5) + m["edge"] * .16, 1.02 - .28 * w, 1.06 - .28 * w); s = scratches(g, .2 + w * .7); c = g.mix((m["big"] * .32 * w).clamp(), b["color"], g.mix(.5, b["color"], "#d9d2be")); c = g.mix((gone * .8 + s * .35).clamp(), c, g.mix(.7, b["color"], "#d2d0c8")); return soiled(g, m, dict(color=c, rough=b["rough"] + gone * .3 + (m["mid"] - .5) * .16 + s * .15, metal=b["metal"], height=(g.fine(300, 2) * .00002 - gone * .00008) / g.k), t, .8, .7, .55)
+def paper(g, t, b): m = t.masks(g); fib = g.fine(380, 5, .75); return soiled(g, m, dict(color=g.mix((m["big"] * .2 + m["edge"] * .3).clamp(), g.mix((fib - .5).abs() * .3, b["color"], "#8d7f63"), g.mix(.6, b["color"], "#c9b48c")), rough=b["rough"], metal=0., height=(fib * .00012 + g.fine(9, 3) * .0006) / g.k), t, .4, .2, .3)
+def food(g, t, b): m = t.masks(g); n = g.fine(60, 5, .6, gain=1.7); return dict(color=g.mix(((n - .5) * 1.4).abs().clamp() * .45, g.mix(m["cav"] * .45, b["color"], g.mix(.65, b["color"], "#1d0d05")), g.mix(.5, b["color"], "#f1dcb0")), rough=b["rough"] + (m["fine"] - .5) * .30, metal=0., height=(b["height"] + n * .0008 + m["fine"] * .0003) / g.k)
+def liquid(g, t, b): m = t.masks(g); return dict(color=g.mix((m["mid"] - .4).clamp() * .3, b["color"], g.mix(.6, b["color"], "#e0a860")), rough=(b["rough"] * .6 + (m["mid"] - .5) * .04).max(.02), metal=0., height=g.fine(14, 2) * .0002 / g.k)
+def stone(g, t, b):
+    m = t.masks(g); w = t.wear; pit = g.ss(g.fine(130, 5, .7, gain=1.5), .74, .86); run = g.ss(g.fine(9, 4, .6, stretch=(1, 1, .10), seed=3, gain=1.8), .66, .96) * m["side"] * w; crack = g.ss((g.fine(3.2, 6, .62, seed=6, warp=.6) - .5).abs(), .0045, .0010) * g.ss(m["big"], .55, .8) * w
+    c = g.mix(((m["mid"] - .5) * .7).abs().clamp() * .35, b["color"], g.mix(.6, b["color"], "#4d473d")); c = g.mix(run * .32, c, g.mix(.7, b["color"], "#2d2a24")); c = g.mix((m["cav"] * .55 + pit * .25 + crack * .8).clamp(), c, g.mix(.75, b["color"], "#16130f")); c = g.mix(m["edge"] * .3 * w, c, g.mix(.5, b["color"], "#d8d2c4")); return soiled(g, m, dict(color=c, rough=b["rough"] + (m["fine"] - .5) * .12 + run * .05, metal=0., height=(b["height"] + m["fine"] * .0004 - pit * .0005 - crack * .0018 + g.fine(12, 3) * .0006) / g.k), t, .8, .8, .6)
+def glass(g, t, b): m = t.masks(g); rim = g.ss(g.ao(.05), .97, .60); d = (.02 + rim * .30 * t.dirt + m["mid"] * .10 * t.dirt + m["up"] * .15 * t.dirt).clamp(); return dict(color=g.mix((d * 1.5).clamp(), b["color"], "#b5a78f"), rough=(b["rough"] + d * .7).min(.9), metal=b["metal"], height=b["height"] / g.k)
+def clear(g, t, b): q = glass(g, t, b); s = scratches(g, t.wear * .5); d = q["rough"] - b["rough"]; return {**q, "alpha": (b["alpha"] + d * .55 + s * .10).clamp(), "rough": q["rough"] + s * .08}
+def water(g, t, b): q = liquid(g, t, b); return {**q, "alpha": b["alpha"]}
+def lens(g, t, b): m = t.masks(g); h = (g.sep(g.pos())[0] * 900.).sin() * (g.sep(g.pos())[2] * 900.).sin(); s = scratches(g, t.wear * .6); return soiled(g, m, dict(color=g.mix((h * .5 + .5) * .22, b["color"], g.mix(.6, b["color"], "#200000")), rough=(b["rough"] * .7 + s * .2 + (m["mid"] - .5) * .05).max(.03), metal=0., height=h * .00012 / g.k), t, .5, .6, .4)
+def fur(g, t, b): m = t.masks(g); n = g.fine(520, 3, .6, stretch=(1, 1, .14)); c = g.mix(((n - .5) * 1.8).abs().clamp() * .35, b["color"], g.mix(.6, b["color"], "#120905")); return dict(color=g.mix(m["cav"] * .4, c, g.mix(.7, b["color"], "#0a0503")), rough=(b["rough"] + (n - .5) * .25).max(.3), metal=0., height=(n * .0005 + g.fine(30, 3) * .0008) / g.k)
+def mirror(g, t, b): m = t.masks(g); f = (m["cav"] * .4 + (m["mid"] - .4).clamp() * .12).clamp() * t.dirt; return dict(color=g.mix(f, b["color"], DUST), rough=.02 + f * .6, metal=1. - f, height=0.)
+def leaf(g, t, b): return {**b, "metal": 0.}
+def alloy(g, t, b): return paint(g, t, b, "#8f9294", 0.)
+KINDS = dict(paint=paint, alloy=alloy, laminate=laminate, bare=bare, chrome=chrome, gilt=gilt, rust=rust, plastic=plastic, rubber=rubber, tyre=tyre, wood=wood, cloth=cloth, leather=leather, print=printed, paper=paper, food=food, liquid=liquid, stone=stone, glass=glass, clear=clear, water=water, mirror=mirror, leaf=leaf, lens=lens, fur=fur)
+# Signs, plates, and labels get finer texture than the rest, dark insides less.
+SHARPER = dict(print=1.7, paper=1.2, glass=.7, clear=.8, mirror=.6, stone=.8, liquid=.6)
+# Settings of single assets for make.py: kinds = {material: kind}, sharper = {material: factor}, budget = triangles, reach, tol, keep_hidden, ground
+OWN_SHAPE = {
+}

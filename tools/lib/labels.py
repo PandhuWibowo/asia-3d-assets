@@ -1,13 +1,14 @@
 """Packaging and sign pictures, drawn from shapes and Blender's bundled fonts.
 Coordinates are pixels with y pointing up. LABEL=/path/image.png swaps the main picture of an asset for your own."""
 from scenery import *
+SHARP = int(os.environ.get("SHARP", 1))  # draws every picture this many times larger, for tools/hero
 FONTS = os.path.join(bpy.utils.resource_path("LOCAL"), "datafiles/fonts"); rgb = lambda c: np.array([int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)], np.float32)
 class Canvas:
     def __init__(self, w, h, top, bottom=None):
-        self.w, self.h = w, h; t = np.linspace(0, 1, h * 2, dtype=np.float32)[:, None, None]; self.a = np.repeat(rgb(bottom or top) * (1 - t) + rgb(top) * t, w * 2, 1)
+        self.w, self.h = w, h; t = np.linspace(0, 1, h * 2 * SHARP, dtype=np.float32)[:, None, None]; self.a = np.repeat(rgb(bottom or top) * (1 - t) + rgb(top) * t, w * 2 * SHARP, 1)
     def triangles(self, T, c):
         c = rgb(c); H, W = self.a.shape[:2]
-        for t in np.asarray(T, float) * 2:
+        for t in np.asarray(T, float) * 2 * SHARP:
             x0, y0 = np.maximum(np.floor(t.min(0)).astype(int), 0); x1, y1 = np.minimum(np.ceil(t.max(0)).astype(int) + 1, (W, H))
             if x1 <= x0 or y1 <= y0: continue
             (ax, ay), (bx, by), (cx, cy) = t; d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
@@ -16,7 +17,7 @@ class Canvas:
         return self
     def fan(self, P_, c): m = np.mean(P_, 0); return self.triangles([(m, P_[i], P_[(i + 1) % len(P_)]) for i in range(len(P_))], c)
     def rect(self, x0, y0, x1, y1, c): return self.fan([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], c)
-    def oval(self, x, y, a, b, c, turn=0): t = np.linspace(0, 2 * np.pi, 48, endpoint=False); q = math.radians(turn); X, Y = a * np.cos(t), b * np.sin(t); return self.fan(np.c_[x + X * math.cos(q) - Y * math.sin(q), y + X * math.sin(q) + Y * math.cos(q)], c)
+    def oval(self, x, y, a, b, c, turn=0): t = np.linspace(0, 2 * np.pi, 48 * SHARP, endpoint=False); q = math.radians(turn); X, Y = a * np.cos(t), b * np.sin(t); return self.fan(np.c_[x + X * math.cos(q) - Y * math.sin(q), y + X * math.sin(q) + Y * math.cos(q)], c)
     def star(self, x, y, r, r2, n, c, turn=0): t = np.arange(2 * n) * np.pi / n + math.radians(turn) + np.pi / 2; R = np.where(np.arange(2 * n) % 2, r2, r); return self.fan(np.c_[x + R * np.cos(t), y + R * np.sin(t)], c)
     def rays(self, x, y, r, n, c): return self.triangles([((x, y), (x + r * math.cos(a), y + r * math.sin(a)), (x + r * math.cos(a + math.pi / n), y + r * math.sin(a + math.pi / n))) for a in np.arange(n) * 2 * math.pi / n], c)
     def line(self, P_, w, c):
@@ -28,7 +29,7 @@ class Canvas:
     def text(self, s, x, y, size, c, bold=.02, outline=None, edge=.05, shear=0, fit=None, font=None, turn=0):
         """size = height of the letters in pixels; fit = maximum width."""
         def shapes(offset):
-            k = bpy.data.curves.new("t", "FONT"); k.body = s; k.align_x = "CENTER"; k.align_y = "CENTER"; k.shear = shear; k.offset = offset; k.resolution_u = 4
+            k = bpy.data.curves.new("t", "FONT"); k.body = s; k.align_x = "CENTER"; k.align_y = "CENTER"; k.shear = shear; k.offset = offset; k.resolution_u = 4 * SHARP
             if font: k.font = bpy.data.fonts.load(os.path.join(FONTS, font), check_existing=True)
             o = bpy.data.objects.new("t", k); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); me.calc_loop_triangles(); V = np.array([v.co[:2] for v in me.vertices]).reshape(-1, 2); T = np.array([t.vertices for t in me.loop_triangles]).reshape(-1, 3); bpy.data.objects.remove(o); return V, T
         V, T = shapes(bold); lo, hi = V.min(0), V.max(0); k = size / .73; k = min(k, fit / (hi[0] - lo[0])) if fit else k; m = (lo + hi) / 2; q = math.radians(turn); R = np.array([[math.cos(q), math.sin(q)], [-math.sin(q), math.cos(q)]])
