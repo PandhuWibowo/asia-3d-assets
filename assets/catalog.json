@@ -4643,6 +4643,18 @@
       "market_umbrella.glb": 309748,
       "market_umbrella_lod1.glb": 280732,
       "market_umbrella_lod2.glb": 246480
+    },
+    "hero": {
+      "triangles": 23516,
+      "release": "hero",
+      "files": {
+        "8k": 16511232,
+        "4k": 5265708,
+        "2k": 2242312,
+        "1k": 1403300
+      },
+      "web": 277028,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/market_umbrella_hero_{size}.glb"
     }
   },
   {
@@ -5814,6 +5826,18 @@
       "bike_handlebar.glb": 617016,
       "bike_handlebar_lod1.glb": 245192,
       "bike_handlebar_lod2.glb": 103528
+    },
+    "hero": {
+      "triangles": 165870,
+      "release": "hero",
+      "files": {
+        "8k": 38584804,
+        "4k": 17858440,
+        "2k": 11792444,
+        "1k": 10078168
+      },
+      "web": 1236252,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_handlebar_hero_{size}.glb"
     }
   },
   {
@@ -7120,6 +7144,18 @@
       "pecel_lele_banner.glb": 1405136,
       "pecel_lele_banner_lod1.glb": 1294844,
       "pecel_lele_banner_lod2.glb": 1270956
+    },
+    "hero": {
+      "triangles": 24562,
+      "release": "hero",
+      "files": {
+        "8k": 30644600,
+        "4k": 10429072,
+        "2k": 3614692,
+        "1k": 1713356
+      },
+      "web": 532684,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pecel_lele_banner_hero_{size}.glb"
     }
   },
   {
