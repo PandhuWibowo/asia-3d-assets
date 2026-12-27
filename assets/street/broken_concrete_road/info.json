@@ -1,0 +1,27 @@
+{
+  "name": "broken_concrete_road",
+  "title": "Broken concrete road (jalan beton pecah)",
+  "category": "street",
+  "style": "slabs pushed up by the ground, sand, and dry leaves",
+  "size_m": {
+    "length": 8.0,
+    "width": 8.191,
+    "height": 0.725
+  },
+  "triangles": 55261,
+  "triangles_lod1": 10460,
+  "triangles_lod2": 1824,
+  "parts": [
+    "broken_concrete_road"
+  ],
+  "material": [
+    "road",
+    "road_edge",
+    "ground",
+    "soil_cut",
+    "gravel",
+    "grass_blade",
+    "slab_top",
+    "dry_leaf"
+  ]
+}

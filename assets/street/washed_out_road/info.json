@@ -1,0 +1,33 @@
+{
+  "name": "washed_out_road",
+  "title": "Washed-out road (jalan putus diterjang banjir)",
+  "category": "street",
+  "style": "half of the road is gone, slabs and boulders by the river",
+  "size_m": {
+    "length": 10.179,
+    "width": 10.3,
+    "height": 3.971
+  },
+  "triangles": 91620,
+  "triangles_lod1": 22581,
+  "triangles_lod2": 5295,
+  "parts": [
+    "washed_out_road"
+  ],
+  "material": [
+    "road",
+    "road_edge",
+    "ground",
+    "soil_bank",
+    "puddle",
+    "gravel",
+    "grass_blade",
+    "cement",
+    "slab_top",
+    "river_rock",
+    "root",
+    "bark",
+    "green_leaf",
+    "dry_leaf"
+  ]
+}

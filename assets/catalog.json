@@ -6951,6 +6951,150 @@
     }
   },
   {
+    "name": "broken_concrete_road",
+    "title": "Broken concrete road (jalan beton pecah)",
+    "category": "street",
+    "style": "slabs pushed up by the ground, sand, and dry leaves",
+    "size_m": {
+      "length": 8.0,
+      "width": 8.191,
+      "height": 0.725
+    },
+    "triangles": 55261,
+    "triangles_lod1": 10460,
+    "triangles_lod2": 1824,
+    "parts": [
+      "broken_concrete_road"
+    ],
+    "material": [
+      "road",
+      "road_edge",
+      "ground",
+      "soil_cut",
+      "gravel",
+      "grass_blade",
+      "slab_top",
+      "dry_leaf"
+    ],
+    "folder": "assets/street/broken_concrete_road",
+    "files": {
+      "broken_concrete_road.glb": 9372932,
+      "broken_concrete_road_lod1.glb": 1487200,
+      "broken_concrete_road_lod2.glb": 412004
+    }
+  },
+  {
+    "name": "collapsed_road",
+    "title": "Collapsed road (jalan amblas)",
+    "category": "street",
+    "style": "a landslide pit with fallen slabs behind a rope",
+    "size_m": {
+      "length": 10.143,
+      "width": 10.207,
+      "height": 4.229
+    },
+    "triangles": 86411,
+    "triangles_lod1": 21472,
+    "triangles_lod2": 6556,
+    "parts": [
+      "collapsed_road"
+    ],
+    "material": [
+      "road",
+      "road_edge",
+      "ground",
+      "soil_bank",
+      "gravel",
+      "grass_blade",
+      "slab_top",
+      "clod",
+      "root",
+      "paint_tin",
+      "cement",
+      "bamboo",
+      "rope",
+      "plastic_strip",
+      "warning_board",
+      "guard_post",
+      "dry_leaf"
+    ],
+    "folder": "assets/street/collapsed_road",
+    "files": {
+      "collapsed_road.glb": 13559624,
+      "collapsed_road_lod1.glb": 2561824,
+      "collapsed_road_lod2.glb": 924144
+    }
+  },
+  {
+    "name": "cracked_road",
+    "title": "Cracked road (jalan retak)",
+    "category": "street",
+    "style": "deep cracks, missing plates, and weeds",
+    "size_m": {
+      "length": 8.137,
+      "width": 8.279,
+      "height": 0.68
+    },
+    "triangles": 59958,
+    "triangles_lod1": 11097,
+    "triangles_lod2": 2605,
+    "parts": [
+      "cracked_road"
+    ],
+    "material": [
+      "road",
+      "road_edge",
+      "ground",
+      "soil_cut",
+      "gravel",
+      "crumb",
+      "grass_blade",
+      "slab_top",
+      "dry_leaf"
+    ],
+    "folder": "assets/street/cracked_road",
+    "files": {
+      "cracked_road.glb": 11537704,
+      "cracked_road_lod1.glb": 1727856,
+      "cracked_road_lod2.glb": 476168
+    }
+  },
+  {
+    "name": "muddy_road",
+    "title": "Muddy road (jalan hancur)",
+    "category": "street",
+    "style": "pools of mud between the last ridges of asphalt",
+    "size_m": {
+      "length": 8.114,
+      "width": 8.339,
+      "height": 0.707
+    },
+    "triangles": 81453,
+    "triangles_lod1": 14506,
+    "triangles_lod2": 4189,
+    "parts": [
+      "muddy_road"
+    ],
+    "material": [
+      "road",
+      "road_edge",
+      "ground",
+      "soil_cut",
+      "puddle",
+      "gravel",
+      "crumb",
+      "grass_blade",
+      "slab_top",
+      "dry_leaf"
+    ],
+    "folder": "assets/street/muddy_road",
+    "files": {
+      "muddy_road.glb": 12718608,
+      "muddy_road_lod1.glb": 2075792,
+      "muddy_road_lod2.glb": 594080
+    }
+  },
+  {
     "name": "pecel_lele_banner",
     "category": "street",
     "title": "Pecel lele banner",
@@ -7013,6 +7157,41 @@
       "pedestrian_bridge.glb": 454392,
       "pedestrian_bridge_lod1.glb": 206428,
       "pedestrian_bridge_lod2.glb": 131148
+    }
+  },
+  {
+    "name": "potholed_road",
+    "title": "Potholed road (jalan berlubang)",
+    "category": "street",
+    "style": "rain in the holes, half a tyre as a warning",
+    "size_m": {
+      "length": 8.155,
+      "width": 8.412,
+      "height": 0.698
+    },
+    "triangles": 51858,
+    "triangles_lod1": 8636,
+    "triangles_lod2": 2085,
+    "parts": [
+      "potholed_road"
+    ],
+    "material": [
+      "road",
+      "road_edge",
+      "ground",
+      "soil_cut",
+      "puddle",
+      "gravel",
+      "crumb",
+      "grass_blade",
+      "old_tyre",
+      "dry_leaf"
+    ],
+    "folder": "assets/street/potholed_road",
+    "files": {
+      "potholed_road.glb": 10003788,
+      "potholed_road_lod1.glb": 1610948,
+      "potholed_road_lod2.glb": 440420
     }
   },
   {
@@ -7125,6 +7304,45 @@
       },
       "web": 1413932,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/utility_pole_hero_{size}.glb"
+    }
+  },
+  {
+    "name": "washed_out_road",
+    "title": "Washed-out road (jalan putus diterjang banjir)",
+    "category": "street",
+    "style": "half of the road is gone, slabs and boulders by the river",
+    "size_m": {
+      "length": 10.179,
+      "width": 10.3,
+      "height": 3.971
+    },
+    "triangles": 91620,
+    "triangles_lod1": 22581,
+    "triangles_lod2": 5295,
+    "parts": [
+      "washed_out_road"
+    ],
+    "material": [
+      "road",
+      "road_edge",
+      "ground",
+      "soil_bank",
+      "puddle",
+      "gravel",
+      "grass_blade",
+      "cement",
+      "slab_top",
+      "river_rock",
+      "root",
+      "bark",
+      "green_leaf",
+      "dry_leaf"
+    ],
+    "folder": "assets/street/washed_out_road",
+    "files": {
+      "washed_out_road.glb": 13575892,
+      "washed_out_road_lod1.glb": 2692564,
+      "washed_out_road_lod2.glb": 837480
     }
   },
   {

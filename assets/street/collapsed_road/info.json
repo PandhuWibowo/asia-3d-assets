@@ -1,0 +1,36 @@
+{
+  "name": "collapsed_road",
+  "title": "Collapsed road (jalan amblas)",
+  "category": "street",
+  "style": "a landslide pit with fallen slabs behind a rope",
+  "size_m": {
+    "length": 10.143,
+    "width": 10.207,
+    "height": 4.229
+  },
+  "triangles": 86411,
+  "triangles_lod1": 21472,
+  "triangles_lod2": 6556,
+  "parts": [
+    "collapsed_road"
+  ],
+  "material": [
+    "road",
+    "road_edge",
+    "ground",
+    "soil_bank",
+    "gravel",
+    "grass_blade",
+    "slab_top",
+    "clod",
+    "root",
+    "paint_tin",
+    "cement",
+    "bamboo",
+    "rope",
+    "plastic_strip",
+    "warning_board",
+    "guard_post",
+    "dry_leaf"
+  ]
+}

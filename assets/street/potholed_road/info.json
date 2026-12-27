@@ -1,0 +1,29 @@
+{
+  "name": "potholed_road",
+  "title": "Potholed road (jalan berlubang)",
+  "category": "street",
+  "style": "rain in the holes, half a tyre as a warning",
+  "size_m": {
+    "length": 8.155,
+    "width": 8.412,
+    "height": 0.698
+  },
+  "triangles": 51858,
+  "triangles_lod1": 8636,
+  "triangles_lod2": 2085,
+  "parts": [
+    "potholed_road"
+  ],
+  "material": [
+    "road",
+    "road_edge",
+    "ground",
+    "soil_cut",
+    "puddle",
+    "gravel",
+    "crumb",
+    "grass_blade",
+    "old_tyre",
+    "dry_leaf"
+  ]
+}

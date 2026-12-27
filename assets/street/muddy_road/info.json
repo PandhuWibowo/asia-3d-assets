@@ -1,0 +1,29 @@
+{
+  "name": "muddy_road",
+  "title": "Muddy road (jalan hancur)",
+  "category": "street",
+  "style": "pools of mud between the last ridges of asphalt",
+  "size_m": {
+    "length": 8.114,
+    "width": 8.339,
+    "height": 0.707
+  },
+  "triangles": 81453,
+  "triangles_lod1": 14506,
+  "triangles_lod2": 4189,
+  "parts": [
+    "muddy_road"
+  ],
+  "material": [
+    "road",
+    "road_edge",
+    "ground",
+    "soil_cut",
+    "puddle",
+    "gravel",
+    "crumb",
+    "grass_blade",
+    "slab_top",
+    "dry_leaf"
+  ]
+}
