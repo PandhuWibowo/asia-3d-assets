@@ -1197,6 +1197,18 @@
       "pecel_lele_tent.glb": 6265548,
       "pecel_lele_tent_lod1.glb": 4644312,
       "pecel_lele_tent_lod2.glb": 3799324
+    },
+    "hero": {
+      "triangles": 209910,
+      "release": "hero",
+      "files": {
+        "8k": 90619596,
+        "4k": 41787008,
+        "2k": 28059032,
+        "1k": 24059292
+      },
+      "web": 3992416,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pecel_lele_tent_hero_{size}.glb"
     }
   },
   {
