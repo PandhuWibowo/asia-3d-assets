@@ -4363,6 +4363,18 @@
       "floor_parquet.glb": 635252,
       "floor_parquet_lod1.glb": 635252,
       "floor_parquet_lod2.glb": 635256
+    },
+    "hero": {
+      "triangles": 18140,
+      "release": "hero",
+      "files": {
+        "8k": 51739524,
+        "4k": 16654928,
+        "2k": 5601712,
+        "1k": 2208608
+      },
+      "web": 742624,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/floor_parquet_hero_{size}.glb"
     }
   },
   {
@@ -4658,6 +4670,18 @@
       "ampera_bridge.glb": 2571764,
       "ampera_bridge_lod1.glb": 1090644,
       "ampera_bridge_lod2.glb": 231692
+    },
+    "hero": {
+      "triangles": 57488,
+      "release": "hero",
+      "files": {
+        "8k": 127844104,
+        "4k": 44758164,
+        "2k": 18825008,
+        "1k": 12289720
+      },
+      "web": 2544284,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ampera_bridge_hero_{size}.glb"
     }
   },
   {
@@ -4939,6 +4963,18 @@
       "kl_tower.glb": 3343680,
       "kl_tower_lod1.glb": 1127364,
       "kl_tower_lod2.glb": 396948
+    },
+    "hero": {
+      "triangles": 107341,
+      "release": "hero",
+      "files": {
+        "8k": 199522696,
+        "4k": 69254840,
+        "2k": 29422240,
+        "1k": 19725400
+      },
+      "web": 4251468,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/kl_tower_hero_{size}.glb"
     }
   },
   {
