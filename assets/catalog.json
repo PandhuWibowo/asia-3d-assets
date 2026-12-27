@@ -197,15 +197,15 @@
       "closed_kiosk_lod2.glb": 1073284
     },
     "hero": {
-      "triangles": 85998,
+      "triangles": 86026,
       "release": "hero",
       "files": {
-        "8k": 123871296,
-        "4k": 48177644,
-        "2k": 22999716,
-        "1k": 15487896
+        "8k": 122977356,
+        "4k": 47793412,
+        "2k": 22860748,
+        "1k": 15454572
       },
-      "web": 2991304,
+      "web": 2893212,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/closed_kiosk_hero_{size}.glb"
     }
   },
@@ -298,6 +298,18 @@
       "cluster_house.glb": 210320,
       "cluster_house_lod1.glb": 201040,
       "cluster_house_lod2.glb": 199624
+    },
+    "hero": {
+      "triangles": 60754,
+      "release": "hero",
+      "files": {
+        "8k": 273597852,
+        "4k": 93377728,
+        "2k": 30522764,
+        "1k": 12009972
+      },
+      "web": 4420880,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/cluster_house_hero_{size}.glb"
     }
   },
   {
@@ -1073,6 +1085,18 @@
       "ottoman_house.glb": 4624548,
       "ottoman_house_lod1.glb": 4356408,
       "ottoman_house_lod2.glb": 4239820
+    },
+    "hero": {
+      "triangles": 1068775,
+      "release": "hero",
+      "files": {
+        "8k": 679299264,
+        "4k": 352576212,
+        "2k": 237883332,
+        "1k": 203630924
+      },
+      "web": 33714680,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ottoman_house_hero_{size}.glb"
     }
   },
   {
@@ -1364,6 +1388,18 @@
       "tower_fins.glb": 453380,
       "tower_fins_lod1.glb": 429892,
       "tower_fins_lod2.glb": 324264
+    },
+    "hero": {
+      "triangles": 44060,
+      "release": "hero",
+      "files": {
+        "8k": 162540216,
+        "4k": 51332712,
+        "2k": 18335584,
+        "1k": 10272652
+      },
+      "web": 2053884,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/tower_fins_hero_{size}.glb"
     }
   },
   {
@@ -1396,6 +1432,18 @@
       "tower_glass.glb": 446400,
       "tower_glass_lod1.glb": 422628,
       "tower_glass_lod2.glb": 331568
+    },
+    "hero": {
+      "triangles": 26340,
+      "release": "hero",
+      "files": {
+        "8k": 110222372,
+        "4k": 34834576,
+        "2k": 12051240,
+        "1k": 6537388
+      },
+      "web": 1426256,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/tower_glass_hero_{size}.glb"
     }
   },
   {
@@ -2986,6 +3034,18 @@
       "plastic_chair.glb": 105260,
       "plastic_chair_lod1.glb": 43512,
       "plastic_chair_lod2.glb": 15844
+    },
+    "hero": {
+      "triangles": 200786,
+      "release": "hero",
+      "files": {
+        "8k": 35488956,
+        "4k": 17907480,
+        "2k": 12998244,
+        "1k": 11690452
+      },
+      "web": 1586184,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/plastic_chair_hero_{size}.glb"
     }
   },
   {
@@ -4774,6 +4834,18 @@
       "borobudur.glb": 29441348,
       "borobudur_lod1.glb": 5607304,
       "borobudur_lod2.glb": 1453232
+    },
+    "hero": {
+      "triangles": 669556,
+      "release": "hero",
+      "files": {
+        "8k": 388586936,
+        "4k": 220284044,
+        "2k": 155147892,
+        "1k": 133827376
+      },
+      "web": 26996384,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/borobudur_hero_{size}.glb"
     }
   },
   {
@@ -5061,6 +5133,18 @@
       "lawang_sewu.glb": 4380092,
       "lawang_sewu_lod1.glb": 2402688,
       "lawang_sewu_lod2.glb": 728668
+    },
+    "hero": {
+      "triangles": 327952,
+      "release": "hero",
+      "files": {
+        "8k": 352378552,
+        "4k": 156894352,
+        "2k": 89221056,
+        "1k": 68179764
+      },
+      "web": 13841828,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/lawang_sewu_hero_{size}.glb"
     }
   },
   {
@@ -5104,6 +5188,18 @@
       "monas.glb": 788812,
       "monas_lod1.glb": 208468,
       "monas_lod2.glb": 105816
+    },
+    "hero": {
+      "triangles": 62636,
+      "release": "hero",
+      "files": {
+        "8k": 74777400,
+        "4k": 29641896,
+        "2k": 15378708,
+        "1k": 11168724
+      },
+      "web": 1920264,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/monas_hero_{size}.glb"
     }
   },
   {
@@ -5131,6 +5227,18 @@
       "goods_sack.glb": 691776,
       "goods_sack_lod1.glb": 359020,
       "goods_sack_lod2.glb": 247064
+    },
+    "hero": {
+      "triangles": 267663,
+      "release": "hero",
+      "files": {
+        "8k": 362098088,
+        "4k": 113721952,
+        "2k": 34435688,
+        "1k": 14753400
+      },
+      "web": 7175372,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/goods_sack_hero_{size}.glb"
     }
   },
   {
@@ -5280,12 +5388,12 @@
       "triangles": 132072,
       "release": "hero",
       "files": {
-        "8k": 35996848,
-        "4k": 15491448,
-        "2k": 8478140,
-        "1k": 6178008
+        "8k": 101102324,
+        "4k": 36073356,
+        "2k": 15510504,
+        "1k": 8474340
       },
-      "web": 874176,
+      "web": 1462344,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/banana_plant_hero_{size}.glb"
     }
   },
@@ -5345,12 +5453,12 @@
       "triangles": 326636,
       "release": "hero",
       "files": {
-        "8k": 52760764,
-        "4k": 28966636,
-        "2k": 20987604,
-        "1k": 18119424
+        "8k": 92412460,
+        "4k": 40950780,
+        "2k": 24827368,
+        "1k": 19379156
       },
-      "web": 2237964,
+      "web": 2825744,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/coconut_palm_hero_{size}.glb"
     }
   },
