@@ -246,6 +246,18 @@
       "cluster_gate.glb": 216268,
       "cluster_gate_lod1.glb": 160692,
       "cluster_gate_lod2.glb": 126680
+    },
+    "hero": {
+      "triangles": 147148,
+      "release": "hero",
+      "files": {
+        "8k": 245764036,
+        "4k": 90048500,
+        "2k": 35413396,
+        "1k": 19099112
+      },
+      "web": 4450988,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/cluster_gate_hero_{size}.glb"
     }
   },
   {
@@ -379,6 +391,18 @@
       "coffee_shop_corner.glb": 241932,
       "coffee_shop_corner_lod1.glb": 223768,
       "coffee_shop_corner_lod2.glb": 124532
+    },
+    "hero": {
+      "triangles": 55022,
+      "release": "hero",
+      "files": {
+        "8k": 172657328,
+        "4k": 59688952,
+        "2k": 21301628,
+        "1k": 10195960
+      },
+      "web": 2449800,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/coffee_shop_corner_hero_{size}.glb"
     }
   },
   {
@@ -424,6 +448,18 @@
       "coffee_shop_glass.glb": 329872,
       "coffee_shop_glass_lod1.glb": 270740,
       "coffee_shop_glass_lod2.glb": 206308
+    },
+    "hero": {
+      "triangles": 47890,
+      "release": "hero",
+      "files": {
+        "8k": 287033576,
+        "4k": 93906664,
+        "2k": 30319660,
+        "1k": 12079292
+      },
+      "web": 3744024,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/coffee_shop_glass_hero_{size}.glb"
     }
   },
   {
@@ -501,6 +537,18 @@
       "colonial_house.glb": 3355592,
       "colonial_house_lod1.glb": 2725764,
       "colonial_house_lod2.glb": 2513460
+    },
+    "hero": {
+      "triangles": 283765,
+      "release": "hero",
+      "files": {
+        "8k": 378641532,
+        "4k": 154765684,
+        "2k": 78109856,
+        "1k": 55748720
+      },
+      "web": 9849268,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/colonial_house_hero_{size}.glb"
     }
   },
   {
@@ -950,6 +998,18 @@
       "old_trading_house.glb": 5221684,
       "old_trading_house_lod1.glb": 4645240,
       "old_trading_house_lod2.glb": 4251632
+    },
+    "hero": {
+      "triangles": 336335,
+      "release": "hero",
+      "files": {
+        "8k": 541601544,
+        "4k": 204021024,
+        "2k": 88745752,
+        "1k": 54848948
+      },
+      "web": 11604404,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/old_trading_house_hero_{size}.glb"
     }
   },
   {
@@ -1223,6 +1283,18 @@
       "split_gate.glb": 1347036,
       "split_gate_lod1.glb": 1332924,
       "split_gate_lod2.glb": 1312764
+    },
+    "hero": {
+      "triangles": 23612,
+      "release": "hero",
+      "files": {
+        "8k": 68711112,
+        "4k": 25825416,
+        "2k": 10146116,
+        "1k": 5148608
+      },
+      "web": 1710492,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/split_gate_hero_{size}.glb"
     }
   },
   {
@@ -4153,6 +4225,18 @@
       "floor_carpet.glb": 1066240,
       "floor_carpet_lod1.glb": 1066240,
       "floor_carpet_lod2.glb": 1066244
+    },
+    "hero": {
+      "triangles": 6348,
+      "release": "hero",
+      "files": {
+        "8k": 233492572,
+        "4k": 56998280,
+        "2k": 12935576,
+        "1k": 2558572
+      },
+      "web": 3140168,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/floor_carpet_hero_{size}.glb"
     }
   },
   {
@@ -4205,6 +4289,18 @@
       "floor_ceramic.glb": 377264,
       "floor_ceramic_lod1.glb": 377264,
       "floor_ceramic_lod2.glb": 377268
+    },
+    "hero": {
+      "triangles": 6348,
+      "release": "hero",
+      "files": {
+        "8k": 32523768,
+        "4k": 11043924,
+        "2k": 3947692,
+        "1k": 1500044
+      },
+      "web": 576160,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/floor_ceramic_hero_{size}.glb"
     }
   },
   {
@@ -4257,6 +4353,18 @@
       "floor_terrazzo.glb": 624008,
       "floor_terrazzo_lod1.glb": 624008,
       "floor_terrazzo_lod2.glb": 624012
+    },
+    "hero": {
+      "triangles": 12,
+      "release": "hero",
+      "files": {
+        "8k": 87409164,
+        "4k": 27772448,
+        "2k": 8349164,
+        "1k": 2480060
+      },
+      "web": 2285960,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/floor_terrazzo_hero_{size}.glb"
     }
   },
   {
@@ -4722,6 +4830,18 @@
       "gedung_sate.glb": 2723012,
       "gedung_sate_lod1.glb": 712456,
       "gedung_sate_lod2.glb": 327360
+    },
+    "hero": {
+      "triangles": 165616,
+      "release": "hero",
+      "files": {
+        "8k": 241057644,
+        "4k": 94875480,
+        "2k": 44935288,
+        "1k": 30518648
+      },
+      "web": 7273164,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gedung_sate_hero_{size}.glb"
     }
   },
   {
@@ -5261,6 +5381,18 @@
       "rain_tree.glb": 1785004,
       "rain_tree_lod1.glb": 1474764,
       "rain_tree_lod2.glb": 1401560
+    },
+    "hero": {
+      "triangles": 271840,
+      "release": "hero",
+      "files": {
+        "8k": 71444852,
+        "4k": 32994168,
+        "2k": 20113900,
+        "1k": 15774844
+      },
+      "web": 2185640,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/rain_tree_hero_{size}.glb"
     }
   },
   {
@@ -7529,6 +7661,18 @@
       "pedestrian_bridge.glb": 454392,
       "pedestrian_bridge_lod1.glb": 206428,
       "pedestrian_bridge_lod2.glb": 131148
+    },
+    "hero": {
+      "triangles": 80314,
+      "release": "hero",
+      "files": {
+        "8k": 160151632,
+        "4k": 59100056,
+        "2k": 26245560,
+        "1k": 16921124
+      },
+      "web": 3248196,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pedestrian_bridge_hero_{size}.glb"
     }
   },
   {
