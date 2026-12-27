@@ -3654,6 +3654,18 @@
       "kendang.glb": 875244,
       "kendang_lod1.glb": 451708,
       "kendang_lod2.glb": 242568
+    },
+    "hero": {
+      "triangles": 180146,
+      "release": "hero",
+      "files": {
+        "8k": 36189752,
+        "4k": 16790292,
+        "2k": 11118988,
+        "1k": 9444140
+      },
+      "web": 1397908,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/kendang_hero_{size}.glb"
     }
   },
   {
@@ -5086,6 +5098,18 @@
       "chili_sauce.glb": 99824,
       "chili_sauce_lod1.glb": 86052,
       "chili_sauce_lod2.glb": 79504
+    },
+    "hero": {
+      "triangles": 31074,
+      "release": "hero",
+      "files": {
+        "8k": 17258044,
+        "4k": 5846368,
+        "2k": 2420996,
+        "1k": 1472096
+      },
+      "web": 248452,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/chili_sauce_hero_{size}.glb"
     }
   },
   {
@@ -5112,6 +5136,18 @@
       "coffee_sachets.glb": 124860,
       "coffee_sachets_lod1.glb": 52448,
       "coffee_sachets_lod2.glb": 35812
+    },
+    "hero": {
+      "triangles": 25900,
+      "release": "hero",
+      "files": {
+        "8k": 20861308,
+        "4k": 7222540,
+        "2k": 2934620,
+        "1k": 1636396
+      },
+      "web": 368604,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/coffee_sachets_hero_{size}.glb"
     }
   },
   {
@@ -5395,6 +5431,18 @@
       "smartphone.glb": 203864,
       "smartphone_lod1.glb": 118092,
       "smartphone_lod2.glb": 76896
+    },
+    "hero": {
+      "triangles": 14634,
+      "release": "hero",
+      "files": {
+        "8k": 19800472,
+        "4k": 6110452,
+        "2k": 2099664,
+        "1k": 1040428
+      },
+      "web": 211300,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/smartphone_hero_{size}.glb"
     }
   },
   {
