@@ -40,13 +40,18 @@ def split(q, tol):
     def bulge(n1, n2, sign):
         c = np.cross(n1, n2); s = np.linalg.norm(c, axis=1); crease = s > .035; c = c / np.maximum(s, 1e-12)[:, None]; m = unit(n1 + n2); t = np.where(crease[:, None], c * dot(dh, c)[:, None], dh - m * dot(dh, m)[:, None]); t = unit(t); co = dot(t, dh); side = t - dh * co[:, None]; si = np.linalg.norm(side, axis=1); ok = (co > .70) & (si > 1e-5)
         return np.where(ok[:, None], side / np.maximum(si, 1e-12)[:, None] * (si / (1 + co) * L / 2)[:, None] * sign, 0), co > .70
-    pa, oka = bulge(NA[one], NA[two], 1); pb, okb = bulge(NB[one], NB[two], -1); out = (pa + pb) / 2; good = oka & okb & (count <= 2) & (np.bincount(e, ~trust, len(count)) == 0); far = np.linalg.norm(out, axis=1); cut = good & (far > tol) & (far < L * .30)
+    pa, oka = bulge(NA[one], NA[two], 1); pb, okb = bulge(NB[one], NB[two], -1); out = (pa + pb) / 2; good = oka & okb & (count <= 2) & (np.bincount(e, ~trust, len(count)) == 0)
+    # The rim of an open surface and the border between two materials follow the line of their own points. The normals may lean out of the plane of that line, and then it would come out in waves.
+    m1, m2 = M[one // 3], M[two // 3]; lone = count == 1; rim = np.flatnonzero(lone | ((count == 2) & (m1 != m2))); by = np.where(m1 <= m2, one, two)[rim]; w = np.where(turn.ravel()[by], -1., 1.)[:, None] * dh[rim]; s0, s1 = a.ravel()[by], b.ravel()[by]; into, onto, li, lo_ = np.zeros((nv, 3)), np.zeros((nv, 3)), np.zeros(nv), np.zeros(nv); into[s1], onto[s0], li[s1], lo_[s0] = w, w, L[rim], L[rim]
+    line = (np.bincount(s1, minlength=nv) == 1) & (np.bincount(s0, minlength=nv) == 1) & (dot(into, onto) > .64); t = np.where((li > 3 * lo_)[:, None], into, np.where((lo_ > 3 * li)[:, None], onto, unit(into * lo_[:, None] + onto * li[:, None])))
+    bow = lambda v_, sign: (t[v_] - w * dot(t[v_], w)[:, None]) * (line[v_] * sign * L[rim] / 2 / np.maximum(1 + dot(t[v_], w), .1))[:, None]
+    has = line[s0] | line[s1]; keep = has | lone[rim]; own = (bow(s0, 1) + bow(s1, -1)) / np.maximum(line[s0].astype(int) + line[s1], 1)[:, None]; out[rim[keep]] = own[keep]; good[rim[keep]] = has[keep] & (lone[rim] | good[rim])[keep]; lined = np.zeros(len(count), bool); lined[rim[keep]] = True; far = np.linalg.norm(out, axis=1); cut = good & (far > tol) & (far < L * .30)
     # An arc goes on beyond its ends. A long edge that stops at both ends, like the side of a pole between two small rims, is straight, whatever the shading says.
     ev = np.concatenate([lo.ravel()[one], hi.ravel()[one]]); ed = np.concatenate([dh, -dh]); el = np.concatenate([L, L]); on = np.zeros(len(ev), bool); order2 = np.argsort(ev, kind="stable"); deg = np.bincount(ev, minlength=nv); begin = np.r_[0, np.cumsum(deg)[:-1]]
     for k in np.unique(deg[deg > 1]):
         g = np.flatnonzero(deg == k)
         for part in np.array_split(g, max(1, len(g) * k * k // 4000000)): r = order2[begin[part][:, None] + np.arange(k)]; on[r] = ((np.einsum("gia,gja->gij", ed[r], ed[r]) < -.6) & (el[r][:, None, :] > el[r][:, :, None] * .30)).any(-1)
-    cut &= on[:len(L)] | on[len(L):] | (far < L * .012)
+    cut &= on[:len(L)] | on[len(L):] | (far < L * .012) | lined
     loose = np.flatnonzero(cut & (count == 1))  # an open edge stays straight if another point lies on it, or a gap would open there
     if len(loose):
         pts = P.reshape(-1, 3)[first]; k = KDTree(nv); [k.insert(p, i) for i, p in enumerate(pts)]; k.balance()

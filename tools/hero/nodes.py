@@ -87,5 +87,7 @@ class Live(G):
     def finish(s, q):
         o, p, b = s.node("OutputMaterial"), s.node("BsdfPrincipled"), s.node("Bump"); s.put(b.inputs["Height"], q["height"]); b.inputs["Distance"].default_value = 1.; s.put(b.inputs["Normal"], q.get("tilt") or s.bevel())
         for k, v in (("Base Color", q["color"]), ("Roughness", q["rough"]), ("Metallic", q["metal"]), ("Alpha", q.get("alpha", 1.)), ("Normal", X(s, b.outputs[0]))): s.put(p.inputs[k], v)
+        glow, screen = getattr(s, "shine", ((0, 0, 0), False)); top = max(glow)
+        if top > 0: p.inputs["Emission Strength"].default_value = top; s.put(p.inputs["Emission Color"], q["color"] if screen else (*(v / top for v in glow), 1))
         s.t.links.new(p.outputs[0], o.inputs[0])
 

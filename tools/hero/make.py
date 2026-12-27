@@ -50,12 +50,13 @@ def stuff(group, finish, title):
     p, n, g = N.nodes.new("ShaderNodeSeparateColor"), N.nodes.new("ShaderNodeNormalMap"), N.nodes.new("ShaderNodeGroup"); g.node_tree = bpy.data.node_groups["glTF Material Output"]; L(T[0].outputs[0], b.inputs["Base Color"]); L(T[1].outputs[0], p.inputs[0]); L(p.outputs[1], b.inputs["Roughness"]); L(p.outputs[2], b.inputs["Metallic"]); L(p.outputs[0], g.inputs[0]); L(T[2].outputs[0], n.inputs[1]); L(n.outputs[0], b.inputs["Normal"]); m.use_backface_culling = True
     if group == "clear": L(T[0].outputs[1], b.inputs["Alpha"]); m.surface_render_method = "BLENDED"
     if finish and max(finish[0]) > 0: top = max(max(finish[0]), 1.); b.inputs["Emission Color"].default_value = (*(v / top for v in finish[0]), 1); b.inputs["Emission Strength"].default_value = top
+    if finish and finish[2]: L(T[0].outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = max(finish[0])  # a screen glows with its own picture
     if finish and finish[1] > 0: b.inputs["Coat Weight"].default_value = finish[1]; b.inputs["Coat Roughness"].default_value = .06
     return m
 final, slot = [], {}
 for i, l in enumerate(LOOKS):
     key = ("leaf", l.name) if l.group == "leaf" else (l.group, l.finish)
-    if key not in slot: slot[key] = len(final); plain_ = l.group != "main" or l.finish == ((0., 0., 0.), 0.); final.append(next(m for m in bpy.data.materials if m.name == l.name) if l.group == "leaf" else stuff(l.group, l.finish, f"{NAME}_{l.group if plain_ else l.name}"))
+    if key not in slot: slot[key] = len(final); plain_ = l.group != "main" or l.finish == ((0., 0., 0.), 0., False); final.append(next(m for m in bpy.data.materials if m.name == l.name) if l.group == "leaf" else stuff(l.group, l.finish, f"{NAME}_{l.group if plain_ else l.name}"))
     l.slot = slot[key]
 for me, q in parts.items():
     M = q["M"]; U = q["U"].astype(np.float32).copy()

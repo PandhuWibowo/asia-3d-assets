@@ -11,7 +11,7 @@ class Look:
     def __init__(s, m, J, own):
         textured = lambda t: bpy.data.images[J["images"][J["textures"][t["index"]]["source"]]["name"]]; p, e = m.get("pbrMetallicRoughness", {}), m.get("extensions", {}); s.name = m["name"]; s.factor = p.get("baseColorFactor", [1, 1, 1, 1]); s.rough, s.metal = p.get("roughnessFactor", 1.), p.get("metallicFactor", 1.); s.color, s.arm, s.bump = (textured(t) if t else None for t in (p.get("baseColorTexture"), p.get("metallicRoughnessTexture"), m.get("normalTexture"))); s.strength = m.get("normalTexture", {}).get("scale", 1.)
         s.mode = m.get("alphaMode", "OPAQUE"); s.glow = np.array(m.get("emissiveFactor", [0, 0, 0])) * e.get("KHR_materials_emissive_strength", {}).get("emissiveStrength", 1.); s.coat = e.get("KHR_materials_clearcoat", {}).get("clearcoatFactor", 0.); s.kind = own.get("kinds", {}).get(s.name) or recipes.sort(s.name, 0 if s.arm else s.metal, s.factor[3] if s.mode == "BLEND" else 1., s.glow.max(), s.mode == "MASK")
-        s.group = "leaf" if s.kind == "leaf" else "clear" if s.mode == "BLEND" else "main"; s.finish = (tuple(np.round(s.glow, 3)), round(s.coat, 2)) if s.group == "main" else None
+        s.group = "leaf" if s.kind == "leaf" else "clear" if s.mode == "BLEND" else "main"; s.screen = "emissiveTexture" in m; s.finish = (tuple(np.round(s.glow, 3)), round(s.coat, 2), s.screen) if s.group == "main" else None
     def base(s, g):
         """The values the asset already has, for the recipe to work on."""
         c = tuple(s.factor[:3]) + (1.,); a = s.factor[3]
@@ -21,7 +21,7 @@ class Look:
         out = dict(color=c, rough=r, metal=m, alpha=a, height=0., picture=bool(s.color), name=s.name)
         if s.bump: s.bump.colorspace_settings.name = "Non-Color"; out["tilt"] = g.bumped(s.bump, s.strength)
         return out
-    def dress(s, g, thing): b = s.base(g); g.finish({**b, **recipes.KINDS.get(s.kind, recipes.plastic)(g, thing, b)})
+    def dress(s, g, thing): g.shine = s.glow, s.screen; b = s.base(g); g.finish({**b, **recipes.KINDS.get(s.kind, recipes.plastic)(g, thing, b)})
 def limit(v, a, b): return min(max(v, a), b)
 class Asset:
     def __init__(s, name, source, info):
