@@ -45,9 +45,10 @@ def chain_pins():
         m = (lo + hi) / 2; b = f(m); lo, hi, a = (m, hi, b) if (a > 0) == (b > 0) else (lo, m, a)
     tension, at, L = walk((lo + hi) / 2); out, u = pins(at, count); cog = COGX + GEAR * .00395; xs = [RINGX, cog, cog, cog, (cog * .25 + RINGX * .75)]; x = lambda w: np.interp(w, range(6), xs + [RINGX]); return np.array([(p[0], x(w), p[1]) for p, w in out[:-1]]), [w for _, w in out[:-1]], tension
 def _link(r, x0, x1, waist):
-    n = pick(12, 6, 4, 3); a = np.linspace(-np.pi / 2, np.pi / 2, n + 1); h = PITCH / 2; end = np.c_[h + r * np.cos(a), r * np.sin(a)]; mid = [(0, r * waist)] if LEVEL[0] < 2 else []; o = np.vstack([end, mid, end * (-1, -1), [(0, -r * waist)] if mid else np.empty((0, 2))]) if mid else np.vstack([end, end * (-1, -1)]); return plate([o], x0, x1, "chain", 0)
+    n = pick(12, 4, 3, 2); a = np.linspace(-np.pi / 2, np.pi / 2, n + 1); h = PITCH / 2; end = np.c_[h + r * np.cos(a), r * np.sin(a)]; mid = [(0, r * waist)] if LEVEL[0] < 2 else []; o = np.vstack([end, mid, end * (-1, -1), [(0, -r * waist)] if mid else np.empty((0, 2))]) if mid else np.vstack([end, end * (-1, -1)]); return plate([o], x0, x1, "chain", 0)
 def chain():
-    pins, where, tension = chain_pins(); n = len(pins); outer = _link(.00415, .00205, .0029, .80).both(); inner = _link(.00435, .00118, .0020, .80).both(); roller = turned([(.00387, -.00112), (.00387, .00112)], "chain", 20, 0); pin = turned([(0, -.00305), (.0016, -.00305), (.0018, -.0029), (.0018, .0029), (.0016, .00305), (0, .00305)], "chain_pin", 12, 0) if LEVEL[0] < 2 else None; out = []
+    pins, where, tension = chain_pins(); n = len(pins); outer = _link(.00415, .00205, .0029, .80).both(); inner = _link(.00435, .00118, .0020, .80).both(); roller = turned([(.00387, -.00112), (.00387, .00112)], "chain", 20, 0, least=pick(8, 6, 5, 4)); pin = turned([(0, -.00305), (.0016, -.00305), (.0018, -.0029), (.0018, .0029), (.0016, .00305), (0, .00305)], "chain_pin", 12, 0) if LEVEL[0] == 0 else turned([(.0018, .0019), (.0018, .0029), (0, .00305)], "chain_pin", 6, 0, least=6).both() if LEVEL[0] == 1 else None; out = []
+    if LEVEL[0] == 3: loop = np.vstack([pins[::3], pins[:1]]); return hose(loop, 1, "chain", section=[(-.0028, -.0040), (.0028, -.0040), (.0028, .0040), (-.0028, .0040)], exact=True, ends=False, up=(0, 1, 0), smooth=30), pins, where, tension
     for i in range(n):
         a, b = pins[i], pins[(i + 1) % n]; d = unit(b - a); c = unit(np.cross(d, (0, 1, 0))); e = np.cross(c, d); m = (a + b) / 2; out.append((outer if i % 2 == 0 else inner).to(m, d, e, c))
         if LEVEL[0] < 3: out.append(roller.to(a, d, e, c))
@@ -86,7 +87,7 @@ def pedal():
         for k in (1, -1): pockets.append(slab(poly([(s * k, x) for s, x in q], .0030), -.02, .02, 0, "z"))
     axle = rod((0, -.050, 0), (0, .050, 0), .0092, edge=.002); body = join(.002, cut(.0014, body, *pockets), axle); body = cut(.0006, body, rod((0, .043, 0), (0, .06, 0), .0065), *[rod((s, x, -.02), (s, x, .02), .0012) for s, x in PINS]); out = [solid(body, .00065, "pedal", 52000, 32)]
     for s, x in PINS:
-        for k in (1, -1): z = float(dish(np.array(s), np.array(x))); out.append(screw((s, x, (z - .0002) * k), (0, 0, k), .0034, .0044, "steel", .5, n=12))
+        for k in (1, -1): z = float(dish(np.array(s), np.array(x))); out.append(screw((s, x, (z - .0002) * k), (0, 0, k), .0034, .0044, "steel", .5, n=12) if LEVEL[0] == 0 else turned([(.0017, 0), (.0017, .0038), (.0012, .0044), (0, .0044)], "steel", 6, 0, least=6).aim((s, x, (z - .0002) * k), (0, 0, k)))
     return bag(*out, turned([(.0055, -.0665), (.0072, -.0665), (.0072, -.0560), (.0092, -.0555), (.0092, -.0525), (.0078, -.0515), (.0078, -.0480)], "steel", 40, .0003), turned([(.0062, .0440), (.0062, .0478), (0, .0480)], "bolt", 24, .0003))
 PINS = [(s * k, x) for k in (1, -1) for s, x in ((.0468, -.0290), (.0482, -.0100), (.0482, .0110), (.0468, .0300), (.0330, .0455), (.0330, -.0440))]
 def pedals():
@@ -104,12 +105,13 @@ def guide():
 # ---------------------------------------------------------------- cassette, hanger, derailleur
 def cassette(phase):
     out = []
+    if LEVEL[0] == 3: return turned([(.0100, COGX - .001)] + [(pitch_radius(T), COGX + i * .00395 + k) for i, T in enumerate(COGS) for k in (-.001, .001)][::1] + [(.0170, COGX + len(COGS) * .00395)], "cog", 24, 0, least=14).move(RW[0], 0, RW[1])
     for i, T in enumerate(COGS):
         R = pitch_radius(T); x = COGX + i * .00395; ph = phase if i == GEAR else phase + i * .37; holes = [ring2(.0172, 40)]
         if T >= 19 and LEVEL[0] < 2:
             m, r0, r1 = 6 if T < 23 else 7, .0225, R - .0072; a = np.arange(m) * 2 * np.pi / m + i * .2
-            for t in a: w = math.pi / m; holes.append(rounded2([(r * math.cos(t + s), r * math.sin(t + s)) for r, s in ((r0, -w + .0040 / r0), (r1, -w + .0040 / r1), (r1, 0), (r1, w - .0040 / r1), (r0, w - .0040 / r0))], .0016, 3))
-        out.append(plate([teeth(T, ph, .0021, .0009), *holes], x - .0008, x + .0008, "cog", .00022))
+            for t in a: w = math.pi / m; holes.append(rounded2([(r * math.cos(t + s), r * math.sin(t + s)) for r, s in ((r0, -w + .0040 / r0), (r1, -w + .0040 / r1), (r1, 0), (r1, w - .0040 / r1), (r0, w - .0040 / r0))], .0016, pick(3, 1)))
+        out.append(plate([teeth(T, ph, .0021, .0009), *holes], x - .0008, x + .0008, "cog", pick(.00022, 0)))
         if i: out.append(turned([(.0172, x - .0032), (min(.0205, R - .004), x - .0032), (min(.0205, R - .004), x - .0008)], "cog", 40, 0))
     t = np.linspace(0, 2 * np.pi, seg(144, 24), endpoint=False); lock = plate([ring2(.0168, 56), (.0118 + .0010 * np.sign(np.sin(t * 12)))[:, None] * np.c_[np.cos(t), np.sin(t)]], COGX - .0042, COGX - .0008, "steel", .0004); return bag(*out, lock).move(RW[0], 0, RW[1])
 def hanger():

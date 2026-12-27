@@ -6045,6 +6045,68 @@
     }
   },
   {
+    "name": "downhill_bike",
+    "title": "Downhill bike",
+    "category": "vehicles",
+    "style": "27.5 inch wheels, 200 mm travel, invented brands",
+    "size_m": {
+      "length": 1.932,
+      "width": 0.803,
+      "height": 1.089
+    },
+    "triangles": 204520,
+    "parts": [
+      "frame",
+      "link",
+      "shock",
+      "swingarm",
+      "wheel_rear",
+      "chain",
+      "cranks",
+      "steering",
+      "lowers",
+      "wheel_front",
+      "rim_front",
+      "tyre_front",
+      "rim_rear",
+      "tyre_rear",
+      "pedal_left",
+      "pedal_right"
+    ],
+    "material": [
+      "anodized_blue",
+      "anodized_red",
+      "black_gloss",
+      "black_metal",
+      "black_rubber",
+      "caliper_label",
+      "crank_label",
+      "derailleur_label",
+      "lever_label",
+      "livery_arm",
+      "livery_fork",
+      "livery_frame",
+      "pedal",
+      "rim_label",
+      "saddle",
+      "shifter_label",
+      "shock_label",
+      "stanchion",
+      "stanchion_label",
+      "steel_worn",
+      "strap",
+      "tyre_print"
+    ],
+    "triangles_lod1": 86963,
+    "triangles_lod2": 33521,
+    "folder": "assets/vehicles/downhill_bike",
+    "files": {
+      "downhill_bike.glb": 9168996,
+      "downhill_bike_lod1.glb": 4362432,
+      "downhill_bike_lod2.glb": 1770756
+    }
+  },
+  {
     "name": "intercity_bus",
     "title": "Intercity bus",
     "category": "vehicles",

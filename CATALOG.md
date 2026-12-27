@@ -240,6 +240,7 @@
 | <img src="assets/vehicles/becak/preview.png" width="220"> | Becak | 14,244 | [becak.glb](assets/vehicles/becak/becak.glb) (0.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/becak_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/becak_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/becak_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/becak_hero_1k.glb) |
 | <img src="assets/vehicles/city_bus/preview.png" width="220"> | City bus | 49,528 | [city_bus.glb](assets/vehicles/city_bus/city_bus.glb) (1.7 MB) |
 | <img src="assets/vehicles/delman/preview.png" width="220"> | Delman with a pony | 77,790 | [delman.glb](assets/vehicles/delman/delman.glb) (4.5 MB) |
+| <img src="assets/vehicles/downhill_bike/preview.png" width="220"> | Downhill bike | 204,520 | [downhill_bike.glb](assets/vehicles/downhill_bike/downhill_bike.glb) (9.2 MB) |
 | <img src="assets/vehicles/intercity_bus/preview.png" width="220"> | Intercity bus | 50,934 | [intercity_bus.glb](assets/vehicles/intercity_bus/intercity_bus.glb) (1.7 MB) |
 | <img src="assets/vehicles/luxury_mpv/preview.png" width="220"> | Luxury MPV | 199,882 | [luxury_mpv.glb](assets/vehicles/luxury_mpv/luxury_mpv.glb) (6.9 MB) |
 | <img src="assets/vehicles/maxi_scooter_elegant/preview.png" width="220"> | Maxi scooter, elegant | 103,170 | [maxi_scooter_elegant.glb](assets/vehicles/maxi_scooter_elegant/maxi_scooter_elegant.glb) (3.4 MB) |

@@ -17,7 +17,7 @@ def _knob(w, l, h, cut_=0, ramp=.0010, lean=.0009, soft=.0006, long=False):
     if long: return _knob(l, w, h, cut_, 0, lean, soft).to((0, 0, 0), (0, 1, 0), (-1, 0, 0), (0, 0, 1))
     a = l / 2; g = .00055
     if LEVEL[0] >= 2: P1 = np.array([(-a - lean, -.0010), (-a, h - ramp), (a, h), (a + lean, -.0010)]); soft = 0
-    elif LEVEL[0] == 1: P1 = np.array([(-a - lean, -.0010), (-a, h - ramp - soft), (-a + soft, h - ramp * .8), (a - soft, h), (a, h - soft), (a + lean, -.0010)])
+    elif LEVEL[0] == 1: P1 = np.array([(-a - lean, -.0010), (-a, h - ramp * .8), (a, h), (a + lean, -.0010)])
     else: P1 = np.array([(-a - lean, -.0010), (-a, h - ramp - soft), (-a + soft * .3, h - ramp - soft * .3), (-a + soft, h - ramp * .8)] + ([(-g - .0002, h - ramp * .3), (-g, h - ramp * .3 - .0003), (-g, h - cut_), (g, h - cut_), (g, h - ramp * .3 - .0003), (g + .0002, h - ramp * .3)] if cut_ else []) + [(a - soft, h), (a - soft * .3, h - soft * .3), (a, h - soft), (a + lean, -.0010)])
     half = lambda z: w / 2 + lean * (1 - np.clip(z, 0, h) / h); P2 = P1.copy(); P2[:, 1] = np.minimum(P2[:, 1], h - ramp - soft) if soft else P2[:, 1]; rows = []
     line = [(P2, 1, 0), (P1, 1, soft)] if soft else [(P1, 1, 0)]; line = line + [(p, -k, i) for p, k, i in line[::-1]]
@@ -35,7 +35,7 @@ def tyre():
     def place(y, f, w, l, h, yaw=0, **k):
         """y = metres from the middle over the tread, f = place in the pitch."""
         x = np.interp(y, reach[::-1], q[::-1, 0]); r = np.interp(y, reach[::-1], q[::-1, 1]); e = .002; d = np.array((np.interp(y + e, reach[::-1], q[::-1, 0]) - np.interp(y - e, reach[::-1], q[::-1, 0]), np.interp(y + e, reach[::-1], q[::-1, 1]) - np.interp(y - e, reach[::-1], q[::-1, 1]))); d = d / np.linalg.norm(d); normal = np.array((-d[1], d[0])); p = _knob(w, l, h, **k).turn(yaw, (0, 0, 1)); return p.to((0, x, r), (1, 0, 0), (0, d[0], d[1]), (0, normal[0], normal[1])).turn(-360 / PITCHES * f, (0, 1, 0))
-    PITCHES = 36; cutc = .0030; unit_ = [place(.0076, .00, .0112, .0118, .0072, 4, cut_=cutc), place(.0132, .50, .0124, .0104, .0073, -3, cut_=cutc), place(.0215, .23, .0088, .0125, .0076, 16, cut_=.0026), place(.0222, .74, .0082, .0112, .0074, -14), place(.0312, .02, .0100, .0158, .0088, 0, cut_=.0036, long=True), place(.0318, .52, .0096, .0136, .0084, 0, cut_=.0034)]; one = bag(*unit_); other = one.mirror().turn(-360 / PITCHES * .10)
+    PITCHES = pick(36, 36, 36, 18); cutc = .0030; unit_ = [place(.0076, .00, .0112, .0118, .0072, 4, cut_=cutc), place(.0132, .50, .0124, .0104, .0073, -3, cut_=cutc), place(.0215, .23, .0088, .0125, .0076, 16, cut_=.0026), place(.0222, .74, .0082, .0112, .0074, -14), place(.0312, .02, .0100, .0158, .0088, 0, cut_=.0036, long=True), place(.0318, .52, .0096, .0136, .0084, 0, cut_=.0034)]; unit_ = unit_ if LEVEL[0] < 3 else [place(.0100, 0, .0150, .0190, .0072), place(.0218, .5, .0090, .0200, .0074), place(.0315, .2, .0100, .0190, .0084)]; one = bag(*unit_); other = one.mirror().turn(-360 / PITCHES * .10)
     return bag(*out, bag(one, other).ring(PITCHES))
 def rim():
     w = [(.2990, .0150), (.2996, .0160), (.2992, .0169), (.2978, .0174), (.2770, .0128), (.2757, .0100), (.2752, .0060), (.2751, 0)]; line = w + [(r, -x) for r, x in w[-2::-1]]; n = pick(180, 96, 56, 28); body = turned(line[::-1], "rim_black", n, .0006, smooth=30); inner = turned([(.2990, -.0150), (.2930, -.0140), (.2900, -.0100), (.2900, .0100), (.2930, .0140), (.2990, .0150)], "rim_black", n, 0); inner = inner.over(); r = np.hypot(body.P[..., 0], body.P[..., 2]).mean(1); on = (np.abs(body.P[..., 1].mean(1)) > .0127) & (r < .2979) & (r > .2766); body.M[on] = number("rim_label"); body.U[on] = strip(.2770, .2978)(body.P, body.N)[on]
@@ -47,10 +47,11 @@ def spokes(xl, xr, rl=.0290, rr=.0290):
         for i in range(16):
             lead = i % 2; a = math.radians(i * 22.5 + first); b = a + math.radians(67.5 if not lead else -67.5); out_ = .0021 * (1 if lead else -1) * np.sign(x); hub = np.array((math.cos(a) * r, x + out_, math.sin(a) * r)); e = np.array((math.cos(b) * (RIM + .002), .0022 * np.sign(x), math.sin(b) * (RIM + .002))); d = unit(e - hub); L = np.linalg.norm(e - hub); bow = np.array((0, -out_ * .9, 0)); mid = hub + d * L * .30 + bow * .35; c = hub + d * .0028 + (0, 0, 0)
             q = [hub - (0, out_ * 1.9, 0), hub - (0, out_ * .35, 0), c, mid, e - d * .010] if LEVEL[0] < 2 else [hub, e - d * .008]; out.append(hose(q, [.00105, .00105, .00100, .00092, .00095][:len(q)] if LEVEL[0] < 2 else .001, "spoke", pick(8, 6, 4, 3), pick(3, 2, 1, 1), ends=False))
-            if LEVEL[0] < 2: out += [turned([(0, -.0012), (.0018, -.0010), (.0021, 0), (.0010, .0008)], "spoke", 10, 0).aim(hub - (0, out_ * 1.7, 0), (0, np.sign(out_), 0)), turned([(.0019, -.0140), (.0021, -.0137), (.0021, -.0020), (.0033, -.0005), (.0033, .0010)], "nipple", 8, .0002).aim(e, d)]
+            if LEVEL[0] == 1: out += [turned([(0, -.0012), (.0021, 0), (.0010, .0008)], "spoke", 6, 0, least=6).aim(hub - (0, out_ * 1.7, 0), (0, np.sign(out_), 0)), turned([(.0019, -.0140), (.0021, -.0020), (.0033, .0010)], "nipple", 6, 0, least=6).aim(e, d)]
+            if LEVEL[0] == 0: out += [turned([(0, -.0012), (.0018, -.0010), (.0021, 0), (.0010, .0008)], "spoke", 10, 0).aim(hub - (0, out_ * 1.7, 0), (0, np.sign(out_), 0)), turned([(.0019, -.0140), (.0021, -.0137), (.0021, -.0020), (.0033, -.0005), (.0033, .0010)], "nipple", 8, .0002).aim(e, d)]
     return bag(*out)
 def _flange(x, r, inner, t=.0034):
-    holes = [ring2(.0014, 10, (math.cos(a) * (r - .0032), math.sin(a) * (r - .0032))) for a in np.radians(np.arange(16) * 22.5 + (0 if x > 0 else 11.25))] if LEVEL[0] < 2 else []; return plate([ring2(r, 96), ring2(inner, 72), *holes], x - t / 2, x + t / 2, "hub", .0006)
+    holes = [ring2(.0014, 10, (math.cos(a) * (r - .0032), math.sin(a) * (r - .0032))) for a in np.radians(np.arange(16) * 22.5 + (0 if x > 0 else 11.25))] if LEVEL[0] < 2 else []; return plate([ring2(r, 96), ring2(inner, 72), *holes], x - t / 2, x + t / 2, "hub", pick(.0006, 0))
 def _hub(xl, xr, waist, line):
     a, b = min(xl, xr), max(xl, xr); return [_flange(xl, .0322, waist + .001), _flange(xr, .0322, waist + .001), turned(line, "hub", 72, .0008)]
 def disc(size):
@@ -58,12 +59,12 @@ def disc(size):
     k, m = 36, 6; t = np.linspace(0, 2 * np.pi, seg(432, 72), endpoint=False); wave = size - .0010 + .0010 * np.cos(t * 18); outline = wave[:, None] * np.c_[np.cos(t), np.sin(t)]; pol = lambda r, a: (r * math.cos(a), r * math.sin(a)); r1, r2 = size - .0124, size - .0026; loops = [outline, ring2(.0175, 64)]
     for i in range(k):
         a = 2 * math.pi * i / k; w, tilt = .062, .045 if i % 2 else -.012
-        if LEVEL[0] < 3: loops.append(rounded2([pol(r1, a - w), pol(r1, a + w * .75), pol(r2, a + w * .75 + tilt), pol(r2, a - w + tilt)], .0013, 4))
+        if LEVEL[0] < 3: loops.append(rounded2([pol(r1, a - w), pol(r1, a + w * .75), pol(r2, a + w * .75 + tilt), pol(r2, a - w + tilt)], .0013, pick(4, 2)))
     r3, r4, turn_ = .0345, size - .0156, -.62
     for i in range(m):
         a = 2 * math.pi * i / m; f = lambda r, s: a + s + turn_ * (r - r3) / (r4 - r3); lo, hi = [.17 + .030 * (1 - x) for x in (0, 1)], None; half_ = lambda r: math.pi / m - .0042 / r
         path = [pol(r, f(r, half_(r))) for r in np.linspace(r3 + .002, r4, 7)]; back = [pol(r, f(r, -half_(r))) for r in np.linspace(r4, r3 + .002, 7)]; top = [pol(r4, x) for x in np.linspace(f(r4, half_(r4)), f(r4, -half_(r4)), 7)[1:-1]]; bottom = [pol(r3, x) for x in np.linspace(f(r3, -half_(r3)), f(r3, half_(r3)), 5)[1:-1]]; loops.append(np.array(path + top + back + bottom))
-    ring_ = plate(loops, -.0009, .0009, "disc", .00022); pads = [screw((math.cos(a) * .0220, .0009, math.sin(a) * .0220), (0, 1, 0), .0078, .0022, "bolt", .5, style="dome") for a in np.radians(np.arange(6) * 60 + 30)]; return bag(ring_, plate([ring2(.0262, 72), ring2(.0172, 48)], -.0030, -.0009, "hub", .0003), *pads)
+    ring_ = plate(loops, -.0009, .0009, "disc", pick(.00022, 0)); pads = [screw((math.cos(a) * .0220, .0009, math.sin(a) * .0220), (0, 1, 0), .0078, .0022, "bolt", .5, style="dome") for a in np.radians(np.arange(6) * 60 + 30)]; return bag(ring_, plate([ring2(.0262, 72), ring2(.0172, 48)], -.0030, -.0009, "hub", .0003), *pads)
 FLOTOR, RLOTOR = .0425, .0560  # brake discs, left of the middle
 def front():
     out = _hub(.0290, -.0330, .0165, [(.0100, -.0545), (.0140, -.0545), (.0150, -.0520), (.0150, -.0420), (.0195, -.0400), (.0205, -.0350), (.0205, -.0310), (.0172, -.0270), (.0150, -.0120), (.0150, .0120), (.0172, .0230), (.0205, .0270), (.0205, .0330), (.0180, .0355), (.0180, FLOTOR - .0032), (.0150, FLOTOR), (.0150, .0520), (.0140, .0545), (.0100, .0545)]); return bag(*out, disc(.1015).move(0, FLOTOR, 0), spokes(.0290, -.0330))

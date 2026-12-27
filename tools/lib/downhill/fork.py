@@ -66,7 +66,7 @@ def cockpit():
 def _soft(a, n=9): k = np.hanning(n + 2)[1:-1]; k /= k.sum(); return np.convolve(np.pad(a, n // 2, "edge"), k, "valid")
 def grip(L):
     """Lock-on grip along x: rubber with ribs and blocks, and a metal ring with a screw at both ends."""
-    n, m = seg(120, 16), seg(150, 14); t, y = np.linspace(0, 2 * np.pi, n + 1), np.linspace(.0085, L - .0095, m + 1); T, Y = np.meshgrid(t, y); r = np.full(T.shape, .01520)
+    n, m = pick(74, 24, 16, 12), pick(92, 42, 12, 10); t, y = np.linspace(0, 2 * np.pi, n + 1), np.linspace(.0085, L - .0095, m + 1); T, Y = np.meshgrid(t, y); r = np.full(T.shape, .01520)
     if LEVEL[0] < 2:
         rib = np.abs((Y / .0042) % 1 - .5) * 2; low = (np.cos(T) > .15); block_ = (np.maximum(np.abs((T * 6 / np.pi) % 1 - .5), np.abs((Y / .0075 + np.floor(T * 6 / np.pi) * .5) % 1 - .5)) < .36); r = r + np.where(low, .0009 * np.clip((rib - .35) * 4, 0, 1), .0009 * block_); r = np.where((Y < .012) | (Y > L - .013), .0154, r)
     g = np.stack([r * np.cos(T), Y, r * np.sin(T)], -1); g[:, -1] = g[:, 0]; out = [Piece(quads(g)[0], "grip", smooth=42)]

@@ -7,7 +7,7 @@ from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt
 from shapes import curve_part, material
 LEVEL = [int(os.environ.get("DETAIL", 1))]
-ROUND, COUNT, LOOSE = (.62, .34, .22, .14), (.32, .075, .028, .010), (1e-5, 9e-5, 3.5e-4, 1e-3)  # segments, triangles of free forms, and how far an outline may stray
+ROUND, COUNT, LOOSE = (.62, .30, .20, .14), (.32, .052, .018, .007), (1e-5, 9e-5, 3.5e-4, 1e-3)  # segments, triangles of free forms, and how far an outline may stray
 def seg(n, least=6): return max(least, int(round(n * ROUND[LEVEL[0]] / 2)) * 2)
 def pick(*a): return a[min(LEVEL[0], len(a) - 1)]
 unit = lambda a: a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-12)
@@ -58,7 +58,8 @@ def bag(*pieces):
     return q
 def to_object(name, *pieces, at=(0, 0, 0)):
     """A Blender object whose origin sits at `at`. Triangles without texture coordinates get box projected ones, 1 unit = 1 metre."""
-    p = bag(*pieces); P = p.P - np.asarray(at, float); ok = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1) > 1e-13; P, N, U, M = P[ok], p.N[ok], p.U[ok].copy(), p.M[ok]; n = len(P); no = np.isnan(U[:, 0, 0]); ax = np.abs(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])).argmax(1); plain = np.where((ax == 0)[:, None, None], P[..., [1, 2]], np.where((ax == 1)[:, None, None], P[..., [0, 2]], P[..., [1, 0]])); U[no] = plain[no]
+    p = bag(*pieces); P = p.P - np.asarray(at, float); ok = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1) > 1e-13; v = ids(P)[1].reshape(-1, 3); ok &= (v[:, 0] != v[:, 1]) & (v[:, 1] != v[:, 2]) & (v[:, 0] != v[:, 2]); P, N, U, M = P[ok], p.N[ok], p.U[ok].copy(), p.M[ok]; n = len(P);  # Blender crashes on a triangle that uses a point twice
+    no = np.isnan(U[:, 0, 0]); ax = np.abs(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])).argmax(1); plain = np.where((ax == 0)[:, None, None], P[..., [1, 2]], np.where((ax == 1)[:, None, None], P[..., [0, 2]], P[..., [1, 0]])); U[no] = plain[no]
     turn = lambda a: np.stack([a[..., 1], -a[..., 0], a[..., 2]], -1); first, v = ids(P); me = bpy.data.meshes.new(name); me.vertices.add(len(first)); me.vertices.foreach_set("co", turn(P).reshape(-1, 3)[first].astype(np.float32).ravel()); me.loops.add(n * 3); me.loops.foreach_set("vertex_index", v.astype(np.int32).ravel()); me.polygons.add(n); me.polygons.foreach_set("loop_start", np.arange(0, n * 3, 3, dtype=np.int32)); used, slot = np.unique(M, return_inverse=True)
     for i in used: me.materials.append(material(NAMES[i]))
     me.polygons.foreach_set("material_index", slot.astype(np.int32).ravel()); me.polygons.foreach_set("use_smooth", np.ones(n, bool)); me.update(calc_edges=True); u = me.uv_layers.new(name="UVMap"); u.uv.foreach_set("vector", U.astype(np.float32).ravel()); me.normals_split_custom_set(turn(N).reshape(-1, 3).astype(np.float32)); o = bpy.data.objects.new(name, me); o.location = (at[1], -at[0], at[2]); bpy.context.scene.collection.objects.link(o); return o
@@ -281,7 +282,9 @@ def hose(points, r, mat, n=12, steps=8, section=None, smooth=50, ends=True, up=(
 def screw(o, axis, d, h, mat="bolt", key=.5, deep=.6, style="cap", n=24):
     """Head of a screw standing on o and looking along axis: d = diameter, h = height, key = size of the hexagon in it."""
     r = d / 2; k = r * key; deep = h * deep; n = seg(n, 12); n = max(12, n // 6 * 6)
-    if LEVEL[0] >= 2: return turned([(r, 0), (r, h), (0, h)], mat, 10, 0).aim(o, axis)
+    if LEVEL[0] >= 2: return turned([(r, 0), (r, h), (0, h)], mat, 10, 0, least=pick(8, 8, 8, 5)).aim(o, axis)
+    if LEVEL[0] == 1:  # broken edge, and a hexagon that goes into the head
+        L = {"cap": [(r, 0), (r, h * .86), (r * .9, h)], "dome": [(r, 0), (r, h * .35), (r * .66, h)], "sunk": [(r * .55, -h * .8), (r, 0), (r * .94, h * .15)]}[style]; top = L[-1][1]; t = np.arange(13) * np.pi / 6; hexr = k * np.where(np.arange(13) % 2, 1, math.cos(np.pi / 6)); g = np.stack([np.stack([q * np.cos(t), np.full(13, x), q * np.sin(t)], 1) for q, x in L + [(hexr, top), (hexr, top - deep)]]); g[:, -1] = g[:, 0]; a = np.arange(1, 11, 2); floor = g[-1][np.stack([a * 0 + 1, a, a + 2], 1)[1:-1]]; return Piece(np.concatenate([quads(g)[0], floor]), mat, smooth=35).aim(o, axis)
     line = {"cap": [(r, 0), (r, h), (k * 1.25, h)], "dome": [(r, 0), (r, h * .25), (r * .86, h * .72), (r * .55, h * .97), (k * 1.25, h)], "sunk": [(r * .55, -h * .8), (r, 0), (r, h * .15), (k * 1.25, h * .15)]}[style]; top = line[-1][1]; L = eased(line, r * .12); t = np.linspace(0, 2 * np.pi, n + 1); ang = lambda R, x: np.stack([R * np.cos(t), np.full(n + 1, x), R * np.sin(t)], 1); hexr = k / np.maximum(np.cos((t % (np.pi / 3)) - np.pi / 6), .5) * math.cos(np.pi / 6)
     g = np.stack([ang(a, x) for a, x in L] + [ang(hexr * 1.04, top), ang(hexr, top - k * .05), ang(hexr, top - deep), ang(hexr * 0, top - deep - k * .25)]); g[:, -1] = g[:, 0]; return Piece(quads(g)[0], mat, smooth=35).aim(o, axis)
 def coil(a, b, r, wire, turns, mat, n=12, flat=.8):
