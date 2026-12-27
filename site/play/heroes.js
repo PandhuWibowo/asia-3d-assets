@@ -3,6 +3,7 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { many, split, signs, PAINTED } from './town.js'
+import { Squeeze } from './squeeze.js'
 
 const FADE = .35, SOON = 45, ROOM = 40, { clamp } = THREE.MathUtils, VIEW = new THREE.Frustum(), BALL = new THREE.Sphere(), MID = new THREE.Vector3(), AT = new THREE.Matrix4(), TURN = new THREE.Matrix4()
 
@@ -10,12 +11,12 @@ const FADE = .35, SOON = 45, ROOM = 40, { clamp } = THREE.MathUtils, VIEW = new 
 export function limits() {
   const line = navigator.connection ?? {}, memory = navigator.deviceMemory ?? 8, small = matchMedia('(pointer: coarse)').matches || memory <= 4 || line.effectiveType === '3g'
   if (line.saveData || matchMedia('(prefers-reduced-data: reduce)').matches || /2g/.test(line.effectiveType) || memory < 2) return null
-  return small ? { small, triangles: 6.2e5, pictures: 1.1e8, near: .85 } : { small, triangles: 1.25e6, pictures: 4.2e8, near: 1 }
+  return small ? { small, triangles: 6.2e5, pictures: 1.1e8, near: .85 } : { small, triangles: 2.2e6, pictures: 4.2e8, near: 1 }
 }
 /** The surfaces of a hero that take the paint of each copy. */
 const dyed = (name, looks) => name in PAINTED ? looks.filter(n => n.endsWith('paint') || PAINTED[name].includes(n)) : []
 /** The heroes that this device can show, by the name of their light model. A model that gets another paint for each copy needs a hero whose paint is a surface of its own. */
-export const allowed = (list, limits) => Object.fromEntries(Object.entries(list).filter(([name, { hero }]) => limits && hero && hero.triangles < limits.triangles * .65 && (!(name in PAINTED) || dyed(name, hero.looks).length)).map(([name, { hero }]) => [name, hero]))
+export const allowed = (list, limits) => Object.fromEntries(Object.entries(list).filter(([name, { hero }]) => limits && hero && hero.triangles < limits.triangles * (limits.small ? .65 : .4) && (!(name in PAINTED) || dyed(name, hero.looks).length)).map(([name, { hero }]) => [name, hero]))
 
 export class Heroes {
   /** A copy is { name, at, light }: at is the matrix of the place where it stands, which its owner keeps up to date, and light the parts of its light model, each with the number of the copy.
@@ -27,6 +28,7 @@ export class Heroes {
       if (!k) { const box = new THREE.Box3().setFromObject(models[c.name]), long = box.getSize(MID).length(); this.kinds.set(hero.file, k = { ...hero, state: 'away', tries: 0, again: 0, far: Infinity, dyed: dyed(c.name, hero.looks), mid: box.getCenter(new THREE.Vector3()), radius: long * .55, reach: (9 + long * 5) * limits.near, copies: [] }) }
       k.copies.push(Object.assign(c, { show: 0, on: false, seen: false }))
     }
+    if (copies.length && Squeeze.works(gl)) try { this.squeeze = new Squeeze(gl) } catch (e) { console.warn('Heroes with smaller pictures:', e.message) }
     gl.domElement.addEventListener('webglcontextlost', () => { this.share = 0; for (const k of this.kinds.values()) if (k.state === 'ready') this.drop(k) })
   }
   /** Chooses who gets the fine version, and puts it where the light model stands. */
@@ -65,15 +67,17 @@ export class Heroes {
   }
   /** The work of getting one ready is spread over many frames, so that the ride stays smooth. */
   async fetch(k) {
-    const { gl, camera, scene, limits: { small } } = this, looks = new Map(), pictures = new Set(), parts = []
+    const { gl, camera, scene, squeeze } = this, small = this.limits.small || !squeeze, looks = new Map(), pictures = new Set(), used = new Set(), parts = []
     if (!this.loader) { const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js'); this.loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/draco/gltf/').setWorkerLimit(2)) }
     const { scene: root } = await this.loader.loadAsync(`heroes/${k.file}${small ? '_small' : ''}.glb?v=${k.v}`)
     root.traverse(m => { if (!m.isMesh) return; const x = m.material; if (!looks.has(x)) looks.set(x, small && x.isMeshPhysicalMaterial ? new THREE.MeshStandardMaterial().copy(x) : x); m.material = looks.get(x) })
     for (const x of looks.values()) for (const [slot, t] of Object.entries(x)) if (t?.isTexture) {  // houses with the same planks and plaster share the pictures of them
-      const key = `${t.name} ${t.channel}`; let p = this.pictures.get(key)
-      if (!p) { await this.frame(); t.anisotropy = small ? 2 : 4; p = { key, t, n: 0, size: t.image.width * t.image.height * 5.4 }; gl.initTexture(t); this.pictures.set(key, p); this.used += p.size; t.image.close?.() } else if (p.t !== t) { t.image.close?.(); x[slot] = p.t }
+      const key = `${t.name} ${t.channel}`; let p = this.pictures.get(key); used.add(t.image)
+      if (!p) { await this.frame(); const { width, height } = t.image, less = squeeze?.pack(t, small ? 2 : 8); p = { key, t: less ?? t, n: 0, size: width * height * (less ? 1.34 : 5.4) }; if (!less) { t.anisotropy = 2; gl.initTexture(t) } this.pictures.set(key, p); this.used += p.size }
+      if (p.t !== t) x[slot] = p.t
       if (!pictures.has(p)) { pictures.add(p); p.n++ }
     }
+    for (const i of used) i.close?.()
     await this.frame(); const { body, turns } = split(root, k.dyed, /^(wheel|steering)/, k.file === 'traffic_light' ? signs : null)
     const add = (p, turn, at) => { const mesh = many(p, ROOM, true); mesh.count = 0; mesh.castShadow = false; if (p.paint) mesh.setColorAt(0, new THREE.Color()); parts.push({ mesh, turn, at }) }; for (const p of body) add(p); for (const t of turns) for (const p of t.parts) add(p, t.name, t.at)
     await gl.compileAsync(new THREE.Group().add(...parts.map(p => p.mesh)), camera, scene); for (const { mesh } of parts) { await this.frame(); this.group.add(mesh) } await this.frame()
