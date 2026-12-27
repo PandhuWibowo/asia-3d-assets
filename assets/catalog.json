@@ -3076,6 +3076,18 @@
       "wooden_chair.glb": 992472,
       "wooden_chair_lod1.glb": 892628,
       "wooden_chair_lod2.glb": 832492
+    },
+    "hero": {
+      "triangles": 52500,
+      "release": "hero",
+      "files": {
+        "8k": 35443284,
+        "4k": 12670988,
+        "2k": 5427956,
+        "1k": 3094024
+      },
+      "web": 562684,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/wooden_chair_hero_{size}.glb"
     }
   },
   {
@@ -5161,6 +5173,18 @@
       "wooden_crate.glb": 404052,
       "wooden_crate_lod1.glb": 404052,
       "wooden_crate_lod2.glb": 352208
+    },
+    "hero": {
+      "triangles": 123008,
+      "release": "hero",
+      "files": {
+        "8k": 61671724,
+        "4k": 26302544,
+        "2k": 13305164,
+        "1k": 8914328
+      },
+      "web": 1818652,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/wooden_crate_hero_{size}.glb"
     }
   },
   {
