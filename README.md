@@ -57,7 +57,7 @@ The pack covers everyday life in Asia and starts with Indonesia. An angkot is a 
 
 <a href="https://pandhuwibowo.github.io/asia-3d-assets/?hero"><img src="docs/hero.webp" width="100%" alt="The hero version of the angkot on a wet street in front of a warung, with dust on the windows, dirt along the bottom, and its reflection in a puddle"></a>
 
-When the camera comes close, use the hero version of an asset. It has rounder shapes, scratches and dust, and textures in 8K, 4K, 2K, or 1K. So far <!-- hero -->69 of 205<!-- /hero --> models have one, and more follow one at a time. See them in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/?hero), or read [which size fits](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models).
+When the camera comes close, use the hero version of an asset. It has rounder shapes, scratches and dust, and textures in 8K, 4K, 2K, or 1K. So far <!-- hero -->76 of 205<!-- /hero --> models have one, and more follow one at a time. See them in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/?hero), or read [which size fits](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models).
 
 ## In your own colours
 

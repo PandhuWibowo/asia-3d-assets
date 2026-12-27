@@ -33,6 +33,18 @@
       "apartment_block.glb": 2835460,
       "apartment_block_lod1.glb": 2649656,
       "apartment_block_lod2.glb": 1379000
+    },
+    "hero": {
+      "triangles": 187370,
+      "release": "hero",
+      "files": {
+        "8k": 157034196,
+        "4k": 73642888,
+        "2k": 45842592,
+        "1k": 37694908
+      },
+      "web": 5797588,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/apartment_block_hero_{size}.glb"
     }
   },
   {
@@ -558,6 +570,18 @@
       "fuel_station.glb": 538564,
       "fuel_station_lod1.glb": 473260,
       "fuel_station_lod2.glb": 401664
+    },
+    "hero": {
+      "triangles": 48124,
+      "release": "hero",
+      "files": {
+        "8k": 123688236,
+        "4k": 44825312,
+        "2k": 17760492,
+        "1k": 9589676
+      },
+      "web": 2277244,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/fuel_station_hero_{size}.glb"
     }
   },
   {
@@ -2882,6 +2906,18 @@
       "standing_mirror.glb": 908592,
       "standing_mirror_lod1.glb": 865200,
       "standing_mirror_lod2.glb": 824224
+    },
+    "hero": {
+      "triangles": 3920,
+      "release": "hero",
+      "files": {
+        "8k": 21905744,
+        "4k": 7057032,
+        "2k": 2316560,
+        "1k": 842520
+      },
+      "web": 227136,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/standing_mirror_hero_{size}.glb"
     }
   },
   {
@@ -4201,6 +4237,18 @@
       "glass_door.glb": 49784,
       "glass_door_lod1.glb": 31924,
       "glass_door_lod2.glb": 11976
+    },
+    "hero": {
+      "triangles": 1640,
+      "release": "hero",
+      "files": {
+        "8k": 16274296,
+        "4k": 4581580,
+        "2k": 1344840,
+        "1k": 448804
+      },
+      "web": 110268,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/glass_door_hero_{size}.glb"
     }
   },
   {
@@ -4228,6 +4276,18 @@
       "glass_partition.glb": 9228,
       "glass_partition_lod1.glb": 9228,
       "glass_partition_lod2.glb": 9232
+    },
+    "hero": {
+      "triangles": 88,
+      "release": "hero",
+      "files": {
+        "8k": 15517388,
+        "4k": 4310416,
+        "2k": 1234316,
+        "1k": 369648
+      },
+      "web": 96256,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/glass_partition_hero_{size}.glb"
     }
   },
   {
@@ -7737,6 +7797,18 @@
       "bakso_cart.glb": 2585276,
       "bakso_cart_lod1.glb": 1739656,
       "bakso_cart_lod2.glb": 1102676
+    },
+    "hero": {
+      "triangles": 238510,
+      "release": "hero",
+      "files": {
+        "8k": 79894872,
+        "4k": 35020876,
+        "2k": 19751396,
+        "1k": 14577320
+      },
+      "web": 2637224,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bakso_cart_hero_{size}.glb"
     }
   },
   {
@@ -7790,6 +7862,18 @@
       "bakso_cart_aluminium.glb": 1322028,
       "bakso_cart_aluminium_lod1.glb": 983692,
       "bakso_cart_aluminium_lod2.glb": 199356
+    },
+    "hero": {
+      "triangles": 136066,
+      "release": "hero",
+      "files": {
+        "8k": 54194512,
+        "4k": 22366804,
+        "2k": 11381860,
+        "1k": 7887912
+      },
+      "web": 1472564,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bakso_cart_aluminium_hero_{size}.glb"
     }
   },
   {
