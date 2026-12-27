@@ -1,0 +1,54 @@
+{
+  "name": "bike_pedal",
+  "title": "Flat pedal",
+  "category": "parts",
+  "style": "metal body with grub screws",
+  "size_m": {
+    "length": 0.105,
+    "width": 0.117,
+    "height": 0.026
+  },
+  "triangles": 7864,
+  "parts": [
+    "pedal"
+  ],
+  "material": [
+    "bolt",
+    "pedal",
+    "steel"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "spot": "left",
+      "position": [
+        0.14201,
+        0.36228,
+        -0.32634
+      ],
+      "rotation": [
+        -0.043619,
+        0.0,
+        0.0,
+        0.999048
+      ]
+    },
+    {
+      "on": "downhill_bike",
+      "spot": "right",
+      "position": [
+        -0.14201,
+        0.33579,
+        0.00067
+      ],
+      "rotation": [
+        0.0,
+        0.999534,
+        0.030539,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 3104,
+  "triangles_lod2": 1516
+}

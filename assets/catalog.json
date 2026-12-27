@@ -5145,6 +5145,1044 @@
     }
   },
   {
+    "name": "bike_brake_disc",
+    "title": "Brake disc",
+    "category": "parts",
+    "style": "203 mm, six bolts",
+    "size_m": {
+      "length": 0.203,
+      "width": 0.201,
+      "height": 0.007
+    },
+    "triangles": 3658,
+    "parts": [
+      "disc"
+    ],
+    "material": [
+      "bolt",
+      "disc",
+      "hub"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "spot": "front",
+        "position": [
+          0.03908,
+          0.35404,
+          0.61204
+        ],
+        "rotation": [
+          -0.004413,
+          0.004461,
+          -0.71089,
+          0.703276
+        ]
+      },
+      {
+        "on": "downhill_bike",
+        "spot": "rear",
+        "position": [
+          0.05258,
+          0.35404,
+          -0.61196
+        ],
+        "rotation": [
+          -0.004413,
+          0.004461,
+          -0.71089,
+          0.703276
+        ]
+      }
+    ],
+    "inside": [
+      "bike_wheel_front",
+      "bike_wheel_rear"
+    ],
+    "triangles_lod1": 2648,
+    "triangles_lod2": 850,
+    "folder": "assets/parts/bike_brake_disc",
+    "files": {
+      "bike_brake_disc.glb": 162996,
+      "bike_brake_disc_lod1.glb": 120376,
+      "bike_brake_disc_lod2.glb": 40392
+    }
+  },
+  {
+    "name": "bike_brake_front",
+    "title": "Front disc brake",
+    "category": "parts",
+    "style": "lever, hose, and four-piston caliper",
+    "size_m": {
+      "length": 0.256,
+      "width": 0.787,
+      "height": 0.29
+    },
+    "triangles": 22107,
+    "parts": [
+      "lever",
+      "hose",
+      "caliper"
+    ],
+    "material": [
+      "anodized_red",
+      "bolt",
+      "caliper",
+      "caliper_label",
+      "fins",
+      "hose_black",
+      "lever_blade",
+      "lever_body",
+      "lever_label",
+      "pad",
+      "steel"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          0.04305,
+          0.71975,
+          0.44173
+        ],
+        "rotation": [
+          -0.170978,
+          0.212133,
+          -0.749131,
+          0.603795
+        ]
+      }
+    ],
+    "triangles_lod1": 8164,
+    "triangles_lod2": 2847,
+    "folder": "assets/parts/bike_brake_front",
+    "files": {
+      "bike_brake_front.glb": 907600,
+      "bike_brake_front_lod1.glb": 457024,
+      "bike_brake_front_lod2.glb": 194216
+    }
+  },
+  {
+    "name": "bike_brake_rear",
+    "title": "Rear disc brake",
+    "category": "parts",
+    "style": "lever, hose, and four-piston caliper",
+    "size_m": {
+      "length": 1.046,
+      "width": 0.812,
+      "height": 0.291
+    },
+    "triangles": 27947,
+    "parts": [
+      "lever",
+      "hose",
+      "caliper"
+    ],
+    "material": [
+      "anodized_red",
+      "bolt",
+      "caliper",
+      "caliper_label",
+      "fins",
+      "hose_black",
+      "lever_blade",
+      "lever_body",
+      "lever_label",
+      "pad",
+      "steel"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          0.03204,
+          0.75618,
+          -0.10222
+        ],
+        "rotation": [
+          0.035127,
+          0.051851,
+          0.826279,
+          0.559768
+        ]
+      }
+    ],
+    "triangles_lod1": 10238,
+    "triangles_lod2": 3663,
+    "folder": "assets/parts/bike_brake_rear",
+    "files": {
+      "bike_brake_rear.glb": 1193020,
+      "bike_brake_rear_lod1.glb": 577452,
+      "bike_brake_rear_lod2.glb": 245168
+    }
+  },
+  {
+    "name": "bike_cassette",
+    "title": "Cassette",
+    "category": "parts",
+    "style": "ten sprockets, 11 to 25 teeth",
+    "size_m": {
+      "length": 0.105,
+      "width": 0.105,
+      "height": 0.041
+    },
+    "triangles": 8008,
+    "parts": [
+      "cassette"
+    ],
+    "material": [
+      "cog",
+      "steel"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          -0.03265,
+          0.35393,
+          -0.61205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.707107,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 4104,
+    "triangles_lod2": 588,
+    "folder": "assets/parts/bike_cassette",
+    "files": {
+      "bike_cassette.glb": 367128,
+      "bike_cassette_lod1.glb": 212176,
+      "bike_cassette_lod2.glb": 26764
+    }
+  },
+  {
+    "name": "bike_chain",
+    "title": "Bike chain",
+    "category": "parts",
+    "style": "every link modelled",
+    "size_m": {
+      "length": 0.561,
+      "width": 0.231,
+      "height": 0.007
+    },
+    "triangles": 15264,
+    "parts": [
+      "chain"
+    ],
+    "material": [
+      "chain",
+      "chain_pin"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          -0.05115,
+          0.32386,
+          -0.36606
+        ],
+        "rotation": [
+          -0.001542,
+          -0.001545,
+          0.707751,
+          0.706458
+        ]
+      }
+    ],
+    "triangles_lod1": 7208,
+    "triangles_lod2": 288,
+    "folder": "assets/parts/bike_chain",
+    "files": {
+      "bike_chain.glb": 822316,
+      "bike_chain_lod1.glb": 416696,
+      "bike_chain_lod2.glb": 13620
+    }
+  },
+  {
+    "name": "bike_chain_guide",
+    "title": "Chain guide",
+    "category": "parts",
+    "style": "two guides and a skid plate",
+    "size_m": {
+      "length": 0.173,
+      "width": 0.181,
+      "height": 0.028
+    },
+    "triangles": 9108,
+    "parts": [
+      "guide"
+    ],
+    "material": [
+      "anodized_gold",
+      "bolt",
+      "guard"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          -0.04321,
+          0.36209,
+          -0.17956
+        ],
+        "rotation": [
+          -0.001172,
+          -0.001171,
+          0.706661,
+          0.707551
+        ]
+      }
+    ],
+    "triangles_lod1": 2882,
+    "triangles_lod2": 1000,
+    "folder": "assets/parts/bike_chain_guide",
+    "files": {
+      "bike_chain_guide.glb": 373184,
+      "bike_chain_guide_lod1.glb": 157320,
+      "bike_chain_guide_lod2.glb": 61852
+    }
+  },
+  {
+    "name": "bike_crankset",
+    "title": "Crankset",
+    "category": "parts",
+    "style": "165 mm arms, 36 teeth",
+    "size_m": {
+      "length": 0.362,
+      "width": 0.15,
+      "height": 0.184
+    },
+    "triangles": 18658,
+    "parts": [
+      "cranks"
+    ],
+    "material": [
+      "bolt",
+      "chainring",
+      "crank",
+      "crank_label",
+      "steel",
+      "steel_dark"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          0.09202,
+          0.362,
+          -0.16164
+        ],
+        "rotation": [
+          -0.005228,
+          -0.005228,
+          0.707095,
+          0.70708
+        ]
+      }
+    ],
+    "triangles_lod1": 7464,
+    "triangles_lod2": 2678,
+    "folder": "assets/parts/bike_crankset",
+    "files": {
+      "bike_crankset.glb": 731996,
+      "bike_crankset_lod1.glb": 387868,
+      "bike_crankset_lod2.glb": 159312
+    }
+  },
+  {
+    "name": "bike_derailleur",
+    "title": "Rear derailleur",
+    "category": "parts",
+    "style": "short cage, with its hanger",
+    "size_m": {
+      "length": 0.127,
+      "width": 0.161,
+      "height": 0.067
+    },
+    "triangles": 13649,
+    "parts": [
+      "derailleur"
+    ],
+    "material": [
+      "bolt",
+      "cage",
+      "derailleur",
+      "derailleur_label",
+      "hanger",
+      "jockey",
+      "steel",
+      "steel_dark"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          -0.05483,
+          0.29196,
+          -0.60166
+        ],
+        "rotation": [
+          0.146619,
+          0.182528,
+          0.757955,
+          0.608843
+        ]
+      }
+    ],
+    "triangles_lod1": 5244,
+    "triangles_lod2": 1889,
+    "folder": "assets/parts/bike_derailleur",
+    "files": {
+      "bike_derailleur.glb": 558648,
+      "bike_derailleur_lod1.glb": 272172,
+      "bike_derailleur_lod2.glb": 118300
+    }
+  },
+  {
+    "name": "bike_fork",
+    "title": "Dual-crown fork",
+    "category": "parts",
+    "style": "200 mm travel, the lower legs slide",
+    "size_m": {
+      "length": 0.793,
+      "width": 0.21,
+      "height": 0.133
+    },
+    "triangles": 39502,
+    "parts": [
+      "fork",
+      "lowers"
+    ],
+    "material": [
+      "anodized_blue",
+      "anodized_red",
+      "bolt",
+      "crown",
+      "headset",
+      "livery_fork",
+      "rubber_black",
+      "seal",
+      "stanchion",
+      "stanchion_label",
+      "steel",
+      "steel_dark"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          -1e-05,
+          0.64917,
+          0.36483
+        ],
+        "rotation": [
+          0.0,
+          0.838593,
+          0.544759,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 14420,
+    "triangles_lod2": 4866,
+    "folder": "assets/parts/bike_fork",
+    "files": {
+      "bike_fork.glb": 1574848,
+      "bike_fork_lod1.glb": 735308,
+      "bike_fork_lod2.glb": 291468
+    }
+  },
+  {
+    "name": "bike_frame",
+    "title": "Downhill bike frame",
+    "category": "parts",
+    "style": "swingarm and link move, 200 mm travel",
+    "size_m": {
+      "length": 0.973,
+      "width": 0.178,
+      "height": 0.649
+    },
+    "triangles": 59765,
+    "parts": [
+      "frame",
+      "link",
+      "swingarm"
+    ],
+    "material": [
+      "anodized_red",
+      "badge",
+      "bolt",
+      "link",
+      "livery_arm",
+      "livery_frame",
+      "neoprene",
+      "seal",
+      "steel",
+      "steel_dark",
+      "strap"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          0.0,
+          0.3132,
+          -0.14686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 21797,
+    "triangles_lod2": 7394,
+    "folder": "assets/parts/bike_frame",
+    "files": {
+      "bike_frame.glb": 2473976,
+      "bike_frame_lod1.glb": 1136192,
+      "bike_frame_lod2.glb": 452092
+    }
+  },
+  {
+    "name": "bike_handlebar",
+    "title": "Handlebar and stem",
+    "category": "parts",
+    "style": "800 mm wide, lock-on grips",
+    "size_m": {
+      "length": 0.081,
+      "width": 0.803,
+      "height": 0.114
+    },
+    "triangles": 15889,
+    "parts": [
+      "handlebar"
+    ],
+    "material": [
+      "bolt",
+      "grip",
+      "handlebar",
+      "steel",
+      "stem"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          -1e-05,
+          0.9855,
+          0.2622
+        ],
+        "rotation": [
+          -0.137216,
+          1e-05,
+          -7.2e-05,
+          0.990541
+        ]
+      }
+    ],
+    "triangles_lod1": 5368,
+    "triangles_lod2": 2235,
+    "folder": "assets/parts/bike_handlebar",
+    "files": {
+      "bike_handlebar.glb": 617016,
+      "bike_handlebar_lod1.glb": 245192,
+      "bike_handlebar_lod2.glb": 103528
+    }
+  },
+  {
+    "name": "bike_pedal",
+    "title": "Flat pedal",
+    "category": "parts",
+    "style": "metal body with grub screws",
+    "size_m": {
+      "length": 0.105,
+      "width": 0.117,
+      "height": 0.026
+    },
+    "triangles": 7864,
+    "parts": [
+      "pedal"
+    ],
+    "material": [
+      "bolt",
+      "pedal",
+      "steel"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "spot": "left",
+        "position": [
+          0.14201,
+          0.36228,
+          -0.32634
+        ],
+        "rotation": [
+          -0.043619,
+          0.0,
+          0.0,
+          0.999048
+        ]
+      },
+      {
+        "on": "downhill_bike",
+        "spot": "right",
+        "position": [
+          -0.14201,
+          0.33579,
+          0.00067
+        ],
+        "rotation": [
+          0.0,
+          0.999534,
+          0.030539,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 3104,
+    "triangles_lod2": 1516,
+    "folder": "assets/parts/bike_pedal",
+    "files": {
+      "bike_pedal.glb": 366672,
+      "bike_pedal_lod1.glb": 170364,
+      "bike_pedal_lod2.glb": 91640
+    }
+  },
+  {
+    "name": "bike_rim",
+    "title": "Bike rim",
+    "category": "parts",
+    "style": "27.5 inch, 32 holes, with valve",
+    "size_m": {
+      "length": 0.599,
+      "width": 0.035,
+      "height": 0.599
+    },
+    "triangles": 2844,
+    "parts": [
+      "rim"
+    ],
+    "material": [
+      "bolt",
+      "rim_black",
+      "rim_label",
+      "steel"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "spot": "front",
+        "position": [
+          0.0,
+          0.05453,
+          0.612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "downhill_bike",
+        "spot": "rear",
+        "position": [
+          0.0,
+          0.05453,
+          -0.612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "inside": [
+      "bike_wheel_front",
+      "bike_wheel_rear"
+    ],
+    "triangles_lod1": 1176,
+    "triangles_lod2": 472,
+    "folder": "assets/parts/bike_rim",
+    "files": {
+      "bike_rim.glb": 117436,
+      "bike_rim_lod1.glb": 65748,
+      "bike_rim_lod2.glb": 32600
+    }
+  },
+  {
+    "name": "bike_saddle",
+    "title": "Bike saddle",
+    "category": "parts",
+    "style": "stitched cover on steel rails",
+    "size_m": {
+      "length": 0.281,
+      "width": 0.141,
+      "height": 0.054
+    },
+    "triangles": 12688,
+    "parts": [
+      "saddle"
+    ],
+    "material": [
+      "rail",
+      "saddle",
+      "saddle_base",
+      "saddle_gloss",
+      "saddle_mark",
+      "saddle_seam"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          6e-05,
+          0.88584,
+          -0.26978
+        ],
+        "rotation": [
+          -0.145474,
+          0.000359,
+          -0.002442,
+          0.989359
+        ]
+      }
+    ],
+    "triangles_lod1": 4452,
+    "triangles_lod2": 1656,
+    "folder": "assets/parts/bike_saddle",
+    "files": {
+      "bike_saddle.glb": 354072,
+      "bike_saddle_lod1.glb": 126336,
+      "bike_saddle_lod2.glb": 54976
+    }
+  },
+  {
+    "name": "bike_seatpost",
+    "title": "Seatpost with clamp",
+    "category": "parts",
+    "style": "for saddles with rails",
+    "size_m": {
+      "length": 0.142,
+      "width": 0.217,
+      "height": 0.066
+    },
+    "triangles": 8420,
+    "parts": [
+      "post",
+      "clamp"
+    ],
+    "material": [
+      "anodized_red",
+      "bolt",
+      "post",
+      "steel"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          -0.0275,
+          0.78527,
+          -0.24089
+        ],
+        "rotation": [
+          -0.007484,
+          0.007119,
+          -0.689209,
+          0.724489
+        ]
+      }
+    ],
+    "triangles_lod1": 3692,
+    "triangles_lod2": 1282,
+    "folder": "assets/parts/bike_seatpost",
+    "files": {
+      "bike_seatpost.glb": 319456,
+      "bike_seatpost_lod1.glb": 178552,
+      "bike_seatpost_lod2.glb": 77176
+    }
+  },
+  {
+    "name": "bike_shifter",
+    "title": "Shifter with cable",
+    "category": "parts",
+    "style": "for seven or more gears",
+    "size_m": {
+      "length": 1.12,
+      "width": 0.801,
+      "height": 0.17
+    },
+    "triangles": 7816,
+    "parts": [
+      "shifter",
+      "cable"
+    ],
+    "material": [
+      "anodized_red",
+      "bolt",
+      "cable_black",
+      "lever_blade",
+      "lever_body",
+      "shifter_label"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          -0.06205,
+          0.69768,
+          -0.1371
+        ],
+        "rotation": [
+          0.085797,
+          0.120436,
+          0.805511,
+          0.573834
+        ]
+      }
+    ],
+    "triangles_lod1": 3035,
+    "triangles_lod2": 1272,
+    "folder": "assets/parts/bike_shifter",
+    "files": {
+      "bike_shifter.glb": 362436,
+      "bike_shifter_lod1.glb": 160080,
+      "bike_shifter_lod2.glb": 78792
+    }
+  },
+  {
+    "name": "bike_shock",
+    "title": "Coil shock",
+    "category": "parts",
+    "style": "with a separate reservoir",
+    "size_m": {
+      "length": 0.195,
+      "width": 0.209,
+      "height": 0.086
+    },
+    "triangles": 10968,
+    "parts": [
+      "shock"
+    ],
+    "material": [
+      "anodized_blue",
+      "anodized_red",
+      "bolt",
+      "bumper",
+      "chrome",
+      "shock_black",
+      "shock_label",
+      "spring",
+      "steel",
+      "steel_dark"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          -0.03356,
+          0.54219,
+          -0.13427
+        ],
+        "rotation": [
+          0.077108,
+          -0.091279,
+          -0.758442,
+          0.640693
+        ]
+      }
+    ],
+    "triangles_lod1": 5108,
+    "triangles_lod2": 2142,
+    "folder": "assets/parts/bike_shock",
+    "files": {
+      "bike_shock.glb": 481912,
+      "bike_shock_lod1.glb": 259432,
+      "bike_shock_lod2.glb": 124196
+    }
+  },
+  {
+    "name": "bike_tyre",
+    "title": "Downhill tyre",
+    "category": "parts",
+    "style": "27.5 by 2.4 inch, knobbly",
+    "size_m": {
+      "length": 0.708,
+      "width": 0.075,
+      "height": 0.708
+    },
+    "triangles": 16368,
+    "parts": [
+      "tyre"
+    ],
+    "material": [
+      "tyre",
+      "tyre_print"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "spot": "front",
+        "position": [
+          0.0,
+          -3e-05,
+          0.612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "downhill_bike",
+        "spot": "rear",
+        "position": [
+          0.0,
+          -3e-05,
+          -0.612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "inside": [
+      "bike_wheel_front",
+      "bike_wheel_rear"
+    ],
+    "triangles_lod1": 5600,
+    "triangles_lod2": 1464,
+    "folder": "assets/parts/bike_tyre",
+    "files": {
+      "bike_tyre.glb": 807268,
+      "bike_tyre_lod1.glb": 367444,
+      "bike_tyre_lod2.glb": 99604
+    }
+  },
+  {
+    "name": "bike_wheel_front",
+    "title": "Front bike wheel",
+    "category": "parts",
+    "style": "27.5 inch, 32 spokes, 203 mm disc",
+    "size_m": {
+      "length": 0.708,
+      "width": 0.109,
+      "height": 0.708
+    },
+    "triangles": 31102,
+    "parts": [
+      "wheel",
+      "rim",
+      "tyre"
+    ],
+    "material": [
+      "bolt",
+      "disc",
+      "hub",
+      "nipple",
+      "rim_black",
+      "rim_label",
+      "spoke",
+      "steel",
+      "tyre",
+      "tyre_print"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          0.0,
+          -3e-05,
+          0.612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 11464,
+    "triangles_lod2": 3714,
+    "folder": "assets/parts/bike_wheel_front",
+    "files": {
+      "bike_wheel_front.glb": 1454348,
+      "bike_wheel_front_lod1.glb": 632076,
+      "bike_wheel_front_lod2.glb": 220468
+    }
+  },
+  {
+    "name": "bike_wheel_rear",
+    "title": "Rear bike wheel",
+    "category": "parts",
+    "style": "27.5 inch, 32 spokes, 203 mm disc",
+    "size_m": {
+      "length": 0.708,
+      "width": 0.15,
+      "height": 0.708
+    },
+    "triangles": 31374,
+    "parts": [
+      "wheel",
+      "rim",
+      "tyre"
+    ],
+    "material": [
+      "bolt",
+      "disc",
+      "hub",
+      "nipple",
+      "rim_black",
+      "rim_label",
+      "spoke",
+      "steel",
+      "tyre",
+      "tyre_print"
+    ],
+    "mounts": [
+      {
+        "on": "downhill_bike",
+        "position": [
+          0.0,
+          -3e-05,
+          -0.612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 11640,
+    "triangles_lod2": 3762,
+    "folder": "assets/parts/bike_wheel_rear",
+    "files": {
+      "bike_wheel_rear.glb": 1463984,
+      "bike_wheel_rear_lod1.glb": 638884,
+      "bike_wheel_rear_lod2.glb": 222512
+    }
+  },
+  {
     "name": "chili_sauce",
     "category": "products",
     "title": "Chilli sauce bottle",

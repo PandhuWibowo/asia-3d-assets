@@ -1,0 +1,57 @@
+{
+  "name": "bike_tyre",
+  "title": "Downhill tyre",
+  "category": "parts",
+  "style": "27.5 by 2.4 inch, knobbly",
+  "size_m": {
+    "length": 0.708,
+    "width": 0.075,
+    "height": 0.708
+  },
+  "triangles": 16368,
+  "parts": [
+    "tyre"
+  ],
+  "material": [
+    "tyre",
+    "tyre_print"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "spot": "front",
+      "position": [
+        0.0,
+        -3e-05,
+        0.612
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "downhill_bike",
+      "spot": "rear",
+      "position": [
+        0.0,
+        -3e-05,
+        -0.612
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "inside": [
+    "bike_wheel_front",
+    "bike_wheel_rear"
+  ],
+  "triangles_lod1": 5600,
+  "triangles_lod2": 1464
+}

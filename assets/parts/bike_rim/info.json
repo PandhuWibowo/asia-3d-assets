@@ -1,0 +1,59 @@
+{
+  "name": "bike_rim",
+  "title": "Bike rim",
+  "category": "parts",
+  "style": "27.5 inch, 32 holes, with valve",
+  "size_m": {
+    "length": 0.599,
+    "width": 0.035,
+    "height": 0.599
+  },
+  "triangles": 2844,
+  "parts": [
+    "rim"
+  ],
+  "material": [
+    "bolt",
+    "rim_black",
+    "rim_label",
+    "steel"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "spot": "front",
+      "position": [
+        0.0,
+        0.05453,
+        0.612
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "downhill_bike",
+      "spot": "rear",
+      "position": [
+        0.0,
+        0.05453,
+        -0.612
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "inside": [
+    "bike_wheel_front",
+    "bike_wheel_rear"
+  ],
+  "triangles_lod1": 1176,
+  "triangles_lod2": 472
+}

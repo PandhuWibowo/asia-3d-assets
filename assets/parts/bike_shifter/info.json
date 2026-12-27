@@ -1,0 +1,42 @@
+{
+  "name": "bike_shifter",
+  "title": "Shifter with cable",
+  "category": "parts",
+  "style": "for seven or more gears",
+  "size_m": {
+    "length": 1.12,
+    "width": 0.801,
+    "height": 0.17
+  },
+  "triangles": 7816,
+  "parts": [
+    "shifter",
+    "cable"
+  ],
+  "material": [
+    "anodized_red",
+    "bolt",
+    "cable_black",
+    "lever_blade",
+    "lever_body",
+    "shifter_label"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        -0.06205,
+        0.69768,
+        -0.1371
+      ],
+      "rotation": [
+        0.085797,
+        0.120436,
+        0.805511,
+        0.573834
+      ]
+    }
+  ],
+  "triangles_lod1": 3035,
+  "triangles_lod2": 1272
+}

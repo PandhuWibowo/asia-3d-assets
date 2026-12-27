@@ -1,0 +1,43 @@
+{
+  "name": "bike_derailleur",
+  "title": "Rear derailleur",
+  "category": "parts",
+  "style": "short cage, with its hanger",
+  "size_m": {
+    "length": 0.127,
+    "width": 0.161,
+    "height": 0.067
+  },
+  "triangles": 13649,
+  "parts": [
+    "derailleur"
+  ],
+  "material": [
+    "bolt",
+    "cage",
+    "derailleur",
+    "derailleur_label",
+    "hanger",
+    "jockey",
+    "steel",
+    "steel_dark"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        -0.05483,
+        0.29196,
+        -0.60166
+      ],
+      "rotation": [
+        0.146619,
+        0.182528,
+        0.757955,
+        0.608843
+      ]
+    }
+  ],
+  "triangles_lod1": 5244,
+  "triangles_lod2": 1889
+}

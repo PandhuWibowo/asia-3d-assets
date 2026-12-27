@@ -1,0 +1,48 @@
+{
+  "name": "bike_frame",
+  "title": "Downhill bike frame",
+  "category": "parts",
+  "style": "swingarm and link move, 200 mm travel",
+  "size_m": {
+    "length": 0.973,
+    "width": 0.178,
+    "height": 0.649
+  },
+  "triangles": 59765,
+  "parts": [
+    "frame",
+    "link",
+    "swingarm"
+  ],
+  "material": [
+    "anodized_red",
+    "badge",
+    "bolt",
+    "link",
+    "livery_arm",
+    "livery_frame",
+    "neoprene",
+    "seal",
+    "steel",
+    "steel_dark",
+    "strap"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        0.0,
+        0.3132,
+        -0.14686
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 21797,
+  "triangles_lod2": 7394
+}

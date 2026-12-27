@@ -1,0 +1,45 @@
+{
+  "name": "bike_shock",
+  "title": "Coil shock",
+  "category": "parts",
+  "style": "with a separate reservoir",
+  "size_m": {
+    "length": 0.195,
+    "width": 0.209,
+    "height": 0.086
+  },
+  "triangles": 10968,
+  "parts": [
+    "shock"
+  ],
+  "material": [
+    "anodized_blue",
+    "anodized_red",
+    "bolt",
+    "bumper",
+    "chrome",
+    "shock_black",
+    "shock_label",
+    "spring",
+    "steel",
+    "steel_dark"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        -0.03356,
+        0.54219,
+        -0.13427
+      ],
+      "rotation": [
+        0.077108,
+        -0.091279,
+        -0.758442,
+        0.640693
+      ]
+    }
+  ],
+  "triangles_lod1": 5108,
+  "triangles_lod2": 2142
+}

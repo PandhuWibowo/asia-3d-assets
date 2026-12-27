@@ -1,0 +1,58 @@
+{
+  "name": "bike_brake_disc",
+  "title": "Brake disc",
+  "category": "parts",
+  "style": "203 mm, six bolts",
+  "size_m": {
+    "length": 0.203,
+    "width": 0.201,
+    "height": 0.007
+  },
+  "triangles": 3658,
+  "parts": [
+    "disc"
+  ],
+  "material": [
+    "bolt",
+    "disc",
+    "hub"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "spot": "front",
+      "position": [
+        0.03908,
+        0.35404,
+        0.61204
+      ],
+      "rotation": [
+        -0.004413,
+        0.004461,
+        -0.71089,
+        0.703276
+      ]
+    },
+    {
+      "on": "downhill_bike",
+      "spot": "rear",
+      "position": [
+        0.05258,
+        0.35404,
+        -0.61196
+      ],
+      "rotation": [
+        -0.004413,
+        0.004461,
+        -0.71089,
+        0.703276
+      ]
+    }
+  ],
+  "inside": [
+    "bike_wheel_front",
+    "bike_wheel_rear"
+  ],
+  "triangles_lod1": 2648,
+  "triangles_lod2": 850
+}

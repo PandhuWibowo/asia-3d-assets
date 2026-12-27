@@ -17,7 +17,7 @@ def saddle():
     dent = .0042 * np.exp(-(x[None] * w[:, None] / .0085) ** 2) * (np.clip((s + .395) / .05, 0, 1) * np.clip((-.200 - s) / .05, 0, 1))[:, None]; Z = b[:, None] + (a - b)[:, None] * up[None] - dent; top = np.stack([np.repeat(s[:, None], m + 1, 1), x[None] * w[:, None], Z], -1); y = np.linspace(-1, 1, m + 1); low = np.stack([np.repeat(s[:, None], m + 1, 1), y[None] * w[:, None], b[:, None] + (np.minimum(.013, (a - b) * .55)[:, None] * (1 - np.abs(y) ** 3)[None])], -1)
     skin = Piece(quads(top)[0], "saddle", smooth=70); base = Piece(quads(low)[0], "saddle_base", smooth=60); out = [skin if skin.N[:, :, 2].mean() > 0 else skin.over(), base if base.N[:, :, 2].mean() < 0 else base.over()]
     for i in (0, -1): r = np.concatenate([top[i], low[i][1:-1]]); mid = r.mean(0); q = np.stack([r, np.roll(r, -1, 0), np.repeat(mid[None], len(r), 0)], 1); out.append(Piece(q, "saddle_base", smooth=60))
-    skin = out[0]; k = skin.P.mean(1); tail = k[:, 0] < -.3985; skin.M[tail] = number("saddle_gloss"); mark = (k[:, 0] > -.3985) & (k[:, 0] < -.3925); skin.M[mark] = number("saddle_mark")
+    skin = out[0]; k = (skin.P[..., 0].min(1) + skin.P[..., 0].max(1)) / 2; tail = k < -.3985; skin.M[tail] = number("saddle_gloss"); mark = (k > -.3985) & (k < -.3925); skin.M[mark] = number("saddle_mark")
     if LEVEL[0] < 2:
         for side in (1, -1):
             for level in (.62, .30):  # seams that hold the panels of the cover together

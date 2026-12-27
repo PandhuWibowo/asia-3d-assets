@@ -1,0 +1,38 @@
+{
+  "name": "bike_chain_guide",
+  "title": "Chain guide",
+  "category": "parts",
+  "style": "two guides and a skid plate",
+  "size_m": {
+    "length": 0.173,
+    "width": 0.181,
+    "height": 0.028
+  },
+  "triangles": 9108,
+  "parts": [
+    "guide"
+  ],
+  "material": [
+    "anodized_gold",
+    "bolt",
+    "guard"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        -0.04321,
+        0.36209,
+        -0.17956
+      ],
+      "rotation": [
+        -0.001172,
+        -0.001171,
+        0.706661,
+        0.707551
+      ]
+    }
+  ],
+  "triangles_lod1": 2882,
+  "triangles_lod2": 1000
+}

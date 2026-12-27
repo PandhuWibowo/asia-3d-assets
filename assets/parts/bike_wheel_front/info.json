@@ -1,0 +1,47 @@
+{
+  "name": "bike_wheel_front",
+  "title": "Front bike wheel",
+  "category": "parts",
+  "style": "27.5 inch, 32 spokes, 203 mm disc",
+  "size_m": {
+    "length": 0.708,
+    "width": 0.109,
+    "height": 0.708
+  },
+  "triangles": 31102,
+  "parts": [
+    "wheel",
+    "rim",
+    "tyre"
+  ],
+  "material": [
+    "bolt",
+    "disc",
+    "hub",
+    "nipple",
+    "rim_black",
+    "rim_label",
+    "spoke",
+    "steel",
+    "tyre",
+    "tyre_print"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        0.0,
+        -3e-05,
+        0.612
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 11464,
+  "triangles_lod2": 3714
+}

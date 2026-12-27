@@ -7,7 +7,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."); arg
 FRAMES, FPS, SIZE = 60, 10, (400, 300)
 # category: (asset, turn at the start, how far the camera looks down, lens, share of the picture that it fills)
 SHOW = dict(landmarks=("lawang_sewu", 20, 13, 60, 1.05), buildings=("colonial_corner_building", 0, 9, 60, .95), vehicles=("bakso_cart", 25, 8, 60, .93), characters=("balinese_woman", 0, 4, 80, .97), instruments=("gamelan_set", 180, 16, 60, 1.02), street=("traffic_light", 20, 4, 70, .97), nature=("coconut_palm", 0, 4, 70, .97),
-    products=("instant_noodle_cup", 0, 10, 70, .86), market=("market_umbrella", 0, 6, 70, .94), furniture=("plastic_chair", 25, 12, 70, .9), interiors=("potted_plant", 0, 8, 70, .95), heads=("head_man_02", 0, 3, 80, .9), hair=("hair_bob", 0, 5, 80, .92), clothing=("ojol_jacket_chevron", 0, 4, 80, .9), gear=("ojol_helmet", 20, 6, 80, .86))
+    products=("instant_noodle_cup", 0, 10, 70, .86), market=("market_umbrella", 0, 6, 70, .94), furniture=("plastic_chair", 25, 12, 70, .9), interiors=("potted_plant", 0, 8, 70, .95), heads=("head_man_02", 0, 3, 80, .9), hair=("hair_bob", 0, 5, 80, .92), clothing=("ojol_jacket_chevron", 0, 4, 80, .9), gear=("ojol_helmet", 20, 6, 80, .86), parts=("bike_pedal", 35, 24, 70, .92))
 def scene_for(cat):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; name, start, down, lens, fill = SHOW[cat]; sc.render.fps = 24
     bpy.ops.import_scene.gltf(filepath=glob.glob(f"{ROOT}/assets/{cat}/{name}/{name}.glb")[0])

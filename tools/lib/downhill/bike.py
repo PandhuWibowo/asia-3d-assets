@@ -23,12 +23,12 @@ def build():
     add("steering", "frame", F.leg(.078, 0, -.006), K.crowns(), K.uppers(), K.cockpit(), A.controls(), hose); add("lowers", "steering", flat(F.FW), L.fork_paint(K.lowers()), front_brake); add("wheel_front", "lowers", fw, W.front().move(*fw))
     for side, at, deg in (("front", fw, 0), ("rear", rw, 23)): add("rim_" + side, "wheel_" + side, at, rim, turn=still); add("tyre_" + side, "wheel_" + side, at, tyre, turn=still)
     add("pedal_left", "cranks", left + (0, .1500, 0), pedal, turn=spin(-5)); add("pedal_right", "cranks", right - (0, .1500, 0), pedal, turn=spin(3.5) @ Matrix.Rotation(math.pi, 4, "Z")); return parts
-def objects(parts):
-    """Blender objects of the parts. The steering stands on its axis: turn it around its own up direction."""
+def objects(parts, same=SAME):
+    """Blender objects of the parts. The steering stands on its axis: turn it around its own up direction. same = materials that become one, from the normal level on."""
     made, shared = {}, {}
     for name, on, p, origin, turn in parts:
         if LEVEL[0]:
-            for a, b in SAME.items(): p.M[p.M == number(a)] = number(b)
+            for a, b in same.items(): p.M[p.M == number(a)] = number(b)
         for i in np.unique(p.M):
             if NAMES[i] in L.PICTURES and not bpy.data.materials.get(NAMES[i]): L.picture_material(NAMES[i])
         if turn is None: o = to_object(name, p, at=origin)

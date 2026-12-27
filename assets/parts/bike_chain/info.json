@@ -1,0 +1,37 @@
+{
+  "name": "bike_chain",
+  "title": "Bike chain",
+  "category": "parts",
+  "style": "every link modelled",
+  "size_m": {
+    "length": 0.561,
+    "width": 0.231,
+    "height": 0.007
+  },
+  "triangles": 15264,
+  "parts": [
+    "chain"
+  ],
+  "material": [
+    "chain",
+    "chain_pin"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        -0.05115,
+        0.32386,
+        -0.36606
+      ],
+      "rotation": [
+        -0.001542,
+        -0.001545,
+        0.707751,
+        0.706458
+      ]
+    }
+  ],
+  "triangles_lod1": 7208,
+  "triangles_lod2": 288
+}

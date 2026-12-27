@@ -1,0 +1,40 @@
+{
+  "name": "bike_seatpost",
+  "title": "Seatpost with clamp",
+  "category": "parts",
+  "style": "for saddles with rails",
+  "size_m": {
+    "length": 0.142,
+    "width": 0.217,
+    "height": 0.066
+  },
+  "triangles": 8420,
+  "parts": [
+    "post",
+    "clamp"
+  ],
+  "material": [
+    "anodized_red",
+    "bolt",
+    "post",
+    "steel"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        -0.0275,
+        0.78527,
+        -0.24089
+      ],
+      "rotation": [
+        -0.007484,
+        0.007119,
+        -0.689209,
+        0.724489
+      ]
+    }
+  ],
+  "triangles_lod1": 3692,
+  "triangles_lod2": 1282
+}

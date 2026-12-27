@@ -1,0 +1,37 @@
+{
+  "name": "bike_cassette",
+  "title": "Cassette",
+  "category": "parts",
+  "style": "ten sprockets, 11 to 25 teeth",
+  "size_m": {
+    "length": 0.105,
+    "width": 0.105,
+    "height": 0.041
+  },
+  "triangles": 8008,
+  "parts": [
+    "cassette"
+  ],
+  "material": [
+    "cog",
+    "steel"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        -0.03265,
+        0.35393,
+        -0.61205
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.707107,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 4104,
+  "triangles_lod2": 588
+}

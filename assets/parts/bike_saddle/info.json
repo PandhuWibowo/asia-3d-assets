@@ -1,0 +1,41 @@
+{
+  "name": "bike_saddle",
+  "title": "Bike saddle",
+  "category": "parts",
+  "style": "stitched cover on steel rails",
+  "size_m": {
+    "length": 0.281,
+    "width": 0.141,
+    "height": 0.054
+  },
+  "triangles": 12688,
+  "parts": [
+    "saddle"
+  ],
+  "material": [
+    "rail",
+    "saddle",
+    "saddle_base",
+    "saddle_gloss",
+    "saddle_mark",
+    "saddle_seam"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        6e-05,
+        0.88584,
+        -0.26978
+      ],
+      "rotation": [
+        -0.145474,
+        0.000359,
+        -0.002442,
+        0.989359
+      ]
+    }
+  ],
+  "triangles_lod1": 4452,
+  "triangles_lod2": 1656
+}

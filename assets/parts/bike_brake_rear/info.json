@@ -1,0 +1,48 @@
+{
+  "name": "bike_brake_rear",
+  "title": "Rear disc brake",
+  "category": "parts",
+  "style": "lever, hose, and four-piston caliper",
+  "size_m": {
+    "length": 1.046,
+    "width": 0.812,
+    "height": 0.291
+  },
+  "triangles": 27947,
+  "parts": [
+    "lever",
+    "hose",
+    "caliper"
+  ],
+  "material": [
+    "anodized_red",
+    "bolt",
+    "caliper",
+    "caliper_label",
+    "fins",
+    "hose_black",
+    "lever_blade",
+    "lever_body",
+    "lever_label",
+    "pad",
+    "steel"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        0.03204,
+        0.75618,
+        -0.10222
+      ],
+      "rotation": [
+        0.035127,
+        0.051851,
+        0.826279,
+        0.559768
+      ]
+    }
+  ],
+  "triangles_lod1": 10238,
+  "triangles_lod2": 3663
+}

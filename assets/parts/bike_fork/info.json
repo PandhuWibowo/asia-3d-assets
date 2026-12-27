@@ -1,0 +1,48 @@
+{
+  "name": "bike_fork",
+  "title": "Dual-crown fork",
+  "category": "parts",
+  "style": "200 mm travel, the lower legs slide",
+  "size_m": {
+    "length": 0.793,
+    "width": 0.21,
+    "height": 0.133
+  },
+  "triangles": 39502,
+  "parts": [
+    "fork",
+    "lowers"
+  ],
+  "material": [
+    "anodized_blue",
+    "anodized_red",
+    "bolt",
+    "crown",
+    "headset",
+    "livery_fork",
+    "rubber_black",
+    "seal",
+    "stanchion",
+    "stanchion_label",
+    "steel",
+    "steel_dark"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        -1e-05,
+        0.64917,
+        0.36483
+      ],
+      "rotation": [
+        0.0,
+        0.838593,
+        0.544759,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 14420,
+  "triangles_lod2": 4866
+}

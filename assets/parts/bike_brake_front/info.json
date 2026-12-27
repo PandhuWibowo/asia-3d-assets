@@ -1,0 +1,48 @@
+{
+  "name": "bike_brake_front",
+  "title": "Front disc brake",
+  "category": "parts",
+  "style": "lever, hose, and four-piston caliper",
+  "size_m": {
+    "length": 0.256,
+    "width": 0.787,
+    "height": 0.29
+  },
+  "triangles": 22107,
+  "parts": [
+    "lever",
+    "hose",
+    "caliper"
+  ],
+  "material": [
+    "anodized_red",
+    "bolt",
+    "caliper",
+    "caliper_label",
+    "fins",
+    "hose_black",
+    "lever_blade",
+    "lever_body",
+    "lever_label",
+    "pad",
+    "steel"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        0.04305,
+        0.71975,
+        0.44173
+      ],
+      "rotation": [
+        -0.170978,
+        0.212133,
+        -0.749131,
+        0.603795
+      ]
+    }
+  ],
+  "triangles_lod1": 8164,
+  "triangles_lod2": 2847
+}

@@ -1,0 +1,41 @@
+{
+  "name": "bike_crankset",
+  "title": "Crankset",
+  "category": "parts",
+  "style": "165 mm arms, 36 teeth",
+  "size_m": {
+    "length": 0.362,
+    "width": 0.15,
+    "height": 0.184
+  },
+  "triangles": 18658,
+  "parts": [
+    "cranks"
+  ],
+  "material": [
+    "bolt",
+    "chainring",
+    "crank",
+    "crank_label",
+    "steel",
+    "steel_dark"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        0.09202,
+        0.362,
+        -0.16164
+      ],
+      "rotation": [
+        -0.005228,
+        -0.005228,
+        0.707095,
+        0.70708
+      ]
+    }
+  ],
+  "triangles_lod1": 7464,
+  "triangles_lod2": 2678
+}

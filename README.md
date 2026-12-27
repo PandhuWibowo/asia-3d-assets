@@ -11,7 +11,7 @@
 
 <p align="center">
   Everything on this street is a model you can use in your own game.<br>
-  <!-- count -->172<!-- /count --> of them so far, at real size, free for commercial work.
+  <!-- count -->192<!-- /count --> of them so far, at real size, free for commercial work.
 </p>
 
 <p align="center">
@@ -46,6 +46,9 @@ The pack covers everyday life in Asia and starts with Indonesia. An angkot is a 
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Clothing"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/clothing-still.webp"><img src="docs/turn/clothing.webp" width="180" alt=""></picture><br><b>Clothing</b></a> 5</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Gear"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/gear-still.webp"><img src="docs/turn/gear.webp" width="180" alt=""></picture><br><b>Gear</b></a> 2</td>
   </tr>
+  <tr>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Parts"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/parts-still.webp"><img src="docs/turn/parts.webp" width="180" alt=""></picture><br><b>Parts</b></a> 20</td>
+  </tr>
 </table>
 <!-- /categories -->
 
@@ -53,13 +56,25 @@ The pack covers everyday life in Asia and starts with Indonesia. An angkot is a 
 
 <a href="https://pandhuwibowo.github.io/asia-3d-assets/?hero"><img src="docs/hero.webp" width="100%" alt="The hero version of the angkot on a wet street in front of a warung, with dust on the windows, dirt along the bottom, and its reflection in a puddle"></a>
 
-When the camera comes close, use the hero version of an asset. It has rounder shapes, scratches and dust, and textures in 8K, 4K, 2K, or 1K. So far <!-- hero -->26 of 172<!-- /hero --> models have one, and more follow one at a time. See them in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/?hero), or read [which size fits](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models).
+When the camera comes close, use the hero version of an asset. It has rounder shapes, scratches and dust, and textures in 8K, 4K, 2K, or 1K. So far <!-- hero -->26 of 192<!-- /hero --> models have one, and more follow one at a time. See them in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/?hero), or read [which size fits](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models).
 
 ## In your own colours
 
 <a href="https://pandhuwibowo.github.io/asia-3d-assets/#angkot"><img src="docs/colours.webp" width="100%" alt="The same angkot five times side by side: orange with a black stripe, red with white, green with yellow, blue with yellow, and white with green"></a>
 
 One model, five liveries. Open a model in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/), pick new colours under **Colours**, and download it that way. Lettering, dust, and scratches stay as they are. [Change the colours](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Use-an-asset#change-the-colours) explains how, also for the 8K files.
+
+## Mix them into one scene
+
+<a href="https://pandhuwibowo.github.io/asia-3d-assets/mix.html"><img src="docs/mix.webp" width="100%" alt="A scene made of 17 models: a becak with a driver and a passenger, a motorcycle taxi rider, a red angkot, a bakso cart, and two people at a wooden table"></a>
+
+Open the [scene mixer](https://pandhuwibowo.github.io/asia-3d-assets/mix.html), add models, and drag them into place. What belongs together finds its own spot: a driver sits down in the becak, the helmet goes on a head, the glass stands on the table. Paint each one in your own colours, then download everything as one GLB, or send somebody the link. [How it works](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Use-an-asset#mix-models-into-one-scene).
+
+## Down to the spare parts
+
+<a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Parts"><img src="docs/parts.webp" width="100%" alt="A downhill bike taken apart: frame, wheels, fork, brakes with their hoses, handlebar, crankset, chain, saddle, shock, and pedals laid out in rows"></a>
+
+The downhill bike also comes in [20 single parts](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Parts), from the frame to the brake disc. Each one is an asset of its own that knows its place on the bike. In the mixer, **Take it apart** swaps the bike for its parts, and **Lay the parts out** spreads them on the floor like above.
 
 ## Put one on a web page
 

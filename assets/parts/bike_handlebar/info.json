@@ -1,0 +1,40 @@
+{
+  "name": "bike_handlebar",
+  "title": "Handlebar and stem",
+  "category": "parts",
+  "style": "800 mm wide, lock-on grips",
+  "size_m": {
+    "length": 0.081,
+    "width": 0.803,
+    "height": 0.114
+  },
+  "triangles": 15889,
+  "parts": [
+    "handlebar"
+  ],
+  "material": [
+    "bolt",
+    "grip",
+    "handlebar",
+    "steel",
+    "stem"
+  ],
+  "mounts": [
+    {
+      "on": "downhill_bike",
+      "position": [
+        -1e-05,
+        0.9855,
+        0.2622
+      ],
+      "rotation": [
+        -0.137216,
+        1e-05,
+        -7.2e-05,
+        0.990541
+      ]
+    }
+  ],
+  "triangles_lod1": 5368,
+  "triangles_lod2": 2235
+}

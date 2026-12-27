@@ -201,6 +201,31 @@
 | <img src="assets/nature/volcano/preview.png" width="220"> | Volcano (background) | 44,000 | [volcano.glb](assets/nature/volcano/volcano.glb) (1.2 MB) |
 | <img src="assets/nature/water_surface/preview.png" width="220"> | Water surface | 2 | [water_surface.glb](assets/nature/water_surface/water_surface.glb) (0.2 MB) |
 
+## Parts
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/parts/bike_brake_disc/preview.png" width="220"> | Brake disc | 3,658 | [bike_brake_disc.glb](assets/parts/bike_brake_disc/bike_brake_disc.glb) (0.2 MB) |
+| <img src="assets/parts/bike_brake_front/preview.png" width="220"> | Front disc brake | 22,107 | [bike_brake_front.glb](assets/parts/bike_brake_front/bike_brake_front.glb) (0.9 MB) |
+| <img src="assets/parts/bike_brake_rear/preview.png" width="220"> | Rear disc brake | 27,947 | [bike_brake_rear.glb](assets/parts/bike_brake_rear/bike_brake_rear.glb) (1.2 MB) |
+| <img src="assets/parts/bike_cassette/preview.png" width="220"> | Cassette | 8,008 | [bike_cassette.glb](assets/parts/bike_cassette/bike_cassette.glb) (0.4 MB) |
+| <img src="assets/parts/bike_chain/preview.png" width="220"> | Bike chain | 15,264 | [bike_chain.glb](assets/parts/bike_chain/bike_chain.glb) (0.8 MB) |
+| <img src="assets/parts/bike_chain_guide/preview.png" width="220"> | Chain guide | 9,108 | [bike_chain_guide.glb](assets/parts/bike_chain_guide/bike_chain_guide.glb) (0.4 MB) |
+| <img src="assets/parts/bike_crankset/preview.png" width="220"> | Crankset | 18,658 | [bike_crankset.glb](assets/parts/bike_crankset/bike_crankset.glb) (0.7 MB) |
+| <img src="assets/parts/bike_derailleur/preview.png" width="220"> | Rear derailleur | 13,649 | [bike_derailleur.glb](assets/parts/bike_derailleur/bike_derailleur.glb) (0.6 MB) |
+| <img src="assets/parts/bike_fork/preview.png" width="220"> | Dual-crown fork | 39,502 | [bike_fork.glb](assets/parts/bike_fork/bike_fork.glb) (1.6 MB) |
+| <img src="assets/parts/bike_frame/preview.png" width="220"> | Downhill bike frame | 59,765 | [bike_frame.glb](assets/parts/bike_frame/bike_frame.glb) (2.5 MB) |
+| <img src="assets/parts/bike_handlebar/preview.png" width="220"> | Handlebar and stem | 15,889 | [bike_handlebar.glb](assets/parts/bike_handlebar/bike_handlebar.glb) (0.6 MB) |
+| <img src="assets/parts/bike_pedal/preview.png" width="220"> | Flat pedal | 7,864 | [bike_pedal.glb](assets/parts/bike_pedal/bike_pedal.glb) (0.4 MB) |
+| <img src="assets/parts/bike_rim/preview.png" width="220"> | Bike rim | 2,844 | [bike_rim.glb](assets/parts/bike_rim/bike_rim.glb) (0.1 MB) |
+| <img src="assets/parts/bike_saddle/preview.png" width="220"> | Bike saddle | 12,688 | [bike_saddle.glb](assets/parts/bike_saddle/bike_saddle.glb) (0.4 MB) |
+| <img src="assets/parts/bike_seatpost/preview.png" width="220"> | Seatpost with clamp | 8,420 | [bike_seatpost.glb](assets/parts/bike_seatpost/bike_seatpost.glb) (0.3 MB) |
+| <img src="assets/parts/bike_shifter/preview.png" width="220"> | Shifter with cable | 7,816 | [bike_shifter.glb](assets/parts/bike_shifter/bike_shifter.glb) (0.4 MB) |
+| <img src="assets/parts/bike_shock/preview.png" width="220"> | Coil shock | 10,968 | [bike_shock.glb](assets/parts/bike_shock/bike_shock.glb) (0.5 MB) |
+| <img src="assets/parts/bike_tyre/preview.png" width="220"> | Downhill tyre | 16,368 | [bike_tyre.glb](assets/parts/bike_tyre/bike_tyre.glb) (0.8 MB) |
+| <img src="assets/parts/bike_wheel_front/preview.png" width="220"> | Front bike wheel | 31,102 | [bike_wheel_front.glb](assets/parts/bike_wheel_front/bike_wheel_front.glb) (1.5 MB) |
+| <img src="assets/parts/bike_wheel_rear/preview.png" width="220"> | Rear bike wheel | 31,374 | [bike_wheel_rear.glb](assets/parts/bike_wheel_rear/bike_wheel_rear.glb) (1.5 MB) |
+
 ## Products
 
 | | Name | Triangles | File |
