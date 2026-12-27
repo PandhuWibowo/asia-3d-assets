@@ -2,8 +2,9 @@
     python3 tools/site/play.py out/gallery/play
 site/play/models.json names the models, the level of detail (or "light" for a copy that tools/site/light.py made), the largest texture, the motions to keep, and the parts to leave out. Everything the
 game does not show is left out: normal and roughness maps, facial expressions, other motions, and coats of lacquer. Needs cwebp.
-A model that has a hero (a hero.json in its folder and its light copy in dist/hero-web or $HERO) also gets that one, for when the camera is close: once with pictures for a computer and once for a phone."""
-import json, math, os, pathlib, shutil, struct, subprocess, sys, tempfile, threading
+A model that has a hero (a hero.json in its folder and its light copy in dist/hero-web or $HERO) also gets that one, for when the camera is close: once with pictures for a computer and once for a phone.
+If tools/site/light.py made NAME_far from that hero, the game shows it from a distance instead of the old low model, so that both look the same."""
+import hashlib, json, math, os, pathlib, re, shutil, struct, subprocess, sys, tempfile, threading
 from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parents[2]; SIZE = 256; HERO = pathlib.Path(os.environ.get("HERO", ROOT / "dist/hero-web"))
 GROUND = dict(grass="aerial_grass_rock", soil="brown_mud_03", paving="concrete_pavement_02")
@@ -64,9 +65,9 @@ def shrink(source, size=SIZE, clips=(), without=()):
     images, slots = {}, []
     for m in d.get("materials", []):
         for t in textures(m):
-            was = d["textures"][t["index"]]; key = (was["source"], was.get("sampler"))
+            was = d["textures"][t["index"]]; n = was.get("extensions", {}).get("EXT_texture_webp", was)["source"]; key = (n, was.get("sampler"))
             if key not in images:
-                v = d["bufferViews"][d["images"][was["source"]]["bufferView"]]; at = v.get("byteOffset", 0); images[key] = len(slots); slots.append((dict(bufferView=add(webp(body[at:at + v["byteLength"]], size)), mimeType="image/webp"), was.get("sampler")))
+                v = d["bufferViews"][d["images"][n]["bufferView"]]; at = v.get("byteOffset", 0); images[key] = len(slots); slots.append((dict(bufferView=add(webp(body[at:at + v["byteLength"]], size)), mimeType="image/webp"), was.get("sampler")))
             t["index"] = images[key]
     d["images"] = [i for i, _ in slots]; d["textures"] = [dict(extensions=dict(EXT_texture_webp=dict(source=i)), **({"sampler": s} if s is not None else {})) for i, (_, s) in enumerate(slots)]
     d["accessors"] = fresh; d["bufferViews"] = views; d["extensionsUsed"] = sorted({k for m in d.get("materials", []) for k in m["extensions"]} | ({"EXT_texture_webp"} if slots else set())); d["extensionsRequired"] = ["EXT_texture_webp"] if slots else []
@@ -86,24 +87,31 @@ def ease(source, side):
         for k, made in zip(list(pictures), pool.map(small, list(pictures))): data[k] = made
     for v, x in zip(d["bufferViews"], data): out.extend(b"\0" * (-len(out) % 4)); v.update(byteOffset=len(out), byteLength=len(x)); out.extend(x)
     return pack(d, out)
+def mark(data): return hashlib.sha1(data).hexdigest()[:8]
+def stamp(folder):
+    """Gives the scripts, the style sheet, and the lists of a page a new address whenever something in them changes. Otherwise a browser mixes new files with the ones it kept from the last visit."""
+    files = sorted(f for f in folder.iterdir() if f.suffix in (".js", ".css", ".json", ".html")); v = mark(b"".join(f.read_bytes() for f in files)); names = "|".join(re.escape(f.name) for f in files if f.suffix != ".html")
+    for f in files:
+        if f.suffix in (".js", ".html"): f.write_text(re.sub(rf"""(['"])((?:\./)?(?:{names}))\1""", rf"\1\2?v={v}\1", f.read_text()))
 def build(out):
     """Writes the whole page. Returns the size of the models in bytes."""
     here = ROOT / "site/play"; wanted = json.loads((here / "models.json").read_text()); (out / "models").mkdir(parents=True, exist_ok=True)
     for f in here.iterdir():
         if f.is_file(): shutil.copy(f, out / f.name)
+    marks = {}  # part of the address of a file, so that a new version is loaded at once
     def one(job):
-        name, how = job; f = here / f"light/{name.removesuffix('_light')}.glb" if how.get("light") else next(ROOT.glob(f"assets/*/{name}/{name}{'_lod%d' % how['lod'] if how['lod'] else ''}.glb")); data = shrink(f, how.get("size", SIZE), how.get("clips", ()), how.get("without", ())); (out / "models" / f"{name}.glb").write_bytes(data); return name, len(data)
+        name, how = job; far = here / f"light/{name}_far.glb"; f = far if far.exists() else here / f"light/{name.removesuffix('_light')}.glb" if how.get("light") else next(ROOT.glob(f"assets/*/{name}/{name}{'_lod%d' % how['lod'] if how['lod'] else ''}.glb")); data = shrink(f, 512 if far.exists() else how.get("size", SIZE), how.get("clips", ()), how.get("without", ())); (out / "models" / f"{name}.glb").write_bytes(data); marks[name] = mark(data); return name, len(data)
     def hero(name):
         folder = next(ROOT.glob(f"assets/*/{name}")); source = HERO / f"{name}_hero_web.glb"
         if not (folder / "hero.json").exists() or not source.exists(): return name, None
         size = side(json.loads((folder / "info.json").read_text()).get("size_m") or {}); made = [ease(source, s) for s in (size, size // 2)]; (out / "heroes").mkdir(exist_ok=True)
         for data, more in zip(made, ("", "_small")): (out / "heroes" / f"{name}{more}.glb").write_bytes(data)
-        return name, dict(file=name, triangles=json.loads((folder / "hero.json").read_text())["triangles"], paint=any(m["name"].endswith("paint") for m in unpack(source)[0]["materials"]), bytes=len(made[0]), small=len(made[1]))
+        return name, dict(file=name, triangles=json.loads((folder / "hero.json").read_text())["triangles"], paint=any(m["name"].endswith("paint") for m in unpack(source)[0]["materials"]), bytes=len(made[0]), small=len(made[1]), v=mark(made[0]))
     close = {n: n.removesuffix("_light") if how.get("light") else n for n, how in wanted.items() if "clips" not in how}  # everything but people
     with ThreadPoolExecutor() as pool: sizes, heroes = dict(pool.map(one, wanted.items())), dict(pool.map(hero, sorted(set(close.values()))))
     shutil.copy(ROOT / "LICENSE-Rocketbox.txt", out / "models")  # the people come from there
     for name, file in GROUND.items(): (out / f"{name}.webp").write_bytes(webp((ROOT / f"tools/textures/{file}_color.jpg").read_bytes(), 512))
-    (out / "models.json").write_text(json.dumps({n: dict(how, bytes=sizes[n], **({"hero": heroes[close[n]]} if heroes.get(close.get(n)) else {})) for n, how in wanted.items()}, separators=(",", ":"))); return sizes, {n: h for n, h in heroes.items() if h}
+    (out / "models.json").write_text(json.dumps({n: dict(how, bytes=sizes[n], v=marks[n], **({"hero": heroes[close[n]]} if heroes.get(close.get(n)) else {})) for n, how in wanted.items()}, separators=(",", ":"))); stamp(out); return sizes, {n: h for n, h in heroes.items() if h}
 if __name__ == "__main__":
     made, heroes = build(pathlib.Path(sys.argv[1])); [print(f"{b / 1024:7.0f} kB  {n}") for n, b in sorted(made.items(), key=lambda x: -x[1])]; print(f"{sum(made.values()) / 1e6:.1f} MB in {len(made)} models")
     [print(f"{h['bytes'] / 1024:7.0f} kB  {n}, {h['triangles']:,} triangles, on a phone {h['small'] / 1024:.0f} kB") for n, h in heroes.items()]; print(f"{sum(h['bytes'] for h in heroes.values()) / 1e6:.1f} MB in {len(heroes)} heroes")

@@ -1,8 +1,10 @@
-"""Makes light copies of characters and motorcycles for the crowd and the traffic of the game in site/play.
+"""Makes light copies for the game in site/play: characters for the crowd, motorcycles for the traffic, and heroes for the distance.
     blender -b --factory-startup -P tools/site/light.py -- villager_man farmer
+    HERO=folder/with/web/copies blender -b --factory-startup -P tools/site/light.py -- angkot_far becak_far
 A character becomes one mesh of about 2,500 triangles with one picture, without fingers and face bones, so many can be drawn at once.
-A motorcycle keeps its moving parts. The files go to site/play/light and are part of the repository, because GitHub has no Blender."""
-import bpy, bmesh, json, pathlib, struct, sys
+A motorcycle keeps its moving parts. NAME_far is made from the hero of NAME, with the same pictures on far fewer triangles, so that a thing looks the same from a distance and from close by.
+The files go to site/play/light and are part of the repository, because GitHub has no Blender."""
+import bpy, bmesh, json, math, os, pathlib, struct, sys
 import numpy as np
 from mathutils import Vector
 ROOT = pathlib.Path(__file__).resolve().parents[2]; OUT = ROOT / "site/play/light"; SIDE = 1024
@@ -106,4 +108,33 @@ def bike(name):
         tidy(o, LEAVE - {"seat"}); thin(o, {"bodywork": 1300, "engine": 420, "steering": 520}.get(o.name, 300))
         o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); bm = bmesh.new(); bm.from_mesh(o.data); [setattr(e, "smooth", e.calc_face_angle(0) < .7) for e in bm.edges]; bm.to_mesh(o.data); bm.free()
     save(name, [o for o in bpy.data.objects if o.type in ("MESH", "EMPTY")], export_animations=False)
-for n in sys.argv[sys.argv.index("--") + 1:]: (bike if (ROOT / "assets/vehicles" / n).exists() else person)(n)
+
+# ---------- Heroes seen from a distance ----------
+def mean(image, channel):
+    """The usual value of one channel, over the part of the picture that is in use."""
+    a = np.empty(image.size[0] * image.size[1] * 4, np.float32); image.pixels.foreach_get(a); a = a.reshape(-1, 4); used = a[:, :3].max(1) > .02; return float(np.median(a[used, channel])) if used.any() else .5
+def flat(o, angle=2.2):
+    """Flat panels become large faces first. There the pictures stay exactly in place, and lettering and stripes stay straight."""
+    bpy.context.view_layer.objects.active = o; m = o.modifiers.new("flat", "DECIMATE"); m.decimate_type = "DISSOLVE"; m.angle_limit = math.radians(angle); m.delimit = {"MATERIAL", "UV", "SEAM"}; t = o.modifiers.new("three", "TRIANGULATE")
+    with bpy.context.temp_override(object=o, active_object=o): [bpy.ops.object.modifier_apply(modifier=n) for n in (m.name, t.name)]
+def far(name):
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=str(HERO / f"{name}_hero_web.glb"), merge_vertices=True); parts = [o for o in bpy.data.objects if o.type == "MESH"]
+    v = np.concatenate([np.array([o.matrix_world @ Vector(c) for c in o.bound_box]) for o in parts]); most = min(14000, 900 + 4600 * float(np.linalg.norm(v.max(0) - v.min(0)))); inner = lambda o: all(m and m.name.endswith("_inner") for m in o.data.materials)
+    weight = {o: math.sqrt(sum(p.area for p in o.data.polygons)) * (.45 if inner(o) else 1) for o in parts}; total = sum(weight.values())
+    for m in {m for o in parts for m in o.data.materials if m}:
+        t = m.node_tree; b = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED"); orm = next((n.image for n in t.nodes if n.type == "TEX_IMAGE" and "_orm" in n.image.name), None); clear = m.name.endswith("glass")
+        rough, metal = (mean(orm, 1), mean(orm, 2)) if orm else (b.inputs["Roughness"].default_value, b.inputs["Metallic"].default_value); keep = picture(m); alpha = float(np.median(np.array(keep.pixels[:])[3::4])) if clear and keep else 1.
+        glow = b.inputs["Emission Strength"].default_value; t.links.clear(); out = next(n for n in t.nodes if n.type == "OUTPUT_MATERIAL"); t.links.new(b.outputs[0], out.inputs[0]); b.inputs["Roughness"].default_value = max(rough, .12); b.inputs["Metallic"].default_value = metal if metal > .5 else 0; b.inputs["Emission Strength"].default_value = glow
+        if clear: c = np.array(keep.pixels[:]).reshape(-1, 4) if keep else np.array([[.1, .1, .1, .3]]); b.inputs["Base Color"].default_value = (*linear(np.median(c[:, :3], 0)), 1); b.inputs["Alpha"].default_value = min(max(alpha, .18), .6)
+        elif keep:
+            n = next(n for n in t.nodes if n.type == "TEX_IMAGE" and n.image == keep); t.links.new(n.outputs["Color"], b.inputs["Base Color"])
+            if max(keep.size) > 512: keep.scale(512 * keep.size[0] // max(keep.size), 512 * keep.size[1] // max(keep.size))
+    same = {}
+    for o in parts:
+        if o.data.name in same: o.data = same[o.data.name]; continue  # four wheels stay one
+        first = o.data.name; o.data = same[first] = o.data.copy(); flat(o); thin(o, int(most * weight[o] / total))
+        if "custom_normal" in o.data.attributes: o.data.attributes.remove(o.data.attributes["custom_normal"])
+        o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); bm = bmesh.new(); bm.from_mesh(o.data); [setattr(e, "smooth", e.calc_face_angle(0) < .7) for e in bm.edges]; bm.to_mesh(o.data); bm.free()
+    save(f"{name}_far", [o for o in bpy.data.objects if o.type in ("MESH", "EMPTY")], export_animations=False, export_image_format="WEBP", export_image_quality=86)
+HERO = pathlib.Path(os.environ.get("HERO", ROOT / "dist/hero-web"))
+for n in sys.argv[sys.argv.index("--") + 1:]: far(n[:-4]) if n.endswith("_far") else (bike if (ROOT / "assets/vehicles" / n).exists() else person)(n)

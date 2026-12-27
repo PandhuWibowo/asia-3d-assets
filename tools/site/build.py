@@ -12,7 +12,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "PandhuWibowo/asia-3d-assets"); OWNER
 SIZES = "8k", "4k", "2k", "1k"  # textures of the hero models; HERO holds their light copies for the 3D view, from the release
 HERO = pathlib.Path(os.environ.get("HERO", ROOT / "dist/hero-web")); HUB = f"https://github.com/{REPO}"; RAW = f"https://raw.githubusercontent.com/{REPO}/main"; GALLERY = f"https://{OWNER.lower()}.github.io/{NAME}"
 # Order of the categories in the gallery and the wiki; new folders follow after these.
-ORDER = ["landmarks", "buildings", "vehicles", "characters", "instruments", "street", "nature", "products", "market", "furniture", "interiors", "heads", "hair", "clothing", "gear"]
+ORDER = ["landmarks", "buildings", "vehicles", "characters", "instruments", "street", "nature", "products", "market", "furniture", "interiors", "heads", "hair", "clothing", "gear", "parts", "textiles"]
 # Low models that are shown as a turnable 3D block on their wiki page.
 TURN = dict(landmarks="borobudur_stupa_open", buildings="split_gate", instruments="saron", furniture="wooden_chair", products="tea_bottle", street="traffic_light", gear="delivery_bag")
 
@@ -26,7 +26,7 @@ def load():
         steps = [(name + x + ".glb", d.get("triangles" + x)) for x in ("", "_lod1", "_lod2") if name + x + ".glb" in sizes]
         h = here / "hero.json"; h = json.loads(h.read_text()) if h.exists() else None; hero = h and dict(tri=h["triangles"], files=h["files"], release=h["release"], web=h["web"] if (HERO / f"{name}_hero_web.glb").exists() else 0)
         items.append(dict(name=name, title=d["title"], cat=here.parent.name, hero=hero, style=d.get("style", ""), size=[s.get("width"), s.get("height"), s.get("length")] if s else None, steps=[dict(file=n, tri=t, bytes=sizes[n]) for n, t in steps],
-            blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), rights=d.get("rights"), notes=d.get("rights") or d.get("notes") or "", also=" ".join(t for t, on in (("Outlines and position from OpenStreetMap contributors, ODbL.", d.get("location")), ("Contains parts of Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt).", "Rocketbox" in d.get("based_on", ""))) if on)))
+            blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), rights=d.get("rights"), notes=d.get("rights") or d.get("notes") or "", also=" ".join(t for t, on in (("Outlines and position from OpenStreetMap contributors, ODbL.", d.get("location")), ("Contains parts of Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt).", "Rocketbox" in d.get("based_on", ""))) if on), **{k: d[k] for k in ("mounts", "inside") if k in d}, **(dict(fits=d["fits"]) if here.parent.name == "hair" and "fits" in d else {})))
     return items
 def category(name):
     p = ROOT / f"wiki/category/{name}.md"; text = p.read_text().strip() if p.exists() else ""; text, _, notes = text.partition("<!-- below the models -->"); first, _, rest = text.partition("\n"); return dict(id=name, title=name.capitalize(), about=first.strip(), more=rest.strip(), notes=notes.strip())
@@ -162,7 +162,7 @@ def build_gallery(out, items, cats):
         for i, s in enumerate(a["steps"]):  # the lighter versions are served here; a full model comes from the repository unless there is nothing lighter
             if i or len(a["steps"]) == 1: shutil.copy(ROOT / folder(a) / s["file"], out / "models" / s["file"]); s["here"] = True
     with ThreadPoolExecutor() as pool: list(pool.map(one, items))
-    (out / "data.json").write_text(json.dumps(dict(hub=HUB, raw=RAW, categories=[{k: c[k] for k in ("id", "title", "about")} for c in cats], assets=items), ensure_ascii=False, separators=(",", ":")))
+    (out / "data.json").write_text(json.dumps(dict(hub=HUB, raw=RAW, categories=[{k: c[k] for k in ("id", "title", "about")} for c in cats], assets=items), ensure_ascii=False, separators=(",", ":"))); play.stamp(out)
 if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1]); items = load(); names = {a["cat"] for a in items}; cats = [category(c) for c in [c for c in ORDER if c in names] + sorted(names - set(ORDER))]; items.sort(key=lambda a: ([c["id"] for c in cats].index(a["cat"]), a["title"]))
     build_gallery(out / "gallery", items, cats); build_wiki(out / "wiki", items, cats); print(len(items), "assets,", len(cats), "categories,", megabytes(sum(p.stat().st_size for p in (out / "gallery").rglob("*") if p.is_file())), "gallery,", len(list((out / "wiki").iterdir())), "wiki pages")

@@ -65,7 +65,7 @@ export class Heroes {
   async fetch(k) {
     const { gl, camera, scene, limits: { small } } = this, looks = new Map(), pictures = new Set(), parts = []; let size = 0
     if (!this.loader) { const { DRACOLoader } = await import('three/addons/loaders/DRACOLoader.js'); this.loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/draco/gltf/').setWorkerLimit(2)) }
-    const { scene: root } = await this.loader.loadAsync(`heroes/${k.file}${small ? '_small' : ''}.glb`)
+    const { scene: root } = await this.loader.loadAsync(`heroes/${k.file}${small ? '_small' : ''}.glb?v=${k.v}`)
     root.traverse(m => { if (!m.isMesh) return; const x = m.material; if (!looks.has(x)) { looks.set(x, small && x.isMeshPhysicalMaterial ? new THREE.MeshStandardMaterial().copy(x) : x); for (const t of Object.values(x)) if (t?.isTexture) pictures.add(t) } m.material = looks.get(x) })
     for (const t of pictures) { await this.frame(); t.anisotropy = small ? 2 : 4; size += t.image.width * t.image.height * 5.4; gl.initTexture(t); t.image.close?.() }
     await this.frame(); const { body, turns } = split(root, k.dyed ? [...looks.keys()].map(m => m.name).filter(n => n.endsWith('paint')) : [], /^(wheel|steering)/, k.file === 'traffic_light' ? signs : null)
