@@ -72,18 +72,29 @@ def scratches(g, amount, seed=0):
         s = g.dot(g.pos(), (a, b, c)); u = g.sep(g.pos()); bend = (g.fine(3., 2, seed=21 + i + seed) - .5) * .05 / g.k; n = g.noise(1., 2, .5, at=g.vec((s + bend) * wide_ * g.k, (u[i % 3] + u[(i + 1) % 3]) * dense * g.k, i * 9.7 + seed), gain=1.); line = g.ss(n, .700, .735) * g.ss(g.fine(4.5, 3, seed=11 + i + seed, gain=1.9), .42, .78) * g.ss(g.fine(15., 2, seed=31 + i + seed, gain=1.8), .40, .62); out = line if i == 0 else out.max(line * (1. if i < 3 else .9))
     return (out * amount).clamp()
 
-def paint(g, t, b, under="#9b988b", iron=1.):
-    """Paint on metal: faded in patches, scratched, chipped to the primer and the bare sheet, with rust that starts at the foot and the rims. iron = 0 for aluminium, which does not rust."""
+def paint(g, t, b, under="#9b988b", iron=1., plastic_=False):
+    """Paint on metal: faded in patches, scratched, chipped to the primer and the bare sheet, with rust that starts at the foot and the rims. iron = 0 for aluminium, which does not rust, plastic_ = True for plastic below the paint."""
     m = t.masks(g); w = t.wear; c0 = b["color"]; fade = g.ss(m["up"] * .42 + (m["big"] - .5) * .30 + (m["mid"] - .5) * .12, .05, .90) * w; c = g.mix(fade * .55, c0, sun(g, c0, 1.30, .18)); c = g.mix((((g.fine(5.5, 2, seed=3, gain=2.) - .5) * .8).abs() * (.25 + w * .4)).clamp(), c, g.mix(.6, c0, "#0c0f0e"))
     stain = g.ss(m["prone"] * .62 + (m["mid"] - .5) * .75 + (m["fine"] - .5) * .3 + m["run"] * .22, .74 - .30 * w, 1.14 - .30 * w) * iron; c = g.mix(stain * .58, c, g.mix(m["fine"], "#5e3317", "#93602f"))
     chip = g.fine(34, 6, .72, gain=1.35) + m["edge"] * .13 + m["prone"] * .06 + m["spot"] * .16 + (g.fine(6, 2, seed=2, gain=1.6) - .5) * .16; lo = .842 - .180 * w; bare, core = g.ss(chip, lo, lo + .014), g.ss(chip, lo + .024, lo + .048); s = scratches(g, .35 + w * .75); deep = g.ss(s, .55, .85) * g.ss(m["mid"], .40, .62)
-    c = g.mix(s * .55, c, g.mix(.62, c0, "#d2d4cc")); c = g.mix(deep * .75, c, under); c = g.mix(bare, c, under); metal_ = rusty(g) if iron else "#a7abad"; c = g.mix(core, c, metal_); r = b["rough"] + (m["mid"] - .5) * .07 + fade * .05 + s * .20 + stain * .30; r = g.lerp(bare, r, .62); r = g.lerp(core, r, .9 if iron else .42); k = b["metal"] if isinstance(b["metal"], X) or b["metal"] else 0.; k = g.lerp(core, k, 0. if iron else .9)
+    c = g.mix(s * .55, c, g.mix(.62, c0, "#d2d4cc")); c = g.mix(deep * .75, c, under); c = g.mix(bare, c, under); metal_ = rusty(g) if iron else under if plastic_ else "#a7abad"; c = g.mix(core, c, metal_); r = b["rough"] + (m["mid"] - .5) * .07 + fade * .05 + s * .20 + stain * .30; r = g.lerp(bare, r, .62); r = g.lerp(core, r, .9 if iron else .42); k = b["metal"] if isinstance(b["metal"], X) or b["metal"] else 0.; k = g.lerp(core, k, 0. if iron or plastic_ else .9)
     return soiled(g, m, dict(color=c, rough=r, metal=k, height=(g.fine(150, 2, seed=5) * .000035 + g.fine(16, 2, seed=6) * .00022 - bare * .00013 + core * (g.fine(260, 3, seed=7) * .0003 - .0001) * iron - s * .00004 - deep * .00006) / g.k), t, .8, .9, .55)
 def anodized(g, t, b):
     """Aluminium with a coloured skin: fine grain from blasting, thin bright scratches, and bare metal where stones, shoes, and hands wore the skin away."""
     m = t.masks(g); w = t.wear; s = scratches(g, .30 + w * .70, seed=40); at = (m["edge"] * .8 + m["spot"] * .55).clamp(); nick = g.fine(52, 6, .72, seed=8, gain=1.45) + at * .20 + (g.fine(7, 2, seed=5, gain=1.6) - .5) * .24; lo = .915 - .150 * w; gone = g.ss(nick, lo, lo + .018); rub = (g.ss(at * .9 + (m["mid"] - .5) * 1.1 + (m["big"] - .5) * .5, .42, 1.10) * w).clamp(); open_ = gone.max(s * .62)
     c = g.mix(rub * .38, b["color"], g.mix(.45, b["color"], "#a6a8aa")); c = g.mix(((g.fine(8, 3, seed=6, gain=1.8) - .5).abs() * .5).clamp(), c, g.mix(.5, c, "#050506")); c = g.mix(open_, c, g.mix(m["fine"], "#8f9193", "#c2c4c6")); k = b["metal"] if isinstance(b["metal"], X) or b["metal"] else 0.
     return soiled(g, m, dict(color=c, rough=g.lerp(gone, b["rough"] + (m["mid"] - .5) * .14 - rub * .10 + s * .08, .34), metal=g.lerp(open_, g.lerp(rub, k, .7), .95), height=(g.fine(1100, 2, seed=1) * .000028 - gone * .00007 - s * .00003) / g.k), t, .8, .9, .7)
+def lacquer(g, t, b):
+    """Painted plastic, as the body of a motorcycle: under a chip lies black plastic, and nothing rusts."""
+    return paint(g, t, b, "#2a2b2d", 0., True)
+def cast(g, t, b):
+    """Aluminium from the mould: a fine pebbled skin, dull where it oxidised, bright on worn edges, with oil and road dust in the corners."""
+    m = t.masks(g); w = t.wear; skin = g.fine(620, 3, .65, seed=1, gain=1.5); dull = g.ss(g.fine(14, 4, .6, seed=6, gain=1.7) * .6 + m["big"] * .4, .42, .80); s = scratches(g, .16 + w * .5, seed=50); oil = g.ss(m["cav"] * .90 + (g.fine(38, 5, .62, seed=9, gain=1.7) - .5) * .60, .34, .85) * min(.30 + t.dirt, 1.)
+    c = g.mix(dull * .34, b["color"], g.mix(.5, b["color"], "#827f76")); c = g.mix((m["edge"] * .40 + s * .40).clamp(), c, g.mix(.55, b["color"], "#d8dadb")); c = g.mix(oil * .68, c, g.mix(m["fine"], "#15110d", "#3a3228")); k = b["metal"] if isinstance(b["metal"], X) or b["metal"] else .8
+    return soiled(g, m, dict(color=c, rough=(b["rough"] + .05 + (skin - .5) * .16 + dull * .12 - m["edge"] * .10 + s * .06 + oil * .10).max(.15), metal=g.math("MULTIPLY", 1. - oil * .75, k), height=(skin * .00007 + g.fine(150, 2, seed=5) * .00008 - s * .00002 + oil * m["fine"] * .00010) / g.k), t, .8, .8, .7)
+def grained(g, t, b):
+    """Black plastic from a mould with a leather grain. The sun turns it grey, and it is never quite clean between the grains."""
+    q = plastic(g, t, b); cell, _ = g.dots(780 * g.k, feature="DISTANCE_TO_EDGE"); ridge = g.ss(cell, .02, .20); return {**q, "color": g.mix((1. - ridge) * .30 * (t.dirt + .2), q["color"], DUST), "height": q["height"] + ridge * .00008 / g.k}
 def slick(g, t, b):
     """Hard black legs of a fork: polished along their length, with a film of oil, a few hair-thin scratches, and hardly any dust."""
     m = t.masks(g); br = grain(g, 900., 5., detail=2.); s = scratches(g, .16 + t.wear * .22, seed=70); film = g.ss(m["big"] * .6 + m["mid"] * .4, .40, .72); c = g.mix(s * .45, b["color"], "#8c8e90"); return soiled(g, m, dict(color=c, rough=(b["rough"] + (br - .5) * .07 + film * .07 + s * .10).max(.05), metal=b["metal"], height=((br - .5) * .000006 - s * .000012) / g.k), t, .30, .35, .3)
@@ -175,7 +186,7 @@ def fur(g, t, b): m = t.masks(g); n = g.fine(520, 3, .6, stretch=(1, 1, .14)); c
 def mirror(g, t, b): f = film(g, t) * .7; return dict(color=g.mix(f, b["color"], HAZE), rough=.02 + f * .45, metal=1. - f, height=0.)
 def leaf(g, t, b): return {**b, "metal": 0.}
 def alloy(g, t, b): return paint(g, t, b, "#8f9294", 0.)
-KINDS = dict(anodized=anodized, slick=slick, greasy=greasy, rotor=rotor, paint=paint, alloy=alloy, laminate=laminate, bare=bare, chrome=chrome, gilt=gilt, rust=rust, plastic=plastic, rubber=rubber, tyre=tyre, wood=wood, cloth=cloth, knit=knit, net=net, leather=leather, print=printed, paper=paper, food=food, fruit=fruit, liquid=liquid, stone=stone, glass=glass, clear=clear, water=water, mirror=mirror, leaf=leaf, lens=lens, fur=fur)
+KINDS = dict(lacquer=lacquer, cast=cast, grained=grained, anodized=anodized, slick=slick, greasy=greasy, rotor=rotor, paint=paint, alloy=alloy, laminate=laminate, bare=bare, chrome=chrome, gilt=gilt, rust=rust, plastic=plastic, rubber=rubber, tyre=tyre, wood=wood, cloth=cloth, knit=knit, net=net, leather=leather, print=printed, paper=paper, food=food, fruit=fruit, liquid=liquid, stone=stone, glass=glass, clear=clear, water=water, mirror=mirror, leaf=leaf, lens=lens, fur=fur)
 # Signs, plates, and labels get finer texture than the rest, dark insides less.
 SHARPER = dict(print=1.7, paper=1.2, glass=.7, clear=.8, mirror=.6, stone=.8, liquid=.6)
 # Settings of single assets for make.py: kinds = {material: kind}, sharper = {material: factor}, budget = triangles, reach, tol, keep_hidden, ground
@@ -189,6 +200,9 @@ OWN_SHAPE = {
         kinds=dict({k: "alloy" for k in ("livery_frame", "livery_arm", "livery_fork", "frame", "swingarm", "fork_lower", "spring", "shock_black")}, **{k: "anodized" for k in ("link", "crown", "headset", "stem", "handlebar", "post", "crank", "crank_label", "chainring", "cage", "derailleur", "derailleur_label", "hanger", "hub", "rim_black", "rim_label", "caliper", "caliper_label", "fins", "lever_body", "lever_label", "lever_blade", "shifter_label", "bolt", "spoke", "pedal", "anodized_gold", "anodized_blue", "anodized_red", "rail")},
             stanchion="slick", stanchion_label="slick", chain="greasy", chain_pin="greasy", cog="greasy", disc="rotor", steel="bare", steel_dark="bare", nipple="bare", badge="bare", chrome="chrome", tyre="tyre", tyre_print="tyre", grip="rubber", rubber_black="rubber", seal="rubber", hose_black="rubber", cable_black="rubber", neoprene="knit", strap="knit", saddle="leather", saddle_gloss="plastic", saddle_mark="print", saddle_seam="rubber", saddle_base="plastic", guard="plastic", jockey="plastic", bumper="plastic", pad="stone", shock_label="print")),
 }
+UNDERBONE = dict({k: "lacquer" for k in ("paint", "paint_black", "paint_silver")}, **{k: "cast" for k in ("cast_silver", "cast_dark", "engine_fin")}, **{k: "plastic" for k in ("plastic", "meter_black", "meter_white", "lamp_green", "lamp_blue", "button_yellow", "button_grey", "plate_white", "plate_black")}, **{k: "bare" for k in ("steel", "zinc", "bolt")}, **{k: "rubber" for k in ("rubber", "rubber_grip", "hose_rubber", "cable_black", "vinyl_seam")},
+    plastic_grain="grained", wheel_alloy="alloy", steel_black="paint", exhaust_black="paint", chrome="chrome", lamp_chrome="chrome", disc="rotor", tyre="tyre", vinyl_seat="leather", glass_lamp="clear", glass_meter="clear", red="lens", orange="lens", mirror="mirror")
+OWN_SHAPE["underbone_motorcycle"] = dict(kinds=UNDERBONE, tol=.0001, budget=900000, reach=.12, fine=1.6)
 def settings(name):
     """What OWN_SHAPE says about an asset. The spare parts of the bike take the kinds of the bike."""
     return OWN_SHAPE.get(name) or (dict(kinds=OWN_SHAPE["downhill_bike"]["kinds"], budget=520000) if name.startswith("bike_") else {})

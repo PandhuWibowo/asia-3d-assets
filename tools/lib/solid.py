@@ -176,30 +176,49 @@ def crest(top=.75, bottom=.62, r=.006):
         return out
     return f
 POOL = ThreadPoolExecutor(max(2, (os.cpu_count() or 4) - 1))
-def solid(f, h, mat, count=None, smooth=38, true=True, out_of=None, exact=False):
-    """The surface of a field, looked at every h metres; count = triangles of the hero model; out_of = a body in which nothing is needed; exact = normals from the field itself, so that wide smooth surfaces mirror without a ripple."""
+def solid(f, h, mat, count=None, smooth=38, true=True, out_of=None, exact=False, crisp=False):
+    """The surface of a field, looked at every h metres; count = triangles of the hero model; out_of = a body in which nothing is needed; exact = normals from the field itself, so that wide smooth surfaces mirror without a ripple; crisp = the points near a sharp edge or in a narrow groove are pulled onto its line."""
     B = 24; h = h * GRID[LEVEL[0]]; lo, hi = np.floor((f.lo - 2 * h) / (h * B)).astype(int), np.ceil((f.hi + 2 * h) / (h * B)).astype(int); ax = [(np.arange(a, b) + .5) * B * h for a, b in zip(lo, hi)]; c = np.broadcast_to(f(ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :]), [len(a) for a in ax]); near = np.argwhere(np.abs(c) < B * h * 1.05 + 3 * h) + lo; w = 3 * h; G = openvdb.FloatGrid(background=w); G.gridClass = openvdb.GridClass.LEVEL_SET
     def look(o): a = [(np.arange(o[i] * B, o[i] * B + B)) * h for i in range(3)]; d = f(a[0][:, None, None], a[1][None, :, None], a[2][None, None, :]); return o, np.clip(np.broadcast_to(d, (B, B, B)), -w, w).astype(np.float32)
     for o, d in POOL.map(look, near):
         if d.min() < w and d.max() > -w: G.copyFromArray(np.ascontiguousarray(d), ijk=tuple(int(k) * B for k in o))
     G.signedFloodFill(); p, _, q = G.convertToPolygons(0., 0.); p = p.astype(float) * h; q = q[:, ::-1]; T = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
     if out_of: c = p[T].mean(1); T = T[np.concatenate(list(POOL.map(lambda g: out_of(*g.T), np.array_split(c, len(c) // 3000 + 1)))) > -.0005]; use, T = np.unique(T, return_inverse=True); p, T = p[use], T.reshape(-1, 3)
-    goal = int(count * COUNT[LEVEL[0]]) if count else None
+    goal = int(count * COUNT[LEVEL[0]]) if count else None; crisp = crisp and LEVEL[0] < 2
+    if crisp: p = onto_edges(f, p, T, h)
     if goal and goal < len(T): p, T = fewer(p, T, goal)
     if true: p = settle(f, p, h)
+    if crisp: p = onto_edges(f, p, T, h, 2)
     q = Piece(p[T], mat, smooth=smooth)
     if exact and not LEVEL[0]:
         e = h * .5; g = lambda a: np.stack([f(*(a[:, k] + (e if k == i else 0) for k in range(3))) - f(*(a[:, k] - (e if k == i else 0) for k in range(3))) for i in range(3)], 1); order = np.lexsort(np.floor(p / .04).astype(int).T); n = np.empty_like(p)
         for part, a in zip(np.array_split(order, len(order) // 2000 + 1), POOL.map(lambda i: g(p[i]), np.array_split(order, len(order) // 2000 + 1))): n[part] = a
         n = unit(n)[T]; q.N = np.where((dot(n, q.N) > math.cos(math.radians(smooth * .6)))[..., None], n, q.N)
     return q
+def by_place(p):
+    """Groups of points that lie close together, so that a field can skip everything far away from them."""
+    key = np.floor(p / .04).astype(int); order = np.lexsort(key.T); cuts = np.flatnonzero(np.any(np.diff(key[order], axis=0), axis=1)) + 1; return [g for part in np.split(order, cuts) for g in np.array_split(part, len(part) // 3000 + 1)]
+def slope(f, a, e): return np.stack([f(*(a[:, k] + (e if k == i else 0) for k in range(3))) - f(*(a[:, k] - (e if k == i else 0) for k in range(3))) for i in range(3)], 1) / (2 * e)
+def onto_edges(f, p, T, h, rounds=3):
+    """Every triangle knows the plane of the surface at its middle; a point goes where the planes of its triangles meet. On a smooth surface that is where it already is, next to an edge it is the edge."""
+    e = h * .12
+    for _ in range(rounds):
+        c = p[T].mean(1); n = np.empty_like(c)
+        def one(g):
+            a = c[g]
+            for _ in range(2): m = slope(f, a, e); L = np.maximum((m * m).sum(1), .3); a = a - m * np.clip(f(a[:, 0], a[:, 1], a[:, 2]) / L, -h * .5, h * .5)[:, None]
+            return g, a, unit(slope(f, a, e))
+        for g, a, m in POOL.map(one, by_place(c)): c[g], n[g] = a, m
+        w = np.linalg.norm(np.cross(p[T[:, 1]] - p[T[:, 0]], p[T[:, 2]] - p[T[:, 0]]), axis=1) ** .5 + 1e-9; A = np.einsum("fi,fj->fij", n, n).reshape(-1, 9) * w[:, None]; b = n * ((n * c).sum(1) * w)[:, None]; v = T.ravel(); N = len(p); add = lambda q: np.stack([np.bincount(v, np.repeat(q[:, i], 3), N) for i in range(q.shape[1])], 1); weight = np.bincount(v, np.repeat(w, 3), N) * .035 + 1e-12
+        x = np.linalg.solve(add(A).reshape(-1, 3, 3) + np.eye(3) * weight[:, None, None], (add(b) + p * weight[:, None])[..., None])[..., 0]; d = x - p; p = p + d * np.minimum(1, h * .7 / np.maximum(np.linalg.norm(d, axis=1), 1e-12))[:, None]
+    return p
 def settle(f, p, h, rounds=2):
     """Moves points exactly onto the surface."""
     e = h * .25
     for _ in range(rounds):
-        key = np.floor(p / .04).astype(int); order = np.lexsort(key.T); cuts = np.flatnonzero(np.any(np.diff(key[order], axis=0), axis=1)) + 1; groups = [g for part in np.split(order, cuts) for g in np.array_split(part, len(part) // 3000 + 1)]
+        groups = by_place(p)
         def one(g):
-            a = p[g]; d = f(a[:, 0], a[:, 1], a[:, 2]); n = np.stack([f(*(a[:, k] + (e if k == i else 0) for k in range(3))) - f(*(a[:, k] - (e if k == i else 0) for k in range(3))) for i in range(3)], 1) / (2 * e); L = np.maximum((n * n).sum(1), .3); return g, a - n * np.clip(d / L, -h * .6, h * .6)[:, None]
+            a = p[g]; d = f(a[:, 0], a[:, 1], a[:, 2]); n = slope(f, a, e); L = np.maximum((n * n).sum(1), .3); return g, a - n * np.clip(d / L, -h * .6, h * .6)[:, None]
         new = p.copy()
         for g, a in POOL.map(one, groups): new[g] = a
         p = new
