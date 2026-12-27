@@ -1,0 +1,19 @@
+{
+  "name": "water_rebound",
+  "title": "Water springing back",
+  "category": "water",
+  "size_m": {
+    "length": 0.16,
+    "width": 0.16,
+    "height": 0.102
+  },
+  "triangles": 36934,
+  "triangles_lod1": 9802,
+  "triangles_lod2": 2534,
+  "parts": [
+    "water_rebound"
+  ],
+  "material": [
+    "water"
+  ]
+}

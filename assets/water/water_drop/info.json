@@ -1,0 +1,19 @@
+{
+  "name": "water_drop",
+  "title": "Water drop above its rings",
+  "category": "water",
+  "size_m": {
+    "length": 0.16,
+    "width": 0.16,
+    "height": 0.119
+  },
+  "triangles": 40652,
+  "triangles_lod1": 11868,
+  "triangles_lod2": 3540,
+  "parts": [
+    "water_drop"
+  ],
+  "material": [
+    "water"
+  ]
+}

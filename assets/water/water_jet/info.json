@@ -1,0 +1,19 @@
+{
+  "name": "water_jet",
+  "title": "Water jet with two drops",
+  "category": "water",
+  "size_m": {
+    "length": 0.16,
+    "width": 0.16,
+    "height": 0.127
+  },
+  "triangles": 46276,
+  "triangles_lod1": 14164,
+  "triangles_lod2": 4474,
+  "parts": [
+    "water_jet"
+  ],
+  "material": [
+    "water"
+  ]
+}

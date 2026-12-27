@@ -1,0 +1,21 @@
+{
+  "name": "water_pour",
+  "title": "Water poured into a glass",
+  "category": "water",
+  "size_m": {
+    "length": 0.083,
+    "width": 0.304,
+    "height": 0.29
+  },
+  "triangles": 150859,
+  "triangles_lod1": 35339,
+  "triangles_lod2": 14060,
+  "parts": [
+    "water_pour"
+  ],
+  "material": [
+    "water",
+    "glass",
+    "bottle"
+  ]
+}

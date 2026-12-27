@@ -12,7 +12,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "PandhuWibowo/asia-3d-assets"); OWNER
 SIZES = "8k", "4k", "2k", "1k"  # textures of the hero models; HERO holds their light copies for the 3D view, from the release
 HERO = pathlib.Path(os.environ.get("HERO", ROOT / "dist/hero-web")); HUB = f"https://github.com/{REPO}"; RAW = f"https://raw.githubusercontent.com/{REPO}/main"; GALLERY = f"https://{OWNER.lower()}.github.io/{NAME}"
 # Order of the categories in the gallery and the wiki; new folders follow after these.
-ORDER = ["landmarks", "buildings", "vehicles", "characters", "instruments", "street", "nature", "products", "market", "furniture", "interiors", "heads", "hair", "clothing", "gear", "parts", "textiles"]
+ORDER = ["landmarks", "buildings", "vehicles", "characters", "instruments", "street", "nature", "water", "products", "market", "furniture", "interiors", "heads", "hair", "clothing", "gear", "parts", "textiles"]
 # Low models that are shown as a turnable 3D block on their wiki page.
 TURN = dict(landmarks="borobudur_stupa_open", buildings="split_gate", instruments="saron", furniture="wooden_chair", products="tea_bottle", street="traffic_light", gear="delivery_bag")
 
@@ -81,7 +81,7 @@ def cards(items, across=3):
     return "\n".join(rows + ["</table>"])
 def faces(cats, items):
     """The asset that stands for each category."""
-    best = dict(landmarks="borobudur", buildings="joglo", vehicles="bakso_cart", characters="balinese_woman", instruments="gamelan_set", street="utility_pole", nature="coconut_palm", products="instant_noodle_cup", market="market_umbrella", furniture="wooden_chair", interiors="office_room", heads="head_woman_01", hair="hair_ponytail", clothing="ojol_jacket_chevron", gear="ojol_helmet")
+    best = dict(landmarks="borobudur", buildings="joglo", vehicles="bakso_cart", characters="balinese_woman", instruments="gamelan_set", street="utility_pole", nature="coconut_palm", water="water_crown", products="instant_noodle_cup", market="market_umbrella", furniture="wooden_chair", interiors="office_room", heads="head_woman_01", hair="hair_ponytail", clothing="ojol_jacket_chevron", gear="ojol_helmet")
     return {c["id"]: next((a for a in items if a["name"] == best.get(c["id"])), next(a for a in items if a["cat"] == c["id"])) for c in cats}
 def index(cats, items, across=5):
     rows = ["<table>"]

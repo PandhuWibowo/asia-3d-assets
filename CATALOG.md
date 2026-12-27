@@ -278,3 +278,15 @@
 | <img src="assets/vehicles/maxi_scooter_sport/preview.png" width="220"> | Maxi scooter, sport | 98,426 | [maxi_scooter_sport.glb](assets/vehicles/maxi_scooter_sport/maxi_scooter_sport.glb) (3.2 MB) |
 | <img src="assets/vehicles/pickup_truck/preview.png" width="220"> | Pickup truck | 27,910 | [pickup_truck.glb](assets/vehicles/pickup_truck/pickup_truck.glb) (1.2 MB) |
 | <img src="assets/vehicles/underbone_motorcycle/preview.png" width="220"> | Underbone motorcycle | 71,810 | [underbone_motorcycle.glb](assets/vehicles/underbone_motorcycle/underbone_motorcycle.glb) (2.5 MB) |
+
+## Water
+
+| | Name | Triangles | File |
+|---|---|---|---|
+| <img src="assets/water/air_bubbles/preview.png" width="220"> | Swarm of air bubbles | 92,320 | [air_bubbles.glb](assets/water/air_bubbles/air_bubbles.glb) (4.2 MB) |
+| <img src="assets/water/water_crown/preview.png" width="220"> | Crown splash | 81,594 | [water_crown.glb](assets/water/water_crown/water_crown.glb) (2.3 MB) |
+| <img src="assets/water/water_drop/preview.png" width="220"> | Water drop above its rings | 40,652 | [water_drop.glb](assets/water/water_drop/water_drop.glb) (1.1 MB) |
+| <img src="assets/water/water_jet/preview.png" width="220"> | Water jet with two drops | 46,276 | [water_jet.glb](assets/water/water_jet/water_jet.glb) (1.3 MB) |
+| <img src="assets/water/water_pour/preview.png" width="220"> | Water poured into a glass | 150,859 | [water_pour.glb](assets/water/water_pour/water_pour.glb) (4.4 MB) |
+| <img src="assets/water/water_rebound/preview.png" width="220"> | Water springing back | 36,934 | [water_rebound.glb](assets/water/water_rebound/water_rebound.glb) (1.0 MB) |
+| <img src="assets/water/water_teardrop/preview.png" width="220"> | Teardrop of water | 46,656 | [water_teardrop.glb](assets/water/water_teardrop/water_teardrop.glb) (1.2 MB) |

@@ -31,7 +31,7 @@ def write(path, p): h, w = p.shape[:2]; im = bpy.data.images.new("out", w, h, al
 if own: st = Own(own, float(np.linalg.norm(hi - lo))); st.place(0)
 else: way = views.view(name)["whole"]; st.place(way, *st.fit(P.reshape(-1, 3)[:: max(1, len(P) // 7000)], way))
 write(f"{out}/hero.webp", shot(1, f"{out}/_a.png"))
-if own: st.place(1, .8)
+if own: st.place(0, .62)
 else: st.place(*views.closeup(st, name, lo, hi, P, M, bonus), focus=True)
 side = WIDTH // 2; left, right = (shot(i, f"{out}/_{i}.png", side, side) for i in (0, 1)); right[:, :max(2, WIDTH // 450), :3] = 1; write(f"{out}/hero_closeup.webp", np.concatenate([left, right], 1))
 for x in "_a", "_0", "_1": os.remove(f"{out}/{x}.png")

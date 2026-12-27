@@ -8228,5 +8228,182 @@
       "underbone_motorcycle_lod1.glb": 949360,
       "underbone_motorcycle_lod2.glb": 397192
     }
+  },
+  {
+    "name": "air_bubbles",
+    "title": "Swarm of air bubbles",
+    "category": "water",
+    "size_m": {
+      "length": 0.537,
+      "width": 0.503,
+      "height": 0.622
+    },
+    "triangles": 92320,
+    "triangles_lod1": 21560,
+    "triangles_lod2": 4400,
+    "parts": [
+      "air_bubbles"
+    ],
+    "material": [
+      "bubble"
+    ],
+    "folder": "assets/water/air_bubbles",
+    "files": {
+      "air_bubbles.glb": 4191000,
+      "air_bubbles_lod1.glb": 989160,
+      "air_bubbles_lod2.glb": 220300
+    }
+  },
+  {
+    "name": "water_crown",
+    "title": "Crown splash",
+    "category": "water",
+    "size_m": {
+      "length": 0.16,
+      "width": 0.16,
+      "height": 0.106
+    },
+    "triangles": 81594,
+    "triangles_lod1": 22492,
+    "triangles_lod2": 7770,
+    "parts": [
+      "water_crown"
+    ],
+    "material": [
+      "water"
+    ],
+    "folder": "assets/water/water_crown",
+    "files": {
+      "water_crown.glb": 2348448,
+      "water_crown_lod1.glb": 747092,
+      "water_crown_lod2.glb": 316756
+    }
+  },
+  {
+    "name": "water_drop",
+    "title": "Water drop above its rings",
+    "category": "water",
+    "size_m": {
+      "length": 0.16,
+      "width": 0.16,
+      "height": 0.119
+    },
+    "triangles": 40652,
+    "triangles_lod1": 11868,
+    "triangles_lod2": 3540,
+    "parts": [
+      "water_drop"
+    ],
+    "material": [
+      "water"
+    ],
+    "folder": "assets/water/water_drop",
+    "files": {
+      "water_drop.glb": 1080920,
+      "water_drop_lod1.glb": 317348,
+      "water_drop_lod2.glb": 102064
+    }
+  },
+  {
+    "name": "water_jet",
+    "title": "Water jet with two drops",
+    "category": "water",
+    "size_m": {
+      "length": 0.16,
+      "width": 0.16,
+      "height": 0.127
+    },
+    "triangles": 46276,
+    "triangles_lod1": 14164,
+    "triangles_lod2": 4474,
+    "parts": [
+      "water_jet"
+    ],
+    "material": [
+      "water"
+    ],
+    "folder": "assets/water/water_jet",
+    "files": {
+      "water_jet.glb": 1293704,
+      "water_jet_lod1.glb": 401736,
+      "water_jet_lod2.glb": 141208
+    }
+  },
+  {
+    "name": "water_pour",
+    "title": "Water poured into a glass",
+    "category": "water",
+    "size_m": {
+      "length": 0.083,
+      "width": 0.304,
+      "height": 0.29
+    },
+    "triangles": 150859,
+    "triangles_lod1": 35339,
+    "triangles_lod2": 14060,
+    "parts": [
+      "water_pour"
+    ],
+    "material": [
+      "water",
+      "glass",
+      "bottle"
+    ],
+    "folder": "assets/water/water_pour",
+    "files": {
+      "water_pour.glb": 4378348,
+      "water_pour_lod1.glb": 1206624,
+      "water_pour_lod2.glb": 576300
+    }
+  },
+  {
+    "name": "water_rebound",
+    "title": "Water springing back",
+    "category": "water",
+    "size_m": {
+      "length": 0.16,
+      "width": 0.16,
+      "height": 0.102
+    },
+    "triangles": 36934,
+    "triangles_lod1": 9802,
+    "triangles_lod2": 2534,
+    "parts": [
+      "water_rebound"
+    ],
+    "material": [
+      "water"
+    ],
+    "folder": "assets/water/water_rebound",
+    "files": {
+      "water_rebound.glb": 1047324,
+      "water_rebound_lod1.glb": 285600,
+      "water_rebound_lod2.glb": 86016
+    }
+  },
+  {
+    "name": "water_teardrop",
+    "title": "Teardrop of water",
+    "category": "water",
+    "size_m": {
+      "length": 0.16,
+      "width": 0.16,
+      "height": 0.153
+    },
+    "triangles": 46656,
+    "triangles_lod1": 11616,
+    "triangles_lod2": 2684,
+    "parts": [
+      "water_teardrop"
+    ],
+    "material": [
+      "water"
+    ],
+    "folder": "assets/water/water_teardrop",
+    "files": {
+      "water_teardrop.glb": 1225800,
+      "water_teardrop_lod1.glb": 315856,
+      "water_teardrop_lod2.glb": 87472
+    }
   }
 ]

@@ -1,0 +1,19 @@
+{
+  "name": "water_crown",
+  "title": "Crown splash",
+  "category": "water",
+  "size_m": {
+    "length": 0.16,
+    "width": 0.16,
+    "height": 0.106
+  },
+  "triangles": 81594,
+  "triangles_lod1": 22492,
+  "triangles_lod2": 7770,
+  "parts": [
+    "water_crown"
+  ],
+  "material": [
+    "water"
+  ]
+}

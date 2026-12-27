@@ -5,10 +5,16 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { paintable } from './colours.js'
 
+// What clear water sees around it, from straight down (-1) to straight up (1): a bright horizon, or the light that falls into deep water. The same as in tools/lib/water.py.
+const SKIES = {
+  sky: [[-1, '#0b2f6b'], [-.45, '#2a66b8'], [-.1, '#8fbce6'], [0, '#e2f1ff'], [.1, '#f3faff'], [.24, '#a8cdf0'], [.55, '#3a76c4'], [1, '#123a7c']],
+  deep: [[-1, '#01131c'], [-.5, '#032a38'], [-.1, '#064a5c'], [.15, '#08667a'], [.5, '#0c8a94'], [.8, '#35c0b4'], [.95, '#a8f5e4'], [1, '#ffffff']],
+}
+
 export class Viewer {
   constructor(canvas) {
     this.canvas = canvas; this.gl = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); this.gl.setPixelRatio(Math.min(devicePixelRatio, 2)); this.gl.toneMapping = THREE.NeutralToneMapping; this.gl.shadowMap.enabled = true
-    this.scene = new THREE.Scene(); const light = new THREE.PMREMGenerator(this.gl); this.scene.environment = light.fromScene(new RoomEnvironment(), .04).texture; this.scene.environmentIntensity = .6; light.dispose()
+    this.scene = new THREE.Scene(); const light = new THREE.PMREMGenerator(this.gl); this.room = light.fromScene(new RoomEnvironment(), .04).texture; light.dispose(); this.surround(null)
     this.sun = new THREE.DirectionalLight('#fff4e2', 2.6); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); this.sun.shadow.radius = 3; this.scene.add(this.sun, this.sun.target)
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: .28 })); this.floor.receiveShadow = true; this.scene.add(this.floor)
     this.camera = new THREE.PerspectiveCamera(32, 1, .1, 100); this.orbit = new OrbitControls(this.camera, canvas); this.orbit.enableDamping = true; this.orbit.listenToKeyEvents(canvas); this.orbit.addEventListener('change', () => this.dirty = true)
@@ -16,6 +22,17 @@ export class Viewer {
     let down; canvas.addEventListener('pointerdown', e => { down = e.isPrimary ? [e.clientX, e.clientY, e.timeStamp] : null }); canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6 && e.timeStamp - down[2] < 500) this.onpress?.(this.under(e)); down = null })
     this.grey = { value: 0 }; this.clock = new THREE.Timer(); this.loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/draco/gltf/')); new ResizeObserver(() => this.fit()).observe(canvas.parentElement); this.fit(); this.gl.setAnimationLoop(() => this.tick())
   }
+  /** Clear things show what lies behind them, and an empty page would turn water into white paint. So water gets a sky, and everything else the room and no background. */
+  surround(kind) {
+    const s = this.scene; if (!kind) { s.environment = this.room; s.environmentIntensity = .6; s.background = null; return }
+    const { env, back } = (this.skies ??= {})[kind] ??= (() => {
+      const c = document.createElement('canvas'); c.width = 4; c.height = 1024; const g = c.getContext('2d'), fill = g.createLinearGradient(0, 1024, 0, 0); for (const [z, hex] of SKIES[kind]) fill.addColorStop(Math.asin(z) / Math.PI + .5, hex); g.fillStyle = fill; g.fillRect(0, 0, 4, 1024)
+      const back = new THREE.CanvasTexture(c); back.colorSpace = THREE.SRGBColorSpace; back.mapping = THREE.EquirectangularReflectionMapping; const around = new THREE.Scene(), lamp = (power, x, y, z, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(power, power, power), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); around.add(m) }
+      around.background = back; lamp(9, -3.6, 4.4, 2.8, 1.8, 2.6); lamp(7, 3.6, 2.6, -2.8, .5, 2.6); const light = new THREE.PMREMGenerator(this.gl), env = light.fromScene(around, 0, .1, 50).texture; light.dispose(); return { env, back }
+    })(); s.environment = env; s.environmentIntensity = 1; s.background = back
+  }
+  /** Water and glass in a scene of other things: no light passes through them, they are thin and shiny instead. */
+  thin(material) { if (!material.transmission) return; material.transmission = 0; material.thickness = 0; material.transparent = true; material.opacity = .34; material.depthWrite = false; material.color.multiply(new THREE.Color(.72, .88, 1)) }
   fit() { const { clientWidth: w, clientHeight: h } = this.canvas.parentElement; if (!w || !h) return; this.gl.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.dirty = true }
   tick() { this.clock.update(); if (!this.model) return; const dt = Math.min(this.clock.getDelta(), .1); this.orbit.update(); if (this.action) { this.mixer.update(dt); this.dirty = true } if (this.dirty) { this.before?.(); this.gl.render(this.scene, this.camera); this.dirty = false } }
   clear() {
@@ -28,7 +45,8 @@ export class Viewer {
   async show(url, progress, alive, keep) {
     const file = await this.loader.loadAsync(url, e => progress(e.loaded)); if (!alive()) return null; this.file = file
     this.clear(); this.model = file.scene; this.scene.add(file.scene); this.clips = file.animations; this.mixer = new THREE.AnimationMixer(file.scene); this.faces = []
-    file.scene.traverse(m => { if (!m.isMesh) return; m.castShadow = m.receiveShadow = true; if (m.isSkinnedMesh) m.frustumCulled = false; for (const x of [m.material].flat()) this.greyable(x); if (m.morphTargetDictionary) this.faces.push(m) }); this.lid = file.scene.getObjectByName('ceiling')
+    const clear = []; file.scene.traverse(m => { for (const x of [m.material ?? []].flat()) if (x.transmission) clear.push(x) }); this.surround(clear.length ? clear.some(x => x.name === 'bubble') ? 'deep' : 'sky' : null); this.floor.visible = !clear.length; for (const x of clear) x.side = THREE.DoubleSide
+    file.scene.traverse(m => { if (!m.isMesh) return; m.castShadow = m.receiveShadow = !clear.length; if (m.isSkinnedMesh) m.frustumCulled = false; for (const x of [m.material].flat()) this.greyable(x); if (m.morphTargetDictionary) this.faces.push(m) }); this.lid = file.scene.getObjectByName('ceiling')
     const box = new THREE.Box3().setFromObject(file.scene, true), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3()), r = Math.max(size.length() / 2, .01), wide = Math.max(size.x, size.y, size.z)
     const block = wide < .3 ? .01 : wide < 2.5 ? .1 : wide < 70 ? 1 : wide < 700 ? 10 : 100; this.ruler = this.blocks(block, size, mid, box); this.scene.add(this.ruler)
     this.lit(mid, r, box.min.y)

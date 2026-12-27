@@ -51,7 +51,7 @@ const holder = o => { for (; o; o = o.parent) if (o.userData.id) return live.get
 function build(e, f) {
   const node = new THREE.Group(), model = clone(f.gltf.scene), own = new Map(), bones = {}; node.userData.id = e.id; node.add(model); model.traverse(m => {
     if (m.isBone) bones[m.name] = m; if (!m.isMesh) return; m.castShadow = m.receiveShadow = true; if (m.isSkinnedMesh) m.frustumCulled = false
-    const mine = x => { if (!own.has(x)) { const c = x.clone(); stage.greyable(c); own.set(x, c) } return own.get(x) }; m.material = Array.isArray(m.material) ? m.material.map(mine) : mine(m.material)
+    const mine = x => { if (!own.has(x)) { const c = x.clone(); stage.thin(c); stage.greyable(c); own.set(x, c) } return own.get(x) }; m.material = Array.isArray(m.material) ? m.material.map(mine) : mine(m.material)
   }); const idle = f.gltf.animations.find(c => c.name === 'idle'); if (idle) { const mixer = new THREE.AnimationMixer(model); mixer.clipAction(idle).play(); mixer.setTime(0) }
   const stand = Object.fromEntries(Object.entries(bones).map(([n, b]) => [n, b.quaternion.clone()])); return { id: e.id, f, node, model, bones, stand, code: '' }
 }
