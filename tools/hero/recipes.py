@@ -10,7 +10,7 @@ RULES = [  # the first line that fits decides
     ("food", r"^(bakso|chicken|cabbage|coconut|cracker$|cream$|cucumber|dumpling|greens|lele|liver|long_bean|meatball|noodle_(white|yellow)|pearl$|tempeh|tofu|basil|banana|lily|lavender|rice_grain|violet|chili_red|food)"),
     ("lens", r"^(red|orange|lamp_(red|amber|green)(_bus)?|amber)$"), ("glass", r"(glass|^pane_|^screen|^lens$|lamp_lens|eye_dark|spandrel)"), ("chrome", r"^(chrome|lamp_chrome|tin$|pot_steel|bus_rim|brake_disc|phone_frame|steel_bright)"),
     ("stone", r"^(rustic|roof_(felt|slab|tiles|rusty)|volcano|carving|flaked|harbour|ochre|post_grey|smooth_white|shaft|track_red)"), ("fur", r"^(horse_hide|horse_hair)"), ("rust", r"(rust|^pin_iron)"),
-    ("cloth", r"(cloth|fabric|^felt|burlap|carpet|cord_|rope|tarp|umbrella|canvas|canopy|lining|hood$|pompom|bus_seat|^seat$|fringe|cushion|closure|straw|rein)"), ("leather", r"(leather|vinyl|becak_seat|drum_skin|skin_worn|strap)"),
+    ("cloth", r"(cloth|fabric|^felt|burlap|carpet|cord_|rope|tarp|umbrella|canvas|canopy|lining|hood$|pompom|bus_seat|fringe|cushion|closure|straw|rein)"), ("leather", r"(leather|vinyl|becak_seat|^seat$|drum_skin|skin_worn|strap)"),
     ("laminate", r"(laminate_(white|grey|black|beige)|melamine|formica)"),
     ("wood", r"(wood|timber|planks|teak|lacquer|laminate|door_|^frame$|joinery|rattan|trough|boards|basket_weave|parquet|bamboo|beam_)"),
     ("net", r"^mesh_"), ("rubber", r"(rubber|cable|arch_dark|bus_floor)"), ("bare", r"^(steel$|metal$|aluminium|lead$|engine|iron$|wok|reflective|lightning)"),
@@ -28,7 +28,7 @@ def sort(name, metal, alpha, glow, cut):
 # How much a kind of thing is used: 0 = from the shop, 1 = years in the street. dirt = dust and mud from outside.
 USE = dict(vehicles=(.5, .55), street=(.65, .6), market=(.7, .55), buildings=(.6, .5), instruments=(.28, .12), furniture=(.32, .15), interiors=(.22, .12), gear=(.25, .15), products=(.12, .05), landmarks=(.5, .4), nature=(.3, .3))
 OWN = dict(luxury_mpv=(.06, .10), maxi_scooter_elegant=(.14, .2), maxi_scooter_sport=(.14, .2), underbone_motorcycle=(.32, .35), becak=(.62, .6), delman=(.42, .4), city_bus=(.4, .55), intercity_bus=(.35, .5), pickup_truck=(.62, .65), gas_cylinder=(1., .45), water_gallon=(.35, .1), office_desk=(.14, .05), office_chair=(.2, .1), meeting_table=(.12, .05),
-    filing_cabinet=(.4, .12), plastic_chair=(.6, .35), plastic_stool=(.6, .35), wooden_crate=(.8, .5), delivery_bag=(.45, .35), ojol_helmet=(.35, .2), desktop_computer=(.18, .1), smartphone=(.1, .02), feature_phone=(.5, .1), bubble_tea_stand=(.2, .15))
+    filing_cabinet=(.4, .12), plastic_chair=(.45, .35), plastic_stool=(.45, .35), wooden_crate=(.8, .5), delivery_bag=(.45, .35), ojol_helmet=(.35, .2), desktop_computer=(.18, .1), smartphone=(.1, .02), feature_phone=(.5, .1), bubble_tea_stand=(.2, .15))
 class Thing:
     """Masks that all recipes of one model share. low = height up to which the road splashes."""
     def __init__(s, name, category, size, low, high): s.wear, s.dirt = OWN.get(name, USE.get(category, (.4, .3))); s.outside = category in ("vehicles", "street", "market", "buildings", "landmarks", "nature"); s.k = min(max((2.2 / size) ** .6, 1.), 6.); s.low, s.high, s.size = low, high, size
@@ -90,7 +90,7 @@ def gilt(g, t, b):
     return soiled(g, m, dict(color=c, rough=(b["rough"] + old * .28 + (m["fine"] - .5) * .14 + s * .12).max(.06), metal=g.math("MULTIPLY", 1. - old * .25 - green * .5, b["metal"]), height=((br - .5) * .00002 + g.fine(60, 3) * .00005 - s * .00002 + b["height"]) / g.k), t, .5, .4, .35)
 def rust(g, t, b): m = t.masks(g); return soiled(g, m, dict(color=g.mix(.55, b["color"], rusty(g)), rough=.82 + (m["fine"] - .5) * .2, metal=.10, height=g.fine(180, 5, .7) * .0007 / g.k), t, .6, .6, .4)
 def plastic(g, t, b):
-    m = t.masks(g); w = t.wear; pale = (m["up"] * .45 + m["big"] * .32 + m["edge"] * .35 - .15).clamp() * w; scuff = g.ss(g.fine(17, 4, .6, stretch=(1, 1, 2.4), seed=4, gain=1.7, warp=.8), .98 - .16 * w, 1.08 - .16 * w); s = scratches(g, .3 + w * .7); c = g.mix(pale * .42, b["color"], g.mix(.55, b["color"], "#c9c8c0")); c = g.mix((scuff * .22 + s * .30).clamp(), c, g.mix(.6, b["color"], "#d6d5ce"))
+    m = t.masks(g); w = t.wear; pale = (m["up"] * .45 + m["big"] * .32 + m["edge"] * .35 - .15).clamp() * w; scuff = g.ss(g.fine(17, 4, .6, stretch=(1, 1, 2.4), seed=4, gain=1.7, warp=.8), .98 - .16 * w, 1.08 - .16 * w); s = scratches(g, .3 + w * .7); c = g.mix(pale * .30, b["color"], g.mix(.50, b["color"], "#c9c8c0")); c = g.mix((scuff * .22 + s * .30).clamp(), c, g.mix(.6, b["color"], "#d6d5ce"))
     return soiled(g, m, dict(color=c, rough=b["rough"] + pale * .20 + (m["mid"] - .5) * .12 + s * .18 + scuff * .1, metal=b["metal"], height=(g.fine(900, 2, seed=1) * .00005 - scuff * .00004 - s * .00003) / g.k), t, .8, .7, .55)
 def rubber(g, t, b): m = t.masks(g); f = (m["up"] * .4 + m["big"] * .3 + m["edge"] * .35 - .1).clamp() * t.wear; return soiled(g, m, dict(color=g.mix(f * .6, b["color"], "#4c4b47"), rough=b["rough"] + f * .12 + (m["mid"] - .5) * .12, metal=0., height=g.fine(700, 3) * .00010 / g.k), t, 1., .8, .7)
 def tyre(g, t, b): m = t.masks(g); q = rubber(g, t, b); d = g.ss(m["mid"] + m["big"] * .3 - .15, .45, .85) * .4 * min(t.dirt * 1.8, 1.) + m["cav"] * .45 * t.dirt; return {**q, "color": g.mix(d.clamp(), q["color"], g.mix(m["fine"], "#574f44", "#857a69"))}
