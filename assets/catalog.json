@@ -499,6 +499,18 @@
       "colonial_corner_building.glb": 3885624,
       "colonial_corner_building_lod1.glb": 3519048,
       "colonial_corner_building_lod2.glb": 2819040
+    },
+    "hero": {
+      "triangles": 97908,
+      "release": "hero",
+      "files": {
+        "8k": 395197212,
+        "4k": 144091252,
+        "2k": 53972760,
+        "1k": 27397740
+      },
+      "web": 8529104,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/colonial_corner_building_hero_{size}.glb"
     }
   },
   {
@@ -1087,6 +1099,18 @@
       "paddy_hut.glb": 1337188,
       "paddy_hut_lod1.glb": 1295672,
       "paddy_hut_lod2.glb": 1263456
+    },
+    "hero": {
+      "triangles": 6204,
+      "release": "hero",
+      "files": {
+        "8k": 59231608,
+        "4k": 20170688,
+        "2k": 6844688,
+        "1k": 2323924
+      },
+      "web": 1314960,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/paddy_hut_hero_{size}.glb"
     }
   },
   {
@@ -4263,6 +4287,18 @@
       "floor_cement_tile.glb": 572392,
       "floor_cement_tile_lod1.glb": 572392,
       "floor_cement_tile_lod2.glb": 572396
+    },
+    "hero": {
+      "triangles": 45068,
+      "release": "hero",
+      "files": {
+        "8k": 102658096,
+        "4k": 36027024,
+        "2k": 12190776,
+        "1k": 4796276
+      },
+      "web": 2280244,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/floor_cement_tile_hero_{size}.glb"
     }
   },
   {
@@ -4785,6 +4821,18 @@
       "gbk_stadium.glb": 2650864,
       "gbk_stadium_lod1.glb": 929768,
       "gbk_stadium_lod2.glb": 329608
+    },
+    "hero": {
+      "triangles": 178930,
+      "release": "hero",
+      "files": {
+        "8k": 197903748,
+        "4k": 73696224,
+        "2k": 37552104,
+        "1k": 28962176
+      },
+      "web": 6093188,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gbk_stadium_hero_{size}.glb"
     }
   },
   {
@@ -5103,6 +5151,18 @@
       "bamboo_clump.glb": 1273464,
       "bamboo_clump_lod1.glb": 307764,
       "bamboo_clump_lod2.glb": 221232
+    },
+    "hero": {
+      "triangles": 442998,
+      "release": "hero",
+      "files": {
+        "8k": 34588040,
+        "4k": 26598296,
+        "2k": 23817660,
+        "1k": 22912504
+      },
+      "web": 1518192,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bamboo_clump_hero_{size}.glb"
     }
   },
   {
@@ -5196,6 +5256,18 @@
       "coconut_palm.glb": 1655764,
       "coconut_palm_lod1.glb": 1312556,
       "coconut_palm_lod2.glb": 1123876
+    },
+    "hero": {
+      "triangles": 326636,
+      "release": "hero",
+      "files": {
+        "8k": 52760764,
+        "4k": 28966636,
+        "2k": 20987604,
+        "1k": 18119424
+      },
+      "web": 2237964,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/coconut_palm_hero_{size}.glb"
     }
   },
   {
@@ -7323,6 +7395,18 @@
       "store_shelf.glb": 1437932,
       "store_shelf_lod1.glb": 1035876,
       "store_shelf_lod2.glb": 14216
+    },
+    "hero": {
+      "triangles": 117874,
+      "release": "hero",
+      "files": {
+        "8k": 40472252,
+        "4k": 16645788,
+        "2k": 9064068,
+        "1k": 6621740
+      },
+      "web": 976460,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/store_shelf_hero_{size}.glb"
     }
   },
   {
@@ -8943,6 +9027,18 @@
       "water_rebound.glb": 1047324,
       "water_rebound_lod1.glb": 285600,
       "water_rebound_lod2.glb": 86016
+    },
+    "hero": {
+      "triangles": 183652,
+      "release": "hero",
+      "files": {
+        "8k": 13480996,
+        "4k": 8748292,
+        "2k": 7393892,
+        "1k": 6990520
+      },
+      "web": 430108,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_rebound_hero_{size}.glb"
     }
   },
   {
