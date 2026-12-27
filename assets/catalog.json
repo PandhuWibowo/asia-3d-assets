@@ -2795,6 +2795,18 @@
       "delivery_bag.glb": 272480,
       "delivery_bag_lod1.glb": 126868,
       "delivery_bag_lod2.glb": 53100
+    },
+    "hero": {
+      "triangles": 102396,
+      "release": "hero",
+      "files": {
+        "8k": 58378876,
+        "4k": 16981248,
+        "2k": 6597896,
+        "1k": 4541028
+      },
+      "web": 839676,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_{size}.glb"
     }
   },
   {
@@ -5209,6 +5221,18 @@
       "gas_cylinder.glb": 83436,
       "gas_cylinder_lod1.glb": 53260,
       "gas_cylinder_lod2.glb": 39848
+    },
+    "hero": {
+      "triangles": 45858,
+      "release": "hero",
+      "files": {
+        "8k": 26844068,
+        "4k": 9546260,
+        "2k": 4011596,
+        "1k": 2359828
+      },
+      "web": 521304,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gas_cylinder_hero_{size}.glb"
     }
   },
   {
@@ -5265,6 +5289,18 @@
       "instant_noodle_cup.glb": 120556,
       "instant_noodle_cup_lod1.glb": 112896,
       "instant_noodle_cup_lod2.glb": 108408
+    },
+    "hero": {
+      "triangles": 10771,
+      "release": "hero",
+      "files": {
+        "8k": 16643064,
+        "4k": 5173608,
+        "2k": 1803480,
+        "1k": 843472
+      },
+      "web": 209212,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/instant_noodle_cup_hero_{size}.glb"
     }
   },
   {
@@ -5849,6 +5885,18 @@
       "becak.glb": 431924,
       "becak_lod1.glb": 229912,
       "becak_lod2.glb": 116656
+    },
+    "hero": {
+      "triangles": 72310,
+      "release": "hero",
+      "files": {
+        "8k": 36796820,
+        "4k": 13228800,
+        "2k": 6094772,
+        "1k": 4086256
+      },
+      "web": 929236,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/becak_hero_{size}.glb"
     }
   },
   {

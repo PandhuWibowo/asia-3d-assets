@@ -92,7 +92,7 @@
 
 | | Name | Triangles | File |
 |---|---|---|---|
-| <img src="assets/gear/delivery_bag/preview.png" width="220"> | Food delivery bag | 9,500 | [delivery_bag.glb](assets/gear/delivery_bag/delivery_bag.glb) (0.3 MB) |
+| <img src="assets/gear/delivery_bag/preview.png" width="220"> | Food delivery bag | 9,500 | [delivery_bag.glb](assets/gear/delivery_bag/delivery_bag.glb) (0.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_1k.glb) |
 | <img src="assets/gear/ojol_helmet/preview.png" width="220"> | Ojol helmet | 23,300 | [ojol_helmet.glb](assets/gear/ojol_helmet/ojol_helmet.glb) (1.0 MB) |
 
 ## Hair
@@ -211,9 +211,9 @@
 | <img src="assets/products/energy_drink/preview.png" width="220"> | Energy drink bottle | 786 | [energy_drink.glb](assets/products/energy_drink/energy_drink.glb) (0.1 MB) |
 | <img src="assets/products/feature_phone/preview.png" width="220"> | Keypad phone | 9,226 | [feature_phone.glb](assets/products/feature_phone/feature_phone.glb) (0.3 MB) |
 | <img src="assets/products/fish_sauce/preview.png" width="220"> | Fish sauce bottle | 994 | [fish_sauce.glb](assets/products/fish_sauce/fish_sauce.glb) (0.1 MB) |
-| <img src="assets/products/gas_cylinder/preview.png" width="220"> | 3 kg cooking gas cylinder | 1,968 | [gas_cylinder.glb](assets/products/gas_cylinder/gas_cylinder.glb) (0.1 MB) |
+| <img src="assets/products/gas_cylinder/preview.png" width="220"> | 3 kg cooking gas cylinder | 1,968 | [gas_cylinder.glb](assets/products/gas_cylinder/gas_cylinder.glb) (0.1 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gas_cylinder_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gas_cylinder_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gas_cylinder_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gas_cylinder_hero_1k.glb) |
 | <img src="assets/products/iced_tea_glass/preview.png" width="220"> | Glass of iced tea | 3,248 | [iced_tea_glass.glb](assets/products/iced_tea_glass/iced_tea_glass.glb) (0.1 MB) |
-| <img src="assets/products/instant_noodle_cup/preview.png" width="220"> | Instant noodle cup | 502 | [instant_noodle_cup.glb](assets/products/instant_noodle_cup/instant_noodle_cup.glb) (0.1 MB) |
+| <img src="assets/products/instant_noodle_cup/preview.png" width="220"> | Instant noodle cup | 502 | [instant_noodle_cup.glb](assets/products/instant_noodle_cup/instant_noodle_cup.glb) (0.1 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/instant_noodle_cup_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/instant_noodle_cup_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/instant_noodle_cup_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/instant_noodle_cup_hero_1k.glb) |
 | <img src="assets/products/instant_noodle_pack/preview.png" width="220"> | Instant noodle pack | 784 | [instant_noodle_pack.glb](assets/products/instant_noodle_pack/instant_noodle_pack.glb) (0.1 MB) |
 | <img src="assets/products/smartphone/preview.png" width="220"> | Smartphone | 4,890 | [smartphone.glb](assets/products/smartphone/smartphone.glb) (0.2 MB) |
 | <img src="assets/products/store_shelf/preview.png" width="220"> | Stocked shop shelf | 28,322 | [store_shelf.glb](assets/products/store_shelf/store_shelf.glb) (1.4 MB) |
@@ -237,7 +237,7 @@
 | <img src="assets/vehicles/bakso_cart/preview.png" width="220"> | Bakso cart | 51,298 | [bakso_cart.glb](assets/vehicles/bakso_cart/bakso_cart.glb) (2.6 MB) |
 | <img src="assets/vehicles/bakso_cart_aluminium/preview.png" width="220"> | Aluminium bakso cart | 19,916 | [bakso_cart_aluminium.glb](assets/vehicles/bakso_cart_aluminium/bakso_cart_aluminium.glb) (1.3 MB) |
 | <img src="assets/vehicles/bakso_cart_printed/preview.png" width="220"> | Printed bakso cart | 53,820 | [bakso_cart_printed.glb](assets/vehicles/bakso_cart_printed/bakso_cart_printed.glb) (2.5 MB) |
-| <img src="assets/vehicles/becak/preview.png" width="220"> | Becak | 14,244 | [becak.glb](assets/vehicles/becak/becak.glb) (0.4 MB) |
+| <img src="assets/vehicles/becak/preview.png" width="220"> | Becak | 14,244 | [becak.glb](assets/vehicles/becak/becak.glb) (0.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/becak_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/becak_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/becak_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/becak_hero_1k.glb) |
 | <img src="assets/vehicles/city_bus/preview.png" width="220"> | City bus | 49,528 | [city_bus.glb](assets/vehicles/city_bus/city_bus.glb) (1.7 MB) |
 | <img src="assets/vehicles/delman/preview.png" width="220"> | Delman with a pony | 77,790 | [delman.glb](assets/vehicles/delman/delman.glb) (4.5 MB) |
 | <img src="assets/vehicles/intercity_bus/preview.png" width="220"> | Intercity bus | 50,934 | [intercity_bus.glb](assets/vehicles/intercity_bus/intercity_bus.glb) (1.7 MB) |
