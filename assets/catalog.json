@@ -766,6 +766,18 @@
       "kerala_gatehouse.glb": 3581900,
       "kerala_gatehouse_lod1.glb": 3350624,
       "kerala_gatehouse_lod2.glb": 3226192
+    },
+    "hero": {
+      "triangles": 1306299,
+      "release": "hero",
+      "files": {
+        "8k": 568877988,
+        "4k": 343864512,
+        "2k": 265231192,
+        "1k": 241783436
+      },
+      "web": 37412548,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/kerala_gatehouse_hero_{size}.glb"
     }
   },
   {
@@ -4999,6 +5011,18 @@
       "banana_plant.glb": 910016,
       "banana_plant_lod1.glb": 605172,
       "banana_plant_lod2.glb": 429432
+    },
+    "hero": {
+      "triangles": 132072,
+      "release": "hero",
+      "files": {
+        "8k": 35996848,
+        "4k": 15491448,
+        "2k": 8478140,
+        "1k": 6178008
+      },
+      "web": 874176,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/banana_plant_hero_{size}.glb"
     }
   },
   {
