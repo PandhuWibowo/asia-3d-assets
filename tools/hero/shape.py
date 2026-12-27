@@ -14,6 +14,23 @@ def labels(T, n):
         new = lab.copy(); np.minimum.at(new, T.ravel(), np.repeat(lab[T].min(1), 3)); new = new[new]
         if (new == lab).all(): return np.unique(lab[T[:, 0]], return_inverse=True)[1].ravel()
         lab = new
+def eased(q, widest=32., least=1.5):
+    """Smooth normals where flat strips stand for a curve, like the eight sides of a small pipe. One fold alone, like a roof, stays sharp: a curve needs a strip that turns the same way on both sides."""
+    P = q["P"].astype(float); n = len(P); first, v = ids(P); v = v.reshape(n, 3); nv = len(first); c = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); size = np.linalg.norm(c, axis=1); F = c / np.maximum(size, 1e-14)[:, None]; a, b = v, np.roll(v, -1, 1); key = np.minimum(a, b).ravel() * nv + np.maximum(a, b).ravel(); _, e, count = np.unique(key, return_inverse=True, return_counts=True); e = e.ravel(); order = np.argsort(e, kind="stable"); ends = np.cumsum(count); two = count == 2
+    f1, f2 = order[ends[two] - 2] // 3, order[ends[two] - 1] // 3; ang = np.degrees(np.arccos(np.clip(dot(F[f1], F[f2]), -1, 1))); flat = ang < least / 3; facet = np.arange(n)
+    while True:  # triangles that lie in one plane belong together
+        new = facet.copy(); m = np.minimum(new[f1[flat]], new[f2[flat]]); np.minimum.at(new, f1[flat], m); np.minimum.at(new, f2[flat], m); new = new[new]
+        if (new == facet).all(): break
+        facet = new
+    bend = (ang > least) & (ang < widest); pairs = np.unique(np.sort(np.stack([facet[f1[bend]], facet[f2[bend]]], 1), 1), axis=0)
+    if not len(pairs): return q
+    near = np.bincount(pairs.ravel(), minlength=n); curve = near >= 2; ok = curve[pairs].any(1); curve[pairs[ok].ravel()] = True; good = set(map(int, pairs[ok][:, 0] * n + pairs[ok][:, 1])); N = q["N"].astype(float).copy(); plain = dot(N, F[:, None]) > .9995; r = v.ravel(); order = np.argsort(r, kind="stable"); deg = np.bincount(r, minlength=nv); begin = np.r_[0, np.cumsum(deg)[:-1]]; w = np.arccos(np.clip(-dot(unit(np.roll(P, -1, 1) - P), np.roll(unit(np.roll(P, -1, 1) - P), 1, 1)), -1, 1)) * size[:, None]
+    table = np.sort(np.fromiter(good, np.int64, len(good)))
+    for k in np.unique(deg[deg > 1]):
+        g = np.flatnonzero(deg == k)
+        for part in np.array_split(g, max(1, len(g) * k * k // 4000000)):
+            o = order[begin[part][:, None] + np.arange(k)]; f = o // 3; A, B = facet[f][:, :, None], facet[f][:, None, :]; code = (np.minimum(A, B) * n + np.maximum(A, B)); at = np.minimum(np.searchsorted(table, code), len(table) - 1); link = (table[at] == code) | (A == B); m = unit(np.einsum("gij,gj,gja->gia", link, w.ravel()[o] + 1e-20, F[f])); use = plain.ravel()[o] & curve[facet[f]]; N.reshape(-1, 3)[o[use]] = m[use]
+    return {**q, "N": N.astype(np.float32)}
 def split(q, tol):
     """One round of refinement. Every edge follows the arc that the normals at its ends ask for; where two smooth faces meet at a crease, the arc runs along the crease."""
     P, N, U, M = q["P"].astype(float), q["N"].astype(float), q["U"].astype(float), q["M"]; n = len(P); first, v = ids(P); v = v.reshape(n, 3); nv = len(first); F = unit(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]))
@@ -24,6 +41,12 @@ def split(q, tol):
         c = np.cross(n1, n2); s = np.linalg.norm(c, axis=1); crease = s > .035; c = c / np.maximum(s, 1e-12)[:, None]; m = unit(n1 + n2); t = np.where(crease[:, None], c * dot(dh, c)[:, None], dh - m * dot(dh, m)[:, None]); t = unit(t); co = dot(t, dh); side = t - dh * co[:, None]; si = np.linalg.norm(side, axis=1); ok = (co > .70) & (si > 1e-5)
         return np.where(ok[:, None], side / np.maximum(si, 1e-12)[:, None] * (si / (1 + co) * L / 2)[:, None] * sign, 0), co > .70
     pa, oka = bulge(NA[one], NA[two], 1); pb, okb = bulge(NB[one], NB[two], -1); out = (pa + pb) / 2; good = oka & okb & (count <= 2) & (np.bincount(e, ~trust, len(count)) == 0); far = np.linalg.norm(out, axis=1); cut = good & (far > tol) & (far < L * .30)
+    # An arc goes on beyond its ends. A long edge that stops at both ends, like the side of a pole between two small rims, is straight, whatever the shading says.
+    ev = np.concatenate([lo.ravel()[one], hi.ravel()[one]]); ed = np.concatenate([dh, -dh]); el = np.concatenate([L, L]); on = np.zeros(len(ev), bool); order2 = np.argsort(ev, kind="stable"); deg = np.bincount(ev, minlength=nv); begin = np.r_[0, np.cumsum(deg)[:-1]]
+    for k in np.unique(deg[deg > 1]):
+        g = np.flatnonzero(deg == k)
+        for part in np.array_split(g, max(1, len(g) * k * k // 4000000)): r = order2[begin[part][:, None] + np.arange(k)]; on[r] = ((np.einsum("gia,gja->gij", ed[r], ed[r]) < -.6) & (el[r][:, None, :] > el[r][:, :, None] * .30)).any(-1)
+    cut &= on[:len(L)] | on[len(L):] | (far < L * .012)
     loose = np.flatnonzero(cut & (count == 1))  # an open edge stays straight if another point lies on it, or a gap would open there
     if len(loose):
         pts = P.reshape(-1, 3)[first]; k = KDTree(nv); [k.insert(p, i) for i, p in enumerate(pts)]; k.balance()

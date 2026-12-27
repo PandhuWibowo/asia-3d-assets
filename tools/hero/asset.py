@@ -33,5 +33,5 @@ class Asset:
             if not flat.uv_layers: flat.uv_layers.new(name="UVMap")
             flat.uv_layers[0].name = "UVMap"; c = corners(x, ("UVMap",)); slots = np.array([next(i for i, l in enumerate(L) if m.name in (l.name, l.name + ".001")) for m in flat.materials] or [0]); q = shape.clean(dict(P=c["P"], N=c["N"], U=c["UVMap"], M=slots[np.minimum(c["M"], len(slots) - 1)])); before += len(c["P"])
             see = np.isin(q["M"], clear); P = q["P"][~see].reshape(-1, 3).astype(float); q["H"] = shape.hidden(q, BVHTree.FromPolygons([Vector(p) for p in P], [(i, i + 1, i + 2) for i in range(0, len(P), 3)]), D * own.get("reach", .3)) & ~see if len(P) else np.zeros(len(q["P"]), bool)
-            s.parts[me] = q = shape.rounded(q, tol, max(int(budget * len(q["P"]) / max(total, 1)), len(q["P"]))); after += len(q["P"]); bpy.data.objects.remove(x)
+            s.parts[me] = q = shape.rounded(shape.eased(q), tol, max(int(budget * len(q["P"]) / max(total, 1)), len(q["P"]))); after += len(q["P"]); bpy.data.objects.remove(x)
         say(f"triangles {before} -> {after}, size {D:.2f} m, arcs within {tol * 1000:.3f} mm, never seen {sum(int(q['H'].sum()) for q in s.parts.values())}")

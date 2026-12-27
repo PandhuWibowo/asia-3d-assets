@@ -1,11 +1,11 @@
 """Shows the recipes on a model without baking textures, to tune them quickly.
     blender -b --factory-startup -P try.py -- gas_cylinder source.glb info.json out.png [whole,close]
 WIDTH, SAMPLES, and THREADS can be set from outside."""
-import bpy, math, os, sys, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, f"{HERE}/../lib"]; os.environ["CPU"] = "1"
+import bpy, math, os, sys, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
 from asset import Asset
 from bake import say
-from exporter import photo, studio
 from nodes import Live
+from stage import Stage
 import shape, views
 name, source, info, out, *which = sys.argv[sys.argv.index("--") + 1:]; W, S = int(os.environ.get("WIDTH", 900)), int(os.environ.get("SAMPLES", 24)); A = Asset(name, source, info); sc = bpy.context.scene; Live.size = A.radius, A.near, A.far; mats = []
 for l in A.looks: m = bpy.data.materials.new(l.name + "_try"); l.dress(Live(m), A.thing); mats.append(m)
@@ -16,8 +16,8 @@ for o in A.nodes:
         for k, a in (("axis", axis), ("part", np.repeat(part[:, None], 3, 1))): x = me.attributes.new(k, "FLOAT_VECTOR", "FACE"); x.data.foreach_set("vector", a.astype(np.float32).ravel())
     x = bpy.data.objects.new(o.name + "_try", me); x.matrix_world = o.matrix_world @ first.matrix_world.inverted(); sc.collection.objects.link(x)
 for o in A.nodes: o.hide_render = True
-B = A.size * .88; cam = studio(B, (W, W * 2 // 3), S); f = sc.render.image_settings; f.file_format = "PNG"; sc.render.threads_mode = "FIXED"; sc.render.threads = int(os.environ.get("THREADS", os.cpu_count())); v = views.view(name); say("scene")
+P = np.concatenate([(lambda q, W: (q["P"].astype(float).reshape(-1, 3) @ W[:3, :3].T + W[:3, 3]).reshape(-1, 3, 3))(A.parts[o.data], np.array(o.matrix_world @ A.first[o.data].matrix_world.inverted())) for o in A.nodes]); M = np.concatenate([A.parts[o.data]["M"] for o in A.nodes]); st = Stage(A.size, A.low, W, W * 2 // 3, S); st.middle = (A.lo + A.hi) / 2; way = views.view(name)["whole"]; say("scene")
 for k in (which or ["close"])[0].split(","):
-    if k == "whole": photo(cam, out.replace(".png", "_whole.png"), v["whole"], (A.lo + A.hi) / 2, B * 2.55 * v["away"])
-    else: sc.render.resolution_y = W; photo(cam, out, v["close"], A.lo + (A.hi - A.lo) * np.array(v["at"]), v["span"] * A.size / (cam.data.sensor_width / cam.data.lens))
+    if k == "whole": st.place(way, *st.fit(P.reshape(-1, 3)[:: max(1, len(P) // 7000)], way)); st.shoot(out.replace(".png", "_whole.png"))
+    else: st.place(*views.closeup(st, name, A.lo, A.hi, P, M, np.array([.5 if l.kind == "print" else 0. for l in A.looks])), focus=True); st.shoot(out, W, W)
     say("picture", k)
