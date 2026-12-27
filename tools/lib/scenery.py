@@ -6,6 +6,7 @@ import tempfile
 from contextlib import contextmanager
 from mathutils import noise
 TEXTURES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "textures"); TMP = tempfile.mkdtemp()
+NOTES = {}  # how the surfaces of old buildings were painted (heritage.py)
 FINE = os.environ.get("DETAIL") == "0"  # built as the source of a hero model: round letters, and whatever else a script adds for a close camera
 # name: (texture set, metres per repeat, tint, options). white=True evens out the photo so the tint decides the colour.
 SURFACES = {
@@ -194,7 +195,7 @@ def export_scenery(name, make, info, views=((32, 9), (205, 12)), zoom=1.0, indoo
         if level: bpy.data.objects.remove(o)
         else: first = o
         if not level: o.name = o.data.name = "_full"
-    first.name = name; v = np.empty(len(first.data.vertices) * 3); first.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); lo, hi = v.min(0), v.max(0); d = hi - lo; info = dict(name=name, **info, size_m=dict(length=round(float(d[1]), 3), width=round(float(d[0]), 3), height=round(float(d[2]), 3)), triangles=counts[0], **{f"triangles_lod{i}": c for i, c in enumerate(counts) if i}, parts=[name], material=[m.name for m in first.data.materials])
+    first.name = name; v = np.empty(len(first.data.vertices) * 3); first.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); lo, hi = v.min(0), v.max(0); d = hi - lo; info = dict(name=name, **info, size_m=dict(length=round(float(d[1]), 3), width=round(float(d[0]), 3), height=round(float(d[2]), 3)), triangles=counts[0], **{f"triangles_lod{i}": c for i, c in enumerate(counts) if i}, parts=[name], material=[m.name for m in first.data.materials], **(dict(aged=NOTES) if FINE and NOTES else {}))
     json.dump(info, open(f"{folder}/info.json", "w"), indent=2, ensure_ascii=False); B = float(np.linalg.norm(d)); k = studio(B * .88, resample=40) if indoor else outdoors(B)
     hide_backs(one_sided)
     if ground is not None: bpy.data.objects["_floor"].location.z = ground

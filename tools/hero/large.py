@@ -1,11 +1,11 @@
 """What large things need to stay sharp. One 8K picture for a whole house has 4 mm per pixel, so walls, roofs, and floors get pictures that repeat instead (surfaces.py), half a millimetre per pixel.
 What makes them look like one place comes on top: a second texture layout with the shade of corners and eaves, and vertex colours with clouds of tone and the dirt that rain splashes up."""
 import bpy, copy, math, numpy as np
-import shape, surfaces
+import aged, shape, surfaces
 from bake import say
 from shape import dot, ids, labels, unit
 AREA = 45.  # square metres; with more than that, one 8K picture has less than a pixel per millimetre
-R_EDGE = dict(plaster=.006, concrete=.010, timber=.0045, planks=.003, coated=.0025, tiles=.004, shingles=.004)  # how round the edges of boxes are, in metres
+R_EDGE = dict(plaster=.006, boards=.003, bricks=.005, concrete=.010, timber=.0045, planks=.003, coated=.0025, tiles=.004, shingles=.004)  # how round the edges of boxes are, in metres
 linear = lambda c: np.where(np.asarray(c, float) <= .04045, np.asarray(c, float) / 12.92, ((np.asarray(c, float) + .055) / 1.055) ** 2.4)
 def ss(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def solid(q):
@@ -132,14 +132,14 @@ def layout(q, i, look, spec, info):
     elif k: V = U * k / (wide, long)
     else: V = box(t, w) / (wide, long)
     q["U"] = q["U"].copy(); q["U"][on] = V
-def split_wood(A):
+def split_wood(A, notes):
     """Wood and bamboo materials are used for walls, single boards, and poles alike, and those of a roof for its slopes and for the caps along its ridge. Every part gets the surface that fits its size."""
     names = {}; out = {}
     for me, q in A.parts.items():
         M = q["M"].copy(); info = parts_of(q); part, _, _, size, round_ = info; s = np.sort(size, 1)[:, ::-1]
         for i, l in enumerate(list(A.looks[:A.count])):
             spec = surfaces.choose(l.name, l.kind, bool(l.color)) if l.group == "main" else None; roof = spec and CAPS.get(spec[0].__name__)
-            if not spec or l.kind != "wood" and not roof: continue
+            if not spec or l.name in notes and not roof or l.kind != "wood" and not roof: continue
             v = spec[5]; old = "old" in v; one = "timber_old" if old else "timber"; wide = s[:, 1] > WIDEST; pick = np.where(round_, "cane", np.where(s[:, 1] > .16, "bamboo", "cane")) if v == "bamboo" else np.where(wide, v if v.startswith("planks") else "boards" if not old else v, one); pick = np.where(round_ & (v != "bamboo"), one, pick) if not roof else np.where(s[:, 1] < .46, roof, v); on = M == i
             for x in np.unique(pick[part[on]]) if on.any() else ():
                 key = l.name, str(x)
@@ -148,13 +148,13 @@ def split_wood(A):
         A.info[me] = info
 def prepare(A, own):
     """Decides which materials get repeating pictures and lays them out. Gives {number of the material: (painter, wide, long, colour it is painted in, options, variant)}."""
-    A.count = len(A.looks); A.info = {}; split_wood(A); share = np.zeros(len(A.looks)); times = {me: sum(o.data == me for o in A.nodes) for me in A.parts}
+    notes = A.info.get("aged", {}); A.count = len(A.looks); A.info = {}; split_wood(A, notes); share = np.zeros(len(A.looks)); times = {me: sum(o.data == me for o in A.nodes) for me in A.parts}
     for me, q in A.parts.items(): share += np.bincount(q["M"], flats(q)[2] * ~q["H"], len(A.looks)) * times[me]
     main = np.array([l.group == "main" for l in A.looks]); total = share[main].sum(); big = {}; tiled = own.get("tiled", total > AREA)
     for i, l in enumerate(A.looks):
         if l.group != "main" or l.screen or l.glow.max() > 0 or l.kind in ("print", "paper", "lamp") or not share[i]: continue
-        v = own.get("surfaces", {}).get(l.name) or getattr(l, "wood", None); spec = surfaces.spec(v) if v else surfaces.choose(l.name, l.kind, bool(l.color))
-        if spec and tiled and share[i] > max(.6, total * .005): big[i] = spec; l.group = "tile"
+        v = own.get("surfaces", {}).get(l.name) or getattr(l, "wood", None); old = l.name in notes and v in (None, "roof_clay"); spec = aged.spec(l.name, notes[l.name]) if old else surfaces.spec(v) if v else surfaces.choose(l.name, l.kind, bool(l.color))
+        if spec and tiled and (old or share[i] > max(.6, total * .005)): big[i] = spec; l.group = "tile"
         elif spec and l.kind == "wood": l.skin = spec  # small wooden things: the same painters, but in the one shared picture
     edge = np.array([R_EDGE.get(big[i][0].__name__, 0.) if i in big else 0. for i in range(len(A.looks))])
     for me, q in A.parts.items():
@@ -233,7 +233,7 @@ def dressed(look, spec, px, shade=None):
     from ground import skin
     painter, wide, long, ref, options, name = spec
     if name not in MADE: c, n, o = surfaces.painted(painter, wide, long, ref, options, min(px, 4 * px / max(wide, long))); MADE[name] = linear(c.astype(np.float32)[::3, ::3]).mean((0, 1)), skin(name, c.astype(np.float32), n.astype(np.float32), o.astype(np.float32)); MADE[name][1].name += "_base"; del c, n, o; say("surface", name, f"{wide:g} x {long:g} m")
-    mean, base = MADE[name]; m = base.copy(); m.name = look.name; N = m.node_tree; b = N.nodes["Principled BSDF"]; f = np.clip(tint(look) / np.maximum(mean, 1e-4), 0, 1)
+    mean, base = MADE[name]; m = base.copy(); m.name = look.name; N = m.node_tree; b = N.nodes["Principled BSDF"]; f = np.clip(tint(look) / np.maximum(mean, 1e-4), 0, 1) if ref else np.ones(3)
     def times(socket, value):
         l = b.inputs[socket].links[0]; s = l.from_socket; N.links.remove(l)
         if np.ndim(value): x = N.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1; N.links.new(s, x.inputs[6]); x.inputs[7].default_value = (*map(float, value), 1); N.links.new(x.outputs[2], b.inputs[socket])

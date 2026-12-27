@@ -13,6 +13,8 @@ def build(b):
     b.part = "sign"; b.box("wood_dark", -2.1, 2.1, Y - .12, Y, 3.14, 3.74, bottom=True); b.text("sign_white", "KEDAI KOPI", (0, Y - .14, 3.27), .42, depth=.04)
     b.part = "counter"; b.box("wood_warm", -.85, 3.35, Y - .42, Y + .02, .98, 1.06, bottom=True)
     for x in (.3, 2.3): b.box("wood_warm", x - .7, x + .7, Y - 2.3, Y - 1.9, .5, .57, bottom=True); [b.box("wood_dark", x + s * .55 - .05, x + s * .55 + .05, Y - 2.27, Y - 1.93, .12, .5) for s in (-1, 1)]
-    if b.level < 2:
+    if FINE:  # round pots with a rim, and a clipped ball on a stem
+        for x in (-3.75, -1.55): b.lathe("pot_clay", [(0, .121), (.165, .121), (.178, .13), (.226, .45), (.256, .455), (.264, .47), (.264, .525), (.254, .538), (.236, .538), (.228, .528), (.224, .49)], x, Y - .55, 56); b.lathe("soil", [(.226, .50), (.12, .512), (0, .516)], x, Y - .55, 24); b.rod("wood_dark", (x, Y - .55, .5), (x, Y - .55, .86), .019, 12); b.lathe("hedge", [(0, .67)] + [(.33 * math.sin(a), 1.0 - .33 * math.cos(a)) for a in np.linspace(.2, 2.94, 11)] + [(0, 1.33)], x, Y - .55, 20)
+    elif b.level < 2:
         for x in (-3.75, -1.55): b.lathe("tiles_red", [(.2, .12), (.26, .5), (.22, .52)], x, Y - .55, b.pick(14, 7)); b.lathe("hedge", [(.05, .5), (.3, .75), (.34, 1.0), (.18, 1.25), (0, 1.3)], x, Y - .55, b.pick(10, 6), smooth=False)
 export_landmark(sys.argv[sys.argv.index("--") + 1], "coffee_shop_corner", build, dict(title="Neighbourhood coffee shop", style="cream walls, striped awning, and an order window; invented"), photo_=((28, 9), (0, 4), (58, 24), (205, 12)), spacing=2.2, category="buildings")

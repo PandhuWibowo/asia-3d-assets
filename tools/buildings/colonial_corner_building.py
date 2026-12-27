@@ -6,7 +6,7 @@ R, WING, DEEP, BAY = 3.3, 15.2, 9.0, 3.8  # radius of the corner, length and dep
 F1, F2, F3 = 4.9, 4.3, 4.0; TOP = F1 + F2 + F3
 def rustic(seed, metres=8):
     """Plaster with deep level joints, like courses of stone."""
-    c, h = plaster("#dedcd3", seed, metres, damp=.5, peel=.12, streaks=.62, top=8, second="#c3bfb0", mould="#4a4d47"); z = (np.mgrid[0:PX, 0:PX][0] + .5) / PX * metres; n = round(metres / .42); g = np.abs(z / metres * n % 1 - .5) * 2; k = ramp(g, .86, .97); return blend(c, rgb("#6f6f68"), k * .72), h - .02 * k
+    c, h = plaster("#dedcd3", seed, metres, damp=.5, peel=.12, streaks=.62, top=8, second="#c3bfb0", mould="#4a4d47"); z = (np.mgrid[0:PX, 0:PX][0] + .5) / PX * metres; n = round(metres / .42); g = np.abs(z / metres * n % 1 - .5) * 2; k = ramp(g, .86, .97); remark(courses=metres / n); return blend(c, rgb("#6f6f68"), k * .72), h - .02 * k
 aged("rustic_wall", 8, .9, lambda: rustic(61)); aged("smooth_white", 8, .9, lambda: plaster("#e2e0d8", 62, damp=.3, peel=.1, streaks=.6, top=8, second="#c6c2b4", mould="#4f524c")); aged("court_wall", 8, .92, lambda: plaster("#cfccc0", 63, damp=.8, peel=.32, streaks=.6, top=8, second="#b1ac9b"))
 aged("dome_tiles", 3, .6, lambda: bricks(3, .16, .16, "#c05a2a", "#7a3a20", 64, .012, spread=.28)); aged("roof_felt", 6, .95, lambda: plaster("#77756e", 65, 6, damp=0, peel=0, streaks=.1)); aged("door_wood", 2, .75, lambda: boards("#4d3a2c", "#4a3a2e", 66, 2, .2, .1))
 CORNICE = [(0, 0), (.10, .02), (.12, .20), (.28, .30), (.55, .36), (.60, .40), (.60, .56), (.68, .66), (.68, .74), (0, .80)]; STRING = [(0, 0), (.10, .03), (.16, .12), (.16, .24), (0, .30)]

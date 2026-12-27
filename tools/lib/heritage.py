@@ -1,7 +1,16 @@
 """Old buildings: weathered surfaces painted in code, walls with arched openings, sash windows, iron brackets, and plants in the cracks.
 Same coordinates as scenery.py. The pictures of plaster are as tall as a wall: v = 0 is the floor, so damp sits at the bottom and streaks run down from the top."""
-import scenery
+import functools, inspect, scenery
 from scenery import *
+
+# ---------------------------------------------------------------- notes for the hero models, which paint the same surfaces again, but sharper (tools/hero/aged.py)
+LAST = []
+def noted(painter):
+    """Remembers what a painter was asked for."""
+    @functools.wraps(painter)
+    def f(*a, **k): q = inspect.signature(painter).bind(*a, **k); q.apply_defaults(); LAST.append([painter.__name__, dict(q.arguments)]); return painter(*a, **k)
+    return f
+def remark(**more): """Something that was painted on top of the last surface."""; LAST[0][1].update(more)
 
 # ---------------------------------------------------------------- numbers for pictures; row 0 is the lower edge
 PX = 512 if FAST else 1024
@@ -17,10 +26,12 @@ def normal_map(h, metres):
 def courses(metres, w, h, joint, seed, shift=.5):
     """Bricks or blocks: distance into the brick (0 in the joint), a random number per brick, and the place in it."""
     nx, ny = max(1, round(metres / w)), max(2, round(metres / h / 2) * 2); y, x = (np.mgrid[0:PX, 0:PX] + .5) / PX; b = y * ny; j = b.astype(int); a = (x * nx + (j % 2) * shift) % nx; i = a.astype(int); fx, fy = a % 1, b % 1; e = np.minimum(np.minimum(fx, 1 - fx) * metres / nx, np.minimum(fy, 1 - fy) * metres / ny); return ramp(e, joint * .35, joint * .9), np.random.default_rng(seed).uniform(0, 1, (ny, nx))[j, i], fx, fy
+@noted
 def bricks(metres, w, h, colour, mortar, seed, joint=.012, grooves=0, spread=.35):
     k, r, fx, fy = courses(metres, w, h, joint, seed); c = rgb(colour) * (1 - spread / 2 + spread * r)[..., None] * (1 + .07 * field(seed + 1, .004))[..., None]; g = k.copy()
     if grooves: s = np.sin(fy * grooves * 2 * np.pi); c = c * (1 - .16 * (s > .3))[..., None]; g = g * (1 - .25 * (s > .3))
     return blend(np.broadcast_to(rgb(mortar), c.shape) * (1 + .08 * field(seed + 2, .006))[..., None], c, k), g * .008
+@noted
 def plaster(base, seed, metres=8.0, damp=.8, peel=.4, streaks=.5, top=None, under="#8f897e", brick="#8c4b36", second=None, dado=None, mould="#3f4238"):
     """Lime plaster after a hundred years. peel 0..1 = how much has fallen off; top = height of the eaves; dado = (colour, height)."""
     z = (np.mgrid[0:PX, 0:PX][0] + .5) / PX * metres; f = lambda i, size, up=None: field(seed * 31 + i, size / metres, up and up / metres); top = top or metres
@@ -30,10 +41,12 @@ def plaster(base, seed, metres=8.0, damp=.8, peel=.4, streaks=.5, top=None, unde
     wet = ramp(damp * (1 + .34 * f(7, .7) + .1 * f(8, .12)) - z, -.12, .55 * max(damp, .2)); c = blend(c, rgb(mould) * .5 + rgb(under) * .5, wet * .62 * (.75 + .25 * ramp(f(9, .1), -1, 1)))
     p = f(10, .42) * .8 + f(11, .11) * .33 + f(12, .035) * .1 + 1.1 * np.exp(-z / .75) + .35 * ramp(z, top - .8, top) - 2.9 + 2.3 * peel; bare, deep = ramp(p, 0, .03), ramp(p + .22 * f(13, .2), .5, .56)
     wall, joints = bricks(metres, .23, .075, brick, "#a39a8a", seed + 5); wall = blend(wall, rgb(mould), wet * .45); grey = rgb(under) * (1 + .09 * f(14, .03) + .06 * f(15, .2))[..., None]; c = c * (1 - .35 * ramp(p, -.09, 0) * (1 - bare))[..., None]; c = blend(blend(c, grey, bare), wall, deep); return c, .012 * (1 - bare) + .008 * (1 - deep) + joints * deep + .0006 * f(18, .02)
+@noted
 def boards(paint, wood, seed, metres=4.0, width=.16, flake=.4, grime="#4a4438", panel=0):
     """Upright boards with paint that flakes off along the grain."""
     n = round(metres / width); y, x = (np.mgrid[0:PX, 0:PX] + .5) / PX; a = x * n; i = a.astype(int) % n; r = np.random.default_rng(seed).uniform(0, 1, n)[i]; e = np.minimum(a % 1, 1 - a % 1) * width; f = lambda k, s, up: field(seed * 17 + k, s / metres, up / metres); grain = f(1, .006, .5); c = rgb(wood) * (.8 + .4 * r + .1 * grain)[..., None]
     p = f(2, .05, .35) * .7 + f(3, .3, .5) * .6 + f(4, .012, .1) * .3 + (r - .5) * .9 - 1.5 + 2.4 * flake; on = 1 - ramp(p, 0, .08); q = rgb(paint) * (1 + .03 * grain + .03 * f(5, .3, .3) - .04 * r)[..., None]; q = blend(q, rgb(grime), .3 * ramp(f(6, .08, .9), .4, 2)); c = blend(c, q, on); gap = 1 - ramp(e, .003, .009); return blend(c, rgb("#1b1612"), gap * .9), .0015 * on - .006 * gap + .0004 * grain
+@noted
 def old_tiles(seed=3, tint="#a08377", moss=.45, fresh=.5):
     """The photo of clay tiles, darkened by lichen, with some tiles that were replaced later."""
     im = bpy.data.images.load(f"{TEXTURES}/clay_roof_tiles_02_color.jpg", check_existing=True); p = pixels(im)[..., :3]; s = max(1, p.shape[0] * 2 // PX); p = np.tile(p[::s, ::s], (2, 2, 1))[:PX, :PX]; g = p.mean(2, keepdims=True); f = lambda i, size: field(seed * 13 + i, size); c = (g * .74 + p * .26) * rgb(tint) * 1.5 * (1 + .13 * f(1, .02) + .1 * f(2, .12))[..., None]; c = blend(c, (g * rgb("#4c4a3c") * 1.5), moss * ramp(f(3, .05) + .5 * f(4, .01), .1, 1.4)); return blend(c, p * rgb("#d98a62") * 1.25, fresh * ramp(f(5, .016) + .6 * f(6, .12), .9, 1.6)), None
@@ -47,7 +60,7 @@ def surface(name):
     if name not in AGED: return made_before(name)
     m = bpy.data.materials.get(name)
     if m: return m
-    painter, metres, rough = AGED[name]; c, h = painter(); m = bpy.data.materials.new(name); m.use_nodes = True; m.use_backface_culling = True; b = link_color(m, picture(name, c), "#ffffff"); b.inputs["Roughness"].default_value = rough; N = m.node_tree; q = normal_map(h, metres) if h is not None else spread_tiles() if "tiles" in name else None
+    painter, metres, rough = AGED[name]; LAST.clear(); c, h = painter(); scenery.NOTES.update({name: LAST[0] + [metres]} if LAST else {}); m = bpy.data.materials.new(name); m.use_nodes = True; m.use_backface_culling = True; b = link_color(m, picture(name, c), "#ffffff"); b.inputs["Roughness"].default_value = rough; N = m.node_tree; q = normal_map(h, metres) if h is not None else spread_tiles() if "tiles" in name else None
     if q is not None: t, k = N.nodes.new("ShaderNodeTexImage"), N.nodes.new("ShaderNodeNormalMap"); t.image = picture(name + "_normal", q, data=True); N.links.new(t.outputs[0], k.inputs[1]); N.links.new(k.outputs[0], b.inputs["Normal"])
     return m
 scenery.surface = surface

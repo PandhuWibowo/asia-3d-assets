@@ -1,6 +1,6 @@
 """Pictures of a hero model in a dark studio, and the same close-up of the normal model and the hero side by side.
     blender -b --factory-startup -P tools/hero/photo.py -- angkot normal.glb hero.glb folder
-Writes hero.webp and hero_closeup.webp. SAMPLES and WIDTH change the quality. A script with VIEWS and STAGE, like those of the water, is photographed in its own surroundings."""
+Writes hero.webp and hero_closeup.webp. SAMPLES and WIDTH change the quality. A script with VIEWS and STAGE (and CLOSE for the comparison), like those of the water and the plants, is photographed in its own surroundings."""
 import bpy, importlib.util, math, os, pathlib, sys, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
 from mathutils import Vector
 from stage import Stage
@@ -19,10 +19,10 @@ def triangles(objects):
 P, M, names = triangles(sets[0]); lo, hi = P.reshape(-1, 3).min(0), P.reshape(-1, 3).max(0); kinds = [recipes.sort(n.split(".")[0], 0, 1, 0, False) for n in names]; bonus = np.array([.5 if k == "print" else 0. for k in kinds])
 class Own:
     """The place and the views that an asset brings along."""
-    def __init__(s, path, size): sys.path.append(os.path.join(HERE, "..", "lib")); q = importlib.util.spec_from_file_location("own", path); m = importlib.util.module_from_spec(q); os.environ["CPU"] = "1"; q.loader.exec_module(m); s.views, s.size = m.VIEWS, size; s.cam = m.STAGE(size, (WIDTH, WIDTH * 2 // 3)); r = bpy.context.scene.render; c = bpy.context.scene.cycles; c.samples = SAMPLES * 2; c.adaptive_threshold = .008; r.threads_mode, r.threads, r.image_settings.file_format = "FIXED", int(os.environ.get("THREADS", os.cpu_count())), "PNG"; s.W, s.H = WIDTH, WIDTH * 2 // 3
+    def __init__(s, path, size): sys.path.append(os.path.join(HERE, "..", "lib")); q = importlib.util.spec_from_file_location("own", path); m = importlib.util.module_from_spec(q); os.environ["CPU"] = "1"; q.loader.exec_module(m); s.views, s.size = [*m.VIEWS, *([m.CLOSE] if hasattr(m, "CLOSE") else [])], size; s.near = hasattr(m, "CLOSE"); s.cam = m.STAGE(size, (WIDTH, WIDTH * 2 // 3)); r = bpy.context.scene.render; c = bpy.context.scene.cycles; c.samples = SAMPLES * 2; c.adaptive_threshold = .008; r.threads_mode, r.threads, r.image_settings.file_format = "FIXED", int(os.environ.get("THREADS", os.cpu_count())), "PNG"; s.W, s.H = WIDTH, WIDTH * 2 // 3
     def place(s, view, near=1.): v = s.views[view]; t = Vector(v[2:5]) if len(v) > 2 else Vector((*((lo + hi) / 2)[:2], (lo + hi)[2] / 4)); a, e = math.radians(v[0]), math.radians(v[1]); out = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); s.cam.location = t + out * (v[5] if len(v) > 2 else s.size * 1.25) * near; s.cam.rotation_euler = (-out).to_track_quat("-Z", "Y").to_euler()
     shoot = Stage.shoot; sc = property(lambda s: bpy.context.scene)
-own = next((p for p in sorted(pathlib.Path(HERE).parent.glob(f"*/{name}.py")) if "\nVIEWS, STAGE = " in p.read_text()), None)
+own = next((p for p in [*sorted(pathlib.Path(HERE).glob(f"shapes/{name}.py")), *sorted(pathlib.Path(HERE).parent.glob(f"*/{name}.py"))] if "\nVIEWS, STAGE = " in p.read_text()), None)
 def show(i):
     for k, s in enumerate(sets):
         for o in s: o.hide_render = k != i
@@ -31,7 +31,7 @@ def write(path, p): h, w = p.shape[:2]; im = bpy.data.images.new("out", w, h, al
 if own: st = Own(own, float(np.linalg.norm(hi - lo))); st.place(0)
 else: st = Stage(float(np.linalg.norm(hi - lo)), float(lo[2]), WIDTH, WIDTH * 2 // 3, SAMPLES); st.middle = (lo + hi) / 2; way = views.view(name)["whole"]; st.place(way, *st.fit(P.reshape(-1, 3)[:: max(1, len(P) // 7000)], way))
 write(f"{out}/hero.webp", shot(1, f"{out}/_a.png"))
-if own: st.place(0, .62)
+if own: st.place(*(-1,) if st.near else (0, .62))
 else: st.place(*views.closeup(st, name, lo, hi, P, M, bonus), focus=True)
 side = WIDTH // 2; left, right = (shot(i, f"{out}/_{i}.png", side, side) for i in (0, 1)); right[:, :max(2, WIDTH // 450), :3] = 1; write(f"{out}/hero_closeup.webp", np.concatenate([left, right], 1))
 for x in "_a", "_0", "_1": os.remove(f"{out}/{x}.png")

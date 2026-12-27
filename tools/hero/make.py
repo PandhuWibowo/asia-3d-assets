@@ -6,8 +6,8 @@ from asset import Asset
 from bake import as_image, corners, fill, flat, masks, normals, say
 from nodes import G, X
 from pack import half, split, swap, textures, write
-import large, recipes, shape
-A = Asset(NAME, SOURCE, INFO); BIG = large.prepare(A, A.own); SHADE = []; sc = bpy.context.scene; own, LOOKS, nodes, first, parts, lo, hi, D, low, high, thing = A.own, A.looks, A.nodes, A.first, A.parts, A.lo, A.hi, A.size, A.low, A.high, A.thing; radius, near, far = A.radius, A.near, A.far
+import green, large, recipes, shape
+A = Asset(NAME, SOURCE, INFO); green.shrink(A); BIG = large.prepare(A, A.own); SHADE = []; sc = bpy.context.scene; own, LOOKS, nodes, first, parts, lo, hi, D, low, high, thing = A.own, A.looks, A.nodes, A.first, A.parts, A.lo, A.hi, A.size, A.low, A.high, A.thing; radius, near, far = A.radius, A.near, A.far
 for g in ("main", "clear") if BIG else ():  # a strip of twenty metres would not fit into the shared picture in one piece
     ids = [i for i, l in enumerate(LOOKS) if l.group == g]; long = .5 * math.sqrt(max(sum(large.flats(q)[2][np.isin(q["M"], ids)].sum() for q in parts.values()), .04))
     for me, q in parts.items():
@@ -65,7 +65,7 @@ def stuff(group, finish, title):
     if finish and finish[2]: L(T[0].outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = max(finish[0])  # a screen glows with its own picture
     if finish and finish[1] > 0: b.inputs["Coat Weight"].default_value = finish[1]; b.inputs["Coat Roughness"].default_value = .06
     return m
-final, slot = [], {}
+final, slot = [], {}; green.redraw(A)
 if BIG:
     shade = bpy.data.images.load(write(f"{WORK}/shade", np.full((4, 4, 3), .5))); shade.name = "shade"; shade.colorspace_settings.name = "Non-Color"
     for m in list(bpy.data.materials): m.name += "_before" if any(m.name == LOOKS[i].name for i in BIG) else ""
@@ -81,13 +81,14 @@ for me, q in parts.items():
     else: new.uv_layers.remove(new.uv_layers["Hero"])
     for x in nodes:
         if x.data == me: x.data = new
+plants = green.grown(A); nodes += [plants] if plants else []
 for o in list(sc.objects):
     if o not in nodes and o.type == "MESH": bpy.data.objects.remove(o)
 bpy.ops.object.select_all(action="DESELECT")
 for o in sc.objects: o.hide_set(False); o.hide_render = False; o.select_set(True)
 plain = f"{WORK}/plain.glb"; bpy.ops.export_scene.gltf(filepath=plain, export_format="GLB", use_selection=True, export_yup=True, export_animations=False, export_image_format="AUTO", export_tangents=True, export_vertex_color="ACTIVE" if BIG else "NONE", export_copyright="PandhuWibowo, CC BY 4.0"); out = {}
 kept = {im["name"] for im in split(plain)[0].get("images", [])}
-if BIG: from ground import PICTURES
-more = lambda i: {n: f for n, f in {**PICTURES[i], "shade": SHADE[i]}.items() if n in kept} if BIG else {}
+from ground import PICTURES
+more = lambda i: {n: f for n, f in {**PICTURES[i], **({"shade": SHADE[i]} if BIG else {})}.items() if n in kept}
 for i in range(max(1, min(4, (K // 1024).bit_length()))): k = f"{K // 1024 >> i}k"; out[k] = swap(plain, f"{OUT}/{NAME}_hero_{k}.glb", {f"{s}_{c}": SETS[s][sizes[s][i]][c] for s in SETS for c in ("color", "orm", "normal") if f"{s}_{c}" in kept} | more(i))
 json.dump(dict(name=NAME, triangles=sum(len(o.data.polygons) for o in nodes), bytes=out), open(f"{OUT}/{NAME}_hero.json", "w"), indent=1); say("GLB", {k: f"{v / 1e6:.1f} MB" for k, v in out.items()})

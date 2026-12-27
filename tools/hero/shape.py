@@ -26,7 +26,7 @@ def eased(q, widest=32., least=1.5):
     bend = (ang > least) & (ang < widest); pairs = np.unique(np.sort(np.stack([facet[f1[bend]], facet[f2[bend]]], 1), 1), axis=0)
     if not len(pairs): return q
     near = np.bincount(pairs.ravel(), minlength=n); curve = near >= 2; ok = curve[pairs].any(1); curve[pairs[ok].ravel()] = True; good = set(map(int, pairs[ok][:, 0] * n + pairs[ok][:, 1])); N = q["N"].astype(float).copy(); plain = dot(N, F[:, None]) > .9995; r = v.ravel(); order = np.argsort(r, kind="stable"); deg = np.bincount(r, minlength=nv); begin = np.r_[0, np.cumsum(deg)[:-1]]; w = np.arccos(np.clip(-dot(unit(np.roll(P, -1, 1) - P), np.roll(unit(np.roll(P, -1, 1) - P), 1, 1)), -1, 1)) * size[:, None]
-    table = np.sort(np.fromiter(good, np.int64, len(good)))
+    table = np.sort(np.fromiter(good, np.int64, len(good))) if good else np.array([-1])
     for k in np.unique(deg[deg > 1]):
         g = np.flatnonzero(deg == k)
         for part in np.array_split(g, max(1, len(g) * k * k // 4000000)):

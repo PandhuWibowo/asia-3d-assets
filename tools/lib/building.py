@@ -3,6 +3,7 @@ so the front (-Y) becomes +Z in glTF like every other asset. Each asset is a fun
 per level of detail; b.pick(high, medium, low) chooses how much to model."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shapes import *; from exporter import *
+FINE = os.environ.get("DETAIL") == "0"  # built as the source of a hero model
 
 # name: (sRGB colour, metallic, roughness, texture kind, metres covered by one texture repeat)
 SURFACES = {
@@ -16,7 +17,7 @@ SURFACES = {
     "cladding_brown": ("#8b5f45", .1, .6, "blocks", 10), "seat_red": ("#b3242a", 0, .6, "paving", 6), "seat_white": ("#d5d6d4", 0, .6, "paving", 6), "grass_pitch": ("#4f8a3a", 0, .95, "stain", 20), "track_red": ("#9b4d3a", 0, .9, "stain", 16), "glass_blue": ("#22323f", .1, .12, None, 1),
     "wood_warm": ("#a9713f", 0, .65, "stain", 5), "wall_cream": ("#e4d8c0", 0, .8, "stain", 9), "tiles_grey": ("#5d5f63", 0, .8, "shingles", 4), "tiles_red": ("#a5523a", 0, .8, "shingles", 4), "sign_magenta": ("#c4167f", 0, .5, None, 1), "sign_blue": ("#1d5fae", 0, .5, None, 1), "sign_white": ("#f2f2ee", 0, .5, None, 1),
     "castle_white": ("#e6e6e2", 0, .7, "stain", 16), "glass_green": ("#2f5a52", .1, .12, None, 1), "led_blue": ("#c9e2ff", 0, .3, None, 1), "tent_cream": ("#d9cbb0", 0, .8, "stain", 8), "stone_grey": ("#8b8f93", .05, .6, "blocks", 5), "stone_tan": ("#cbb096", 0, .7, "blocks", 5), "stone_brown": ("#8a6a4f", 0, .7, "blocks", 5), "gold_trim": ("#b08a4e", .5, .4, None, 1),
-    "paint_yellow": ("#e2b21c", 0, .6, None, 1), "paint_green": ("#2f7d4a", 0, .6, "stain", 10), "lamp_red": ("#e5261c", 0, .4, None, 1), "lamp_amber": ("#f0a11a", 0, .4, None, 1), "lamp_green": ("#19b765", 0, .4, None, 1), "hedge": ("#3e6b2c", 0, 1, "stain", 3),
+    "paint_yellow": ("#e2b21c", 0, .6, None, 1), "paint_green": ("#2f7d4a", 0, .6, "stain", 10), "lamp_red": ("#e5261c", 0, .4, None, 1), "lamp_amber": ("#f0a11a", 0, .4, None, 1), "lamp_green": ("#19b765", 0, .4, None, 1), "hedge": ("#3e6b2c", 0, 1, "stain", 3), "pot_clay": ("#b2603c", 0, .85, None, 1), "soil": ("#3a2a1e", 0, 1, None, 1),
 }
 # Interiors: how brightly a material shines by itself, and how much of the light a clear material blocks.
 GLOW, CLEAR = {}, {}
@@ -101,7 +102,7 @@ class Build:
         """Raised lettering, centred on a point and facing -Y before the turn. Blocks stand in for the letters when far away."""
         x, y, z = at; keep, part, self.part = self.matrix, self.part, "sign"; self.matrix = keep @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(turn), 4, "Z")
         if self.level < 2:
-            c = bpy.data.curves.new("t", "FONT"); c.body = words; c.size = size * 1.35; c.align_x = "CENTER"; c.extrude = depth / 2; c.resolution_u = 14 if os.environ.get("DETAIL") == "0" else self.pick(3, 1); o = bpy.data.objects.new("t", c); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+            c = bpy.data.curves.new("t", "FONT"); c.body = words; c.size = size * 1.35; c.align_x = "CENTER"; c.extrude = depth / 2; c.resolution_u = 14 if FINE else self.pick(3, 1); o = bpy.data.objects.new("t", c); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
             self._add(mat, [(v.co.x, -v.co.z, v.co.y) for v in me.vertices], [tuple(p.vertices) for p in me.polygons], False); bpy.data.objects.remove(o); bpy.data.meshes.remove(me); bpy.data.curves.remove(c)
         else: w = len(words) * size * .42; self.box(mat, -w, w, -depth / 2, depth / 2, size * .3, size * .7, bottom=True)
         self.matrix, self.part = keep, part
