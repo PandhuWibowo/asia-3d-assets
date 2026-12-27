@@ -1,6 +1,7 @@
 """A clump of banana plants: stems of rolled leaf sheaths, broad leaves that the wind has torn along their veins, dry ones that hang down, and a bunch of fruit with its purple flower."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "lib"))
 from plants import *
+DOUBLE = 2 if HERO else 1  # the hero has pictures that really are 8192 pixels wide at 8K
 LEAVES = 4  # whole leaves side by side: two green, one with yellow edges, one dry
 def leaves():
     """The veins of a banana leaf leave the rib in a gentle curve and run side by side to the edge, a few millimetres apart."""
@@ -11,7 +12,7 @@ def leaves():
             z = t / half; a = np.abs(z); s = u * 118 - a ** 1.35 * 9.5 + .35 * np.sin(u * 13 + w[0]); fine = np.sin(s * 6.2832); thick = np.sin(s * 6.2832 / 7 + w[1]); patch = np.sin(u * 7 + w[2] + z * 1.3) * np.sin(u * 17 + w[3] + a) * .5 + np.sin(u * 41 + w[4] + a * 3) * .2; mid = np.exp(-(z / .032) ** 2); near = np.exp(-(z / .10) ** 2); c = mix(dark, light, np.clip(.50 + .10 * fine + .08 * thick + .24 * patch - .08 * a, 0, 1)); c = mix(c, rib, near * .20); c = mix(c, rib, np.clip(mid * 1.15, 0, 1))
             rim = a + .05 * np.sin(s * .9 + w[5]) + .05 * np.sin(s * .23 + w[6]) + .10 * patch; dry = ss(rim, *((.97, 1.06) if k < 2 else (.80, 1.0) if k == 2 else (.3, 1.4))); c = mix(c, hexa("#8d6a35"), dry * .8); c = mix(c, hexa("#5a4020"), ss(np.sin(u * 53 + w[7]) * np.sin(a * 9 + s * .11 + w[8]) + .4 * patch, .86, 1.02) * (.55 if k < 3 else .8)); f = shape(u) * (1 - .018 * (np.sin(s * 1.7 + w[9]) > .6))
             return f, c, (fine * .00035 + thick * .0008 - mid * .009 + a * .004).astype(F32), (.34 + .05 * fine + (.42 if k == 3 else 0) + .3 * dry).astype(F32)
-        s = Spray(.5, 2., 1024 * FINER / 2.); s.leaf((0, .006), 0, 1.985, .488, look, 0, (0, 0), 0, 0, k); out.append(s)
+        s = Spray(.5, 2., 1024 * FINER * DOUBLE / 2.); s.leaf((0, .006), 0, 1.985, .488, look, 0, (0, 0), 0, 0, k); out.append(s)
     return out
 def skins():
     def stem(w):
@@ -19,7 +20,7 @@ def skins():
     def husk(w): n = w.noise; a, b = n(.06, 1, 4, .6, 5.), n(.0040, 2, 3, .6, 40.); c = mix(hexa("#5a4029"), hexa("#b9966a"), np.clip(.45 + .24 * a + .22 * b, 0, 1)); return c[ring], lit(.0012 * b + .0016 * a, w.px), np.dstack([1 + 0 * a, .90 + .03 * b, 0 * a])[ring]
     def fruit(w): n = w.noise; a, b, e = n(.05, 1, 3, .6), n(.0040, 2, 2), n(.012, 3, 4, .65, 2.5); v = w.Y / .25 + .5; c = mix(hexa("#7f9a2c"), hexa("#c3c04a"), np.clip(.42 + .24 * a + .30 * (v - .5), 0, 1)); c = mix(c, hexa("#6a5a2a"), ss(e + .4 * a, .95, 1.6) * .65); c = mix(c, hexa("#33251a"), ss(v, .94, .99)); return c[ring], lit(.0005 * a + .00012 * b, w.px), np.dstack([1 + 0 * a, .46 + .05 * b, 0 * a])[ring]
     def flower(w): n = w.noise; a, b, e = n(.08, 1, 4, .6), n(.0040, 2, 3, .6, 26.), n(.02, 3, 3); c = mix(hexa("#4a1330"), hexa("#8d3a55"), np.clip(.42 + .24 * a + .18 * b, 0, 1)); c = mix(c, hexa("#b99aa5"), ss(e + .4 * a, .6, 1.7) * .35); return c[ring], lit(.0006 * b + .0006 * a, w.px), np.dstack([1 + 0 * a, .46 + .06 * b, 0 * a])[ring]
-    for name, wide, long, f in (("banana_stem", .8, 1.6, stem), ("banana_husk", .4, .8, husk), ("banana_fruit", .25, .25, fruit), ("banana_flower", .25, .25, flower)): p = Plan(wide, long); p.tile = True; c, n, o = p.paint(512 * FINER / wide, f); skin(name, c.astype(F32), n.astype(F32), o.astype(F32))
+    for name, wide, long, f in (("banana_stem", .8, 1.6, stem), ("banana_husk", .4, .8, husk), ("banana_fruit", .25, .25, fruit), ("banana_flower", .25, .25, flower)): p = Plan(wide, long); p.tile = True; c, n, o = p.paint(512 * FINER * DOUBLE / wide, f); skin(name, c.astype(F32), n.astype(F32), o.astype(F32))
 def paint(): atlas("leaf_banana", leaves(), 1.08); skins()
 def leaf(base, yaw, pitch, L, W, bend, age, q, kind):
     """One leaf: a thick stalk that carries on as the rib, and a blade in strips. Every strip hangs a little lower than the one before, and the gaps follow the veins."""

@@ -102,8 +102,8 @@ def flare(seed=1, toes=6, high=.7, out=.9, rough=.05, long=6.):
     return f
 # ---------------------------------------------------------------- leaves
 class Spray:
-    """A picture of leaves, painted from the back to the front: colour, cover, direction, roughness, and the shade that upper leaves throw on lower ones. px = pixels per metre, y points up, 0 lies in the middle of the bottom edge."""
-    def __init__(s, wide, high, px): s.px, s.W, s.H = px, round(wide * px), round(high * px); s.c = np.zeros((s.H, s.W, 3), F32); s.a = np.zeros((s.H, s.W), F32); s.n = np.zeros((s.H, s.W, 3), F32); s.n[..., 2] = 1; s.r = np.full((s.H, s.W), .5, F32); s.o = np.ones((s.H, s.W), F32); s.wide, s.high = wide, high
+    """A picture of leaves, painted from the back to the front: colour, cover, direction, roughness, and the shade that upper leaves throw on lower ones. px = pixels per metre, y points up, 0 lies in the middle of the bottom edge. The sides of a hero picture can be halved three times."""
+    def __init__(s, wide, high, px): even = lambda v: max(8, round(v / 8) * 8) if HERO else round(v); s.px, s.W, s.H = px, even(wide * px), even(high * px); s.c = np.zeros((s.H, s.W, 3), F32); s.a = np.zeros((s.H, s.W), F32); s.n = np.zeros((s.H, s.W, 3), F32); s.n[..., 2] = 1; s.r = np.full((s.H, s.W), .5, F32); s.o = np.ones((s.H, s.W), F32); s.wide, s.high = wide, high
     def window(s, x0, y0, x1, y1): f = lambda v, m: int(np.clip(v, 0, m)); i0, i1, j0, j1 = f((x0 + s.wide / 2) * s.px, s.W), f((x1 + s.wide / 2) * s.px + 1, s.W), f(y0 * s.px, s.H), f(y1 * s.px + 1, s.H); return (slice(j0, j1), slice(i0, i1)), ((np.arange(i0, i1) + .5) / s.px - s.wide / 2).astype(F32)[None], ((np.arange(j0, j1) + .5) / s.px).astype(F32)[:, None]
     def leaf(s, at, angle, long, wide, look, bend=0., tilt=(0., 0.), tone=0., shade=.35, seed=0):
         """One leaf. angle: 0 = up, positive to the right (radians); bend = by how much its tip turns; tilt = how it leans (right, up); look = function (u, t, half width, size) -> (half width factor, colour, height in metres, roughness)."""

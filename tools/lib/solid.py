@@ -176,8 +176,8 @@ def crest(top=.75, bottom=.62, r=.006):
         return out
     return f
 POOL = ThreadPoolExecutor(max(2, (os.cpu_count() or 4) - 1))
-def solid(f, h, mat, count=None, smooth=38, true=True, out_of=None):
-    """The surface of a field, looked at every h metres; count = triangles of the hero model; out_of = a body in which nothing is needed."""
+def solid(f, h, mat, count=None, smooth=38, true=True, out_of=None, exact=False):
+    """The surface of a field, looked at every h metres; count = triangles of the hero model; out_of = a body in which nothing is needed; exact = normals from the field itself, so that wide smooth surfaces mirror without a ripple."""
     B = 24; h = h * GRID[LEVEL[0]]; lo, hi = np.floor((f.lo - 2 * h) / (h * B)).astype(int), np.ceil((f.hi + 2 * h) / (h * B)).astype(int); ax = [(np.arange(a, b) + .5) * B * h for a, b in zip(lo, hi)]; c = np.broadcast_to(f(ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :]), [len(a) for a in ax]); near = np.argwhere(np.abs(c) < B * h * 1.05 + 3 * h) + lo; w = 3 * h; G = openvdb.FloatGrid(background=w); G.gridClass = openvdb.GridClass.LEVEL_SET
     def look(o): a = [(np.arange(o[i] * B, o[i] * B + B)) * h for i in range(3)]; d = f(a[0][:, None, None], a[1][None, :, None], a[2][None, None, :]); return o, np.clip(np.broadcast_to(d, (B, B, B)), -w, w).astype(np.float32)
     for o, d in POOL.map(look, near):
@@ -187,7 +187,12 @@ def solid(f, h, mat, count=None, smooth=38, true=True, out_of=None):
     goal = int(count * COUNT[LEVEL[0]]) if count else None
     if goal and goal < len(T): p, T = fewer(p, T, goal)
     if true: p = settle(f, p, h)
-    return Piece(p[T], mat, smooth=smooth)
+    q = Piece(p[T], mat, smooth=smooth)
+    if exact and not LEVEL[0]:
+        e = h * .5; g = lambda a: np.stack([f(*(a[:, k] + (e if k == i else 0) for k in range(3))) - f(*(a[:, k] - (e if k == i else 0) for k in range(3))) for i in range(3)], 1); order = np.lexsort(np.floor(p / .04).astype(int).T); n = np.empty_like(p)
+        for part, a in zip(np.array_split(order, len(order) // 2000 + 1), POOL.map(lambda i: g(p[i]), np.array_split(order, len(order) // 2000 + 1))): n[part] = a
+        n = unit(n)[T]; q.N = np.where((dot(n, q.N) > math.cos(math.radians(smooth * .6)))[..., None], n, q.N)
+    return q
 def settle(f, p, h, rounds=2):
     """Moves points exactly onto the surface."""
     e = h * .25

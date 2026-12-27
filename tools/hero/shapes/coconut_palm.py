@@ -12,7 +12,7 @@ def leaflets():
             for s in range(3 if k > 3 else 1): f = np.where((np.abs(z - .55 * np.sin(w[7 + s])) < (u - .60 - .12 * s) * .16) & (u > .60 + .12 * s), 0 * f, f)  # split ends
             return f, c, (-mid * .0012 + vein * .00022 + np.abs(z) * .0030).astype(F32), (.40 + .08 * vein + (.25 if old else 0)).astype(F32)
         looks.append(look)
-    s = Spray(.5, 1., 1024 * FINER / 1.); w = .5 / KINDS
+    s = Spray(.5, 1., 1024 * FINER * (2 if HERO else 1) / 1.); w = .5 / KINDS
     for k, look in enumerate(looks): s.leaf((-.25 + (k + .5) * w, .004), 0, .992, w * .94, look, 0, (0, 0), 0, 0, k)
     return [s]
 def trunk_skin():
@@ -26,7 +26,7 @@ def small_skins():
     def stem(w): n = w.noise; a, b, c_ = n(.05, 1, 3, .6, 5.), n(.004, 2, 3, .6, 24.), n(.012, 3, 3, .6, 3.); c = mix(hexa("#6f7a2e"), hexa("#b8ac55"), np.clip(.45 + .25 * a + .16 * b, 0, 1)); c = mix(c, hexa("#7a5a34"), ss(a + .6 * c_, .7, 1.5) * .75); return c[ring], lit(.0005 * b + .0004 * a, w.px), (.48 + .06 * b)[ring]
     def nut(w): n = w.noise; a, b, c_ = n(.09, 1, 4, .6), n(.006, 2, 3, .6), n(.030, 3, 4, .65, 3.); v = w.Y / .4 + .5; c = mix(hexa("#5f7f25"), hexa("#a5a43a"), np.clip(.40 + .28 * a + .10 * b, 0, 1)); c = mix(c, hexa("#b98b3a"), ss(v + .25 * a, .78, 1.05) * .7); c = mix(c, hexa("#5a4023"), ss(c_ + .5 * a, .75, 1.35) * .85); return c[ring], lit(.0012 * a + .00025 * b, w.px), (.44 + .10 * ss(c_, .3, 1.2) + .03 * b)[ring]
     def fibre(w): n = w.noise; a, b, c_ = n(.0040, 1, 3, .6, 34.), n(.0040, 2, 3, .6, .03), n(.09, 3, 3); c = mix(hexa("#3a2615"), hexa("#a07a4b"), np.clip(.42 + .26 * a + .20 * b + .14 * c_, 0, 1)); return c[ring], lit(.0012 * a + .0010 * b, w.px), (.92 + 0 * a)[ring]
-    for name, wide, f in (("palm_stem", .4, stem), ("coconut", .4, nut), ("palm_fibre", .4, fibre)): p = Plan(wide, wide); p.tile = True; c, n, ro = p.paint(512 * FINER / wide, f); skin(name, c.astype(F32), n.astype(F32), np.dstack([np.ones_like(ro), ro, 0 * ro]).astype(F32))
+    for name, wide, f in (("palm_stem", .4, stem), ("coconut", .4, nut), ("palm_fibre", .4, fibre)): p = Plan(wide, wide); p.tile = True; c, n, ro = p.paint(512 * FINER * (2 if HERO else 1) / wide, f); skin(name, c.astype(F32), n.astype(F32), np.dstack([np.ones_like(ro), ro, 0 * ro]).astype(F32))
 def paint(): trunk_skin(); atlas("leaf_palm", leaflets(), 1.12); small_skins()
 def path(base, yaw, pitch, L, bend, n, side=0.):
     """The rib of a frond: it leaves at the angle `pitch` and bends down more and more."""
