@@ -101,7 +101,7 @@ class Build:
         """Raised lettering, centred on a point and facing -Y before the turn. Blocks stand in for the letters when far away."""
         x, y, z = at; keep, part, self.part = self.matrix, self.part, "sign"; self.matrix = keep @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(turn), 4, "Z")
         if self.level < 2:
-            c = bpy.data.curves.new("t", "FONT"); c.body = words; c.size = size * 1.35; c.align_x = "CENTER"; c.extrude = depth / 2; c.resolution_u = self.pick(3, 1); o = bpy.data.objects.new("t", c); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+            c = bpy.data.curves.new("t", "FONT"); c.body = words; c.size = size * 1.35; c.align_x = "CENTER"; c.extrude = depth / 2; c.resolution_u = 14 if os.environ.get("DETAIL") == "0" else self.pick(3, 1); o = bpy.data.objects.new("t", c); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
             self._add(mat, [(v.co.x, -v.co.z, v.co.y) for v in me.vertices], [tuple(p.vertices) for p in me.polygons], False); bpy.data.objects.remove(o); bpy.data.meshes.remove(me); bpy.data.curves.remove(c)
         else: w = len(words) * size * .42; self.box(mat, -w, w, -depth / 2, depth / 2, size * .3, size * .7, bottom=True)
         self.matrix, self.part = keep, part

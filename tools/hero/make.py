@@ -1,12 +1,12 @@
 """Makes a hero model from the normal build of an asset: rounds the shape, lays it out flat, paints it by the kind of each material (recipes.py), and writes a GLB for every texture size.
     blender -b --factory-startup -P make.py -- gas_cylinder source.glb info.json work out 8192"""
 import bpy, json, math, os, sys, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+NAME, SOURCE, INFO, WORK, OUT, K = sys.argv[sys.argv.index("--") + 1:][:6]; K = int(K); os.makedirs(WORK, exist_ok=True); os.makedirs(OUT, exist_ok=True); os.environ.update(HERO=OUT, SHARP=str(K // 1024))  # before the imports: ground.py reads the size when it is loaded
 from asset import Asset
 from bake import as_image, corners, fill, flat, masks, normals, say
 from nodes import G, X
 from pack import half, split, swap, textures, write
 import large, recipes, shape
-NAME, SOURCE, INFO, WORK, OUT, K = sys.argv[sys.argv.index("--") + 1:][:6]; K = int(K); os.makedirs(WORK, exist_ok=True); os.makedirs(OUT, exist_ok=True); os.environ.update(HERO=OUT, SHARP=str(K // 1024))
 A = Asset(NAME, SOURCE, INFO); BIG = large.prepare(A, A.own); SHADE = []; sc = bpy.context.scene; own, LOOKS, nodes, first, parts, lo, hi, D, low, high, thing = A.own, A.looks, A.nodes, A.first, A.parts, A.lo, A.hi, A.size, A.low, A.high, A.thing; radius, near, far = A.radius, A.near, A.far
 stand = [bpy.data.materials.new(l.name + "_stand") for l in LOOKS]; W = {}
 for me, q in parts.items(): o = bpy.data.objects.new(first[me].name + "_hero", shape.build(me.name + "_hero", q, stand)); sc.collection.objects.link(o); W[me] = o

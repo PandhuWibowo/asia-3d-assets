@@ -12,7 +12,27 @@ def solid(q):
     """Without triangles that have two corners in the same place. Blender falls over them."""
     P = q["P"].astype(np.float32); ok = np.all([np.abs(P[:, i] - P[:, j]).max(1) > 1e-7 for i, j in ((0, 1), (1, 2), (2, 0))], 0); return {k: v[ok] for k, v in q.items()}
 def flats(q): P = q["P"].astype(float); c = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); size = np.linalg.norm(c, axis=1); return P, c / np.maximum(size, 1e-14)[:, None], size / 2
-def pieces(q): first, v = ids(q["P"]); T = v.reshape(-1, 3); return labels(T, len(first)), T, len(first)
+def pieces(q):
+    """(number of the body of every triangle, point numbers of its corners, how many points there are). A body holds together along its edges. Two bars that only meet in a corner of a window frame stay two, and no point belongs to both."""
+    v = ids(q["P"])[1].ravel(); n = len(v) // 3; T = v.reshape(n, 3); nv = int(v.max()) + 1 if n else 0
+    if not n: return np.zeros(0, int), T, 0
+    a, b = T.astype(np.int64).ravel(), np.roll(T, -1, 1).astype(np.int64).ravel(); e = np.unique(np.minimum(a, b) * nv + np.maximum(a, b), return_inverse=True)[1].ravel(); count = np.bincount(e); order = np.argsort(e, kind="stable"); end = np.cumsum(count); two = count == 2; A, B = [order[end[two] - 2] // 3], [order[end[two] - 1] // 3]; many = np.flatnonzero(count > 2)
+    if len(many):
+        P, F, _ = flats(q); X = q["P"].reshape(-1, 3).astype(float); inner = unit(P.mean(1)[:, None] - P); go = unit(np.roll(P, -1, 1) - P).reshape(-1, 3); into = unit(inner.reshape(-1, 3) - go * dot(inner.reshape(-1, 3), go)[:, None])  # from the edge towards the middle of the triangle
+        for k in many:  # more than two triangles at one edge: those belong together that enclose the smallest wedge, and next to each other in the file if several do
+            c = order[end[k] - count[k]:end[k]]; one, two_ = c[a[c] < b[c]], c[a[c] > b[c]]
+            if not len(one) or not len(two_) or len(c) > 64: continue
+            f, g = one // 3, two_ // 3; x = into[one] @ into[two_].T; y = -np.einsum("ij,kj->ik", F[f], into[two_]); wedge = np.degrees(np.arctan2(y, x)) % 360.; wedge = np.where(wedge < .5, 360., wedge); far = np.abs(f[:, None] - g[None]); used = set(), set()
+            for i in np.lexsort((far.ravel(), np.round(wedge, 0).ravel())):
+                i, j = divmod(int(i), len(g))
+                if i in used[0] or j in used[1]: continue
+                used[0].add(i); used[1].add(j); A.append(f[i:i + 1]); B.append(g[j:j + 1])
+    A, B = np.concatenate(A), np.concatenate(B); lab = np.arange(n)
+    while True:
+        new = lab.copy(); m = np.minimum(new[A], new[B]); np.minimum.at(new, A, m); np.minimum.at(new, B, m); new = new[new]
+        if (new == lab).all(): break
+        lab = new
+    part = np.unique(lab, return_inverse=True)[1].ravel(); own = np.unique(np.repeat(part, 3).astype(np.int64) * nv + v, return_inverse=True)[1].ravel(); return part, own.reshape(n, 3), int(own.max()) + 1
 # ---------------------------------------------------------------- shape
 def meet(A, B, eps):
     """True if a triangle of A and one of B overlap in the plane."""

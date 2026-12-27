@@ -6,6 +6,7 @@ import tempfile
 from contextlib import contextmanager
 from mathutils import noise
 TEXTURES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "textures"); TMP = tempfile.mkdtemp()
+FINE = os.environ.get("DETAIL") == "0"  # built as the source of a hero model: round letters, and whatever else a script adds for a close camera
 # name: (texture set, metres per repeat, tint, options). white=True evens out the photo so the tint decides the colour.
 SURFACES = {
     "planks": ("brown_planks_03", 2, "#ffffff", {}), "planks_old": ("weathered_planks", 2, "#ffffff", {}), "planks_warm": ("weathered_planks", 2, "#b98a5c", dict(white=True)), "timber": ("brown_planks_03", 2, "#8a5a36", dict(white=True)),
@@ -112,7 +113,7 @@ class Model:
                 if (Vector(p) - Vector(q)).length > .05: self.tube(mat, [p, q], .085, 8, 1)
     def text(self, mat, words, size, y=0, z=0, x=0, depth=.012, detail=1):
         if detail > 2 - self.level: return
-        c = bpy.data.curves.new("t", "FONT"); c.body = words; c.size = size; c.extrude = depth; c.align_x = "CENTER"; c.align_y = "CENTER"; c.resolution_u = 2; o = bpy.data.objects.new("t", c); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); V = [(x + v.co.x, y - v.co.z, z + v.co.y) for v in me.vertices]; self.mesh(mat, V, [tuple(p.vertices) for p in me.polygons], [(v[0], v[2]) for v in V], detail); bpy.data.objects.remove(o)
+        c = bpy.data.curves.new("t", "FONT"); c.body = words; c.size = size; c.extrude = depth; c.align_x = "CENTER"; c.align_y = "CENTER"; c.resolution_u = 14 if FINE else 2; o = bpy.data.objects.new("t", c); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); V = [(x + v.co.x, y - v.co.z, z + v.co.y) for v in me.vertices]; self.mesh(mat, V, [tuple(p.vertices) for p in me.polygons], [(v[0], v[2]) for v in V], detail); bpy.data.objects.remove(o)
     def cards(self, mat, centres, size, out=None, up=None, cross=1, center=None, jitter=.35):
         """Leaf cards; the shading normals point away from `center`, which keeps the crown soft."""
         V, F, UV, NO = [], [], [], []; rng = self.rng; center = np.zeros(3) if center is None else np.array(center, float)
