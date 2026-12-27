@@ -1477,6 +1477,18 @@
       "tower_ribbon.glb": 395624,
       "tower_ribbon_lod1.glb": 372136,
       "tower_ribbon_lod2.glb": 328112
+    },
+    "hero": {
+      "triangles": 30296,
+      "release": "hero",
+      "files": {
+        "8k": 156486584,
+        "4k": 47607316,
+        "2k": 15353460,
+        "1k": 7527384
+      },
+      "web": 1694444,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/tower_ribbon_hero_{size}.glb"
     }
   },
   {
