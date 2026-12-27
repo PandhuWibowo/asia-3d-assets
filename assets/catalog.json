@@ -3631,6 +3631,18 @@
       "bonang.glb": 1108636,
       "bonang_lod1.glb": 691012,
       "bonang_lod2.glb": 512128
+    },
+    "hero": {
+      "triangles": 67420,
+      "release": "hero",
+      "files": {
+        "8k": 45974452,
+        "4k": 16196924,
+        "2k": 6815272,
+        "1k": 3894140
+      },
+      "web": 757564,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bonang_hero_{size}.glb"
     }
   },
   {
@@ -3664,6 +3676,18 @@
       "gambang.glb": 459340,
       "gambang_lod1.glb": 419764,
       "gambang_lod2.glb": 368936
+    },
+    "hero": {
+      "triangles": 4530,
+      "release": "hero",
+      "files": {
+        "8k": 38873808,
+        "4k": 12321140,
+        "2k": 3985664,
+        "1k": 1415644
+      },
+      "web": 465192,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gambang_hero_{size}.glb"
     }
   },
   {
@@ -3742,6 +3766,18 @@
       "gender.glb": 749708,
       "gender_lod1.glb": 632632,
       "gender_lod2.glb": 549672
+    },
+    "hero": {
+      "triangles": 40820,
+      "release": "hero",
+      "files": {
+        "8k": 46518304,
+        "4k": 16429152,
+        "2k": 6550924,
+        "1k": 3314136
+      },
+      "web": 801756,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gender_hero_{size}.glb"
     }
   },
   {
@@ -3867,6 +3903,18 @@
       "kenong.glb": 1343884,
       "kenong_lod1.glb": 840328,
       "kenong_lod2.glb": 558716
+    },
+    "hero": {
+      "triangles": 110182,
+      "release": "hero",
+      "files": {
+        "8k": 53982560,
+        "4k": 21106388,
+        "2k": 10433956,
+        "1k": 6915288
+      },
+      "web": 1282160,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/kenong_hero_{size}.glb"
     }
   },
   {
@@ -3902,6 +3950,18 @@
       "saron.glb": 581836,
       "saron_lod1.glb": 506708,
       "saron_lod2.glb": 447096
+    },
+    "hero": {
+      "triangles": 34494,
+      "release": "hero",
+      "files": {
+        "8k": 41454912,
+        "4k": 14147352,
+        "2k": 5401280,
+        "1k": 2647164
+      },
+      "web": 607184,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/saron_hero_{size}.glb"
     }
   },
   {
