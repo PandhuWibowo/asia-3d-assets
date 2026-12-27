@@ -27,7 +27,7 @@ def sort(name, metal, alpha, glow, cut):
     return "bare" if metal > .6 else "plastic"
 # How much a kind of thing is used: 0 = from the shop, 1 = years in the street. dirt = dust and mud from outside.
 USE = dict(vehicles=(.5, .55), street=(.65, .6), market=(.7, .55), buildings=(.6, .5), instruments=(.28, .12), furniture=(.32, .15), interiors=(.22, .12), gear=(.25, .15), products=(.12, .05), landmarks=(.5, .4), nature=(.3, .3), parts=(.30, .16), textiles=(.06, .02))
-OWN = dict(luxury_mpv=(.06, .10), maxi_scooter_elegant=(.14, .2), maxi_scooter_sport=(.14, .2), underbone_motorcycle=(.32, .35), becak=(.62, .6), delman=(.42, .4), city_bus=(.4, .55), intercity_bus=(.35, .5), pickup_truck=(.5, .5), gas_cylinder=(1., .45), water_gallon=(.35, .1), office_desk=(.14, .05), office_chair=(.2, .1), meeting_table=(.12, .05),
+OWN = dict(luxury_mpv=(.06, .10), maxi_scooter_elegant=(.14, .13), maxi_scooter_sport=(.14, .13), underbone_motorcycle=(.32, .35), becak=(.62, .6), delman=(.42, .4), city_bus=(.4, .55), intercity_bus=(.35, .5), pickup_truck=(.5, .5), gas_cylinder=(1., .45), water_gallon=(.35, .1), office_desk=(.14, .05), office_chair=(.2, .1), meeting_table=(.12, .05),
     filing_cabinet=(.4, .12), plastic_chair=(.45, .35), plastic_stool=(.45, .35), wooden_crate=(.8, .5), delivery_bag=(.45, .35), ojol_helmet=(.35, .2), desktop_computer=(.18, .1), smartphone=(.1, .02), feature_phone=(.5, .1), bubble_tea_stand=(.2, .15), downhill_bike=(.55, .50))
 class Thing:
     """Masks that all recipes of one model share. low = height up to which the road splashes."""
@@ -87,6 +87,10 @@ def anodized(g, t, b):
 def lacquer(g, t, b):
     """Painted plastic, as the body of a motorcycle: under a chip lies black plastic, and nothing rusts."""
     return paint(g, t, b, "#2a2b2d", 0., True)
+def enamel(g, t, b):
+    """The paint of a car that is washed every week: smooth and deep, with the finest waves of the spray gun, hair-thin rings from the sponge, and a breath of dust near the road."""
+    m = t.masks(g); w = t.wear; ring = scratches(g, .10 + w * .5, seed=20); peel = g.fine(130, 2, .5, seed=5) * .000012 + g.fine(36, 2, .5, seed=6) * .000030; c = g.mix((m["cav"] * .35 * (t.dirt + .1)).clamp(), b["color"], GRIME); c = g.mix(ring * .10, c, g.mix(.5, b["color"], "#d8d8d6"))
+    return soiled(g, m, dict(color=c, rough=(b["rough"] * .85 + ring * .10 + (m["mid"] - .5) * .03).max(.06), metal=b["metal"], height=(peel - ring * .000008) / g.k), t, .55, .8, .30)
 def cast(g, t, b):
     """Aluminium from the mould: a fine pebbled skin, dull where it oxidised, bright on worn edges, with oil and road dust in the corners."""
     m = t.masks(g); w = t.wear; skin = g.fine(620, 3, .65, seed=1, gain=1.5); dull = g.ss(g.fine(14, 4, .6, seed=6, gain=1.7) * .6 + m["big"] * .4, .42, .80); s = scratches(g, .16 + w * .5, seed=50); oil = g.ss(m["cav"] * .90 + (g.fine(38, 5, .62, seed=9, gain=1.7) - .5) * .60, .34, .85) * min(.30 + t.dirt, 1.)
@@ -94,7 +98,7 @@ def cast(g, t, b):
     return soiled(g, m, dict(color=c, rough=(b["rough"] + .05 + (skin - .5) * .16 + dull * .12 - m["edge"] * .10 + s * .06 + oil * .10).max(.15), metal=g.math("MULTIPLY", 1. - oil * .75, k), height=(skin * .00007 + g.fine(150, 2, seed=5) * .00008 - s * .00002 + oil * m["fine"] * .00010) / g.k), t, .8, .8, .7)
 def grained(g, t, b):
     """Black plastic from a mould with a leather grain. The sun turns it grey, and it is never quite clean between the grains."""
-    q = plastic(g, t, b); cell, _ = g.dots(780 * g.k, feature="DISTANCE_TO_EDGE"); ridge = g.ss(cell, .02, .20); return {**q, "color": g.mix((1. - ridge) * .30 * (t.dirt + .2), q["color"], DUST), "height": q["height"] + ridge * .00008 / g.k}
+    q = plastic(g, t, b); cell, _ = g.dots(780 * g.k, feature="DISTANCE_TO_EDGE"); ridge = g.ss(cell, .02, .20); return {**q, "color": g.mix((1. - ridge) * (.34 * t.dirt + .02), q["color"], DUST), "height": q["height"] + ridge * .00008 / g.k}
 def slick(g, t, b):
     """Hard black legs of a fork: polished along their length, with a film of oil, a few hair-thin scratches, and hardly any dust."""
     m = t.masks(g); br = grain(g, 900., 5., detail=2.); s = scratches(g, .16 + t.wear * .22, seed=70); film = g.ss(m["big"] * .6 + m["mid"] * .4, .40, .72); c = g.mix(s * .45, b["color"], "#8c8e90"); return soiled(g, m, dict(color=c, rough=(b["rough"] + (br - .5) * .07 + film * .07 + s * .10).max(.05), metal=b["metal"], height=((br - .5) * .000006 - s * .000012) / g.k), t, .30, .35, .3)
@@ -186,7 +190,7 @@ def fur(g, t, b): m = t.masks(g); n = g.fine(520, 3, .6, stretch=(1, 1, .14)); c
 def mirror(g, t, b): f = film(g, t) * .7; return dict(color=g.mix(f, b["color"], HAZE), rough=.02 + f * .45, metal=1. - f, height=0.)
 def leaf(g, t, b): return {**b, "metal": 0.}
 def alloy(g, t, b): return paint(g, t, b, "#8f9294", 0.)
-KINDS = dict(lacquer=lacquer, cast=cast, grained=grained, anodized=anodized, slick=slick, greasy=greasy, rotor=rotor, paint=paint, alloy=alloy, laminate=laminate, bare=bare, chrome=chrome, gilt=gilt, rust=rust, plastic=plastic, rubber=rubber, tyre=tyre, wood=wood, cloth=cloth, knit=knit, net=net, leather=leather, print=printed, paper=paper, food=food, fruit=fruit, liquid=liquid, stone=stone, glass=glass, clear=clear, water=water, mirror=mirror, leaf=leaf, lens=lens, fur=fur)
+KINDS = dict(lacquer=lacquer, enamel=enamel, cast=cast, grained=grained, anodized=anodized, slick=slick, greasy=greasy, rotor=rotor, paint=paint, alloy=alloy, laminate=laminate, bare=bare, chrome=chrome, gilt=gilt, rust=rust, plastic=plastic, rubber=rubber, tyre=tyre, wood=wood, cloth=cloth, knit=knit, net=net, leather=leather, print=printed, paper=paper, food=food, fruit=fruit, liquid=liquid, stone=stone, glass=glass, clear=clear, water=water, mirror=mirror, leaf=leaf, lens=lens, fur=fur)
 # Signs, plates, and labels get finer texture than the rest, dark insides less.
 SHARPER = dict(print=1.7, paper=1.2, glass=.7, clear=.8, mirror=.6, stone=.8, liquid=.6)
 # Settings of single assets for make.py: kinds = {material: kind}, sharper = {material: factor}, budget = triangles, reach, tol, keep_hidden, ground
@@ -203,6 +207,9 @@ OWN_SHAPE = {
 UNDERBONE = dict({k: "lacquer" for k in ("paint", "paint_black", "paint_silver")}, **{k: "cast" for k in ("cast_silver", "cast_dark", "engine_fin")}, **{k: "plastic" for k in ("plastic", "meter_black", "meter_white", "lamp_green", "lamp_blue", "button_yellow", "button_grey", "plate_white", "plate_black")}, **{k: "bare" for k in ("steel", "zinc", "bolt")}, **{k: "rubber" for k in ("rubber", "rubber_grip", "hose_rubber", "cable_black", "vinyl_seam")},
     plastic_grain="grained", wheel_alloy="alloy", steel_black="paint", exhaust_black="paint", chrome="chrome", lamp_chrome="chrome", disc="rotor", tyre="tyre", vinyl_seat="leather", glass_lamp="clear", glass_meter="clear", red="lens", orange="lens", mirror="mirror")
 OWN_SHAPE["underbone_motorcycle"] = dict(kinds=UNDERBONE, tol=.0001, budget=900000, reach=.12, fine=1.6)
+SCOOTER = dict(paint="enamel", paint2="enamel", plastic="grained", plastic_smooth="plastic", grey="plastic", engine="cast", rim="alloy", steel="bare", steel_dark="paint", gold="anodized", seat="leather", brake_disc="rotor", plate="plastic", plate_text="plastic", rubber="tyre", screen="plastic")
+for n in "elegant", "sport": OWN_SHAPE[f"maxi_scooter_{n}"] = dict(kinds=SCOOTER, tol=.0002, budget=340000, reach=.12, fine=1.6)
+OWN_SHAPE["luxury_mpv"] = dict(kinds=dict(paint="enamel", plastic="grained", plastic_smooth="plastic", screen="plastic", brake_disc="rotor", steel="alloy", plate="plastic", plate_text="plastic", rubber="tyre", fabric="cloth", seat_leather="leather"), tol=.0004, budget=420000)
 def settings(name):
     """What OWN_SHAPE says about an asset. The spare parts of the bike take the kinds of the bike."""
     return OWN_SHAPE.get(name) or (dict(kinds=OWN_SHAPE["downhill_bike"]["kinds"], budget=520000) if name.startswith("bike_") else {})
