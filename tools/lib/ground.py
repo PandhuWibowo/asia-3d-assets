@@ -23,10 +23,17 @@ class Plan:
         if k not in s.memo: r = np.random.default_rng([zlib.crc32(str(key).encode()), *shape]); s.memo[k] = (r.random(shape, F32) if flat else r.standard_normal(shape, F32))
         return s.memo[k]
     def paint(s, px, f, rows=192):
-        """Runs f(window) in strips on all processors and puts the strips together. px = pixels per metre."""
+        """Runs f(window) in strips on all processors and puts the strips together. px = pixels per metre. The sides of the picture become multiples of 8, so that it can be halved three times."""
+        W = round(s.wide * px); px = max(8, round(W / 8) * 8) / s.wide if HERO and W % 8 else px; H = round(s.long * px)
+        if HERO and H % 8: return [stretched(a, round(H / 8) * 8) for a in s.paint_(px, f, rows)]
+        return s.paint_(px, f, rows)
+    def paint_(s, px, f, rows):
         H = round(s.long * px); parts = [(a, min(a + rows, H)) for a in range(0, H, rows)]
         with ThreadPoolExecutor(int(os.environ.get("THREADS", os.cpu_count()))) as ex: out = list(ex.map(lambda r: f(Window(s, px, *r)), parts))
         return [np.concatenate(a) for a in zip(*out)]
+def stretched(a, n):
+    """A picture that repeats along its rows, with n rows."""
+    H = len(a); t = (np.arange(n) + .5) * H / n - .5; j = np.floor(t).astype(int); k = (t - j).astype(F32).reshape(-1, *[1] * (a.ndim - 1)); return a[j % H] * (1 - k) + a[(j + 1) % H] * k
 def along_wall(plan, px, f):
     """A picture for a wall that is plan.long metres long and plan.wide metres high. Only y repeats in a plan, so the wall is painted lying down and turned here."""
     c, n, ro = plan.paint(px, f); return c.swapaxes(0, 1), n.swapaxes(0, 1)[..., [1, 0, 2]], ro.swapaxes(0, 1)
