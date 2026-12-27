@@ -4,6 +4,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 from bake import corners, say
+from layout import lay
 unit = lambda a: a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-12)
 dot = lambda a, b: (a * b).sum(-1)
 def ids(P): q = (P.reshape(-1, 3).astype(np.float32) + 0.).copy(); return np.unique(q.view(np.dtype((np.void, 12))).ravel(), return_index=True, return_inverse=True)[1:]
@@ -105,16 +106,8 @@ def clean(q):
 def get(o, layer="Hero"): a = np.empty(len(o.data.loops) * 2, np.float32); o.data.uv_layers[layer].uv.foreach_get("vector", a); return a.reshape(-1, 3, 2).astype(float)
 def put(o, u, layer="Hero"): o.data.uv_layers[layer].uv.foreach_set("vector", u.astype(np.float32).ravel()); o.data.update()
 def islands(o, u): _, v = ids(corners(o, ())["P"]); key = np.column_stack([v, np.round(u.reshape(-1, 2) * 1e6)]).astype(np.int64); k = np.unique(key, axis=0, return_inverse=True)[1].ravel(); return labels(k.reshape(-1, 3), k.max() + 1)
-def unwrap(objects, weight, margin=.0016, angle=66):
+def unwrap(objects, weight, margin=.0012):
     """Cuts the surface into flat pieces and packs them into one square. weight(object) = how much sharper than usual each triangle should be; a piece takes the average.
     The materials are away meanwhile: Blender corrects for the shape of the picture in the active material, and that stretches every piece it rotates."""
-    kept = {o: list(o.data.materials) for o in objects}; [o.data.materials.__setitem__(i, None) for o in objects for i in range(len(o.data.materials))]; bpy.ops.object.select_all(action="DESELECT")
-    for o in objects: o.select_set(True); o.data.uv_layers.active = o.data.uv_layers["Hero"]
-    bpy.context.view_layer.objects.active = objects[0]; ts = bpy.context.scene.tool_settings; ts.use_uv_select_sync = True; ts.mesh_select_mode = (False, False, True)
-    def edit(*steps): bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.uv.select_all(action="SELECT"); [s() for s in steps]; bpy.ops.object.mode_set(mode="OBJECT")
-    edit(lambda: bpy.ops.uv.smart_project(angle_limit=math.radians(angle), island_margin=0, area_weight=0, correct_aspect=False, scale_to_bounds=False), lambda: bpy.ops.uv.average_islands_scale()); total = 0
-    for o in objects:
-        u = get(o); k = islands(o, u); n = k.max() + 1; total += n; P = corners(o, ())["P"].astype(float); a = np.maximum(np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1), 1e-12); w = np.bincount(k, a * weight(o), n) / np.bincount(k, a, n); put(o, u * w[k][:, None, None])
-    edit(lambda: bpy.ops.uv.pack_islands(rotate=True, rotate_method="CARDINAL", scale=True, margin_method="FRACTION", margin=margin, shape_method="CONCAVE" if total < 2500 else "AABB"))
-    for o, m in kept.items(): [o.data.materials.__setitem__(i, x) for i, x in enumerate(m)]
+    kept = {o: list(o.data.materials) for o in objects}; [o.data.materials.__setitem__(i, None) for o in objects for i in range(len(o.data.materials))]; total = lay(objects, weight, margin); [o.data.materials.__setitem__(i, x) for o, m in kept.items() for i, x in enumerate(m)]
     d = [(lambda u, P: (np.abs(np.cross(u[:, 1] - u[:, 0], u[:, 2] - u[:, 0])), np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1)))(get(o), corners(o, ())["P"].astype(float)) for o in objects]; s, a = (np.concatenate(x) for x in zip(*d)); say(f"layout: {total} pieces, {s.sum() / 2:.0%} of the texture used, {math.sqrt(s.sum() / a.sum()):.3f} of its width a metre"); return math.sqrt(s.sum() / a.sum())
