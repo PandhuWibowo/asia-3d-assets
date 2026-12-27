@@ -1,12 +1,12 @@
 // Stools, crates, and pots that fly when somebody rides into them, and are back in place a while later.
 import * as THREE from 'three'
-import { KERB } from './town.js'
+import { KERB, many } from './town.js'
 
 export class Loose {
   constructor(town) {
-    this.group = new THREE.Group(); this.things = town.loose.map(t => ({ ...t, y: town.height(t.x, t.z), home: { ...t }, v: new THREE.Vector3(), spin: new THREE.Vector3(), q: new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), t.turn), away: 0 })); this.sets = []
-    for (const [name, all] of Map.groupBy(this.things, t => t.name)) for (const { geometry, material } of town.kinds[name].parts) { const m = new THREE.InstancedMesh(geometry, material, all.length); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; this.group.add(m); this.sets.push({ m, all }) }
-    this.draw()
+    this.group = new THREE.Group(); this.things = town.loose.map(t => ({ ...t, y: town.height(t.x, t.z), home: { ...t }, at: new THREE.Matrix4(), light: [], v: new THREE.Vector3(), spin: new THREE.Vector3(), q: new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), t.turn), away: 0 })); this.sets = []
+    for (const [name, all] of Map.groupBy(this.things, t => t.name)) for (const part of town.kinds[name].parts) { const m = many(part, all.length, name in town.models.heroes); this.group.add(m); this.sets.push({ m, all }); all.forEach((t, i) => t.light.push([m, i])) }
+    this.copies = this.things.filter(t => t.name in town.models.heroes); this.draw()
   }
   step(dt, rider) {
     let hits = 0; this.moving = false; const turn = new THREE.Quaternion(), axis = new THREE.Vector3()
@@ -17,5 +17,5 @@ export class Loose {
     }
     return hits
   }
-  draw() { const at = new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3(); for (const { m, all } of this.sets) { all.forEach((t, i) => m.setMatrixAt(i, at.compose(p.set(t.x, t.y, t.z), t.q, one))); m.instanceMatrix.needsUpdate = true } }
+  draw() { const one = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3(); for (const t of this.things) t.at.compose(p.set(t.x, t.y, t.z), t.q, one); for (const { m, all } of this.sets) { all.forEach((t, i) => m.setMatrixAt(i, t.at)); m.instanceMatrix.needsUpdate = true } }
 }

@@ -20,7 +20,8 @@ export class Shift {
     if (this.over) return; this.clock -= dt; if (this.phase === 'carry') this.heat = Math.max(0, this.heat - dt / this.cools); if (this.clock <= 0) { this.clock = 0; this.over = true; this.tell('over', this); return }
     const d = Math.hypot(rider.x - this.target.x, rider.z - this.target.z); this.close = d < 14; if (d > NEAR || Math.abs(rider.speed) > SLOW) return
     if (this.phase === 'fetch') {
-      const { p, long } = this.pick(this.town.homes, rider, 80, 130 + Math.min(130, this.done * 14)), [name, who] = PEOPLE[Math.random() * PEOPLE.length | 0], more = this.time(long) + 4; this.home = p; this.phase = 'carry'; this.who = name; this.heat = 1; this.cools = long / 5.2 + 12; this.fare = Math.round((5000 + long * 55) / 500) * 500; this.target = p.stop; this.clock += more; this.crowd.play(this.people.seller, 'talk')
+      // The first order goes to a joglo, where the drums stand on the terrace
+      const { p, long } = this.pick(this.done ? this.town.homes : this.town.homes.filter(h => h.name === 'joglo'), rider, 80, 130 + Math.min(130, this.done * 14)), [name, who] = PEOPLE[Math.random() * PEOPLE.length | 0], more = this.time(long) + 4; this.home = p; this.phase = 'carry'; this.who = name; this.heat = 1; this.cools = long / 5.2 + 12; this.fare = Math.round((5000 + long * 55) / 500) * 500; this.target = p.stop; this.clock += more; this.crowd.play(this.people.seller, 'talk')
       for (const [k, g] of Object.entries(this.people)) if (k !== 'seller') g.on = false; this.stand(who, p); this.guest = this.people[who]; this.tell('taken', { ...this.now(), more })
     } else { const tip = this.tip(), paid = this.fare + tip; this.money += paid; this.done++; if (this.heat > .5) this.hot++; this.crowd.play(this.guest, 'talk'); this.tell('paid', { paid, tip, heat: this.heat }); this.next(rider) }
   }

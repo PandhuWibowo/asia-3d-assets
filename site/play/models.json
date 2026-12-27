@@ -1,6 +1,6 @@
 {
   "underbone_motorcycle": {"lod": 1, "size": 512},
-  "ojol_rider": {"lod": 0, "size": 512, "clips": ["sit"]},
+  "ojol_rider": {"lod": 0, "size": 512, "clips": ["sit"], "without": ["ojol_helmet_worn", "helmet_visor_worn"]},
   "delivery_bag": {"lod": 1},
   "shopkeeper": {"light": true, "size": 512, "clips": ["idle", "talk", "walk"]},
   "villager_man": {"light": true, "size": 512, "clips": ["idle", "talk", "walk"]},
@@ -16,7 +16,8 @@
   "underbone_motorcycle_light": {"light": true},
   "maxi_scooter_elegant": {"light": true},
   "maxi_scooter_sport": {"light": true},
-  "ojol_helmet": {"lod": 2},
+  "ojol_helmet": {"lod": 1},
+  "smartphone": {"lod": 2},
 
   "angkot": {"lod": 2},
   "luxury_mpv": {"lod": 2},
@@ -63,6 +64,14 @@
   "wooden_crate": {"lod": 2},
   "potted_plant": {"lod": 1},
   "goods_sack": {"lod": 2},
+  "wooden_table": {"lod": 2},
+
+  "chili_sauce": {"lod": 2},
+  "instant_noodle_cup": {"lod": 2},
+  "coffee_sachets": {"lod": 2},
+  "kendang": {"lod": 2},
+  "office_desk": {"lod": 2},
+  "water_dispenser": {"lod": 2},
 
   "volcano": {"lod": 2, "size": 512},
   "tower_glass": {"lod": 2},

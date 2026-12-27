@@ -5,10 +5,14 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 export const ROAD = 7, WALK = 1.8, KERB = .12, XS = [-96, -32, 32, 96], ZS = [-72, -24, 24, 72]
 const FAR = ['volcano', 'tower_glass', 'tower_ribbon', 'tower_fins'], EDGE = ROAD / 2 + WALK, ACROSS = ['Jl. Melati', 'Jl. Kenanga', 'Jl. Cempaka', 'Jl. Flamboyan'], DOWN = ['Jl. Mangga', 'Jl. Rambutan', 'Jl. Manggis', 'Jl. Belimbing']
+const ray = new THREE.Raycaster(), both = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })
 const TURN = { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 }, WALLS = ['#ffffff', '#fff0c8', '#d3f0e6', '#ffdccb', '#dbe8fb', '#fffaf0', '#eef6cf', '#fbe2ea']
-const PAINTED = { kampung_house: ['wall', 'wall_white'], shophouse: ['wall_white', 'wall_b'], cluster_house: ['paint_white', 'wall_cream'], maxi_scooter_elegant: ['paint'], maxi_scooter_sport: ['paint'], underbone_motorcycle_light: ['paint'] }, DYES = ['#f4f4f2', '#23272e', '#a3262a', '#2f5fa8', '#d9d2c3', '#5b2333']
+export const PAINTED = { kampung_house: ['wall', 'wall_white'], shophouse: ['wall_white', 'wall_b'], cluster_house: ['paint_white', 'wall_cream'], maxi_scooter_elegant: ['paint'], maxi_scooter_sport: ['paint'], underbone_motorcycle_light: ['paint'], luxury_mpv: ['paint'] }, DYES = ['#f4f4f2', '#23272e', '#a3262a', '#2f5fa8', '#d9d2c3', '#5b2333']
 
 const PEOPLE = /_(man|woman|rider|rider_light|officer)$|^shopkeeper$|^farmer$/, HOUSES = /house|joglo|mosque|kiosk|warung|market|shop|station|post|paddy|tent|stall/, LAMP = { lamp_red: '#ff3524', lamp_amber: '#ffb21a', lamp_green: '#39ff7a' }
+
+/** The street signs on a traffic light, which the town leaves out. */
+export const signs = m => m.name.startsWith('sign') && !m.name.startsWith('signals') || m.parent.name === 'sign'
 
 /** The same numbers on every visit, so the town never changes. */
 export function dice(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
@@ -19,14 +23,34 @@ export function flatten(root, painted = [], skip) {
   root.traverse(m => {
     if (!m.isMesh || skip?.(m)) return
     const x = m.material, glows = x.emissiveIntensity * Math.max(...x.emissive) > .05, own = x.map || x.emissiveMap || x.transparent || glows, key = own ? (painted.includes(x.name) ? 'paint' : '') + x.uuid : x.name.startsWith('lamp_') ? x.name : (painted.includes(x.name) ? 'paint' : x.metalness > .5 ? 'metal' : 'plain') + x.side
-    // Leaves get a material without shine, or the sky turns them grey
-    if (!piles.has(key)) piles.set(key, { shapes: [], name: x.name, paint: key.startsWith('paint'), material: own ? (x.map && (x.transparent || x.alphaTest) && !glows ? new THREE.MeshLambertMaterial({ map: x.map, alphaTest: .5, side: x.side, color: '#fff' }) : x) : new THREE.MeshStandardMaterial({ vertexColors: true, side: x.side, roughness: x.metalness > .5 ? .4 : .8, metalness: x.metalness > .5 ? .8 : 0 }) })
+    // Leaves get a material without shine, or the sky turns them grey. Glass of a hero has bumps, and stays as it is
+    if (!piles.has(key)) piles.set(key, { shapes: [], name: x.name, paint: key.startsWith('paint'), material: own ? (x.map && (x.transparent || x.alphaTest) && !glows && !x.normalMap ? new THREE.MeshLambertMaterial({ map: x.map, alphaTest: .5, side: x.side, color: '#fff' }) : x) : new THREE.MeshStandardMaterial({ vertexColors: true, side: x.side, roughness: x.metalness > .5 ? .4 : .8, metalness: x.metalness > .5 ? .8 : 0 }) })
     const g = m.geometry.clone().applyMatrix4(home.clone().multiply(m.matrixWorld)), n = g.attributes.position.count; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', ...(own ? ['uv'] : [])].includes(k)) g.deleteAttribute(k)
     if (own && !g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2))
     if (!own) { const c = new Float32Array(n * 3); for (let i = 0; i < n; i++) x.color.toArray(c, i * 3); g.setAttribute('color', new THREE.BufferAttribute(c, 3)) }
     piles.get(key).shapes.push(g.index ? g : g.setIndex([...Array(n).keys()]))
   })
-  return [...piles.values()].map(p => ({ geometry: mergeGeometries(p.shapes), material: p.material, paint: p.paint, name: p.name }))
+  return [...piles.values()].map(p => ({ geometry: p.shapes.length > 1 ? mergeGeometries(p.shapes) : p.shapes[0], material: p.material, paint: p.paint, name: p.name }))
+}
+
+/** A model as its fixed parts and the ones that turn by themselves, such as wheels: where their middle is, and how high above the ground. */
+export function split(root, painted, turns = /^wheel/, skip) {
+  const own = []; root.updateWorldMatrix(true, true); root.traverse(o => { if (turns.test(o.name) && !turns.test(o.parent?.name)) own.push(o) }); const inside = m => { for (let o = m; o; o = o.parent) if (own.includes(o)) return true; return false }
+  return { body: flatten(root, painted, m => inside(m) || skip?.(m)), turns: own.map(o => { const at = root.worldToLocal(o.getWorldPosition(new THREE.Vector3())); return { name: o.name, at, r: Math.max(.2, at.y), parts: flatten(o, painted) } }) }
+}
+
+/** Lets each copy of a part come and go in a pattern of dots. The number shown is 0 for nothing and 1 for all of it; from 1 to 2 it goes away again, and leaves exactly the dots that its other version fills. */
+function dots(look) {
+  const material = look.clone(); material.onBeforeCompile = s => {
+    s.vertexShader = 'attribute float shown; varying float dots;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\ndots = shown; if (shown <= 0. || shown >= 2.) gl_Position = vec4(2., 2., 2., 1.);')
+    s.fragmentShader = 'varying float dots;\n' + s.fragmentShader.replace('void main() {', 'void main() {\nfloat dot0 = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))); if (dots < 1. ? dot0 >= dots : dot0 < dots - 1.) discard;')
+  }
+  material.customProgramCacheKey = () => 'dots'; return material
+}
+/** Copies of one part. With changes, the part has a lighter or a finer version that can take its place. Shadows are left out of that: they always come from the light model. */
+export function many({ geometry, material, paint }, n, changes) {
+  let g = geometry; if (changes) { g = new THREE.BufferGeometry().setIndex(geometry.index); for (const [k, a] of Object.entries(geometry.attributes)) g.setAttribute(k, a); g.setAttribute('shown', new THREE.InstancedBufferAttribute(new Float32Array(n).fill(1), 1)); material = dots(material) }
+  const m = new THREE.InstancedMesh(g, material, n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.userData.paint = paint; return m
 }
 
 /** Boxes around everything a rider would hit: what the model has between the knee and the head. */
@@ -50,8 +74,8 @@ function obstacles(parts) {
 
 export class Town {
   constructor(models) {
-    this.group = new THREE.Group(); this.models = models; this.kinds = {}; this.placed = []; this.shops = []; this.homes = []; this.bumps = []; this.loose = []; this.stands = []; this.lamps = []; this.sets = []; this.random = dice(28)
-    for (const [name, scene] of Object.entries(models)) { if (PEOPLE.test(name)) continue; const parts = flatten(scene, PAINTED[name], m => name === 'traffic_light' && (m.name.startsWith('sign') && !m.name.startsWith('signals') || m.parent.name === 'sign')), box = new THREE.Box3(); for (const p of parts) { p.geometry.computeBoundingBox(); box.union(p.geometry.boundingBox) } this.kinds[name] = { parts, box, solid: FAR.includes(name) ? [] : obstacles(parts) } }
+    this.group = new THREE.Group(); this.models = models; this.kinds = {}; this.placed = []; this.shops = []; this.homes = []; this.bumps = []; this.loose = []; this.stands = []; this.lamps = []; this.sets = []; this.copies = []; this.random = dice(28)
+    for (const [name, scene] of Object.entries(models)) { if (PEOPLE.test(name)) continue; const parts = flatten(scene, PAINTED[name], m => name === 'traffic_light' && signs(m)), box = new THREE.Box3(); for (const p of parts) { p.geometry.computeBoundingBox(); box.union(p.geometry.boundingBox) } this.kinds[name] = { parts, box, solid: FAR.includes(name) ? [] : obstacles(parts) } }
     this.streets(); this.plan(); this.ground(); this.build()
   }
   /** Puts the middle of a model's front edge at x, z. */
@@ -108,7 +132,7 @@ export class Town {
     this.shop(this.stall('bakso_stall_carved', mx - 14, ZS[3] - EDGE + .75, 's', ZS[3], F[3]), 'Bakso Solo Pak Karyo', ['bakso and mi ayam', '4 bakso, no vinegar'])
     this.shop(this.stall('pecel_lele_tent', mx + 8.5, ZS[2] - EDGE - .2, 's', ZS[2], F[2]), 'Pecel Lele Mbak Sri', ['2 pecel lele', 'pecel lele, extra sambal'])
     this.shop(by('warung', 0), 'Warung Bu Tini', ['nasi rames', '2 soto ayam']); this.shop(by('warung', 1), 'Warung Pojok', ['nasi goreng', 'mi rebus, 2 eggs'])
-    this.shop(by('coffee_kiosk'), 'Kopi Larung', ['2 kopi susu', '3 kopi tubruk']); this.shop(by('coffee_shop_corner'), 'Kedai Kopi', ['kopi and pisang goreng']); this.shop(by('coffee_shop_glass'), 'Kopi & Roti', ['roti bakar and kopi'])
+    this.shop(by('minimarket'), 'Kilato 24 Jam', ['3 sosis bakar', '2 roti isi and kopi']); this.shop(by('coffee_kiosk'), 'Kopi Larung', ['2 kopi susu', '3 kopi tubruk']); this.shop(by('coffee_shop_corner'), 'Kedai Kopi', ['kopi and pisang goreng']); this.shop(by('coffee_shop_glass'), 'Kopi & Roti', ['roti bakar and kopi'])
     this.stall('bubble_tea_stand', 74, ZS[1] + EDGE - .8, 'n', ZS[1], F[1])
 
     // Alleys: bumps, walls of green on both sides, and stools that somebody left out
@@ -130,9 +154,11 @@ export class Town {
     for (const [x, z] of [[-60, -84.5], [-8, -84.5], [44, 85], [-70, 85], [8, 85], [-108.5, -48], [-108.5, 26], [108.5, 60]]) this.near('coconut_palm', x, z)
     // Trees at the corners of the blocks
     for (const i of [0, 1, 2]) for (const j of [0, 1, 2]) if (!(i === 1 && j === 1)) for (const x of [XS[i] + EDGE + 1.6, XS[i + 1] - EDGE - 1.6]) for (const s of [-1, 1]) if (r() < .55) this.near(r() < .5 ? 'mango_tree' : 'banana_plant', x, middle(j) + s * (5.6 + r()), .65, .85)
-    this.porches(); this.parked(); this.signals()
-    // Poles stand in one line, so their wires meet
-    for (const j of [0, 1, 2, 3]) for (let x = -94; x < 100; x += 30) this.put('utility_pole', x, ZS[j] - ROAD / 2 - .35, 0, { y: KERB })
+    // Nothing grows through the guard posts
+    const posts = this.placed.filter(p => p.name === 'guard_post'); this.placed = this.placed.filter(p => !/tree|plant|palm|bamboo/.test(p.name) || !posts.some(o => Math.hypot(o.x - p.x, o.z - p.z) < 4))
+    this.porches(); this.parked(); this.signals(); this.wares()
+    // Poles stand in one line, so their wires meet, and beside the streets that cross
+    for (const j of [0, 1, 2, 3]) for (let x = -111; x < 80; x += 30) this.put('utility_pole', x, ZS[j] - ROAD / 2 - .35, 0, { y: KERB })
     // Far away
     this.put('volcano', -260, -1650, .4, { y: -6, scale: 1.05 }); [['tower_glass', 330, 210], ['tower_ribbon', 392, 150], ['tower_fins', 300, 290], ['tower_ribbon', 420, 260], ['tower_glass', 470, 60], ['tower_fins', 455, 190]].forEach(([n, x, z], i) => this.put(n, x, z, i, { y: 0 }))
   }
@@ -150,7 +176,33 @@ export class Town {
   parked() {
     const r = this.random, kinds = ['maxi_scooter_elegant', 'maxi_scooter_sport', 'underbone_motorcycle_light'], doors = [...this.shops, ...this.homes].flatMap(p => [p.stand, p.stop]).filter(Boolean), bike = (x, z, turn) => doors.some(d => Math.hypot(d.x - x, d.z - z) < 2.6) || this.put(kinds[r() * 3 | 0], x, z, turn + (r() - .5) * .16, { dye: DYES[r() * DYES.length | 0] })
     for (const p of this.placed.filter(p => ['shophouse', 'warung', 'minimarket', 'coffee_shop_corner', 'coffee_shop_glass'].includes(p.name))) { const { min, max } = this.kinds[p.name].box, wide = max.x - min.x, n = p.name === 'shophouse' ? +(r() < .55) : 1 + (r() * 2 | 0); for (let i = 0; i < n; i++) { const [x, z] = this.spot(p, (min.x + max.x) / 2 + (p.name === 'shophouse' ? (r() - .5) * 1.4 : wide * .28 + i * .9), max.z + 1.05); bike(x, z, p.turn + .35) } }
-    for (let i = 0; i < 3; i++) this.put('underbone_motorcycle_light', XS[2] - EDGE - 2.4, -5 + i * 1.05, Math.PI / 2, { dye: DYES[[2, 1, 3][i]] }); this.stands.push({ x: XS[2] - EDGE - 1, z: -6.4, turn: 0, clip: 'talk' }, { x: XS[2] - EDGE - .9, z: -5.1, turn: 2.9, clip: 'idle' }, { x: XS[2] - EDGE - 4.2, z: -3.4, turn: 1.2, clip: 'idle' })
+    for (let i = 0; i < 3; i++) this.put('underbone_motorcycle_light', XS[2] - EDGE - 2.4, -5 + i * 1.05, Math.PI / 2, { dye: DYES[[2, 1, 3][i]], waits: true }); this.stands.push({ x: XS[2] - EDGE - 1, z: -6.4, turn: 0, clip: 'talk' }, { x: XS[2] - EDGE - .9, z: -5.1, turn: 2.9, clip: 'idle' }, { x: XS[2] - EDGE - 4.2, z: -3.4, turn: 1.2, clip: 'idle' })
+  }
+  /** The height of a model at a place, such as a counter or a terrace, for somebody who looks down from this height. A second look beside it does not fall through the gap between two planks. */
+  top(name, x, z, from) { return Math.max(0, ...[0, .015].flatMap(d => { ray.set(new THREE.Vector3(x + d, from, z + d), new THREE.Vector3(0, -1, 0)); return this.kinds[name].parts.flatMap(p => ray.intersectObject(new THREE.Mesh(p.geometry, both))) }).map(h => h.point.y)) }
+  /** Puts something on a model. x and z are measures of that model, and from is a height above its surface there. */
+  on(p, name, x, z, from, turn = 0, more = {}) { const [a, b] = this.spot(p, x, z); return this.put(name, a, b, p.turn + turn, { y: p.y + this.top(p.name, x, z, from), ...more }) }
+  /** What stands and hangs at the shops. */
+  wares() {
+    const r = dice(12), all = name => this.placed.filter(p => p.name === name)
+    // Two warungs: sauce and a pile of noodle cups on the counter, coffee on strings, and gas for the stove
+    for (const p of all('warung')) {
+      for (const [x, z] of [[1.5, 1.52], [1.62, 1.4], [1.38, 1.38]]) this.on(p, 'chili_sauce', x, z, 1.4, r() * 6)
+      const cup = this.kinds.instant_noodle_cup.box.max.y; for (const [n, floor] of [[4, 0], [3, 1], [2, 2]]) for (let i = 0; i < n; i++) { const c = this.on(p, 'instant_noodle_cup', .55 + (i - (n - 1) / 2) * .108, 1.5, 1.4, r() * .5 - .25); c.y += floor * cup }
+      for (const x of [-1.62, -1.38, 1.38, 1.62]) for (const k of [0, 1, 2]) { const [a, b] = this.spot(p, x, 1.72); this.put('coffee_sachets', a, b, p.turn + r() * .5 - .25, { y: p.y + 2.24 - (k + 1) * .226 }) }
+      this.on(p, 'gas_cylinder', 1.72, 2.02, 1, r() * 6); this.on(p, 'gas_cylinder', 2.02, 1.98, 1, r() * 6)
+      // A table beside it, laid for two
+      const [a, b] = this.spot(p, -3.7, .6), table = this.put('wooden_table', a, b, p.turn + .1); for (const [n, x, z] of [['instant_noodle_cup', -.2, .1], ['instant_noodle_cup', .24, -.08], ['chili_sauce', .02, .05]]) this.on(table, n, x, z, 1.5, r() * 6); for (const s of [-1, 1]) { const [x, z] = this.spot(p, -3.7 + s * .2, .6 + s * .75); this.put('plastic_chair', x, z, p.turn + (s > 0 ? Math.PI : 0) + r() * .4 - .2) }
+    }
+    // The coffee kiosk sells the coffee of its own name, and every place with soup has sauce
+    for (const p of all('coffee_kiosk')) for (const x of [-1.5, -1.28, 1.28, 1.5]) for (const k of [0, 1]) { const [a, b] = this.spot(p, x, 1.45); this.put('coffee_sachets', a, b, p.turn + r() * .4 - .2, { y: p.y + 2.1 - (k + 1) * .226 }) }
+    for (const [name, ...spots] of [['pecel_lele_tent', [-1.6, .7], [-1.5, .62], [.2, .72], [.9, .6], [-1.9, -.7]], ['bakso_cart_printed', [-.3, .4], [-.18, .41], [.62, .24]], ['bakso_cart_aluminium', [-.2, .26], [.4, .26]], ['bakso_stall_carved', [-.55, .33], [.98, .28]]]) for (const p of all(name)) for (const [x, z] of spots) this.on(p, 'chili_sauce', x, z, 1, r() * 6)
+    // Behind the glass of the minimarket: a desk with the till, and cold water. Every joglo keeps a drum on its terrace.
+    for (const p of all('minimarket')) { this.on(p, 'office_desk', -2.2, 3.1, 1.5); this.on(p, 'water_dispenser', -.95, 3.3, 1.5) }
+    all('joglo').forEach((p, i) => this.on(p, 'kendang', i % 2 ? -3 : 3, 4.2, 1.5, (r() - .5) * .3))
+    // A becak waits for passengers where the alley meets the street, and the riders at the market wait with their bags
+    this.put('becak', -3.5, -31.2, .3)
+    for (const p of all('underbone_motorcycle_light')) if (p.waits) { const [a, b] = this.spot(p, 0, -.66); this.put('delivery_bag', a, b, p.turn + Math.PI, { y: p.y + .8, scale: .92 }) }
   }
   /** Traffic lights at the four crossings around the market. */
   signals() { this.lit = new Set(); for (const i of [1, 2]) for (const j of [1, 2]) { this.lit.add(`${i},${j}`); [[1, 0], [0, 1], [-1, 0], [0, -1]].forEach(([dx, dz], way) => this.put('traffic_light', XS[i] - dx * 7.7 + dz * (ROAD / 2 + .5), ZS[j] - dz * 7.7 - dx * (ROAD / 2 + .5), Math.atan2(-dx, -dz), { way })) } }
@@ -209,14 +261,15 @@ export class Town {
 
   /** One instanced mesh for each part of each model, and the solid boxes in a coarse grid. */
   build() {
-    const by = Map.groupBy(this.placed, p => `${p.name} ${FAR.includes(p.name) ? '' : [p.x, p.z].map(v => Math.round(v / 80))}`), at = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), colour = new THREE.Color(); this.cells = new Map()
+    const by = Map.groupBy(this.placed, p => `${p.name} ${FAR.includes(p.name) ? '' : [p.x, p.z].map(v => Math.round(v / 80))}`), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), colour = new THREE.Color(); this.cells = new Map()
     for (const all of by.values()) {
-      const { name } = all[0], far = FAR.includes(name)
+      const { name } = all[0], far = FAR.includes(name), hero = name in this.models.heroes
+      for (const p of all) { p.at = new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y, p.z), q.setFromAxisAngle(up, p.turn), new THREE.Vector3().setScalar(p.scale).multiply(new THREE.Vector3(...(p.stretch ?? [1, 1, 1])))); p.colour = new THREE.Color(p.dye ?? WALLS[Math.abs(Math.round(p.x * 7 + p.z * 3)) % WALLS.length]); p.light = []; if (hero) this.copies.push(p) }
       for (const part of this.kinds[name].parts) {
-        const mesh = new THREE.InstancedMesh(part.geometry, part.material, all.length); mesh.castShadow = !far && name !== 'paddy_field' && !part.material.transparent; mesh.receiveShadow = !far
-        all.forEach((p, i) => { mesh.setMatrixAt(i, at.compose(new THREE.Vector3(p.x, p.y, p.z), q.setFromAxisAngle(up, p.turn), new THREE.Vector3().setScalar(p.scale).multiply(new THREE.Vector3(...(p.stretch ?? [1, 1, 1]))))); if (part.paint) mesh.setColorAt(i, colour.set(p.dye ?? WALLS[Math.abs(Math.round(p.x * 7 + p.z * 3)) % WALLS.length])) })
-        if (name === 'traffic_light' && part.name.startsWith('lamp_')) { mesh.material = new THREE.MeshBasicMaterial(); mesh.castShadow = false; all.forEach((p, i) => mesh.setColorAt(i, colour.set(LAMP[part.name]))); this.lamps.push({ mesh, all, name: part.name }) }
-        const tall = this.kinds[name].box.max.y; mesh.computeBoundingSphere(); mesh.userData.reach = far || part.paint && tall > 2.5 ? Infinity : tall < 2.5 ? 75 : tall < 14 && !HOUSES.test(name) ? 150 : Infinity; this.sets.push(mesh); this.group.add(mesh)
+        const lamp = name === 'traffic_light' && part.name.startsWith('lamp_'), mesh = many(part, all.length, hero && !lamp); mesh.frustumCulled = true; mesh.castShadow = !far && name !== 'paddy_field' && !part.material.transparent; mesh.receiveShadow = !far
+        all.forEach((p, i) => { mesh.setMatrixAt(i, p.at); if (part.paint) mesh.setColorAt(i, p.colour); if (!lamp) p.light.push([mesh, i]) })
+        if (lamp) { mesh.material = new THREE.MeshBasicMaterial({ polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -40 }); mesh.castShadow = false; all.forEach((p, i) => mesh.setColorAt(i, colour.set(LAMP[part.name]))); this.lamps.push({ mesh, all, name: part.name }) }
+        const tall = this.kinds[name].box.max.y; mesh.computeBoundingSphere(); mesh.userData.reach = far || part.paint && tall > 2.5 ? Infinity : tall < .25 ? 40 : tall < 2.5 ? 75 : tall < 14 && !HOUSES.test(name) ? 150 : Infinity; this.sets.push(mesh); this.group.add(mesh)
       }
       if (far) continue
       for (const p of all) for (const [x0, x1, z0, z1] of name === 'paddy_field' ? [[this.kinds[name].box.min.x, this.kinds[name].box.max.x, this.kinds[name].box.min.z, this.kinds[name].box.max.z]] : this.kinds[name].solid) {

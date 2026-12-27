@@ -1,6 +1,6 @@
 // The motorcycle with its rider: how it drives, leans, and bumps into things.
 import * as THREE from 'three'
-import { flatten } from './town.js'
+import { flatten, many } from './town.js'
 
 const { clamp, damp, lerp } = THREE.MathUtils, TOP = 15, BACK = 2.6, SEAT = new THREE.Vector3(0, .005, -.2), FORK = new THREE.Vector3(0, .9, -.43).normalize()
 
@@ -18,14 +18,24 @@ export const reach = (() => {
 export class Rider {
   constructor(models, clips, town) {
     this.town = town; this.root = new THREE.Group(); this.tilt = new THREE.Group(); this.root.add(this.tilt); const bike = models.underbone_motorcycle.getObjectByName('underbone_motorcycle') ?? models.underbone_motorcycle, moves = ['steering', 'wheel_front', 'wheel_rear'], part = {}
-    const add = (parts, into) => { for (const { geometry, material } of parts) { const m = new THREE.Mesh(geometry, material); m.castShadow = m.receiveShadow = true; into.add(m) } }, home = o => { while (o && !moves.includes(o.name)) o = o.parent; return o?.name }
-    add(flatten(bike, [], home), this.tilt); for (const n of moves) { const o = bike.getObjectByName(n); part[n] = new THREE.Group(); part[n].position.copy(o.position); add(flatten(o), part[n]); this.tilt.add(part[n]) }
+    const light = {}, add = (parts, into, name) => { for (const p of parts) { const m = many(p, 1, name in models.heroes); into.add(m); (light[name] ??= []).push([m, 0]) } }, home = o => { while (o && !moves.includes(o.name)) o = o.parent; return o?.name }
+    add(flatten(bike, [], home), this.tilt, 'underbone_motorcycle'); for (const n of moves) { const o = bike.getObjectByName(n); part[n] = new THREE.Group(); part[n].position.copy(o.position); add(flatten(o), part[n], 'underbone_motorcycle'); this.tilt.add(part[n]) }
     // The front wheel turns with the handlebar
     this.bar = part.steering; this.front = part.wheel_front; this.rear = part.wheel_rear; this.front.position.sub(this.bar.position); this.bar.add(this.front)
-    this.bag = new THREE.Group(); add(flatten(models.delivery_bag), this.bag); this.bag.position.set(0, .8, -.66); this.bag.rotation.y = Math.PI; this.bag.scale.setScalar(.92); this.tilt.add(this.bag)
+    this.bag = new THREE.Group(); add(flatten(models.delivery_bag), this.bag, 'delivery_bag'); this.bag.position.set(0, .8, -.66); this.bag.rotation.y = Math.PI; this.bag.scale.setScalar(.92); this.tilt.add(this.bag)
     this.man = models.ojol_rider; this.man.position.copy(SEAT); this.tilt.add(this.man); this.man.traverse(m => { if (m.isMesh) { m.castShadow = true; m.frustumCulled = false } }); const mix = new THREE.AnimationMixer(this.man); mix.clipAction(clips.ojol_rider.find(c => c.name === 'sit')).play(); mix.update(0); this.bones = {}
     this.man.traverse(b => { if (b.isBone) { this.bones[b.name] = b; b.userData.rest = b.quaternion.clone() } })
+    // The helmet goes on the head, a little smaller than on the shelf
+    const hat = new THREE.Group(); add(flatten(models.ojol_helmet), hat, 'ojol_helmet'); hat.position.set(0, -.0196, -.0053); hat.scale.setScalar(.94); this.bones.head.add(hat)
+    this.phone(models, add); const turns = Object.fromEntries(moves.map(n => [n, part[n].matrixWorld]))
+    this.copies = Object.entries({ underbone_motorcycle: this.tilt, delivery_bag: this.bag, ojol_helmet: hat, smartphone: this.screen }).filter(([name]) => name in models.heroes).map(([name, o]) => ({ name, at: o.matrixWorld, turns, light: light[name], first: true }))
     this.reset(0, 0, 0); this.pose(0)
+  }
+  /** The phone in its holder on the handlebar, high enough to be seen over the shoulder. */
+  phone(models, add) {
+    const black = new THREE.MeshStandardMaterial({ color: '#16171a', roughness: .55 }), hold = new THREE.Group(), put = (g, into) => { const m = new THREE.Mesh(g, black); m.castShadow = true; into.add(m) }; this.screen = new THREE.Group(); add(flatten(models.smartphone), this.screen, 'smartphone')
+    put(new THREE.BoxGeometry(.085, .1, .012).translate(0, .085, -.012), hold); put(new THREE.BoxGeometry(.09, .014, .03).translate(0, -.004, -.002), hold); hold.add(this.screen); hold.position.set(.19, .56, -.1); hold.rotation.set(-.42, Math.PI, 0, 'YXZ')
+    put(new THREE.CylinderGeometry(.008, .008, .18, 8).translate(.19, .466, -.09), this.bar); put(new THREE.BoxGeometry(.034, .034, .036).translate(.19, .372, -.088), this.bar); this.bar.add(hold)
   }
   reset(x, z, heading) { Object.assign(this, { x, z, heading, y: 0, speed: 0, steer: 0, lean: 0, hop: 0, fall: 0, slip: new THREE.Vector2(), spin: 0, bumped: 0, nod: 0 }); this.y = this.town?.height(x, z) ?? 0; this.place(0) }
   /** Hands on the grips and feet on the steps, whatever the handlebar does. */
