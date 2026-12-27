@@ -1,4 +1,4 @@
-"""Fills the parts of README.md that change with the assets: the count, the table of categories, the map, the 3D block, and a few wanted assets.
+"""Fills the parts of README.md that change with the assets: the counts, the table of categories, the map, the 3D block, and a few wanted assets.
     python3 tools/site/readme.py
 Reads assets/catalog.json, so tools/catalog.py runs it at the end. Everything outside the marked places is written by hand."""
 import json, re, sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -18,6 +18,6 @@ def world_map():
     return "```geojson\n{\"type\": \"FeatureCollection\", \"features\": [\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in f) + "\n]}\n```"
 def wanted():
     ideas = dict(re.findall(r"^- (.+?): (.*)$", (ROOT / "wiki/Wanted.md").read_text(), re.M)); return "| Asset | What to model | |\n|---|---|---|\n" + "\n".join(f"| **{n}** | {ideas[n]} | [Take this one]({new_asset(n)}) |" for n in FREE if n in ideas)
-new = dict(count=number(len(items)), categories="\n" + table() + "\n", map="\n" + world_map() + "\n", turn="\n" + stl(ROOT / "assets/landmarks/monas/monas_lod2.glb", "monas", short=True) + "\n", wanted="\n" + wanted() + "\n"); page = ROOT / "README.md"; text = page.read_text()
+new = dict(count=number(len(items)), hero=f"{sum('hero' in a for a in items)} of {number(len(items))}", categories="\n" + table() + "\n", map="\n" + world_map() + "\n", turn="\n" + stl(ROOT / "assets/landmarks/monas/monas_lod2.glb", "monas", short=True) + "\n", wanted="\n" + wanted() + "\n"); page = ROOT / "README.md"; text = page.read_text()
 for k, v in new.items(): text, n = re.subn(rf"(<!-- {k} -->).*?(<!-- /{k} -->)", lambda m: m[1] + v + m[2], text, flags=re.S); assert n == 1, k
 page.write_text(text); print("README.md", len(items), "assets")

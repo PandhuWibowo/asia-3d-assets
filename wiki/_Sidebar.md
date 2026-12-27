@@ -4,6 +4,7 @@
 
 **Use**
 - [Use an asset]({{hub}}/wiki/Use-an-asset)
+- [Hero models, up to 8K]({{hub}}/wiki/Hero-models)
 - [Landmark map]({{hub}}/wiki/Landmark-map)
 - [Licence and credit]({{hub}}/wiki/Licence-and-credit)
 - [Building rights]({{hub}}/wiki/Building-rights)

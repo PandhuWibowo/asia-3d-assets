@@ -42,6 +42,9 @@ main { padding: 0 clamp(1rem, 4vw, 3.5rem) 4rem }
 .grey { display: flex; align-items: center; gap: .6rem; min-height: 48px; font-weight: 600; white-space: nowrap; cursor: pointer }
 .grey input { width: 20px; height: 20px; margin: 0; accent-color: var(--text) }
 .mono .card img, .mono .road img { filter: grayscale(1) }
+.tag { margin-left: .45rem; padding: .05rem .4rem; background: #141414; color: #fff; border-radius: 4px; font-size: .75rem; font-weight: 700; vertical-align: .1em }
+:root[data-theme=dark] .tag { background: var(--sign); color: var(--ink) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .tag { background: var(--sign); color: var(--ink) } }
 .shelf { display: grid; grid-template-columns: 11rem 1fr; gap: 2.5rem; padding-top: 1.25rem }
 #cats { position: sticky; top: 92px; align-self: start; display: grid; max-height: calc(100vh - 110px); overflow: auto }
 #cats a { display: flex; justify-content: space-between; align-items: center; min-height: 34px; padding: 0 .3rem; text-decoration: none; font-weight: 500 }
@@ -62,6 +65,7 @@ section > p { margin: .35rem 0 1.25rem; max-width: 62ch; color: var(--soft) }
 .card:hover b, .card:focus-visible b { background: var(--sign); color: var(--ink); box-shadow: 0 0 0 .18em var(--sign) }
 .card small { display: block; margin-top: .15rem; color: var(--soft); font-size: .84rem; font-variant-numeric: tabular-nums }
 .state { padding: 3rem 0; font-size: 1.1rem; max-width: 48ch }
+.plain { min-height: 44px; padding: 0; background: none; border: 0; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; cursor: pointer }
 footer { padding: 2.25rem clamp(1rem, 4vw, 3.5rem) 3rem; border-top: 16px solid; border-image: repeating-linear-gradient(90deg, #141414 0 64px, #fff 64px 128px) 16; display: flex; flex-wrap: wrap; gap: .25rem 3rem }
 footer p { margin: 0; max-width: 60ch }
 
@@ -112,7 +116,7 @@ dd { margin: 0; text-align: right; overflow-wrap: anywhere }
   .top { gap: 0 1.1rem }
   .top .name { width: 100% }
   .tools { flex-wrap: wrap; top: -56px; row-gap: .5rem } /* the switch scrolls away, search and order stay */
-  .grey { order: -1; flex-basis: 100% }
+  .grey { order: -1; flex: 1 1 40% }
   .shelf { display: block; padding-top: 0 }
   #cats { position: static; display: flex; gap: 1.1rem; overflow-x: auto; max-height: none; margin: 0 -1rem 1.5rem; padding: 0 1rem; scrollbar-width: none }
   #cats a { flex: none; gap: .35rem; min-height: 44px }

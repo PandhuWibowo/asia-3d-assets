@@ -49,6 +49,11 @@ def check(here):
         if info.get("author") == "YOUR-NAME": errors.append("put your GitHub name in `author`, or remove it")
     for f in sorted(here.iterdir()) if here.is_dir() else ():
         if f.stat().st_size > 50e6: errors.append(f"`{f.name}` is {f.stat().st_size / 1e6:.0f} MB, the limit is 50 MB")
+    if (here / "hero.json").exists():
+        try: h = json.loads((here / "hero.json").read_text())
+        except ValueError as e: h = {}; errors.append(f"`hero.json` is not valid JSON: {e}")
+        if h and (set(h.get("files", {})) != {"8k", "4k", "2k", "1k"} or not all(h.get(k) for k in ("triangles", "web", "release"))): errors.append("`hero.json` needs `triangles`, `web`, `release`, and `files` with 8k, 4k, 2k, and 1k")
+        errors += [f"`{f}` is missing" for f in ("hero.webp", "hero_closeup.webp") if not (here / f).exists()]
     counts = []
     for x in ("", "_lod1", "_lod2"):
         f = here / f"{name}{x}.glb"

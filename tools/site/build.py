@@ -9,7 +9,8 @@ from check import offered
 import play
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 REPO = os.environ.get("GITHUB_REPOSITORY", "PandhuWibowo/asia-3d-assets"); OWNER, NAME = REPO.split("/")
-HUB = f"https://github.com/{REPO}"; RAW = f"https://raw.githubusercontent.com/{REPO}/main"; GALLERY = f"https://{OWNER.lower()}.github.io/{NAME}"
+SIZES = "8k", "4k", "2k", "1k"  # textures of the hero models; HERO holds their light copies for the 3D view, from the release
+HERO = pathlib.Path(os.environ.get("HERO", ROOT / "dist/hero-web")); HUB = f"https://github.com/{REPO}"; RAW = f"https://raw.githubusercontent.com/{REPO}/main"; GALLERY = f"https://{OWNER.lower()}.github.io/{NAME}"
 # Order of the categories in the gallery and the wiki; new folders follow after these.
 ORDER = ["landmarks", "buildings", "vehicles", "characters", "instruments", "street", "nature", "products", "market", "furniture", "interiors", "heads", "hair", "clothing", "gear"]
 # Low models that are shown as a turnable 3D block on their wiki page.
@@ -23,7 +24,8 @@ def load():
     for f in offered():
         d = json.loads(f.read_text()); here = f.parent; name = d["name"]; sizes = {p.name: p.stat().st_size for p in sorted(here.glob("*.glb"))}; s = d.get("size_m") or {}
         steps = [(name + x + ".glb", d.get("triangles" + x)) for x in ("", "_lod1", "_lod2") if name + x + ".glb" in sizes]
-        items.append(dict(name=name, title=d["title"], cat=here.parent.name, style=d.get("style", ""), size=[s.get("width"), s.get("height"), s.get("length")] if s else None, steps=[dict(file=n, tri=t, bytes=sizes[n]) for n, t in steps],
+        h = here / "hero.json"; h = json.loads(h.read_text()) if h.exists() else None; hero = h and dict(tri=h["triangles"], files=h["files"], release=h["release"], web=h["web"] if (HERO / f"{name}_hero_web.glb").exists() else 0)
+        items.append(dict(name=name, title=d["title"], cat=here.parent.name, hero=hero, style=d.get("style", ""), size=[s.get("width"), s.get("height"), s.get("length")] if s else None, steps=[dict(file=n, tri=t, bytes=sizes[n]) for n, t in steps],
             blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), rights=d.get("rights"), notes=d.get("rights") or d.get("notes") or "", also=" ".join(t for t, on in (("Outlines and position from OpenStreetMap contributors, ODbL.", d.get("location")), ("Contains parts of Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt).", "Rocketbox" in d.get("based_on", ""))) if on)))
     return items
 def category(name):
@@ -34,6 +36,7 @@ def number(n): return f"{n:,}" if n is not None else ""
 def megabytes(b): return f"{b / 1e6:.1f} MB" if b >= 1e5 else f"{b / 1e3:.0f} kB"
 def metres(v): return f"{v * 100:.0f} cm" if v < .995 else f"{v:.1f} m" if v < 20 else f"{v:.0f} m"
 def folder(a): return f"assets/{a['cat']}/{a['name']}"
+def hero_links(a, size=False): return " · ".join(f'<a href="{HUB}/releases/download/{a["hero"]["release"]}/{a["name"]}_hero_{k}.glb">{k.upper()}</a>' + (f' {megabytes(a["hero"]["files"][k])}' if size else "") for k in SIZES if k in a["hero"]["files"])
 def new_asset(title): return f"{HUB}/issues/new?" + urllib.parse.urlencode(dict(template="asset.yml", title=f"Asset: {title}", what=title))
 
 # ---------------------------------------------------------------- a small model as an ASCII STL block, which GitHub shows in 3D
@@ -71,8 +74,9 @@ def cards(items, across=3):
         for a in items[i:i + across]:
             facts = [f"{metres(a['size'][1])} tall" if a["size"] and a["size"][1] >= .01 else "", " / ".join(number(s["tri"]) for s in a["steps"] if s["tri"]) + " triangles"]
             links = [f'<a href="{RAW}/{folder(a)}/{s["file"]}">{"GLB" if j == 0 else s["file"][:-4].rsplit("_", 1)[1].upper()}</a>' for j, s in enumerate(a["steps"])] + ([f'<a href="{RAW}/{folder(a)}/{a["name"]}.blend">Blend</a>'] if a["blend"] else []) + [f'<a href="{HUB}/tree/main/{folder(a)}">Folder</a>']
+            hero = f'<br><sub>Hero: {hero_links(a)}</sub>' if a["hero"] else ""
             by = f'<br><sub>by <a href="https://github.com/{a["author"]}">{a["author"]}</a></sub>' if a["author"] else ""
-            rows.append(f'<td width="{100 // across}%" valign="top"><a href="{GALLERY}/#{a["name"]}"><img src="{GALLERY}/thumbs/{a["name"]}.webp" width="270" alt="{escape(a["title"])}"></a><br><b>{escape(a["title"])}</b><br><code>{a["name"]}</code><br><sub>{"<br>".join(f for f in facts if f)}</sub><br><sub>{" · ".join(links)}</sub>{by}</td>')
+            rows.append(f'<td width="{100 // across}%" valign="top"><a href="{GALLERY}/#{a["name"]}"><img src="{GALLERY}/thumbs/{a["name"]}.webp" width="270" alt="{escape(a["title"])}"></a><br><b>{escape(a["title"])}</b><br><code>{a["name"]}</code><br><sub>{"<br>".join(f for f in facts if f)}</sub><br><sub>{" · ".join(links)}</sub>{hero}{by}</td>')
         rows.append("</tr>")
     return "\n".join(rows + ["</table>"])
 def faces(cats, items):
@@ -104,6 +108,14 @@ def every(items):
     rows = ["| Asset | Category | Full | `_lod1` | `_lod2` | Full GLB |", "|---|---|--:|--:|--:|--:|"]
     for a in sorted((a for a in items if a["steps"]), key=lambda a: a["steps"][0]["tri"] or 0): t = [number(s["tri"]) for s in a["steps"]] + ["", ""]; rows.append(f'| [`{a["name"]}`]({GALLERY}/#{a["name"]}) | {a["cat"]} | {t[0]} | {t[1]} | {t[2]} | {megabytes(a["steps"][0]["bytes"])} |')
     return "\n".join(rows)
+def heroes(items, across=2):
+    """Every hero model with the comparison picture and a link for each texture size."""
+    have = [a for a in items if a["hero"]]; rows = ["<table>"]
+    for i in range(0, len(have), across):
+        rows.append("<tr>")
+        for a in have[i:i + across]: rows.append(f'<td width="{100 // across}%" valign="top"><a href="{GALLERY}/#{a["name"]}"><img src="{RAW}/{folder(a)}/hero_closeup.webp" width="420" alt="{escape(a["title"])}, the normal model on the left and the hero on the right"></a><br><b>{escape(a["title"])}</b> <code>{a["name"]}</code><br><sub>{number(a["steps"][0]["tri"])} → {number(a["hero"]["tri"])} triangles</sub><br>{hero_links(a, True)}</td>')
+        rows.append("</tr>")
+    return "\n".join(rows + ["</table>"]) if have else "None yet."
 def rights(items):
     rows = ["| Building | Why we can offer it |", "|---|---|"]; same = {}
     for a in items:
@@ -118,7 +130,7 @@ def helpers():
 def wanted(line): return re.sub(r"^- (.+?): (.*)$", lambda m: f"| **{m[1]}** | {m[2]} | [Take this one]({new_asset(m[1])}) |", line)
 def build_wiki(out, items, cats):
     out.mkdir(parents=True, exist_ok=True)
-    words = {"count": number(len(items)), "categories": str(len(cats)), "gallery": GALLERY, "hub": HUB, "raw": RAW, "repo": REPO, "folder": NAME, "blends": str(sum(a["blend"] for a in items)), "index": index(cats, items), "map": world_map(items), "places": places(items), "rights": rights(items), "budget": budget(cats, items), "every": every(items), "helpers": helpers(), "example": (ROOT / "wiki/example.py").read_text().rstrip()}
+    words = {"count": number(len(items)), "categories": str(len(cats)), "gallery": GALLERY, "hub": HUB, "raw": RAW, "repo": REPO, "folder": NAME, "blends": str(sum(a["blend"] for a in items)), "index": index(cats, items), "map": world_map(items), "places": places(items), "rights": rights(items), "heroes": heroes(items), "herocount": number(sum(bool(a["hero"]) for a in items)), "budget": budget(cats, items), "every": every(items), "helpers": helpers(), "example": (ROOT / "wiki/example.py").read_text().rstrip()}
     edit = lambda path: f"\n\n---\n<sub>[Improve this page]({HUB}/edit/main/{path}). Wiki pages are built from the repository, so edits go there.</sub>\n"
     def fill(text, path):
         text = re.sub(r"\{\{stl (\w+)\}\}", lambda m: turn_block(m[1]), text); text = re.sub(r"(?:^- .+?: .*\n?)+(?=\{\{wanted\}\})", lambda m: "| Asset | What to model | |\n|---|---|---|\n" + "\n".join(wanted(l) for l in m[0].strip().split("\n")) + "\n", text, flags=re.M).replace("{{wanted}}\n", "")
@@ -146,6 +158,7 @@ def build_gallery(out, items, cats):
         w, h = struct.unpack(">II", (ROOT / folder(a) / "preview.png").read_bytes()[16:24]); W, H = min(w, h * 3 // 2), min(h, w * 2 // 3); small(a, f"category-{c}", "-crop", str((w - W) // 2), str((h - H) // 5), str(W), str(H), "-resize", "360", "0")
     def one(a):
         small(a, a["name"], "-resize", "540", "0")
+        if a["hero"] and a["hero"]["web"]: shutil.copy(HERO / f"{a['name']}_hero_web.glb", out / "models")
         for i, s in enumerate(a["steps"]):  # the lighter versions are served here; a full model comes from the repository unless there is nothing lighter
             if i or len(a["steps"]) == 1: shutil.copy(ROOT / folder(a) / s["file"], out / "models" / s["file"]); s["here"] = True
     with ThreadPoolExecutor() as pool: list(pool.map(one, items))

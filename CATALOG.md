@@ -233,7 +233,7 @@
 
 | | Name | Triangles | File |
 |---|---|---|---|
-| <img src="assets/vehicles/angkot/preview.png" width="220"> | Angkot | 32,460 | [angkot.glb](assets/vehicles/angkot/angkot.glb) (1.0 MB) |
+| <img src="assets/vehicles/angkot/preview.png" width="220"> | Angkot | 32,672 | [angkot.glb](assets/vehicles/angkot/angkot.glb) (1.0 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/angkot_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/angkot_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/angkot_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/angkot_hero_1k.glb) |
 | <img src="assets/vehicles/bakso_cart/preview.png" width="220"> | Bakso cart | 51,298 | [bakso_cart.glb](assets/vehicles/bakso_cart/bakso_cart.glb) (2.6 MB) |
 | <img src="assets/vehicles/bakso_cart_aluminium/preview.png" width="220"> | Aluminium bakso cart | 19,916 | [bakso_cart_aluminium.glb](assets/vehicles/bakso_cart_aluminium/bakso_cart_aluminium.glb) (1.3 MB) |
 | <img src="assets/vehicles/bakso_cart_printed/preview.png" width="220"> | Printed bakso cart | 53,820 | [bakso_cart_printed.glb](assets/vehicles/bakso_cart_printed/bakso_cart_printed.glb) (2.5 MB) |

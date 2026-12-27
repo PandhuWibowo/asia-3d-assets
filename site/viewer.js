@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
@@ -10,7 +11,7 @@ export class Viewer {
     this.sun = new THREE.DirectionalLight('#fff4e2', 2.6); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); this.sun.shadow.radius = 3; this.scene.add(this.sun, this.sun.target)
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: .28 })); this.floor.receiveShadow = true; this.scene.add(this.floor)
     this.camera = new THREE.PerspectiveCamera(32, 1, .1, 100); this.orbit = new OrbitControls(this.camera, canvas); this.orbit.enableDamping = true; this.orbit.listenToKeyEvents(canvas); this.orbit.addEventListener('change', () => this.dirty = true)
-    this.grey = { value: 0 }; this.clock = new THREE.Timer(); this.loader = new GLTFLoader(); new ResizeObserver(() => this.fit()).observe(canvas.parentElement); this.fit(); this.gl.setAnimationLoop(() => this.tick())
+    this.grey = { value: 0 }; this.clock = new THREE.Timer(); this.loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/draco/gltf/')); new ResizeObserver(() => this.fit()).observe(canvas.parentElement); this.fit(); this.gl.setAnimationLoop(() => this.tick())
   }
   fit() { const { clientWidth: w, clientHeight: h } = this.canvas.parentElement; if (!w || !h) return; this.gl.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.dirty = true }
   tick() { this.clock.update(); if (!this.model) return; const dt = Math.min(this.clock.getDelta(), .1); this.orbit.update(); if (this.action) { this.mixer.update(dt); this.dirty = true } if (this.dirty) { this.gl.render(this.scene, this.camera); this.dirty = false } }

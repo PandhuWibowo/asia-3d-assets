@@ -30,6 +30,20 @@ Each asset script is short because the work sits in `tools/lib`. Start from the 
 
 {{helpers}}
 
+## Hero models and the render farm
+
+`tools/hero` makes the [hero versions](Hero-models) with textures up to 8K:
+
+```sh
+python3 tools/hero/hero.py angkot --size 2048 --out dist/hero     # on your computer
+gh workflow run hero.yml -f assets="angkot"                       # in 8K on GitHub Actions
+gh workflow run hero.yml -f only_look=true -f assets="angkot"     # only two pictures, after a few minutes
+```
+
+The last one is for tuning: `tools/hero/recipes.py` holds the scratches, dust, and grain of every material, and the pictures show a change without the hour that a bake takes.
+
+`tools/farm` renders large pictures on a few small servers at once, see its [README]({{hub}}/blob/main/tools/farm/README.md).
+
 ## How this wiki and the gallery are made
 
 `tools/site/build.py` reads every `info.json` and the pages in [`wiki/`]({{hub}}/tree/main/wiki), and writes this wiki and the [gallery]({{gallery}}). GitHub Actions runs it after each merge. To see your change before that:

@@ -19,6 +19,7 @@ Run `git sparse-checkout add assets/<category>/<name>` later to get more.
 | `bakso_cart.blend` | Blender file with named, separate objects ({{blends}} assets so far) |
 | `info.json` | size, triangles, parts, materials, animations |
 | `preview.png` and more | pictures |
+| `hero.json`, `hero.webp`, `hero_closeup.webp` | only for assets with a [hero version](Hero-models): its sizes, a picture, and a comparison |
 
 Units are metres, the front faces +Z, and the origin is on the ground in the middle. Heads and hair are the exception: their origin is the head bone, so hair attaches to a head at zero offset.
 
@@ -74,6 +75,10 @@ These should work through [glTFast](https://docs.unity3d.com/Packages/com.unity.
 
 > [!NOTE]
 > Got one running in Unity or Unreal? [Tell us how it went]({{hub}}/discussions/new?category=show-and-tell), and we will put your steps here with your name.
+
+## For close-ups
+
+Some assets also have a [hero version](Hero-models): the same thing with rounder shapes and its own textures in 8K, 4K, 2K, or 1K. The files are on the [release]({{hub}}/releases/tag/hero), not in the folders, because they are large.
 
 ## In black and white
 
