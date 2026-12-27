@@ -4687,6 +4687,18 @@
       "potted_plant.glb": 38532,
       "potted_plant_lod1.glb": 26048,
       "potted_plant_lod2.glb": 18624
+    },
+    "hero": {
+      "triangles": 190280,
+      "release": "hero",
+      "files": {
+        "8k": 117056916,
+        "4k": 46858268,
+        "2k": 21391288,
+        "1k": 13337252
+      },
+      "web": 2692788,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/potted_plant_hero_{size}.glb"
     }
   },
   {
