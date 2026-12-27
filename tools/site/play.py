@@ -73,6 +73,7 @@ def shrink(source, size=SIZE, clips=(), without=()):
     d["accessors"] = fresh; d["bufferViews"] = views; d["extensionsUsed"] = sorted({k for m in d.get("materials", []) for k in m["extensions"]} | ({"EXT_texture_webp"} if slots else set())); d["extensionsRequired"] = ["EXT_texture_webp"] if slots else []
     for k in [k for k, v in d.items() if v == []]: del d[k]
     return pack(d, out)
+def triangles(d): return sum(d["accessors"][p["indices"]]["count"] // 3 for x in d["nodes"] if "mesh" in x for p in d["meshes"][x["mesh"]]["primitives"])
 def textures(material): return [t for t in (material.get("pbrMetallicRoughness", {}).get("baseColorTexture"), material.get("emissiveTexture")) if t]
 def side(size):
     """How large the pictures of a hero have to be: about 600 dots for a metre of its surface, whatever the model."""
@@ -115,7 +116,7 @@ def build(out):
         if not (folder / "hero.json").exists() or not source.exists(): return name, None
         size = side(json.loads((folder / "info.json").read_text()).get("size_m") or {}); to = out / "heroes/pictures"; to.mkdir(parents=True, exist_ok=True); made = [ease(source, s, to) for s in (size, size // 2)]
         for (data, _), more in zip(made, ("", "_small")): (out / "heroes" / f"{name}{more}.glb").write_bytes(data)
-        return name, dict(file=name, triangles=json.loads((folder / "hero.json").read_text())["triangles"], looks=[m["name"] for m in unpack(source)[0]["materials"]], bytes=len(made[0][0]) + made[0][1], small=len(made[1][0]) + made[1][1], v=mark(made[0][0]))
+        return name, dict(file=name, triangles=triangles(unpack(source)[0]), looks=[m["name"] for m in unpack(source)[0]["materials"]], bytes=len(made[0][0]) + made[0][1], small=len(made[1][0]) + made[1][1], v=mark(made[0][0]))
     close = {n: n.removesuffix("_light") if how.get("light") else n for n, how in wanted.items() if "clips" not in how}  # everything but people
     with ThreadPoolExecutor() as pool: sizes, heroes = dict(pool.map(one, wanted.items())), dict(pool.map(hero, sorted(set(close.values()))))
     shutil.copy(ROOT / "LICENSE-Rocketbox.txt", out / "models")  # the people come from there

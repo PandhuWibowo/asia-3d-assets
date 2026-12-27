@@ -3,8 +3,9 @@
 # The files wait here for five days. When the pictures are good, "Publish hero models" puts them on the release.
 # With -f only_look=true there are only pictures of the recipes, after a few minutes and without any textures or models.
 # With -f photos_of=1234567890 (a run) or -f photos_of=release the finished models are only photographed again.
+# With -f only_web=true only the light copies are made again. Publish them with  tools/hero/publish.py NAMES --run ID --web
 name: Make hero models
-run-name: "${{ inputs.only_look && 'Look at hero' || inputs.photos_of && 'Photos of hero' || 'Hero' }}: ${{ inputs.assets }}"
+run-name: "${{ inputs.only_look && 'Look at hero' || inputs.photos_of && 'Photos of hero' || inputs.only_web && 'Light copy of hero' || 'Hero' }}: ${{ inputs.assets }}"
 on:
   workflow_dispatch:
     inputs:
@@ -23,6 +24,10 @@ on:
       photos_of:
         description: Only take the pictures again, of the models from this run (its number) or from the release (the word release)
         default: ""
+      only_web:
+        description: Only make the light copies for the gallery and the game again, of the models on the release
+        default: false
+        type: boolean
 permissions:
   contents: read
   actions: read
@@ -69,7 +74,7 @@ jobs:
           LD_LIBRARY_PATH: /tmp/tools/lib
         run: python3 tools/hero/hero.py "$NAME" --look --out out
       - name: Shape, textures, and GLB files
-        if: ${{ !inputs.only_look && inputs.photos_of == '' }}
+        if: ${{ !inputs.only_look && !inputs.only_web && inputs.photos_of == '' }}
         env:
           NAME: ${{ matrix.name }}
           SIZE: ${{ inputs.size }}
@@ -89,6 +94,18 @@ jobs:
           if [ "$FROM" = release ]; then gh release download hero --repo "$GITHUB_REPOSITORY" --pattern "${NAME}_hero_*.glb" --dir out
           else gh run download "$FROM" --repo "$GITHUB_REPOSITORY" --name "hero-$NAME" --dir out; fi
           python3 tools/hero/hero.py "$NAME" --photos --out out
+      - name: Light copy of a finished model
+        if: inputs.only_web
+        env:
+          NAME: ${{ matrix.name }}
+          GH_TOKEN: ${{ github.token }}
+          BLENDER: /tmp/tools/blender/blender
+          LD_LIBRARY_PATH: /tmp/tools/lib
+        run: |
+          mkdir -p out
+          gh release download hero --repo "$GITHUB_REPOSITORY" --pattern "${NAME}_hero_2k.glb" --dir out
+          python3 tools/hero/hero.py "$NAME" --web --out out
+          rm "out/${NAME}_hero_2k.glb"
       - uses: actions/upload-artifact@v7
         with: { name: "look-${{ matrix.name }}", path: "out/look/${{ matrix.name }}", retention-days: 5 }
       - if: ${{ !inputs.only_look && inputs.photos_of == '' }}
