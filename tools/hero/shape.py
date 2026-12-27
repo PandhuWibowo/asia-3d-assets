@@ -32,16 +32,27 @@ def eased(q, widest=32., least=1.5):
         for part in np.array_split(g, max(1, len(g) * k * k // 4000000)):
             o = order[begin[part][:, None] + np.arange(k)]; f = o // 3; A, B = facet[f][:, :, None], facet[f][:, None, :]; code = (np.minimum(A, B) * n + np.maximum(A, B)); at = np.minimum(np.searchsorted(table, code), len(table) - 1); link = (table[at] == code) | (A == B); m = unit(np.einsum("gij,gj,gja->gia", link, w.ravel()[o] + 1e-20, F[f])); use = plain.ravel()[o] & curve[facet[f]]; N.reshape(-1, 3)[o[use]] = m[use]
     return {**q, "N": N.astype(np.float32)}
+def fours(q):
+    """For every triangle the edge (0, 1, 2) that only cuts a flat four-sided face into two halves, or -1."""
+    P, N = q["P"].astype(float), q["N"].astype(float); n = len(P); first, v = ids(q["P"]); v = v.reshape(n, 3); F = unit(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])); a, b = v, np.roll(v, -1, 1); _, e, count = np.unique(np.minimum(a, b).ravel() * len(first) + np.maximum(a, b).ravel(), return_inverse=True, return_counts=True); order = np.argsort(e.ravel(), kind="stable"); ends = np.cumsum(count); two = count == 2; i, j = order[ends[two] - 2], order[ends[two] - 1]; f, g, k, l = i // 3, j // 3, i % 3, j % 3
+    A, B, C, D = P[f, k], P[f, (k + 1) % 3], P[f, (k + 2) % 3], P[g, (l + 2) % 3]; turn = lambda x, y, z: dot(np.cross(y - x, z - y), F[f]); convex = (turn(C, A, D) > 0) & (turn(D, B, C) > 0); U = q["U"]; same = (dot(N[f, k], N[g, (l + 1) % 3]) > .9999) & (dot(N[f, (k + 1) % 3], N[g, l]) > .9999) & (np.abs(U[f, k] - U[g, (l + 1) % 3]).max(1) < 1e-5) & (np.abs(U[f, (k + 1) % 3] - U[g, l]).max(1) < 1e-5); ok = (dot(F[f], F[g]) > math.cos(math.radians(.5))) & (q["M"][f] == q["M"][g]) & same & convex; L = np.linalg.norm(B - A, axis=1); best = np.zeros(n); np.maximum.at(best, f[ok], L[ok]); np.maximum.at(best, g[ok], L[ok]); ok &= (L >= best[f]) & (L >= best[g]); out = np.full(n, -1); out[f[ok]], out[g[ok]] = k[ok], l[ok]; return out
 def split(q, tol):
-    """One round of refinement. Every edge follows the arc that the normals at its ends ask for; where two smooth faces meet at a crease, the arc runs along the crease."""
+    """One round of refinement. Every edge follows the arc that the normals at its ends ask for; where two smooth faces meet at a crease, the arc runs along the crease.
+    Four-sided faces stay four-sided: they are cut across, or in four around a middle that follows the four sides. An arc of its own for the diagonal would miss the sides by a little, and a polished rim shows that as a row of notches."""
     P, N, U, M = q["P"].astype(float), q["N"].astype(float), q["U"].astype(float), q["M"]; n = len(P); first, v = ids(P); v = v.reshape(n, 3); nv = len(first); F = unit(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]))
     a, b = v, np.roll(v, -1, 1); turn = a > b; lo, hi = np.where(turn, b, a), np.where(turn, a, b); eid, e0, e, count = np.unique(lo.ravel() * nv + hi.ravel(), return_index=True, return_inverse=True, return_counts=True); e = e.ravel()
-    N2 = np.roll(N, -1, 1); NA, NB = np.where(turn[..., None], N2, N).reshape(-1, 3), np.where(turn[..., None], N, N2).reshape(-1, 3); trust = (np.minimum(dot(NA, np.repeat(F, 3, 0)), dot(NB, np.repeat(F, 3, 0))) > .64); order = np.argsort(e, kind="stable"); ends = np.cumsum(count); one, two = order[ends - count], order[ends - 1]
+    N2 = np.roll(N, -1, 1); NA, NB = np.where(turn[..., None], N2, N).reshape(-1, 3), np.where(turn[..., None], N, N2).reshape(-1, 3); F3 = np.repeat(F, 3, 0); lean = np.minimum(dot(NA, F3), dot(NB, F3)); along = unit(np.roll(P, -1, 1) - P).reshape(-1, 3); trust = (lean > .64) | ((lean > .40) & (np.maximum(np.abs(dot(NA, along)), np.abs(dot(NB, along))) < .25)); order = np.argsort(e, kind="stable"); ends = np.cumsum(count); one, two = order[ends - count], order[ends - 1]
     A, B = P.reshape(-1, 3)[first][lo.ravel()[one]], P.reshape(-1, 3)[first][hi.ravel()[one]]; d = B - A; L = np.linalg.norm(d, axis=1); dh = d / np.maximum(L, 1e-12)[:, None]
-    def bulge(n1, n2, sign):
-        c = np.cross(n1, n2); s = np.linalg.norm(c, axis=1); crease = s > .035; c = c / np.maximum(s, 1e-12)[:, None]; m = unit(n1 + n2); t = np.where(crease[:, None], c * dot(dh, c)[:, None], dh - m * dot(dh, m)[:, None]); t = unit(t); co = dot(t, dh); side = t - dh * co[:, None]; si = np.linalg.norm(side, axis=1); ok = (co > .70) & (si > 1e-5)
+    # Where four four-sided faces meet, a line of points goes straight on. Its arcs follow that line, so that a ring stays a circle in its own plane.
+    kind = q["D"] if "D" in q else np.full(n, -1); pair = count == 2; twin = np.full(n * 3, -1); twin[one[pair]], twin[two[pair]] = two[pair], one[pair]; row, col = np.arange(n * 3) // 3, np.arange(n * 3) % 3; cross = (kind[row] == col) & (twin >= 0); cross &= cross[twin]; ahead, behind = row * 3 + (col + 1) % 3, row * 3 + (col + 2) % 3; ahead, behind = (np.where(cross[x], x[twin[x]], x) for x in (ahead, behind)); go = lambda table, i: np.where(i >= 0, table[i], -1); on1 = go(ahead, go(twin, ahead)); on2 = go(twin, go(behind, go(twin, go(behind, twin)))); follow = np.where((on1 == on2) & ~cross, on1, -1)
+    there = np.where(turn.ravel()[one], twin[one], one); fits = pair & (turn.ravel()[one] != turn.ravel()[two]); ends_ = P.reshape(-1, 3); start, stop = lambda i: ends_[i], lambda i: ends_[i // 3 * 3 + (i % 3 + 1) % 3]
+    def line_at(half, sign):
+        i = np.where(fits, go(follow, np.where(fits, half, 0)), -1); w = (stop(i) - start(i)) * sign; l = np.linalg.norm(w, axis=1); w = w / np.maximum(l, 1e-12)[:, None]; t = np.where((l > 3 * L)[:, None], w, np.where((L > 3 * l)[:, None], dh, unit(w * L[:, None] + dh * l[:, None]))); return np.where(((i >= 0) & (dot(t, dh) > .80))[:, None], t, dh)
+    TA, TB = line_at(go(twin, there), -1), line_at(there, 1)
+    def bulge(n1, n2, way, sign):
+        c = np.cross(n1, n2); s = np.linalg.norm(c, axis=1); crease = s > .035; c = c / np.maximum(s, 1e-12)[:, None]; m = unit(n1 + n2); t = np.where(crease[:, None], c * dot(dh, c)[:, None], way - m * dot(way, m)[:, None]); t = unit(t); co = dot(t, dh); side = t - dh * co[:, None]; si = np.linalg.norm(side, axis=1); ok = (co > .70) & (si > 1e-5)
         return np.where(ok[:, None], side / np.maximum(si, 1e-12)[:, None] * (si / (1 + co) * L / 2)[:, None] * sign, 0), co > .70
-    pa, oka = bulge(NA[one], NA[two], 1); pb, okb = bulge(NB[one], NB[two], -1); out = (pa + pb) / 2; good = oka & okb & (count <= 2) & (np.bincount(e, ~trust, len(count)) == 0)
+    pa, oka = bulge(NA[one], NA[two], TA, 1); pb, okb = bulge(NB[one], NB[two], TB, -1); out = (pa + pb) / 2; good = oka & okb & (count <= 2) & (np.bincount(e, ~trust, len(count)) == 0)
     # The rim of an open surface and the border between two materials follow the line of their own points. The normals may lean out of the plane of that line, and then it would come out in waves.
     m1, m2 = M[one // 3], M[two // 3]; lone = count == 1; rim = np.flatnonzero(lone | ((count == 2) & (m1 != m2))); by = np.where(m1 <= m2, one, two)[rim]; w = np.where(turn.ravel()[by], -1., 1.)[:, None] * dh[rim]; s0, s1 = a.ravel()[by], b.ravel()[by]; into, onto, li, lo_ = np.zeros((nv, 3)), np.zeros((nv, 3)), np.zeros(nv), np.zeros(nv); into[s1], onto[s0], li[s1], lo_[s0] = w, w, L[rim], L[rim]
     line = (np.bincount(s1, minlength=nv) == 1) & (np.bincount(s0, minlength=nv) == 1) & (dot(into, onto) > .64); t = np.where((li > 3 * lo_)[:, None], into, np.where((lo_ > 3 * li)[:, None], onto, unit(into * lo_[:, None] + onto * li[:, None])))
@@ -60,17 +71,27 @@ def split(q, tol):
             for p, _, r in k.find_range(Vector((A[i] + B[i]) / 2), L[i] * .49):
                 w = np.array(p) - A[i]; s = w @ dh[i]
                 if np.linalg.norm(w - dh[i] * s) < max(1e-5, L[i] * 1e-3): cut[i] = False; break
+    # Four-sided faces: a b c is the triangle on one side of the diagonal, b a d the one on the other side
+    lean = np.zeros((n, 3, 3)); slip = np.zeros((n, 3, 2)); f, g, k, l = one // 3, two // 3, one % 3, two % 3; d4 = np.flatnonzero((count == 2) & (kind[f] == k) & (kind[g] == l)); f, g, k, l = f[d4], g[d4], k[d4], l[d4]; way = np.full(len(d4), -1)
+    if len(d4):
+        E = e.reshape(n, 3); sides = np.stack([E[g, (l + 1) % 3], E[g, (l + 2) % 3], E[f, (k + 1) % 3], E[f, (k + 2) % 3]], 1); c4 = cut[sides]; o1, o2 = (k + 2) % 3, (l + 2) % 3; out[d4] = (out * cut[:, None])[sides].sum(1) / 2 + (P[f, o1] + P[g, o2] - A[d4] - B[d4]) / 4; cut[d4] = np.abs(dot(out[d4], unit(F[f] + F[g]))) > tol
+        for t, x, w, m in ((f, k, g, o2), (g, l, f, o1)): slip[t, x] = (U[t, (x + 2) % 3] + U[w, m] - U[t, x] - U[t, (x + 1) % 3]) / 4; lean[t, x] = N[f, o1] + N[g, o2]
+        for r in 0, 1: way[c4[:, r] & c4[:, r + 2] & ~c4[:, 1 - r] & ~c4[:, 3 - r]] = r
+        cut[d4[way >= 0]] = False
     if not cut.any(): return q, 0
-    mid = (A + B) / 2 + out; s = cut[e].reshape(n, 3); pick = lambda a: np.concatenate([a, a[:, [1, 2, 0]]], 1); PM = mid[e].reshape(n, 3, 3); NM = unit(N + N2); UM = (U + np.roll(U, -1, 1)) / 2; C = [np.concatenate(x, 1) for x in ((P, PM), (N, NM), (U, UM))]  # corners 0 1 2, middles 3 (0-1) 4 (1-2) 5 (2-0)
-    code = s @ np.array([1, 2, 4]); tri, src = [], []
-    def add(rows, *faces): [(tri.append(np.tile(f, (len(rows), 1)) if np.ndim(f) == 1 else f), src.append(rows)) for f in faces]
+    mid = (A + B) / 2 + out; s = cut[e].reshape(n, 3); pick = lambda a: np.concatenate([a, a[:, [1, 2, 0]]], 1); PM = mid[e].reshape(n, 3, 3); NM = unit(N + N2 + lean); UM = (U + np.roll(U, -1, 1)) / 2 + slip; C = [np.concatenate(x, 1) for x in ((P, PM), (N, NM), (U, UM))]  # corners 0 1 2, middles 3 (0-1) 4 (1-2) 5 (2-0)
+    code = s @ np.array([1, 2, 4]); code[f[way >= 0]] = code[g[way >= 0]] = -1; tri, src, diag = [], [], []
+    def add(rows, *faces, still=None): [(tri.append(np.tile(x, (len(rows), 1))), src.append(np.repeat(rows[:, None], 3, 1)), diag.append(np.full(len(rows), -1) if still is None else still[i][kind[rows]])) for i, x in enumerate(faces)]
+    from_, corner = np.stack([f, g, f, f, g, g, f, f], 1), np.stack([k, (l + 2) % 3, (k + 1) % 3, (k + 2) % 3, 3 + (l + 1) % 3, 3 + (l + 2) % 3, 3 + (k + 1) % 3, 3 + (k + 2) % 3], 1)  # a d b c and the middles of a-d d-b b-c c-a
+    for r, faces in enumerate((((0, 4, 6), (0, 6, 3), (4, 1, 2), (4, 2, 6)), ((0, 1, 5), (0, 5, 7), (7, 5, 2), (7, 2, 3)))): [(tri.append(corner[way == r][:, x]), src.append(from_[way == r][:, x]), diag.append(np.full((way == r).sum(), 2 - i % 2 * 2))) for i, x in enumerate(faces)]
     for r in range(3):
         c0, c1, c2, m0, m1, m2 = r, (r + 1) % 3, (r + 2) % 3, 3 + r, 3 + (r + 1) % 3, 3 + (r + 2) % 3
         rows = np.flatnonzero(code == 1 << r); add(rows, (c0, m0, c2), (m0, c1, c2)); rows = np.flatnonzero(code == (1 << r | 1 << (r + 1) % 3)); short = np.linalg.norm(C[0][rows, c0] - C[0][rows, m1], axis=1) < np.linalg.norm(C[0][rows, m0] - C[0][rows, c2], axis=1); add(rows, (m0, c1, m1)); add(rows[short], (c0, m0, m1), (c0, m1, c2)); add(rows[~short], (c0, m0, c2), (m0, m1, c2))
-    add(np.flatnonzero(code == 7), (0, 3, 5), (3, 1, 4), (5, 4, 2), (3, 4, 5)); add(np.flatnonzero(code == 0), (0, 1, 2)); T, S = np.concatenate(tri), np.concatenate(src); keep = np.argsort(S, kind="stable"); T, S = T[keep], S[keep]; g = lambda c: np.take_along_axis(c[S], T[..., None], 1)
-    return dict(P=g(C[0]).astype(np.float32), N=unit(g(C[1])).astype(np.float32), U=g(C[2]).astype(np.float32), M=M[S], **({"H": q["H"][S]} if "H" in q else {})), int(cut.sum())
+    add(np.flatnonzero(code == 7), (0, 3, 5), (3, 1, 4), (5, 4, 2), (3, 4, 5), still=np.array([[0, 1, 2, -1], [0, 1, 2, -1], [0, 1, 2, -1], [1, 2, 0, -1]])); add(np.flatnonzero(code == 0), (0, 1, 2), still=np.array([[0, 1, 2, -1]])); T, S, D = np.concatenate(tri), np.concatenate(src), np.concatenate(diag); keep = np.argsort(S[:, 0], kind="stable"); T, S, D = T[keep], S[keep], D[keep]
+    return dict(P=C[0][S, T].astype(np.float32), N=unit(C[1][S, T]).astype(np.float32), U=C[2][S, T].astype(np.float32), M=M[S[:, 0]], D=D, **({"H": q["H"][S].all(1)} if "H" in q else {})), int(cut.sum())
 def rounded(q, tol, budget, rounds=5):
     """Refines until no arc is further than tol metres from its chord. When that takes more triangles than the budget allows, the smallest arcs stay as they are."""
+    q = {**q, "D": fours(q)}
     for _ in range(rounds):
         t = tol
         while True:
@@ -98,9 +119,15 @@ def build(name, q, materials):
     n = len(q["P"]); first, v = ids(q["P"]); me = bpy.data.meshes.new(name); me.vertices.add(len(first)); me.vertices.foreach_set("co", q["P"].reshape(-1, 3)[first].astype(np.float32).ravel()); me.loops.add(n * 3); me.loops.foreach_set("vertex_index", v.astype(np.int32).ravel()); me.polygons.add(n); me.polygons.foreach_set("loop_start", np.arange(0, n * 3, 3, dtype=np.int32))
     for m in materials: me.materials.append(m)
     me.polygons.foreach_set("material_index", q["M"].astype(np.int32)); me.polygons.foreach_set("use_smooth", np.ones(n, bool)); me.update(calc_edges=True); u = me.uv_layers.new(name="UVMap"); u.uv.foreach_set("vector", q["U"].astype(np.float32).ravel()); me.uv_layers.new(name="Hero"); me.normals_split_custom_set(q["N"].reshape(-1, 3).astype(np.float32)); return me
+def weld(q, least=2e-6):
+    """Points that are a hair apart become one, like the first and the last point of a turned shape. Otherwise the seam counts as the rim of an open surface, and a bottle gets a bulge there."""
+    first, v = ids(q["P"]); P = q["P"].reshape(-1, 3)[first].astype(float); near = max(least, float((P.max(0) - P.min(0)).max()) * 4e-7); k = KDTree(len(P)); [k.insert(p, i) for i, p in enumerate(P)]; k.balance(); to = np.arange(len(P))
+    for i, p in enumerate(P):
+        if to[i] == i: [to.__setitem__(j, i) for _, j, _ in k.find_range(p, near) if j > i and to[j] == j]
+    return {**q, "P": P[to][v].reshape(-1, 3, 3).astype(np.float32)}
 def clean(q):
-    """Without triangles that have no surface, and without doubles."""
-    P = q["P"].astype(float); area = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1); ok = area > 1e-12; _, v = ids(P); T = np.sort(v.reshape(-1, 3), 1); ok &= (T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]); key = np.column_stack([v.reshape(-1, 3)[np.arange(len(T))[:, None], (np.argmin(v.reshape(-1, 3), 1)[:, None] + np.arange(3)) % 3]]); _, i = np.unique(key, axis=0, return_index=True); one = np.zeros(len(T), bool); one[i] = True; ok &= one; return {k: a[ok] for k, a in q.items()}
+    """Without the seams of turned shapes, without triangles that have no surface, and without doubles."""
+    q = weld(q); P = q["P"].astype(float); area = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1); ok = area > 1e-12; _, v = ids(P); T = np.sort(v.reshape(-1, 3), 1); ok &= (T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]); key = np.column_stack([v.reshape(-1, 3)[np.arange(len(T))[:, None], (np.argmin(v.reshape(-1, 3), 1)[:, None] + np.arange(3)) % 3]]); _, i = np.unique(key, axis=0, return_index=True); one = np.zeros(len(T), bool); one[i] = True; ok &= one; return {k: a[ok] for k, a in q.items()}
 
 # ---------------------------------------------------------------- texture layout
 def get(o, layer="Hero"): a = np.empty(len(o.data.loops) * 2, np.float32); o.data.uv_layers[layer].uv.foreach_get("vector", a); return a.reshape(-1, 3, 2).astype(float)
