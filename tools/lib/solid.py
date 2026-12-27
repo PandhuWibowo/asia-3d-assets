@@ -8,6 +8,7 @@ from mathutils.geometry import delaunay_2d_cdt
 from shapes import curve_part, material
 LEVEL = [int(os.environ.get("DETAIL", 1))]
 ROUND, COUNT, LOOSE = (.62, .30, .20, .14), (.32, .052, .018, .007), (1e-5, 9e-5, 3.5e-4, 1e-3)  # segments, triangles of free forms, and how far an outline may stray
+GRID = [1., 1.25, 1.8, 2.6]  # how wide the grid of a free form is, compared to the number in the code
 def seg(n, least=6): return max(least, int(round(n * ROUND[LEVEL[0]] / 2)) * 2)
 def pick(*a): return a[min(LEVEL[0], len(a) - 1)]
 unit = lambda a: a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-12)
@@ -176,7 +177,7 @@ def crest(top=.75, bottom=.62, r=.006):
 POOL = ThreadPoolExecutor(max(2, (os.cpu_count() or 4) - 1))
 def solid(f, h, mat, count=None, smooth=38, true=True, out_of=None):
     """The surface of a field, looked at every h metres; count = triangles of the hero model; out_of = a body in which nothing is needed."""
-    B = 24; h = h * pick(1., 1.25, 1.8, 2.6); lo, hi = np.floor((f.lo - 2 * h) / (h * B)).astype(int), np.ceil((f.hi + 2 * h) / (h * B)).astype(int); ax = [(np.arange(a, b) + .5) * B * h for a, b in zip(lo, hi)]; c = np.broadcast_to(f(ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :]), [len(a) for a in ax]); near = np.argwhere(np.abs(c) < B * h * 1.05 + 3 * h) + lo; w = 3 * h; G = openvdb.FloatGrid(background=w); G.gridClass = openvdb.GridClass.LEVEL_SET
+    B = 24; h = h * GRID[LEVEL[0]]; lo, hi = np.floor((f.lo - 2 * h) / (h * B)).astype(int), np.ceil((f.hi + 2 * h) / (h * B)).astype(int); ax = [(np.arange(a, b) + .5) * B * h for a, b in zip(lo, hi)]; c = np.broadcast_to(f(ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :]), [len(a) for a in ax]); near = np.argwhere(np.abs(c) < B * h * 1.05 + 3 * h) + lo; w = 3 * h; G = openvdb.FloatGrid(background=w); G.gridClass = openvdb.GridClass.LEVEL_SET
     def look(o): a = [(np.arange(o[i] * B, o[i] * B + B)) * h for i in range(3)]; d = f(a[0][:, None, None], a[1][None, :, None], a[2][None, None, :]); return o, np.clip(np.broadcast_to(d, (B, B, B)), -w, w).astype(np.float32)
     for o, d in POOL.map(look, near):
         if d.min() < w and d.max() > -w: G.copyFromArray(np.ascontiguousarray(d), ijk=tuple(int(k) * B for k in o))

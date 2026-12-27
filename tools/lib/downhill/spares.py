@@ -4,7 +4,7 @@ import bmesh, json, math, os, sys
 from exporter import *
 from solid import *
 from downhill import bike, frame as F, fork as K, wheels as W, drive as V, parts as A, livery as L
-import solid; solid.ROUND, solid.COUNT, solid.LOOSE = (.62, .46, .30, .18), (.32, .13, .040, .013), (1e-5, 4e-5, 2e-4, 7e-4)  # seen alone and close, a part needs more detail than on the bike
+import solid; solid.ROUND, solid.COUNT, solid.LOOSE = (1.5, .46, .30, .18), (1.7, .13, .040, .013), (3e-6, 4e-5, 2e-4, 7e-4); solid.GRID[0] = .55  # seen alone and close, a part needs more detail than on the bike
 UP, FRONT, LEFT, RIGHT = (0, 0, 1), (1, 0, 0), (0, 1, 0), (0, -1, 0); flat = bike.flat; RW, FW, BB = flat(F.RW), flat(F.FW), flat(F.BB); HERE = [("", np.eye(3), np.zeros(3))]; EYE = F.link_plan()[0]((431, 243))[0]  # upper end of the shock
 def about_x(degrees): c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees)); return np.array([(c, 0, s), (0, 1, 0), (-s, 0, c)])
 def only(p, *names):

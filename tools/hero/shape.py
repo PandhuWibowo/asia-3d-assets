@@ -55,7 +55,9 @@ def split(q, tol):
     pa, oka = bulge(NA[one], NA[two], TA, 1); pb, okb = bulge(NB[one], NB[two], TB, -1); out = (pa + pb) / 2; good = oka & okb & (count <= 2) & (np.bincount(e, ~trust, len(count)) == 0)
     # The rim of an open surface and the border between two materials follow the line of their own points. The normals may lean out of the plane of that line, and then it would come out in waves.
     m1, m2 = M[one // 3], M[two // 3]; lone = count == 1; rim = np.flatnonzero(lone | ((count == 2) & (m1 != m2))); by = np.where(m1 <= m2, one, two)[rim]; w = np.where(turn.ravel()[by], -1., 1.)[:, None] * dh[rim]; s0, s1 = a.ravel()[by], b.ravel()[by]; into, onto, li, lo_ = np.zeros((nv, 3)), np.zeros((nv, 3)), np.zeros(nv), np.zeros(nv); into[s1], onto[s0], li[s1], lo_[s0] = w, w, L[rim], L[rim]
-    line = (np.bincount(s1, minlength=nv) == 1) & (np.bincount(s0, minlength=nv) == 1) & (dot(into, onto) > .64); t = np.where((li > 3 * lo_)[:, None], into, np.where((lo_ > 3 * li)[:, None], onto, unit(into * lo_[:, None] + onto * li[:, None])))
+    line = (np.bincount(s1, minlength=nv) == 1) & (np.bincount(s0, minlength=nv) == 1) & (dot(into, onto) > .64)
+    if len(rim): turned = np.where(line, np.arccos(np.clip(dot(into, onto), -1, 1)), 0.); most = np.zeros(nv); np.maximum.at(most, s0, turned[s1]); np.maximum.at(most, s1, turned[s0]); soft = np.zeros(nv, bool); soft[s0[q["S"][by // 3]]] = soft[s1[q["S"][by // 3]]] = True; line &= soft | (turned < .02) | (most > turned * .10)  # one bend alone, like the peak of a gable, is a corner; a curve goes on at the next point. Leaves and cloth (S) bend as they like.
+    t = np.where((li > 3 * lo_)[:, None], into, np.where((lo_ > 3 * li)[:, None], onto, unit(into * lo_[:, None] + onto * li[:, None])))
     bow = lambda v_, sign: (t[v_] - w * dot(t[v_], w)[:, None]) * (line[v_] * sign * L[rim] / 2 / np.maximum(1 + dot(t[v_], w), .1))[:, None]
     has = line[s0] | line[s1]; keep = has | lone[rim]; own = (bow(s0, 1) + bow(s1, -1)) / np.maximum(line[s0].astype(int) + line[s1], 1)[:, None]; out[rim[keep]] = own[keep]; good[rim[keep]] = has[keep] & (lone[rim] | good[rim])[keep]; lined = np.zeros(len(count), bool); lined[rim[keep]] = True; far = np.linalg.norm(out, axis=1); cut = good & (far > tol) & (far < L * .30)
     # An arc goes on beyond its ends. A long edge that stops at both ends, like the side of a pole between two small rims, is straight, whatever the shading says.
@@ -88,10 +90,10 @@ def split(q, tol):
         c0, c1, c2, m0, m1, m2 = r, (r + 1) % 3, (r + 2) % 3, 3 + r, 3 + (r + 1) % 3, 3 + (r + 2) % 3
         rows = np.flatnonzero(code == 1 << r); add(rows, (c0, m0, c2), (m0, c1, c2)); rows = np.flatnonzero(code == (1 << r | 1 << (r + 1) % 3)); short = np.linalg.norm(C[0][rows, c0] - C[0][rows, m1], axis=1) < np.linalg.norm(C[0][rows, m0] - C[0][rows, c2], axis=1); add(rows, (m0, c1, m1)); add(rows[short], (c0, m0, m1), (c0, m1, c2)); add(rows[~short], (c0, m0, c2), (m0, m1, c2))
     add(np.flatnonzero(code == 7), (0, 3, 5), (3, 1, 4), (5, 4, 2), (3, 4, 5), still=np.array([[0, 1, 2, -1], [0, 1, 2, -1], [0, 1, 2, -1], [1, 2, 0, -1]])); add(np.flatnonzero(code == 0), (0, 1, 2), still=np.array([[0, 1, 2, -1]])); T, S, D = np.concatenate(tri), np.concatenate(src), np.concatenate(diag); keep = np.argsort(S[:, 0], kind="stable"); T, S, D = T[keep], S[keep], D[keep]
-    return dict(P=C[0][S, T].astype(np.float32), N=unit(C[1][S, T]).astype(np.float32), U=C[2][S, T].astype(np.float32), M=M[S[:, 0]], D=D, **({"H": q["H"][S].all(1)} if "H" in q else {})), int(cut.sum())
+    return dict(P=C[0][S, T].astype(np.float32), N=unit(C[1][S, T]).astype(np.float32), U=C[2][S, T].astype(np.float32), M=M[S[:, 0]], D=D, **{k: q[k][S].all(1) for k in ("H", "S") if k in q}), int(cut.sum())
 def rounded(q, tol, budget, rounds=5):
     """Refines until no arc is further than tol metres from its chord. When that takes more triangles than the budget allows, the smallest arcs stay as they are."""
-    q = {**q, "D": fours(q)}
+    q = {"S": np.zeros(len(q["P"]), bool), **q, "D": fours(q)}
     for _ in range(rounds):
         t = tol
         while True:

@@ -3,6 +3,7 @@ Same coordinates as scenery.py: x = right, y = back, z = up; the painted side of
 import scenery
 from foodcart import *
 from products import gas_cylinder, light
+from labels import SHARP
 import market  # registers the "rice_grain" picture
 
 # ---------- Sign painter ----------
@@ -14,14 +15,15 @@ def smooth(P_, n=7, closed=True):
         for t in np.linspace(0, 1, n, endpoint=False): out.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
     return np.array(out if closed else out + [P_[-1]])
 def step_(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+FINE = 2 if SHARP > 1 else 1  # pixels for every pixel that the numbers below speak of; more for tools/hero
 class Painter:
     """A picture painted with outlined shapes, feathers, and tapering brush strokes. Pixels, with y pointing up.
     Points are given in the units of the current figure: origin, size in pixels, and a mirror flag."""
     INK = "#14110f"
     def __init__(self, w, h, base, seed=1):
-        self.w, self.h = w, h; self.a = np.ones((h, w, 3), np.float32) * hexa(base).astype(np.float32); self.r = np.random.default_rng(seed); self.figure(0, 0, 1); self.clip = None
+        w, h = w * FINE, h * FINE; self.w, self.h = w, h; self.a = np.ones((h, w, 3), np.float32) * hexa(base).astype(np.float32); self.r = np.random.default_rng(seed); self.figure(0, 0, 1); self.clip = None
         self.grain = clouds(1024, .9, seed + 5, (1, 5)) * .6 + clouds(1024, .5, seed + 6) * .5; self.slow = clouds(1024, 1.9, seed + 7) * 1.6
-    def figure(self, x, y, size, flip=False): self.x, self.y, self.s, self.f = x, y, size, -1 if flip else 1; return self
+    def figure(self, x, y, size, flip=False): self.x, self.y, self.s, self.f = x * FINE, y * FINE, size * FINE, -1 if flip else 1; return self
     def px(self, P_): p = np.array(P_, float).reshape(-1, 2); return np.c_[self.x + p[:, 0] * self.s * self.f, self.y + p[:, 1] * self.s]
     def window(self, q, pad):
         x0, y0 = np.floor(q.min(0) - pad).astype(int); x1, y1 = np.ceil(q.max(0) + pad).astype(int) + 1; x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, self.w), min(y1, self.h)
@@ -31,7 +33,7 @@ class Painter:
         if clip and self.clip is not None: alpha = alpha * self.clip[win]
         c = hexa(colour) if isinstance(colour, str) else colour; self.a[win] += (c - self.a[win]) * alpha[..., None].astype(np.float32)
     def tooth(self, win): y, x = win; return self.grain[np.arange(y.start, y.stop)[:, None] % 1024, np.arange(x.start, x.stop)[None] % 1024]
-    def sway(self, win): y, x = win; return self.slow[np.arange(y.start, y.stop)[:, None] * 3 % 1024, np.arange(x.start, x.stop)[None] * 3 % 1024]
+    def sway(self, win): y, x = win; return self.slow[np.arange(y.start, y.stop)[:, None] // FINE * 3 % 1024, np.arange(x.start, x.stop)[None] // FINE * 3 % 1024]
     def coarse(self, win, f, cells=230):
         """Evaluates a smooth field on a coarse grid and interpolates; f(X, Y) may return several fields."""
         h, w = win[0].stop - win[0].start, win[1].stop - win[1].start; k = max(1, max(h, w) // cells); ny, nx = h // k + 2, w // k + 2; X, Y = np.meshgrid(win[1].start + .5 + np.arange(nx) * k, win[0].start + .5 + np.arange(ny) * k); u, v = np.arange(w) / k, np.arange(h) / k; i, j = u.astype(int), v.astype(int); a, b = (u - i)[None], (v - j)[:, None]
@@ -89,11 +91,11 @@ class Painter:
         d, v, u = self.coarse(win, fields, 150); a = np.clip(.5 - d, 0, 1); g = self.tooth(win); k = np.clip((1 - v) / 2 + .10 * g, 0, 1); stops = np.linspace(0, 1, len(colours)); C = np.array([hexa(c) for c in colours]); col = np.stack([np.interp(k, stops, C[:, i]) for i in range(3)], -1); col = col * (1 - patches * step_(.05, .3, np.sin(u * 46 + 3 * v) * .35 + g * 1.1) * step_(-.7, .1, v))[..., None]; col = col * (.80 + .20 * np.clip(-d / (np.max(wp) * .55), 0, 1))[..., None]; self.lay(win, col, a); mask = np.zeros((self.h, self.w), np.float32); mask[win] = a; self.lay(win, self.INK, np.clip(lw * (.62 + .45 * self.sway(win)) - np.abs(d) + .5, 0, 1)); return mask, S, N, w
     def lettering(self, words, x, y, size, fill, shadow=None, drop=(.07, -.07), fit=None, bold=.05, gap=.13, wobble=.012):
         """Hand lettering in one or two colours (top, bottom), centred on (x, y) in pixels and drawn letter by letter."""
-        H = int(size * 1.6); glyphs = []
+        x, y, size, fit = x * FINE, y * FINE, size * FINE, fit and fit * FINE; H = int(size * 1.6); glyphs = []
         for c in words:
             if c == " ": glyphs.append(int(size * .40)); continue
             if c == "•": Y, X = np.mgrid[0:H, 0:int(size * .34)]; glyphs.append(np.clip(size * .15 + .5 - np.hypot(X - size * .17, Y - H / 2), 0, 1)); continue
-            k = Canvas(int(size * 1.7), H, "#000000"); k.text(c, size * .85, H / 2, size * self.r.uniform(.97, 1.03), "#ffffff", bold); m = k.done()[..., 0]; on = np.flatnonzero(m.max(0) > .02); glyphs.append(m[:, on[0]:on[-1] + 1])
+            k = Canvas(int(size * 1.7), H, "#000000"); k.text(c, size * .85, H / 2, size * self.r.uniform(.97, 1.03), "#ffffff", bold); m = k.done()[..., 0]; m = m.reshape(H, SHARP, -1, SHARP).mean((1, 3)); on = np.flatnonzero(m.max(0) > .02); glyphs.append(m[:, on[0]:on[-1] + 1])
         air = int(size * gap); W = sum(g if isinstance(g, int) else g.shape[1] + air for g in glyphs) + air; m = np.zeros((H, W), np.float32); at = air
         for g in glyphs:
             if isinstance(g, int): at += g; continue
@@ -204,21 +206,21 @@ def slab(X, Y, letter):
     return d
 def headline(p, words, x, y, height, width, top, low, block, shade, ink="#17130f", shine="#fff6c8", bow=0.):
     """Big sign letters centred on (x, y): two-colour fill, a white gleam, an outline, and a thick drop shadow."""
-    n = sum(.92 if c != " " else .30 for c in words) - .08; k = width / n; at = x - width / 2; deep = height * .13
+    x, y, height, width, bow = (v * FINE for v in (x, y, height, width, bow)); n = sum(.92 if c != " " else .30 for c in words) - .08; k = width / n; at = x - width / 2; deep = height * .13
     for letter in words:
         if letter == " ": at += .30 * k; continue
         h = height * p.r.uniform(.98, 1.03); w = k; y0 = y - h / 2 + bow * ((at + w * .4 - x) / width * 2) ** 2 + p.r.normal(0, height * .008); lean = p.r.normal(0, .010); q = np.array([(at, y0), (at + .84 * w, y0 + h)]); win = p.window(q, deep + height * .06); X, Y = p.grid(win); at += .92 * k
         field = lambda dx, dy: slab((X - dx - q[0, 0]) / w - lean * (Y - y0) / h * 2 + .008 * np.sin(Y / h * 7), (Y - dy - y0) / h + .008 * np.sin(X / w * 6), letter) * min(w, h); e = height * .022
-        drop = np.minimum.reduce([field(deep * t, -deep * t) for t in np.linspace(0, 1, 26)]); side = np.minimum.reduce([field(deep * t, -deep * t * .25) for t in np.linspace(0, 1, 20)]); d = field(0, 0); p.lay(win, ink, np.clip(e + .5 - drop, 0, 1)); p.lay(win, block, np.clip(.5 - drop, 0, 1)); p.lay(win, shade, np.clip(.5 - side, 0, 1)); p.lay(win, ink, np.clip(e + .5 - d, 0, 1)); g = p.tooth(win); v = (Y - y0) / h + .015 * np.sin(X / w * 9 + at) + .02 * g; mix = step_(.44, .54, v)[..., None]; c = hexa(low) * (1 - mix) + hexa(top) * mix; c = c * (1 + .10 * g + .10 * (v - .5))[..., None]; p.lay(win, np.clip(c, 0, 1), np.clip(.5 - d, 0, 1)); inner = np.clip(e * .55 - np.abs(d + e * 2.3) + .5, 0, 1); gy, gx = np.gradient(d); p.lay(win, shine, inner * step_(.15, .6, -gx * .7 + gy * .7) * np.clip(1.1 - .9 * g, 0, 1))
+        drop = np.minimum.reduce([field(deep * t, -deep * t) for t in np.linspace(0, 1, 26 * FINE)]); side = np.minimum.reduce([field(deep * t, -deep * t * .25) for t in np.linspace(0, 1, 20 * FINE)]); d = field(0, 0); p.lay(win, ink, np.clip(e + .5 - drop, 0, 1)); p.lay(win, block, np.clip(.5 - drop, 0, 1)); p.lay(win, shade, np.clip(.5 - side, 0, 1)); p.lay(win, ink, np.clip(e + .5 - d, 0, 1)); g = p.tooth(win); v = (Y - y0) / h + .015 * np.sin(X / w * 9 + at) + .02 * g; mix = step_(.44, .54, v)[..., None]; c = hexa(low) * (1 - mix) + hexa(top) * mix; c = c * (1 + .10 * g + .10 * (v - .5))[..., None]; p.lay(win, np.clip(c, 0, 1), np.clip(.5 - d, 0, 1)); inner = np.clip(e * .55 - np.abs(d + e * 2.3) + .5, 0, 1); gy, gx = np.gradient(d); p.lay(win, shine, inner * step_(.15, .6, -gx * .7 + gy * .7) * np.clip(1.1 - .9 * g, 0, 1))
 
 # ---------- The banners ----------
 BORDER = "#a9e01c"
 def cloth_ground(w, h, seed=1, border=58):
     """White cotton with a sewn lime-green border."""
-    p = Painter(w, h, "#f1eee4", seed); Y, X = np.mgrid[0:h, 0:w]; e = np.minimum(np.minimum(X, w - 1 - X), np.minimum(Y, h - 1 - Y)) + 3 * np.sin(X / 160 + seed) + 3 * np.sin(Y / 110); rim = np.clip(border - e + .5, 0, 1); whole = (slice(0, h), slice(0, w)); p.lay(whole, BORDER, rim); p.lay(whole, "#6f9a12", np.clip(1.6 - np.abs(e - border + 1), 0, 1) * .8); p.lay(whole, "#e8f7a8", np.clip(1.4 - np.abs(e - border + 12), 0, 1) * ((X + Y) % 22 < 13) * .8); return p
+    p = Painter(w, h, "#f1eee4", seed); Y, X = np.mgrid[0:h * FINE, 0:w * FINE] / FINE; e = np.minimum(np.minimum(X, w - 1 - X), np.minimum(Y, h - 1 - Y)) + 3 * np.sin(X / 160 + seed) + 3 * np.sin(Y / 110); rim = np.clip(border - e + .5, 0, 1); whole = (slice(0, p.h), slice(0, p.w)); p.lay(whole, BORDER, rim); p.lay(whole, "#6f9a12", np.clip(1.6 - np.abs(e - border + 1), 0, 1) * .8); p.lay(whole, "#e8f7a8", np.clip(1.4 - np.abs(e - border + 12), 0, 1) * ((X + Y) % 22 < 13) * .8); return p
 def aged(p, seed=3):
     """Weave, soft stains, and creases over the finished picture."""
-    h, w = p.h, p.w; n = 1024; iy, ix = np.arange(h)[:, None] % n, np.arange(w)[None] % n; stain = clouds(n, 1.7, seed)[iy, ix]; Y, X = np.mgrid[0:h, 0:w]; weave = .012 * (np.sin(X * 2.1) + np.sin(Y * 2.1)); low = np.clip(1 - Y / h * 3.2, 0, 1) * np.clip(stain + .35, 0, 1); k = 1 + weave + .035 * stain; p.a *= k[..., None].astype(np.float32); p.a += (hexa("#b9a27c").astype(np.float32) - p.a) * (low * .22 + np.clip(stain - .35, 0, 1) * .25)[..., None].astype(np.float32); return np.clip(p.a, 0, 1)
+    h, w = p.h, p.w; n = 1024; iy, ix = np.arange(h)[:, None] // FINE % n, np.arange(w)[None] // FINE % n; stain = clouds(n, 1.7, seed)[iy, ix]; Y, X = np.mgrid[0:h, 0:w]; weave = .012 * (np.sin(X * 2.1) + np.sin(Y * 2.1)); low = np.clip(1 - Y / h * 3.2, 0, 1) * np.clip(stain + .35, 0, 1); k = 1 + weave + .035 * stain; p.a *= k[..., None].astype(np.float32); p.a += (hexa("#b9a27c").astype(np.float32) - p.a) * (low * .22 + np.clip(stain - .35, 0, 1) * .25)[..., None].astype(np.float32); return np.clip(p.a, 0, 1)
 def paint_front():
     p = cloth_ground(4096, 1152, 1); mid = 2020; p.figure(415, 122, 880); rooster(p); p.figure(3590, 120, 880, True); duck(p); p.figure(1190, 262, 390, True); quail(p); p.figure(2030, 408, 790); catfish(p); p.figure(2810, 415, 560, True); tilapia(p)
     headline(p, "PECEL LELE", mid, 912, 268, 2120, "#ffd21f", "#e2331a", "#173a8c", "#2f66c8"); p.lettering("TAHU TEMPE • ATI AMPELA", mid, 672, 92, "#14703a", fit=1700); p.figure(0, 0, 1); q = [(960, 102), (1500, 102), (1530, 160), (1500, 220), (960, 220), (930, 160)]; p.shape(q, ("#a01710", "#d8231a", "#ee4a34"), 60, 5); p.lettering("NASI UDUK", 1230, 161, 72, "#ffffff", fit=480); p.lettering("BAKAR • GORENG", 2370, 160, 112, ("#2c6fd0", "#143a94"), "#0d1c3c", (.05, -.05), fit=1350); return aged(p)

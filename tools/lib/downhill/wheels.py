@@ -62,8 +62,8 @@ def disc(size):
         if LEVEL[0] < 3: loops.append(rounded2([pol(r1, a - w), pol(r1, a + w * .75), pol(r2, a + w * .75 + tilt), pol(r2, a - w + tilt)], .0013, pick(4, 2)))
     r3, r4, turn_ = .0345, size - .0156, -.62
     for i in range(m):
-        a = 2 * math.pi * i / m; f = lambda r, s: a + s + turn_ * (r - r3) / (r4 - r3); lo, hi = [.17 + .030 * (1 - x) for x in (0, 1)], None; half_ = lambda r: math.pi / m - .0042 / r
-        path = [pol(r, f(r, half_(r))) for r in np.linspace(r3 + .002, r4, 7)]; back = [pol(r, f(r, -half_(r))) for r in np.linspace(r4, r3 + .002, 7)]; top = [pol(r4, x) for x in np.linspace(f(r4, half_(r4)), f(r4, -half_(r4)), 7)[1:-1]]; bottom = [pol(r3, x) for x in np.linspace(f(r3, -half_(r3)), f(r3, half_(r3)), 5)[1:-1]]; loops.append(np.array(path + top + back + bottom))
+        a = 2 * math.pi * i / m; f = lambda r, s: a + s + turn_ * (r - r3) / (r4 - r3); lo, hi = [.17 + .030 * (1 - x) for x in (0, 1)], None; half_ = lambda r: math.pi / m - .0042 / r; long, over, under = pick((21, 36, 15), (7, 7, 5))
+        path = [pol(r, f(r, half_(r))) for r in np.linspace(r3 + .002, r4, long)]; back = [pol(r, f(r, -half_(r))) for r in np.linspace(r4, r3 + .002, long)]; top = [pol(r4, x) for x in np.linspace(f(r4, half_(r4)), f(r4, -half_(r4)), over)[1:-1]]; bottom = [pol(r3, x) for x in np.linspace(f(r3, -half_(r3)), f(r3, half_(r3)), under)[1:-1]]; g = np.array(path + top + back + bottom); corner = np.zeros(len(g)); corner[[0, long - 1, long + over - 2, 2 * long + over - 3]] = .0012; loops.append(g if LEVEL[0] else rounded2(g, corner, 8))
     ring_ = plate(loops, -.0009, .0009, "disc", pick(.00022, 0)); pads = [screw((math.cos(a) * .0220, .0009, math.sin(a) * .0220), (0, 1, 0), .0078, .0022, "bolt", .5, style="dome") for a in np.radians(np.arange(6) * 60 + 30)]; return bag(ring_, plate([ring2(.0262, 72), ring2(.0172, 48)], -.0030, -.0009, "hub", .0003), *pads)
 FLOTOR, RLOTOR = .0425, .0560  # brake discs, left of the middle
 def front():

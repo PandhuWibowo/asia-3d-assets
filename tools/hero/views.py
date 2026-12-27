@@ -3,6 +3,7 @@ whole = direction of the big picture, close = direction of the comparison, at = 
 VIEWS = dict(
     angkot=dict(close=(52, 8), at=(.98, .16, .36), span=.27),
     downhill_bike=dict(whole=(-46, 11), close=(-62, 15), at=(.5, .52, .50), span=.25),
+    **{f"bike_{n}": dict(whole=w) for n, w in dict(frame=(-62, 12), fork=(40, 26), shock=(-38, 28), handlebar=(32, 24), brake_front=(-40, 24), brake_rear=(62, 20), shifter=(62, 20), saddle=(38, 22), seatpost=(40, 26), crankset=(30, 42), pedal=(38, 30), chain=(28, 40), cassette=(35, 32), chain_guide=(30, 44), derailleur=(25, 40), wheel_front=(58, 9), wheel_rear=(-58, 9), tyre=(52, 12), rim=(52, 12), brake_disc=(30, 40)).items()},
 )
 LOOK_FROM = [(38, 12), (-38, 12), (20, 30), (-55, 25), (60, 25)]
 def view(name): return {**dict(whole=(38, 14), close=None), **VIEWS.get(name, {})}

@@ -6,6 +6,7 @@ from bake import corners, say
 from nodes import G, X
 from pack import split
 import recipes, shape
+SOFT = "leaf", "cloth", "knit", "net", "food", "fur", "paper", "leather"  # what bends without corners
 class Look:
     """What a material looks like in the file, and what kind of thing it is."""
     def __init__(s, m, J, own):
@@ -25,13 +26,21 @@ class Look:
 def limit(v, a, b): return min(max(v, a), b)
 class Asset:
     def __init__(s, name, source, info):
-        s.name = name; s.info = json.load(open(info)); own = s.own = recipes.OWN_SHAPE.get(name, {}); bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=source); sc = bpy.context.scene; bpy.context.view_layer.update(); J = split(source)[0]; s.looks = L = [Look(m, J, own) for m in J["materials"]]; say(name, {l.name: l.kind for l in L})
+        s.name = name; s.info = json.load(open(info)); own = s.own = recipes.settings(name); bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=source); sc = bpy.context.scene; bpy.context.view_layer.update(); J = split(source)[0]; s.looks = L = [Look(m, J, own) for m in J["materials"]]; say(name, {l.name: l.kind for l in L})
         s.nodes = [o for o in bpy.data.objects if o.type == "MESH"]; s.first = {}; [s.first.setdefault(o.data, o) for o in s.nodes]; box = np.array([o.matrix_world @ Vector(c) for o in s.nodes for c in o.bound_box]); s.lo, s.hi = box.min(0), box.max(0); D = s.size = float(np.linalg.norm(s.hi - s.lo)); s.low, s.high = s.lo[2], s.hi[2]
-        s.radius, s.near, s.far = limit(D * .0012, .0003, .004), limit(D * .012, .003, .05), limit(D * .14, .05, .6); s.thing = recipes.Thing(name, s.info["category"], D, s.low, s.high); tol = own.get("tol", D / 12000); budget = own.get("budget", 260000); total = sum(len(me.loop_triangles) for me in s.first if not me.calc_loop_triangles()); s.parts = {}; before = after = 0; clear = [i for i, l in enumerate(L) if l.group != "main"]
+        s.radius, s.near, s.far = limit(D * .0012, .0003, .004), limit(D * .012, .003, .05), limit(D * .14, .05, .6); s.thing = recipes.Thing(name, s.info["category"], D, s.low, s.high); s.thing.discs = s.discs(); tol = own.get("tol", D / 12000); budget = own.get("budget", 260000); total = sum(len(me.loop_triangles) for me in s.first if not me.calc_loop_triangles()); s.parts = {}; before = after = 0; clear = [i for i, l in enumerate(L) if l.group != "main"]
         for me, o in s.first.items():
             t = o.modifiers.new("t", "TRIANGULATE"); t.keep_custom_normals = True; d = bpy.context.evaluated_depsgraph_get(); flat = bpy.data.meshes.new_from_object(o.evaluated_get(d), preserve_all_data_layers=True, depsgraph=d); o.modifiers.remove(t); x = bpy.data.objects.new("tmp", flat); x.matrix_world = o.matrix_world
             if not flat.uv_layers: flat.uv_layers.new(name="UVMap")
             flat.uv_layers[0].name = "UVMap"; c = corners(x, ("UVMap",)); slots = np.array([next(i for i, l in enumerate(L) if m.name in (l.name, l.name + ".001")) for m in flat.materials] or [0]); q = shape.clean(dict(P=c["P"], N=c["N"], U=c["UVMap"], M=slots[np.minimum(c["M"], len(slots) - 1)])); before += len(c["P"])
             see = np.isin(q["M"], clear); P = q["P"][~see].reshape(-1, 3).astype(float); q["H"] = shape.hidden(q, BVHTree.FromPolygons([Vector(p) for p in P], [(i, i + 1, i + 2) for i in range(0, len(P), 3)]), D * own.get("reach", .3)) & ~see if len(P) else np.zeros(len(q["P"]), bool)
-            s.parts[me] = q = shape.rounded(shape.eased(q), tol, max(int(budget * len(q["P"]) / max(total, 1)), len(q["P"]))); after += len(q["P"]); bpy.data.objects.remove(x)
+            q["S"] = np.isin(q["M"], [i for i, l in enumerate(L) if l.kind in SOFT]); s.parts[me] = q = shape.rounded(shape.eased(q), tol, max(int(budget * len(q["P"]) / max(total, 1)), len(q["P"]))); after += len(q["P"]); bpy.data.objects.remove(x)
         say(f"triangles {before} -> {after}, size {D:.2f} m, arcs within {tol * 1000:.3f} mm, never seen {sum(int(q['H'].sum()) for q in s.parts.values())}")
+    def discs(s):
+        """Middle, axis, and radius of every brake disc. Its pattern repeats all around, so the middle of its surface lies on the axis."""
+        out = []
+        for o in s.nodes:
+            c = corners(o, ()); names = [m.name.split(".")[0] if m else "" for m in o.data.materials]; on = np.isin(c["M"], [i for i, n in enumerate(names) if any(l.name == n and l.kind == "rotor" for l in s.looks)])
+            if not on.any(): continue
+            P = c["P"][on].astype(float); w = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1); m = (P.mean(1) * w[:, None]).sum(0) / w.sum(); d = P.reshape(-1, 3) - m; axis = np.linalg.eigh(np.einsum("n,ni,nj->ij", np.repeat(w, 3), d, d))[1][:, 0]; out.append((tuple(m), tuple(axis), float(np.linalg.norm(d - np.outer(d @ axis, axis), axis=1).max())))
+        say("brake discs", [(np.round(m, 3).tolist(), round(r, 4)) for m, _, r in out]) if out else None; return out

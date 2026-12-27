@@ -1,4 +1,4 @@
-# Makes the hero version of assets, with textures up to 8K. Every asset gets its own machine, up to 20 at once.
+# Makes the hero version of assets, with textures up to 8K. Every asset gets its own machine, up to 17 at once.
 # Run it by hand: Actions > Make hero models > Run workflow, or  gh workflow run hero.yml -f assets="angkot becak"
 # The files wait here for five days. When the pictures are good, "Publish hero models" puts them on the release.
 # With -f only_look=true there are only pictures of the recipes, after a few minutes and without any textures or models.
@@ -44,6 +44,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
+      max-parallel: 17  # leaves machines for the gallery, which is published after every finished model
       matrix:
         name: ${{ fromJSON(needs.plan.outputs.names) }}
     steps:
