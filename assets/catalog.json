@@ -2578,6 +2578,18 @@
       "meeting_table.glb": 115636,
       "meeting_table_lod1.glb": 53068,
       "meeting_table_lod2.glb": 10544
+    },
+    "hero": {
+      "triangles": 3912,
+      "release": "hero",
+      "files": {
+        "8k": 37233624,
+        "4k": 11041112,
+        "2k": 3179980,
+        "1k": 1009020
+      },
+      "web": 357844,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/meeting_table_hero_{size}.glb"
     }
   },
   {
@@ -2608,6 +2620,18 @@
       "office_chair.glb": 444128,
       "office_chair_lod1.glb": 216236,
       "office_chair_lod2.glb": 55968
+    },
+    "hero": {
+      "triangles": 61692,
+      "release": "hero",
+      "files": {
+        "8k": 54202832,
+        "4k": 16990264,
+        "2k": 5866604,
+        "1k": 3195704
+      },
+      "web": 884052,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/office_chair_hero_{size}.glb"
     }
   },
   {
