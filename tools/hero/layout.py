@@ -101,21 +101,22 @@ def nets(s, lab, u, strip, slack):
         ids_ = np.concatenate([s.v[fA, cA], s.v[fA, nxt[cA]]]); q, first = np.unique(ids_, return_index=True); side = faces[lab[fB[0]]]; vv = s.v[side]; at = np.minimum(np.searchsorted(q, vv), len(q) - 1); m = q[at] == vv; new = u[side]; new[m] = X[first][at[m]]; u[side] = new
         R[ga] = np.concatenate([A, r]); del R[gb]; box[ga] = both; del box[gb]
     return np.unique(np.array(group), return_inverse=True)[1].ravel()
-def chop(s, net, u, strip, least=.80):
-    """Cuts long bent pieces in two where the halves need clearly less room than the whole: a mudguard or a hoop fills only a small part of its rectangle."""
+def chop(s, net, u, strip, most, least=.80):
+    """Cuts long bent pieces in two where the halves need clearly less room than the whole: a mudguard or a hoop fills only a small part of its rectangle. What is longer than `most` is always cut, because it would not fit into the picture."""
     same = net[s.f1] == net[s.f2]; a, b, ka, kb = s.f1[same], s.f2[same], s.k1[same], s.k2[same]; nxt = np.array([1, 2, 0]); tied = np.abs(u[a, ka] - u[b, nxt[kb]]).max(1) + np.abs(u[a, nxt[ka]] - u[b, kb]).max(1) < 1e-6 * max(1, np.abs(u).max()); a, b = a[tied], b[tied]; o = np.argsort(net[a], kind="stable"); a, b = a[o], b[o]; n = net.max() + 1; ea = np.r_[0, np.cumsum(np.bincount(net[a], minlength=n))]; order = np.argsort(net, kind="stable"); ef = np.r_[0, np.cumsum(np.bincount(net, minlength=n))]; new = net.copy(); at = np.zeros(s.n, int); top = n
     todo = [(order[ef[k]:ef[k + 1]], a[ea[k]:ea[k + 1]], b[ea[k]:ea[k + 1]]) for k in range(n)]; tri = np.abs(cross2(u[:, 1] - u[:, 0], u[:, 2] - u[:, 0])) / 2
     while todo:
         f, x, y = todo.pop(); p = u[f].reshape(-1, 2); room, t = frame(p, strip)
-        if len(f) < 2 or tri[f].sum() > .55 * room: continue
-        d = np.array([math.cos(t), math.sin(t)]); e = np.array([-d[1], d[0]]); d, e = (d, e) if np.ptp(p @ d) > np.ptp(p @ e) else (e, d); c = u[f].mean(1); ax, ay = c @ d, c @ e; w = tri[f]; at[f] = np.arange(len(f)); best = None
+        d = np.array([math.cos(t), math.sin(t)]); e = np.array([-d[1], d[0]]); d, e = (d, e) if np.ptp(p @ d) > np.ptp(p @ e) else (e, d); long = np.ptp(p @ d) > most
+        if len(f) < 2 or tri[f].sum() > .55 * room and not long: continue
+        c = u[f].mean(1); ax, ay = c @ d, c @ e; w = tri[f]; at[f] = np.arange(len(f)); best = None
         def level(v, k): o = np.argsort(v); r = np.cumsum(w[o]) / w.sum() * k; out = np.empty(len(v), int); out[o] = np.minimum(r.astype(int), k - 1); return out
         box_ = (p.min(0) + p.max(0)) / 2; sector = lambda k: ((np.arctan2((c - box_) @ e, (c - box_) @ d) / (2 * math.pi) + .5 / k) * k).round().astype(int) % k
         for cutting in (level(ax, 2), level(ax, 3), sector(4), sector(6), sector(8)):
             keep = cutting[at[x]] == cutting[at[y]]; lab = joined(at[x[keep]], at[y[keep]], len(f)); m = lab.max() + 1
             if not 1 < m <= 16: continue
             parts = [f[lab == i] for i in range(m)]; rooms = sum(frame(u[g].reshape(-1, 2), strip)[0] for g in parts) * (1 + .02 * m)
-            if rooms < least * room and (best is None or rooms < best[0]): best = rooms, parts, lab, keep
+            if (long or rooms < least * room) and (best is None or rooms < best[0]): best = rooms, parts, lab, keep
         if best is None: continue
         _, parts, lab, keep = best
         for i, g in enumerate(parts):
@@ -162,12 +163,12 @@ def place(w, h, holes, G):
 def pack(sizes, inner, margin):
     """The largest scale at which all rectangles fit into the unit square: (scale, corners, turned)."""
     n = len(sizes); G = 8192 if n > 1500 else 4096; strip = max(1, round(margin * G)); lo, hi, best = 0., G / math.sqrt((sizes[:, 0] * sizes[:, 1]).sum()), None; k = hi * .85
-    for step in range(9):
+    for step in range(60):
         w, h = (np.ceil(sizes[:, i] * k).astype(int) + strip for i in (0, 1)); found = None
         if w.max() <= G and h.max() <= G: found = place(w, h, {i: [(math.ceil(x * k), math.ceil(y * k), int(a * k), int(b * k)) for x, y, a, b in r] for i, r in inner.items()}, G)
         if found: lo, best = k, (k / G, np.stack(found[:2], 1) / G + strip / G / 2, found[2])
         else: hi = k
-        if best and hi / lo < 1.006: break
+        if best and (hi / lo < 1.006 or step > 8): break
         k = (lo + hi) / 2 if best else k * .88
     return best
 def lay(objects, weight, margin):
@@ -175,7 +176,7 @@ def lay(objects, weight, margin):
     skins = [Skin(o, np.maximum(weight(o), 1e-3)) for o in objects]; whole = sum((s.area * s.w ** 2).sum() for s in skins); width = math.sqrt(whole / .62); labs = [charts(s, (margin * 2 * width) ** 2) for s in skins]; n = sum(int(l.max()) + 1 for l in labs); margin = max(.0005, margin * min(1, math.sqrt(2000 / n))); strip = margin * width; flat = flatten(skins, labs); total = 0
     sizes, inner, done = [], {}, []
     for s, lab, u in zip(skins, labs, flat):
-        K = lab.max() + 1; w = np.exp(np.bincount(lab, s.area * np.log(s.w), K) / np.bincount(lab, s.area, K)); w = np.exp(np.round(np.log(w) / .1) * .1); u *= w[lab][:, None, None]; net = chop(s, nets(s, lab, u, strip, 1.06)[lab], u, strip); n = net.max() + 1; order = np.argsort(net, kind="stable"); begin = np.r_[0, np.cumsum(np.bincount(net, minlength=n))]; done.append((s, u, order, begin, total)); total += n
+        K = lab.max() + 1; w = np.exp(np.bincount(lab, s.area * np.log(s.w), K) / np.bincount(lab, s.area, K)); w = np.exp(np.round(np.log(w) / .1) * .1); u *= w[lab][:, None, None]; net = chop(s, nets(s, lab, u, strip, 1.06)[lab], u, strip, width * .8); n = net.max() + 1; order = np.argsort(net, kind="stable"); begin = np.r_[0, np.cumsum(np.bincount(net, minlength=n))]; done.append((s, u, order, begin, total)); total += n
         for k in range(n):  # turned into its rectangle, and that stands upright
             f = order[begin[k]:begin[k + 1]]; p = u[f].reshape(-1, 2); t = frame(p, strip)[1]; c, d = math.cos(t), math.sin(t); p = p @ np.array([[c, -d], [d, c]]); p = p if np.ptp(p[:, 1]) >= np.ptp(p[:, 0]) else p @ np.array([[0, 1], [-1, 0]]); p -= p.min(0); u[f] = p.reshape(-1, 3, 2); sizes.append(p.max(0))
     sizes = np.array(sizes); room = sizes.prod(1); say(f"layout: {total} pieces need {np.prod(sizes + strip, axis=1).sum() / whole:.2f} times their own surface")

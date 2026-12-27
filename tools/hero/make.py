@@ -8,6 +8,11 @@ from nodes import G, X
 from pack import half, split, swap, textures, write
 import large, recipes, shape
 A = Asset(NAME, SOURCE, INFO); BIG = large.prepare(A, A.own); SHADE = []; sc = bpy.context.scene; own, LOOKS, nodes, first, parts, lo, hi, D, low, high, thing = A.own, A.looks, A.nodes, A.first, A.parts, A.lo, A.hi, A.size, A.low, A.high, A.thing; radius, near, far = A.radius, A.near, A.far
+for g in ("main", "clear") if BIG else ():  # a strip of twenty metres would not fit into the shared picture in one piece
+    ids = [i for i, l in enumerate(LOOKS) if l.group == g]; long = .5 * math.sqrt(max(sum(large.flats(q)[2][np.isin(q["M"], ids)].sum() for q in parts.values()), .04))
+    for me, q in parts.items():
+        on = np.isin(q["M"], ids)
+        if on.any(): a = large.finer({k: v[on] for k, v in q.items()}, lambda p: np.full(p.shape[:-1], long), int(on.sum()) * 4 + 20000); parts[me] = {k: np.concatenate([v[~on], a[k]]) for k, v in q.items()}
 stand = [bpy.data.materials.new(l.name + "_stand") for l in LOOKS]; W = {}
 for me, q in parts.items(): o = bpy.data.objects.new(first[me].name + "_hero", shape.build(me.name + "_hero", q, stand)); sc.collection.objects.link(o); W[me] = o
 for o in nodes: o.hide_render = o.data in first and first[o.data] == o; o.hide_set(True)

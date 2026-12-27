@@ -16,7 +16,7 @@ def triangles(objects):
         if o.type != "MESH": continue
         me = o.data; me.calc_loop_triangles(); n = len(me.loop_triangles); v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); t = np.empty(n * 3, np.int32); me.loop_triangles.foreach_get("vertices", t); k = np.empty(n, np.int32); me.loop_triangles.foreach_get("material_index", k); W = np.array(o.matrix_world); P.append((v.reshape(-1, 3) @ W[:3, :3].T + W[:3, 3])[t].reshape(-1, 3, 3)); own = [m.name if m else "" for m in me.materials] or [""]; at = len(names); names += own; M.append(k + at)
     return np.concatenate(P), np.concatenate(M), names
-P, M, names = triangles(sets[0]); lo, hi = P.reshape(-1, 3).min(0), P.reshape(-1, 3).max(0); kinds = [recipes.sort(n.split(".")[0], 0, 1, 0, False) for n in names]; bonus = np.array([.5 if k == "print" else 0. for k in kinds]); st = Stage(float(np.linalg.norm(hi - lo)), float(lo[2]), WIDTH, WIDTH * 2 // 3, SAMPLES); st.middle = (lo + hi) / 2
+P, M, names = triangles(sets[0]); lo, hi = P.reshape(-1, 3).min(0), P.reshape(-1, 3).max(0); kinds = [recipes.sort(n.split(".")[0], 0, 1, 0, False) for n in names]; bonus = np.array([.5 if k == "print" else 0. for k in kinds])
 class Own:
     """The place and the views that an asset brings along."""
     def __init__(s, path, size): sys.path.append(os.path.join(HERE, "..", "lib")); q = importlib.util.spec_from_file_location("own", path); m = importlib.util.module_from_spec(q); os.environ["CPU"] = "1"; q.loader.exec_module(m); s.views, s.size = m.VIEWS, size; s.cam = m.STAGE(size, (WIDTH, WIDTH * 2 // 3)); r = bpy.context.scene.render; c = bpy.context.scene.cycles; c.samples = SAMPLES * 2; c.adaptive_threshold = .008; r.threads_mode, r.threads, r.image_settings.file_format = "FIXED", int(os.environ.get("THREADS", os.cpu_count())), "PNG"; s.W, s.H = WIDTH, WIDTH * 2 // 3
@@ -29,7 +29,7 @@ def show(i):
 def shot(i, path, *size): show(i); st.shoot(path, *size); a = bpy.data.images.load(path); p = np.empty(len(a.pixels), np.float32); a.pixels.foreach_get(p); w, h = a.size; bpy.data.images.remove(a); return p.reshape(h, w, 4)
 def write(path, p): h, w = p.shape[:2]; im = bpy.data.images.new("out", w, h, alpha=False); im.pixels.foreach_set(p.ravel()); im.filepath_raw = path; im.file_format = "WEBP"; im.save(quality=90); bpy.data.images.remove(im); print("HERO picture", os.path.basename(path), f"{w} x {h}, {os.path.getsize(path) / 1e3:.0f} kB", flush=True)
 if own: st = Own(own, float(np.linalg.norm(hi - lo))); st.place(0)
-else: way = views.view(name)["whole"]; st.place(way, *st.fit(P.reshape(-1, 3)[:: max(1, len(P) // 7000)], way))
+else: st = Stage(float(np.linalg.norm(hi - lo)), float(lo[2]), WIDTH, WIDTH * 2 // 3, SAMPLES); st.middle = (lo + hi) / 2; way = views.view(name)["whole"]; st.place(way, *st.fit(P.reshape(-1, 3)[:: max(1, len(P) // 7000)], way))
 write(f"{out}/hero.webp", shot(1, f"{out}/_a.png"))
 if own: st.place(0, .62)
 else: st.place(*views.closeup(st, name, lo, hi, P, M, bonus), focus=True)
