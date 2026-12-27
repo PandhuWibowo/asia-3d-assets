@@ -77,16 +77,25 @@ def textures(material): return [t for t in (material.get("pbrMetallicRoughness",
 def side(size):
     """How large the pictures of a hero have to be: about 600 dots for a metre of its surface, whatever the model."""
     w, h, l = (size.get(k, 1) for k in ("width", "height", "length")); return 2 ** min(11, max(9, round(math.log2(math.sqrt(2 * (w * h + h * l + l * w)) * 640))))
-def ease(source, side):
-    """A hero with smaller pictures. The shape stays packed as it is, and so do the maps for bumps, roughness, and metal; the last two need only half the size."""
+def ease(source, side, folder):
+    """A hero for the game. The shape stays packed as it is. Its pictures become files of their own, named after what is in them, so that all houses with the same planks and plaster share them. They get smaller: those for roughness and metal by half, and plain ones as small as they can be."""
     d, body = unpack(source); out = bytearray(); image = lambda t: (lambda x: x.get("extensions", {}).get("EXT_texture_webp", x)["source"])(d["textures"][t["index"]])
+    walls = {image(t) for m in d["materials"] if m.get("occlusionTexture", {}).get("texCoord") for t in (m["pbrMetallicRoughness"].get("baseColorTexture"), m["pbrMetallicRoughness"].get("metallicRoughnessTexture"), m.get("normalTexture")) if t}  # these repeat, a few metres each
     rough = {image(m["pbrMetallicRoughness"]["metallicRoughnessTexture"]) for m in d["materials"] if "metallicRoughnessTexture" in m.get("pbrMetallicRoughness", {})}; bumps = {image(m["normalTexture"]) for m in d["materials"] if "normalTexture" in m}
-    data = [body[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]] for v in d["bufferViews"]]; pictures = {x["bufferView"]: i for i, x in enumerate(d.get("images", []))}; top = max((max(measure(data[k])) for k in pictures), default=side)
-    def small(k): i = pictures[k]; d["images"][i]["mimeType"] = "image/webp"; return webp(data[k], max(64, max(measure(data[k])) * side // top // (2 if i in rough else 1)), 90 if i in bumps else 82)
-    with ThreadPoolExecutor() as pool:
-        for k, made in zip(list(pictures), pool.map(small, list(pictures))): data[k] = made
-    for v, x in zip(d["bufferViews"], data): out.extend(b"\0" * (-len(out) % 4)); v.update(byteOffset=len(out), byteLength=len(x)); out.extend(x)
-    return pack(d, out)
+    data = [body[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]] for v in d["bufferViews"]]; pictures = {x["bufferView"]: i for i, x in enumerate(d.get("images", []))}; top = max((max(measure(data[k])) for k in pictures), default=side); size = 0
+    def small(k):
+        i = pictures[k]; w, h = measure(data[k]); long = max(w, h); want = max(64, (min(long, side // 2) if i in walls else long * side // max(top, side)) // (2 if i in rough else 1))
+        while want > 64 and len(data[k]) * (long / want) ** 2 < w * h * .02: want //= 2  # hardly anything to see in it
+        x = webp(data[k], want, 90 if i in bumps else 82); name = f"{mark(x)}.webp"; (folder / name).write_bytes(x); d["images"][i] = dict(uri=f"{folder.name}/{name}", mimeType="image/webp", name=name[:-5]); return len(x)
+    with ThreadPoolExecutor() as pool: size = sum(pool.map(small, list(pictures)))
+    d["bufferViews"], moved = [v for k, v in enumerate(d["bufferViews"]) if k not in pictures], {k: n for n, k in enumerate(k for k in range(len(data)) if k not in pictures)}
+    for a in d["accessors"]:
+        if "bufferView" in a: a["bufferView"] = moved[a["bufferView"]]
+    for m in d["meshes"]:
+        for p in m["primitives"]:
+            if "KHR_draco_mesh_compression" in p.get("extensions", {}): e = p["extensions"]["KHR_draco_mesh_compression"]; e["bufferView"] = moved[e["bufferView"]]
+    for v, x in zip(d["bufferViews"], (x for k, x in enumerate(data) if k not in pictures)): out.extend(b"\0" * (-len(out) % 4)); v.update(byteOffset=len(out), byteLength=len(x)); out.extend(x)
+    return pack(d, out), size
 def mark(data): return hashlib.sha1(data).hexdigest()[:8]
 def stamp(folder):
     """Gives the scripts, the style sheet, and the lists of a page a new address whenever something in them changes. Otherwise a browser mixes new files with the ones it kept from the last visit."""
@@ -104,9 +113,9 @@ def build(out):
     def hero(name):
         folder = next(ROOT.glob(f"assets/*/{name}")); source = HERO / f"{name}_hero_web.glb"
         if not (folder / "hero.json").exists() or not source.exists(): return name, None
-        size = side(json.loads((folder / "info.json").read_text()).get("size_m") or {}); made = [ease(source, s) for s in (size, size // 2)]; (out / "heroes").mkdir(exist_ok=True)
-        for data, more in zip(made, ("", "_small")): (out / "heroes" / f"{name}{more}.glb").write_bytes(data)
-        return name, dict(file=name, triangles=json.loads((folder / "hero.json").read_text())["triangles"], paint=any(m["name"].endswith("paint") for m in unpack(source)[0]["materials"]), bytes=len(made[0]), small=len(made[1]), v=mark(made[0]))
+        size = side(json.loads((folder / "info.json").read_text()).get("size_m") or {}); to = out / "heroes/pictures"; to.mkdir(parents=True, exist_ok=True); made = [ease(source, s, to) for s in (size, size // 2)]
+        for (data, _), more in zip(made, ("", "_small")): (out / "heroes" / f"{name}{more}.glb").write_bytes(data)
+        return name, dict(file=name, triangles=json.loads((folder / "hero.json").read_text())["triangles"], looks=[m["name"] for m in unpack(source)[0]["materials"]], bytes=len(made[0][0]) + made[0][1], small=len(made[1][0]) + made[1][1], v=mark(made[0][0]))
     close = {n: n.removesuffix("_light") if how.get("light") else n for n, how in wanted.items() if "clips" not in how}  # everything but people
     with ThreadPoolExecutor() as pool: sizes, heroes = dict(pool.map(one, wanted.items())), dict(pool.map(hero, sorted(set(close.values()))))
     shutil.copy(ROOT / "LICENSE-Rocketbox.txt", out / "models")  # the people come from there
