@@ -12,8 +12,8 @@ def save_hero(name, o):
     for i, files in enumerate(PICTURES): k = f"{SIZE // 1024 >> i}k"; out[k] = swap(plain, f"{HERO}/{name}_hero_{k}.glb", {n: files[n] for n in kept if n in files})
     json.dump(dict(name=name, triangles=triangles(o), bytes=out), open(f"{HERO}/{name}_hero.json", "w"), indent=1); print("HERO GLB", name, triangles(o), {k: f"{v / 1e6:.1f} MB" for k, v in out.items()}, flush=True)
 def parts(level, o): k = np.empty(len(o.data.polygons), np.int32); o.data.polygons.foreach_get("material_index", k); print("PARTS", level, *(f"{m.name}={c}" for m, c in sorted(zip(o.data.materials, np.bincount(k)), key=lambda x: -x[1])))
-def release(name, category, title, paint, build, views, lift=.5, **info):
-    """paint() makes the materials, build() the shape for the level in LEVEL[0]. views: (around, up) or (around, up, x, y, z, distance); lift = height of the middle of the picture."""
+def release(name, category, title, paint, build, views, lift=.5, stage=None, **info):
+    """paint() makes the materials, build() the shape for the level in LEVEL[0]. views: (around, up) or (around, up, x, y, z, distance); lift = height of the middle of the picture; stage(size) builds the place for the photos and gives its camera."""
     folder = f"{sys.argv[sys.argv.index('--') + 1]}/{category}/{name}"; os.makedirs(folder, exist_ok=True); clear_scene(); first = LEVEL[0]; counts = {}; paint()
     if HERO: o = to_object(name, build()); parts(0, o); return save_hero(name, o)
     for level in ((first,) if FAST else (1, 2, 3)):
@@ -25,9 +25,10 @@ def release(name, category, title, paint, build, views, lift=.5, **info):
         bpy.ops.export_scene.gltf(filepath=f"{folder}/{name}{f'_lod{level - 1}' if level > first else ''}.glb", export_format="GLB", use_selection=True, export_yup=True, export_animations=False, export_vertex_color="NONE", export_jpeg_quality=88)
         if level == first:
             v = np.array([p.co for p in o.data.vertices]); lo, hi = v.min(0), v.max(0); d = hi - lo; B = float(np.linalg.norm(d)); mats = [m.name for m in o.data.materials]
-            if not FAST and not os.environ.get("NOPHOTO"):
+            if os.environ.get("PHOTO") or not FAST and not os.environ.get("NOPHOTO"):
                 import scenery
-                k = scenery.outdoors(B); bpy.data.objects["_floor"].location.z = lo[2] - .002; bpy.context.scene.view_settings.exposure = .25; bpy.data.objects["_sun"].rotation_euler = (math.radians(50), 0, math.radians(-50))
+                if stage: k = stage(B)
+                else: k = scenery.outdoors(B); bpy.data.objects["_floor"].location.z = lo[2] - .002; bpy.context.scene.view_settings.exposure = .25; bpy.data.objects["_sun"].rotation_euler = (math.radians(50), 0, math.radians(-50))
                 for i, f in enumerate(views): photo(k, f"{folder}/preview{f'_{i}' if i else ''}.png", f[:2], np.array(f[2:5]) if len(f) > 2 else (lo + hi) / 2 * (1, 1, lift), f[5] if len(f) > 2 else B * 1.25)
         bpy.data.objects.remove(o)
     json.dump(dict(name=name, title=title, category=category, **info, size_m=dict(length=round(float(d[1]), 3), width=round(float(d[0]), 3), height=round(float(d[2]), 3)), triangles=counts[first], **{f"triangles_lod{k - 1}": c for k, c in counts.items() if k > first}, parts=[name], material=mats), open(f"{folder}/info.json", "w"), indent=2, ensure_ascii=False); print("ASSETS", name, counts, d.round(3), flush=True)

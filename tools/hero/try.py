@@ -7,9 +7,11 @@ from asset import Asset
 from bake import say
 from nodes import Live
 from stage import Stage
-import shape, views
-name, source, info, out, *which = sys.argv[sys.argv.index("--") + 1:]; W, S = int(os.environ.get("WIDTH", 900)), int(os.environ.get("SAMPLES", 24)); A = Asset(name, source, info); sc = bpy.context.scene; Live.size = A.radius, A.near, A.far; mats = []
-for l in A.looks: m = bpy.data.materials.new(l.name + "_try"); l.dress(Live(m), A.thing); mats.append(m)
+import large, shape, views
+name, source, info, out, *which = sys.argv[sys.argv.index("--") + 1:]; W, S = int(os.environ.get("WIDTH", 900)), int(os.environ.get("SAMPLES", 24)); A = Asset(name, source, info); BIG = large.prepare(A, A.own); sc = bpy.context.scene; Live.size = A.radius, A.near, A.far; mats = []
+for i, l in enumerate(A.looks):
+    if i in BIG: mats.append(large.dressed(l, BIG[i], 512)); continue
+    m = bpy.data.materials.new(l.name + "_try"); l.dress(Live(m), A.thing); mats.append(m)
 for o in A.nodes:
     first = A.first[o.data]; q = A.parts[o.data]; me = first.get("made") and bpy.data.meshes[first["made"]]
     if not me:

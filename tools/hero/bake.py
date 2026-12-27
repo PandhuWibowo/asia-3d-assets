@@ -17,9 +17,9 @@ def double(a):
     """Twice the size, smooth between the texels."""
     for axis in 0, 1: a = np.moveaxis(a, axis, 0).astype(np.float32); p = np.concatenate([a[:1], a, a[-1:]]); b = np.empty((len(a) * 2, *a.shape[1:]), np.float32); b[::2] = a * .75 + p[:-2] * .25; b[1::2] = a * .75 + p[2:] * .25; a = np.moveaxis(b, 0, axis)
     return a
-def masks(objects, size, radius=.0035, near=.05, far=.55, samples=12):
+def masks(objects, size, radius=.0035, near=.05, far=.55, samples=12, edges=True):
     """(hollows near, hollows wide, edges) and the normals of the rounded edges, both size x size, with 0 where there is no surface.
-    Hollows are soft, so they are looked at in half the size. An edge is where the rounded normal turns away from the plain one."""
+    Hollows are soft, so they are looked at in half the size. An edge is where the rounded normal turns away from the plain one. edges=False leaves the normals out."""
     s = engine(samples); m = bpy.data.materials.new("_masks"); g = G(m); ao = []
     for d in (near, far): a = g.node("AmbientOcclusion", samples=6); a.inputs["Distance"].default_value = d; ao.append(X(g, a.outputs["AO"]))
     b = g.node("Bevel", samples=6); b.inputs["Radius"].default_value = radius; e, d, out, t = g.node("Emission"), g.node("BsdfDiffuse"), g.node("OutputMaterial"), g.node("TexImage"); g.put(e.inputs[0], g.vec(*ao)); g.t.links.new(b.outputs[0], d.inputs["Normal"]); g.N.active = t; t.select = True
@@ -33,7 +33,9 @@ def masks(objects, size, radius=.0035, near=.05, far=.55, samples=12):
         p = np.empty(side * side * 4, np.float32); im.pixels.foreach_get(p); bpy.data.images.remove(im); return p.reshape(side, side, 4)[..., :3]
     for i, j, c in tiles(size):
         for o in objects: o.data.uv_layers["Hero"].uv.foreach_set("vector", (uvs[o.name].reshape(-1, 2) * c - (i, j)).astype(np.float32).ravel()); o.data.update()
-        box = np.s_[j * k:j * k + k, i * k:i * k + k]; n[box] = bake("NORMAL", d, k, 16, 0); say("edges, tile", i + j * c + 1, "of", c * c); a[box] = double(bake("EMIT", e, k // 2, samples, 3)); a[box][..., 2] = n[box][..., 2] * 2 - 1; say("hollows, tile", i + j * c + 1, "of", c * c)
+        box = np.s_[j * k:j * k + k, i * k:i * k + k]; 
+        if edges: n[box] = bake("NORMAL", d, k, 16, 0); say("edges, tile", i + j * c + 1, "of", c * c)
+        a[box] = double(bake("EMIT", e, k // 2, samples, 3)); a[box][..., 2] = n[box][..., 2] * 2 - 1; say("hollows, tile", i + j * c + 1, "of", c * c)
     for o, mats, u in kept: [o.data.materials.__setitem__(i, x) for i, x in enumerate(mats)]; o.data.uv_layers["Hero"].uv.foreach_set("vector", uvs[o.name]); o.data.uv_layers.active = u
     bpy.data.materials.remove(m); return a, n
 def as_image(name, a, color=False):

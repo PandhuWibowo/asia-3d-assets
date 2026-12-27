@@ -2,9 +2,9 @@
     python3 tools/hero/hero.py becak --size 4096 --out dist/hero      writes becak_hero_4k.glb, _2k, _1k, and a folder look with pictures
     python3 tools/hero/hero.py becak --look --out dist/hero           only pictures of the recipes, in a few minutes (WIDTH, SAMPLES)
     python3 tools/hero/hero.py --check angkot becak                   only looks whether the names are right (for the workflow)
-The angkot has a shape of its own (MADE), and the broken roads paint themselves (tools/lib/broken_road.py). Everything else is built again by its own script with sharper labels, and make.py rounds and paints it.
+The angkot has a shape of its own (MADE), and what is computed paints itself: the broken roads (tools/lib/broken_road.py) and the water (tools/lib/water.py). Everything else is built again by its own script with sharper labels, and make.py rounds and paints it.
 BLENDER names the program if it is not on the path, THREADS limits the processor."""
-import argparse, json, os, pathlib, shutil, subprocess, sys, tempfile
+import argparse, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent.parent; MADE = {"angkot": HERE / "angkot.sh"}  # assets with a shape of their own
 BLENDER = os.environ.get("BLENDER") or shutil.which("blender") or "/Applications/Blender.app/Contents/MacOS/Blender"; ENV = {**os.environ, "BLENDER": BLENDER, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONWARNINGS": "ignore"}
 def blender(script, *args):
@@ -17,9 +17,9 @@ def source(name, work):
     if not glb: sys.exit(r.stdout[-4000:])
     return glb, glb.with_name("info.json")
 def make(name, work, out, size): blender("make.py", name, *source(name, work), work, out, size)
-def is_road(name): return name not in MADE and "from broken_road import" in script(name).read_text()
-def road(name, work, out, size):
-    """Broken roads paint their large pictures themselves, straight from the simulated ground."""
+def paints_itself(name): return name not in MADE and re.search(r"^from (broken_road|water) import", script(name).read_text(), re.M)
+def paint(name, work, out, size):
+    """Roads and water paint their large pictures themselves, straight from the simulated ground and waves."""
     r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", script(name), "--", work], env={**ENV, "HERO": str(out), "SHARP": str(size // 1024), "FAST": "1", "CPU": "1", "DETAIL": "0"}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); print("\n".join(l for l in r.stdout.splitlines() if l.startswith(("HERO", "PARTS"))), flush=True)
     if r.returncode or not (out / f"{name}_hero.json").exists(): sys.exit(r.stdout[-4000:])
 def try_(name, work, out): to = out / "look" / name; to.mkdir(parents=True, exist_ok=True); blender("try.py", name, *source(name, work), to / "close.png", "whole,close")
@@ -38,9 +38,9 @@ def main():
     for n in a.names:
         with tempfile.TemporaryDirectory() as t:
             work = pathlib.Path(a.work or t).resolve()
-            if a.look: print(f"{n} has no recipes to look at") if is_road(n) else try_(n, work, out); continue
+            if a.look: print(f"{n} has no recipes to look at") if paints_itself(n) else try_(n, work, out); continue
             if n in MADE: subprocess.run(["bash", MADE[n], work, out, str(a.size)], check=True, env=ENV)
-            elif is_road(n): road(n, work, out, a.size)
+            elif paints_itself(n): paint(n, work, out, a.size)
             else: make(n, work, out, a.size)
         look(n, out)
 if __name__ == "__main__": main()
