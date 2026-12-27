@@ -124,6 +124,18 @@
       "bubble_tea_stand.glb": 299632,
       "bubble_tea_stand_lod1.glb": 228336,
       "bubble_tea_stand_lod2.glb": 183568
+    },
+    "hero": {
+      "triangles": 30978,
+      "release": "hero",
+      "files": {
+        "8k": 35433972,
+        "4k": 13880840,
+        "2k": 7329700,
+        "1k": 5457188
+      },
+      "web": 1011988,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bubble_tea_stand_hero_{size}.glb"
     }
   },
   {
@@ -159,6 +171,18 @@
       "closed_kiosk.glb": 1140412,
       "closed_kiosk_lod1.glb": 1109760,
       "closed_kiosk_lod2.glb": 1073284
+    },
+    "hero": {
+      "triangles": 85998,
+      "release": "hero",
+      "files": {
+        "8k": 123871296,
+        "4k": 48177644,
+        "2k": 22999716,
+        "1k": 15487896
+      },
+      "web": 2991304,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/closed_kiosk_hero_{size}.glb"
     }
   },
   {
@@ -277,6 +301,18 @@
       "coffee_kiosk.glb": 1307712,
       "coffee_kiosk_lod1.glb": 1257704,
       "coffee_kiosk_lod2.glb": 1140464
+    },
+    "hero": {
+      "triangles": 41330,
+      "release": "hero",
+      "files": {
+        "8k": 124811356,
+        "4k": 43144324,
+        "2k": 16289780,
+        "1k": 8592792
+      },
+      "web": 2222888,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/coffee_kiosk_hero_{size}.glb"
     }
   },
   {
@@ -555,6 +591,18 @@
       "guard_post.glb": 2355788,
       "guard_post_lod1.glb": 2351472,
       "guard_post_lod2.glb": 2318368
+    },
+    "hero": {
+      "triangles": 53222,
+      "release": "hero",
+      "files": {
+        "8k": 143189524,
+        "4k": 51015260,
+        "2k": 20653008,
+        "1k": 11918008
+      },
+      "web": 2878768,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/guard_post_hero_{size}.glb"
     }
   },
   {
@@ -586,6 +634,18 @@
       "joglo.glb": 2059816,
       "joglo_lod1.glb": 2049328,
       "joglo_lod2.glb": 1999580
+    },
+    "hero": {
+      "triangles": 191226,
+      "release": "hero",
+      "files": {
+        "8k": 206906372,
+        "4k": 88527636,
+        "2k": 48327032,
+        "1k": 36251172
+      },
+      "web": 5762388,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/joglo_hero_{size}.glb"
     }
   },
   {
@@ -621,6 +681,18 @@
       "kampung_house.glb": 2091508,
       "kampung_house_lod1.glb": 2050736,
       "kampung_house_lod2.glb": 2005176
+    },
+    "hero": {
+      "triangles": 136010,
+      "release": "hero",
+      "files": {
+        "8k": 241568272,
+        "4k": 92233456,
+        "2k": 41182056,
+        "1k": 25882064
+      },
+      "web": 4801008,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/kampung_house_hero_{size}.glb"
     }
   },
   {
@@ -696,6 +768,18 @@
       "market_stall.glb": 1958164,
       "market_stall_lod1.glb": 1807732,
       "market_stall_lod2.glb": 1331996
+    },
+    "hero": {
+      "triangles": 436020,
+      "release": "hero",
+      "files": {
+        "8k": 160310324,
+        "4k": 68202560,
+        "2k": 42516524,
+        "1k": 35875956
+      },
+      "web": 4589000,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/market_stall_hero_{size}.glb"
     }
   },
   {
@@ -1007,6 +1091,18 @@
       "shophouse.glb": 1777804,
       "shophouse_lod1.glb": 1757744,
       "shophouse_lod2.glb": 1609448
+    },
+    "hero": {
+      "triangles": 64606,
+      "release": "hero",
+      "files": {
+        "8k": 185096284,
+        "4k": 66168340,
+        "2k": 25534800,
+        "1k": 13653880
+      },
+      "web": 3050192,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/shophouse_hero_{size}.glb"
     }
   },
   {
@@ -1205,6 +1301,18 @@
       "warung.glb": 1807188,
       "warung_lod1.glb": 1751480,
       "warung_lod2.glb": 1673336
+    },
+    "hero": {
+      "triangles": 50650,
+      "release": "hero",
+      "files": {
+        "8k": 214947784,
+        "4k": 71058164,
+        "2k": 24943728,
+        "1k": 11838000
+      },
+      "web": 3255212,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/warung_hero_{size}.glb"
     }
   },
   {
