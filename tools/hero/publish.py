@@ -14,7 +14,7 @@ def main():
             for f in "hero.json", "hero.webp", "hero_closeup.webp": shutil.copy(pathlib.Path(t, n, f), to / f)
     before = {r["databaseId"] for r in runs()} if a.run != "release" else set(); title = "Publish hero: " + " ".join(a.names); run = dict(status="completed", conclusion="success") if a.run == "release" else None
     if not run: gh("workflow", "run", "hero-release.yml", "-f", f"run={a.run}", "-f", f"assets={' '.join(a.names)}")
-    while not run or run["status"] != "completed": time.sleep(8); run = next((r for r in runs() if r["displayTitle"] == title and r["databaseId"] not in before), None)
+    while not run or run["status"] != "completed": time.sleep(8); run = next((r for r in runs() if title.startswith(r["displayTitle"].rstrip("…. ")) and r["databaseId"] not in before), None)  # GitHub cuts long titles
     if run["conclusion"] != "success": sys.exit(f"The upload failed, see: gh run view {run['databaseId']} --log-failed")
     there = {f["name"]: f["size"] for f in json.loads(gh("release", "view", "hero", "--json", "assets"))["assets"]}
     for n, h in made.items():

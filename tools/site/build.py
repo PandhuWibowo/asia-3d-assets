@@ -159,8 +159,8 @@ def build_gallery(out, items, cats):
     def one(a):
         small(a, a["name"], "-resize", "540", "0")
         if a["hero"] and a["hero"]["web"]: shutil.copy(HERO / f"{a['name']}_hero_web.glb", out / "models")
-        for i, s in enumerate(a["steps"]):  # the lighter versions are served here; a full model comes from the repository unless there is nothing lighter
-            if i or len(a["steps"]) == 1: shutil.copy(ROOT / folder(a) / s["file"], out / "models" / s["file"]); s["here"] = True
+        for i, s in enumerate(a["steps"]):  # one light version is served here: that of the hero, or else the lighter normal ones. The rest comes from the repository, because GitHub Pages has room for 1 GB
+            if not (a["hero"] and a["hero"]["web"]) and (i or len(a["steps"]) == 1): shutil.copy(ROOT / folder(a) / s["file"], out / "models" / s["file"]); s["here"] = True
     with ThreadPoolExecutor() as pool: list(pool.map(one, items))
     (out / "data.json").write_text(json.dumps(dict(hub=HUB, raw=RAW, categories=[{k: c[k] for k in ("id", "title", "about")} for c in cats], assets=items), ensure_ascii=False, separators=(",", ":"))); play.stamp(out)
 if __name__ == "__main__":

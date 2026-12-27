@@ -43,7 +43,7 @@
         "2k": 45842592,
         "1k": 37694908
       },
-      "web": 5797588,
+      "web": 5781900,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/apartment_block_hero_{size}.glb"
     }
   },
@@ -106,7 +106,7 @@
         "2k": 18586208,
         "1k": 13485292
       },
-      "web": 2417224,
+      "web": 2325516,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bakso_stall_carved_hero_{size}.glb"
     }
   },
@@ -158,7 +158,7 @@
         "2k": 7329700,
         "1k": 5457188
       },
-      "web": 1011988,
+      "web": 1000444,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bubble_tea_stand_hero_{size}.glb"
     }
   },
@@ -205,7 +205,7 @@
         "2k": 22860748,
         "1k": 15454572
       },
-      "web": 2893212,
+      "web": 2882712,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/closed_kiosk_hero_{size}.glb"
     }
   },
@@ -256,7 +256,7 @@
         "2k": 35413396,
         "1k": 19099112
       },
-      "web": 4450988,
+      "web": 4443616,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/cluster_gate_hero_{size}.glb"
     }
   },
@@ -308,7 +308,7 @@
         "2k": 30522764,
         "1k": 12009972
       },
-      "web": 4420880,
+      "web": 4410508,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/cluster_house_hero_{size}.glb"
     }
   },
@@ -359,7 +359,7 @@
         "2k": 16289780,
         "1k": 8592792
       },
-      "web": 2222888,
+      "web": 2198388,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/coffee_kiosk_hero_{size}.glb"
     }
   },
@@ -413,7 +413,7 @@
         "2k": 21301628,
         "1k": 10195960
       },
-      "web": 2449800,
+      "web": 2438904,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/coffee_shop_corner_hero_{size}.glb"
     }
   },
@@ -470,7 +470,7 @@
         "2k": 30319660,
         "1k": 12079292
       },
-      "web": 3744024,
+      "web": 3732336,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/coffee_shop_glass_hero_{size}.glb"
     }
   },
@@ -521,7 +521,7 @@
         "2k": 53972760,
         "1k": 27397740
       },
-      "web": 8529104,
+      "web": 8518224,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/colonial_corner_building_hero_{size}.glb"
     }
   },
@@ -571,7 +571,7 @@
         "2k": 78109856,
         "1k": 55748720
       },
-      "web": 9849268,
+      "web": 9836744,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/colonial_house_hero_{size}.glb"
     }
   },
@@ -613,6 +613,18 @@
       "colonial_long_block.glb": 4244156,
       "colonial_long_block_lod1.glb": 3636844,
       "colonial_long_block_lod2.glb": 2760140
+    },
+    "hero": {
+      "triangles": 1228083,
+      "release": "hero",
+      "files": {
+        "8k": 528937436,
+        "4k": 313125068,
+        "2k": 239906156,
+        "1k": 218627928
+      },
+      "web": 32682756,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/colonial_long_block_hero_{size}.glb"
     }
   },
   {
@@ -664,7 +676,7 @@
         "2k": 17760492,
         "1k": 9589676
       },
-      "web": 2277244,
+      "web": 2248640,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/fuel_station_hero_{size}.glb"
     }
   },
@@ -709,7 +721,7 @@
         "2k": 20653008,
         "1k": 11918008
       },
-      "web": 2878768,
+      "web": 2873164,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/guard_post_hero_{size}.glb"
     }
   },
@@ -752,7 +764,7 @@
         "2k": 48327032,
         "1k": 36251172
       },
-      "web": 5762388,
+      "web": 5737372,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/joglo_hero_{size}.glb"
     }
   },
@@ -799,7 +811,7 @@
         "2k": 41182056,
         "1k": 25882064
       },
-      "web": 4801008,
+      "web": 4781056,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/kampung_house_hero_{size}.glb"
     }
   },
@@ -848,7 +860,7 @@
         "2k": 265231192,
         "1k": 241783436
       },
-      "web": 37412548,
+      "web": 37304496,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/kerala_gatehouse_hero_{size}.glb"
     }
   },
@@ -898,7 +910,7 @@
         "2k": 42516524,
         "1k": 35875956
       },
-      "web": 4589000,
+      "web": 4323636,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/market_stall_hero_{size}.glb"
     }
   },
@@ -975,7 +987,7 @@
         "2k": 25771532,
         "1k": 15999208
       },
-      "web": 3212004,
+      "web": 3150044,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/minimarket_hero_{size}.glb"
     }
   },
@@ -1032,7 +1044,7 @@
         "2k": 88745752,
         "1k": 54848948
       },
-      "web": 11604404,
+      "web": 11609792,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/old_trading_house_hero_{size}.glb"
     }
   },
@@ -1095,7 +1107,7 @@
         "2k": 237883332,
         "1k": 203630924
       },
-      "web": 33714680,
+      "web": 33632604,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ottoman_house_hero_{size}.glb"
     }
   },
@@ -1231,7 +1243,7 @@
         "2k": 28059032,
         "1k": 24059292
       },
-      "web": 3992416,
+      "web": 3797104,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pecel_lele_tent_hero_{size}.glb"
     }
   },
@@ -1281,7 +1293,7 @@
         "2k": 25534800,
         "1k": 13653880
       },
-      "web": 3050192,
+      "web": 3020068,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/shophouse_hero_{size}.glb"
     }
   },
@@ -1353,7 +1365,7 @@
         "2k": 10146116,
         "1k": 5148608
       },
-      "web": 1710492,
+      "web": 1698924,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/split_gate_hero_{size}.glb"
     }
   },
@@ -1398,7 +1410,7 @@
         "2k": 18335584,
         "1k": 10272652
       },
-      "web": 2053884,
+      "web": 2043864,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/tower_fins_hero_{size}.glb"
     }
   },
@@ -1442,7 +1454,7 @@
         "2k": 12051240,
         "1k": 6537388
       },
-      "web": 1426256,
+      "web": 1420504,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/tower_glass_hero_{size}.glb"
     }
   },
@@ -1487,7 +1499,7 @@
         "2k": 15353460,
         "1k": 7527384
       },
-      "web": 1694444,
+      "web": 1686616,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/tower_ribbon_hero_{size}.glb"
     }
   },
@@ -1539,7 +1551,7 @@
         "2k": 24943728,
         "1k": 11838000
       },
-      "web": 3255212,
+      "web": 3247672,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/warung_hero_{size}.glb"
     }
   },
@@ -2978,7 +2990,7 @@
         "2k": 5866604,
         "1k": 3195704
       },
-      "web": 884052,
+      "web": 835252,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/office_chair_hero_{size}.glb"
     }
   },
@@ -3056,7 +3068,7 @@
         "2k": 12998244,
         "1k": 11690452
       },
-      "web": 1586184,
+      "web": 1285120,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/plastic_chair_hero_{size}.glb"
     }
   },
@@ -3170,7 +3182,7 @@
         "2k": 5427956,
         "1k": 3094024
       },
-      "web": 562684,
+      "web": 511040,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/wooden_chair_hero_{size}.glb"
     }
   },
@@ -3208,7 +3220,7 @@
         "2k": 6523932,
         "1k": 3810072
       },
-      "web": 584172,
+      "web": 508776,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/wooden_table_hero_{size}.glb"
     }
   },
@@ -3249,7 +3261,7 @@
         "2k": 6597896,
         "1k": 4541028
       },
-      "web": 839676,
+      "web": 713732,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_{size}.glb"
     }
   },
@@ -3293,7 +3305,7 @@
         "2k": 6624072,
         "1k": 4538556
       },
-      "web": 895880,
+      "web": 812060,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_{size}.glb"
     }
   },
@@ -3917,7 +3929,7 @@
         "2k": 6815272,
         "1k": 3894140
       },
-      "web": 757564,
+      "web": 704920,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bonang_hero_{size}.glb"
     }
   },
@@ -4016,7 +4028,7 @@
         "2k": 28246500,
         "1k": 21886708
       },
-      "web": 3895444,
+      "web": 3801348,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gamelan_set_hero_{size}.glb"
     }
   },
@@ -4064,7 +4076,7 @@
         "2k": 6550924,
         "1k": 3314136
       },
-      "web": 801756,
+      "web": 754796,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gender_hero_{size}.glb"
     }
   },
@@ -4111,7 +4123,7 @@
         "2k": 8546344,
         "1k": 5837512
       },
-      "web": 1088808,
+      "web": 991312,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gong_hero_{size}.glb"
     }
   },
@@ -4156,7 +4168,7 @@
         "2k": 11118988,
         "1k": 9444140
       },
-      "web": 1397908,
+      "web": 1179920,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/kendang_hero_{size}.glb"
     }
   },
@@ -4201,7 +4213,7 @@
         "2k": 10433956,
         "1k": 6915288
       },
-      "web": 1282160,
+      "web": 1200012,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/kenong_hero_{size}.glb"
     }
   },
@@ -4248,7 +4260,7 @@
         "2k": 5401280,
         "1k": 2647164
       },
-      "web": 607184,
+      "web": 564904,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/saron_hero_{size}.glb"
     }
   },
@@ -4405,7 +4417,7 @@
         "2k": 12190776,
         "1k": 4796276
       },
-      "web": 2280244,
+      "web": 2261372,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/floor_cement_tile_hero_{size}.glb"
     }
   },
@@ -4743,7 +4755,7 @@
         "2k": 2822376,
         "1k": 1547932
       },
-      "web": 311484,
+      "web": 282632,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_dispenser_hero_{size}.glb"
     }
   },
@@ -4800,7 +4812,7 @@
         "2k": 18825008,
         "1k": 12289720
       },
-      "web": 2544284,
+      "web": 2534756,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ampera_bridge_hero_{size}.glb"
     }
   },
@@ -4868,7 +4880,7 @@
         "2k": 155147892,
         "1k": 133827376
       },
-      "web": 26996384,
+      "web": 26805124,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/borobudur_hero_{size}.glb"
     }
   },
@@ -4987,7 +4999,7 @@
         "2k": 37552104,
         "1k": 28962176
       },
-      "web": 6093188,
+      "web": 5905424,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gbk_stadium_hero_{size}.glb"
     }
   },
@@ -5044,7 +5056,7 @@
         "2k": 44935288,
         "1k": 30518648
       },
-      "web": 7273164,
+      "web": 7052088,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gedung_sate_hero_{size}.glb"
     }
   },
@@ -5105,7 +5117,7 @@
         "2k": 29422240,
         "1k": 19725400
       },
-      "web": 4251468,
+      "web": 4206308,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/kl_tower_hero_{size}.glb"
     }
   },
@@ -5167,7 +5179,7 @@
         "2k": 89221056,
         "1k": 68179764
       },
-      "web": 13841828,
+      "web": 13569128,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/lawang_sewu_hero_{size}.glb"
     }
   },
@@ -5222,7 +5234,7 @@
         "2k": 15378708,
         "1k": 11168724
       },
-      "web": 1920264,
+      "web": 1873676,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/monas_hero_{size}.glb"
     }
   },
@@ -5261,7 +5273,7 @@
         "2k": 34435688,
         "1k": 14753400
       },
-      "web": 7175372,
+      "web": 7109144,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/goods_sack_hero_{size}.glb"
     }
   },
@@ -5301,7 +5313,7 @@
         "2k": 2242312,
         "1k": 1403300
       },
-      "web": 277028,
+      "web": 266104,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/market_umbrella_hero_{size}.glb"
     }
   },
@@ -5339,7 +5351,7 @@
         "2k": 13305164,
         "1k": 8914328
       },
-      "web": 1818652,
+      "web": 1617972,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/wooden_crate_hero_{size}.glb"
     }
   },
@@ -5377,7 +5389,7 @@
         "2k": 23817660,
         "1k": 22912504
       },
-      "web": 1518192,
+      "web": 1468688,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bamboo_clump_hero_{size}.glb"
     }
   },
@@ -5417,7 +5429,7 @@
         "2k": 15510504,
         "1k": 8474340
       },
-      "web": 1462344,
+      "web": 1456180,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/banana_plant_hero_{size}.glb"
     }
   },
@@ -5482,7 +5494,7 @@
         "2k": 24827368,
         "1k": 19379156
       },
-      "web": 2825744,
+      "web": 2818764,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/coconut_palm_hero_{size}.glb"
     }
   },
@@ -5679,7 +5691,7 @@
         "2k": 20113900,
         "1k": 15774844
       },
-      "web": 2185640,
+      "web": 2181260,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/rain_tree_hero_{size}.glb"
     }
   },
@@ -5936,7 +5948,7 @@
         "2k": 3933572,
         "1k": 2856968
       },
-      "web": 456696,
+      "web": 441752,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_{size}.glb"
     }
   },
@@ -6002,7 +6014,7 @@
         "2k": 17249388,
         "1k": 15756456
       },
-      "web": 1966908,
+      "web": 1707604,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_{size}.glb"
     }
   },
@@ -6068,7 +6080,7 @@
         "2k": 21443000,
         "1k": 19675348
       },
-      "web": 2438572,
+      "web": 2118808,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_rear_hero_{size}.glb"
     }
   },
@@ -6123,7 +6135,7 @@
         "2k": 10249584,
         "1k": 8258660
       },
-      "web": 1253648,
+      "web": 1210556,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_cassette_hero_{size}.glb"
     }
   },
@@ -6178,7 +6190,7 @@
         "2k": 8212896,
         "1k": 4718344
       },
-      "web": 1132364,
+      "web": 1125040,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_chain_hero_{size}.glb"
     }
   },
@@ -6234,7 +6246,7 @@
         "2k": 10826748,
         "1k": 9341684
       },
-      "web": 1271852,
+      "web": 1115060,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_chain_guide_hero_{size}.glb"
     }
   },
@@ -6293,7 +6305,7 @@
         "2k": 15510096,
         "1k": 14018464
       },
-      "web": 1769864,
+      "web": 1580260,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_crankset_hero_{size}.glb"
     }
   },
@@ -6354,7 +6366,7 @@
         "2k": 13299632,
         "1k": 11692340
       },
-      "web": 1541448,
+      "web": 1373792,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_derailleur_hero_{size}.glb"
     }
   },
@@ -6420,7 +6432,7 @@
         "2k": 33056724,
         "1k": 31399292
       },
-      "web": 3630692,
+      "web": 2065196,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_fork_hero_{size}.glb"
     }
   },
@@ -6544,7 +6556,7 @@
         "2k": 11792444,
         "1k": 10078168
       },
-      "web": 1236252,
+      "web": 1097592,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_handlebar_hero_{size}.glb"
     }
   },
@@ -6616,7 +6628,7 @@
         "2k": 10315260,
         "1k": 8869440
       },
-      "web": 1144712,
+      "web": 883344,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_pedal_hero_{size}.glb"
     }
   },
@@ -6693,7 +6705,7 @@
         "2k": 3370508,
         "1k": 1996932
       },
-      "web": 357452,
+      "web": 354228,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_rim_hero_{size}.glb"
     }
   },
@@ -6752,7 +6764,7 @@
         "2k": 8016100,
         "1k": 6056064
       },
-      "web": 681852,
+      "web": 560988,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_saddle_hero_{size}.glb"
     }
   },
@@ -6810,7 +6822,7 @@
         "2k": 7725108,
         "1k": 6190648
       },
-      "web": 882372,
+      "web": 755176,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_seatpost_hero_{size}.glb"
     }
   },
@@ -6870,7 +6882,7 @@
         "2k": 7256520,
         "1k": 5645312
       },
-      "web": 822768,
+      "web": 750312,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_shifter_hero_{size}.glb"
     }
   },
@@ -6933,7 +6945,7 @@
         "2k": 12493680,
         "1k": 11002860
       },
-      "web": 1361088,
+      "web": 1178264,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_shock_hero_{size}.glb"
     }
   },
@@ -7008,7 +7020,7 @@
         "2k": 15006060,
         "1k": 11466740
       },
-      "web": 2094232,
+      "web": 1925180,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_tyre_hero_{size}.glb"
     }
   },
@@ -7073,7 +7085,7 @@
         "2k": 21326512,
         "1k": 17597700
       },
-      "web": 2650416,
+      "web": 2423524,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_front_hero_{size}.glb"
     }
   },
@@ -7138,7 +7150,7 @@
         "2k": 21466476,
         "1k": 17716192
       },
-      "web": 2659356,
+      "web": 2428220,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_rear_hero_{size}.glb"
     }
   },
@@ -7216,7 +7228,7 @@
         "2k": 2934620,
         "1k": 1636396
       },
-      "web": 368604,
+      "web": 351072,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/coffee_sachets_hero_{size}.glb"
     }
   },
@@ -7340,7 +7352,7 @@
         "2k": 3004492,
         "1k": 1669836
       },
-      "web": 271032,
+      "web": 256336,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/feature_phone_hero_{size}.glb"
     }
   },
@@ -7421,7 +7433,7 @@
         "2k": 2485292,
         "1k": 1585164
       },
-      "web": 253296,
+      "web": 234980,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gas_cylinder_hero_{size}.glb"
     }
   },
@@ -7621,7 +7633,7 @@
         "2k": 9064068,
         "1k": 6621740
       },
-      "web": 976460,
+      "web": 912588,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/store_shelf_hero_{size}.glb"
     }
   },
@@ -7690,7 +7702,7 @@
         "2k": 2128708,
         "1k": 1521164
       },
-      "web": 179464,
+      "web": 173116,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_gallon_hero_{size}.glb"
     }
   },
@@ -7735,7 +7747,7 @@
         "2k": 62901464,
         "1k": 49147404
       },
-      "web": 8243812,
+      "web": 8042936,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/broken_concrete_road_hero_{size}.glb"
     }
   },
@@ -7789,7 +7801,7 @@
         "2k": 88203044,
         "1k": 68734824
       },
-      "web": 11523760,
+      "web": 11300236,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/collapsed_road_hero_{size}.glb"
     }
   },
@@ -7835,7 +7847,7 @@
         "2k": 111071184,
         "1k": 94972532
       },
-      "web": 14508872,
+      "web": 14271364,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/cracked_road_hero_{size}.glb"
     }
   },
@@ -7882,7 +7894,7 @@
         "2k": 139082752,
         "1k": 122040356
       },
-      "web": 17171832,
+      "web": 16774416,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/muddy_road_hero_{size}.glb"
     }
   },
@@ -7922,7 +7934,7 @@
         "2k": 3614692,
         "1k": 1713356
       },
-      "web": 532684,
+      "web": 518076,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pecel_lele_banner_hero_{size}.glb"
     }
   },
@@ -7971,7 +7983,7 @@
         "2k": 26245560,
         "1k": 16921124
       },
-      "web": 3248196,
+      "web": 3226140,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pedestrian_bridge_hero_{size}.glb"
     }
   },
@@ -8018,7 +8030,7 @@
         "2k": 88646168,
         "1k": 74674608
       },
-      "web": 11318680,
+      "web": 11056204,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/potholed_road_hero_{size}.glb"
     }
   },
@@ -8130,7 +8142,7 @@
         "2k": 10009568,
         "1k": 6731112
       },
-      "web": 1413932,
+      "web": 1394868,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/utility_pole_hero_{size}.glb"
     }
   },
@@ -8181,7 +8193,7 @@
         "2k": 90550864,
         "1k": 73331428
       },
-      "web": 11272164,
+      "web": 11016488,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/washed_out_road_hero_{size}.glb"
     }
   },
@@ -8244,7 +8256,7 @@
         "2k": 19431404,
         "1k": 13923588
       },
-      "web": 2393108,
+      "web": 2202608,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/angkot_hero_{size}.glb"
     }
   },
@@ -8311,7 +8323,7 @@
         "2k": 19751396,
         "1k": 14577320
       },
-      "web": 2637224,
+      "web": 2549556,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bakso_cart_hero_{size}.glb"
     }
   },
@@ -8376,7 +8388,7 @@
         "2k": 11381860,
         "1k": 7887912
       },
-      "web": 1472564,
+      "web": 1328380,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bakso_cart_aluminium_hero_{size}.glb"
     }
   },
@@ -8445,7 +8457,7 @@
         "2k": 19353764,
         "1k": 14580568
       },
-      "web": 2593640,
+      "web": 2528988,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bakso_cart_printed_hero_{size}.glb"
     }
   },
@@ -8495,7 +8507,7 @@
         "2k": 8562820,
         "1k": 4768376
       },
-      "web": 1312632,
+      "web": 1231136,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/becak_hero_{size}.glb"
     }
   },
@@ -8561,7 +8573,7 @@
         "2k": 22019964,
         "1k": 19254108
       },
-      "web": 3062164,
+      "web": 2973536,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/city_bus_hero_{size}.glb"
     }
   },
@@ -8628,7 +8640,7 @@
         "2k": 18840696,
         "1k": 13995348
       },
-      "web": 2747128,
+      "web": 2571876,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delman_hero_{size}.glb"
     }
   },
@@ -8767,7 +8779,7 @@
         "2k": 20113128,
         "1k": 17488848
       },
-      "web": 2697544,
+      "web": 2605808,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/intercity_bus_hero_{size}.glb"
     }
   },
@@ -8981,7 +8993,7 @@
         "2k": 22047692,
         "1k": 17054076
       },
-      "web": 3275948,
+      "web": 3226256,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pickup_truck_hero_{size}.glb"
     }
   },
@@ -9066,7 +9078,7 @@
         "2k": 17205272,
         "1k": 17054396
       },
-      "web": 1537692,
+      "web": 1361660,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/air_bubbles_hero_{size}.glb"
     }
   },
@@ -9103,7 +9115,7 @@
         "2k": 18554108,
         "1k": 18232364
       },
-      "web": 1206900,
+      "web": 561080,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_crown_hero_{size}.glb"
     }
   },
@@ -9140,7 +9152,7 @@
         "2k": 6574288,
         "1k": 6235644
       },
-      "web": 358516,
+      "web": 135796,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_drop_hero_{size}.glb"
     }
   },
@@ -9177,7 +9189,7 @@
         "2k": 8464060,
         "1k": 8025164
       },
-      "web": 519208,
+      "web": 209688,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_jet_hero_{size}.glb"
     }
   },
@@ -9216,7 +9228,7 @@
         "2k": 28810036,
         "1k": 27788916
       },
-      "web": 2088480,
+      "web": 637728,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_pour_hero_{size}.glb"
     }
   },
@@ -9253,7 +9265,7 @@
         "2k": 7393892,
         "1k": 6990520
       },
-      "web": 430108,
+      "web": 187652,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_rebound_hero_{size}.glb"
     }
   },
@@ -9290,7 +9302,7 @@
         "2k": 8525196,
         "1k": 8169224
       },
-      "web": 355312,
+      "web": 151992,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_teardrop_hero_{size}.glb"
     }
   }
