@@ -76,6 +76,17 @@ These should work through [glTFast](https://docs.unity3d.com/Packages/com.unity.
 > [!NOTE]
 > Got one running in Unity or Unreal? [Tell us how it went]({{hub}}/discussions/new?category=show-and-tell), and we will put your steps here with your name.
 
+## Change the colours
+
+Open an asset in the [gallery]({{gallery}}) and look under **Colours**. Each swatch stands for one colour of the model. Press a part of the model to find the swatch for it. **Shuffle** turns all colours by the same amount, so that they still go together.
+
+- The new colours are in the file that you download, at every level of detail.
+- Lettering, dust, and scratches stay, because only the colour in the picture moves.
+- The address in your browser keeps the colours. Whoever opens that link sees the same model.
+- A hero version downloads with 2K textures. For 8K, 4K, or 1K, get the original file first, then press **Paint a downloaded 8K or 4K file** and choose it.
+
+Your browser paints the file, so nothing is uploaded.
+
 ## For close-ups
 
 Some assets also have a [hero version](Hero-models): the same thing with rounder shapes and its own textures in 8K, 4K, 2K, or 1K. The files are on the [release]({{hub}}/releases/tag/hero), not in the folders, because they are large.

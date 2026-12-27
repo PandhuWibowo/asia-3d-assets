@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { paintable } from './colours.js'
 
 export class Viewer {
   constructor(canvas) {
@@ -11,6 +12,8 @@ export class Viewer {
     this.sun = new THREE.DirectionalLight('#fff4e2', 2.6); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); this.sun.shadow.radius = 3; this.scene.add(this.sun, this.sun.target)
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: .28 })); this.floor.receiveShadow = true; this.scene.add(this.floor)
     this.camera = new THREE.PerspectiveCamera(32, 1, .1, 100); this.orbit = new OrbitControls(this.camera, canvas); this.orbit.enableDamping = true; this.orbit.listenToKeyEvents(canvas); this.orbit.addEventListener('change', () => this.dirty = true)
+    // A short press without moving is a question about the part under it
+    let down; canvas.addEventListener('pointerdown', e => { down = e.isPrimary ? [e.clientX, e.clientY, e.timeStamp] : null }); canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6 && e.timeStamp - down[2] < 500) this.onpress?.(this.under(e)); down = null })
     this.grey = { value: 0 }; this.clock = new THREE.Timer(); this.loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/draco/gltf/')); new ResizeObserver(() => this.fit()).observe(canvas.parentElement); this.fit(); this.gl.setAnimationLoop(() => this.tick())
   }
   fit() { const { clientWidth: w, clientHeight: h } = this.canvas.parentElement; if (!w || !h) return; this.gl.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.dirty = true }
@@ -19,13 +22,15 @@ export class Viewer {
     for (const o of [this.model, this.ruler]) if (o) { this.scene.remove(o); o.traverse(m => { if (!m.isMesh) return; m.geometry.dispose(); for (const x of [m.material].flat()) { for (const v of Object.values(x)) if (v?.isTexture) { v.dispose(); v.image?.close?.() } x.dispose() } }) }
     this.model = this.ruler = this.action = this.mixer = null; this.gl.renderLists.dispose(); this.gl.clear()
   }
+  /** What the pointer is over: the nearest visible mesh with the triangle that was hit. */
+  under({ clientX, clientY }, among = this.model) { if (!among) return; const r = this.canvas.getBoundingClientRect(), ray = this.ray ??= new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((clientX - r.left) / r.width * 2 - 1, 1 - (clientY - r.top) / r.height * 2), this.camera); return ray.intersectObject(among, true).find(h => { for (let o = h.object; o; o = o.parent) if (!o.visible) return false; return h.object.isMesh }) }
   /** Loads a model. alive() tells whether it is still wanted; keep leaves the camera where it is. */
   async show(url, progress, alive, keep) {
-    const file = await this.loader.loadAsync(url, e => progress(e.loaded)); if (!alive()) return null
+    const file = await this.loader.loadAsync(url, e => progress(e.loaded)); if (!alive()) return null; this.file = file
     this.clear(); this.model = file.scene; this.scene.add(file.scene); this.clips = file.animations; this.mixer = new THREE.AnimationMixer(file.scene); this.faces = []
     file.scene.traverse(m => { if (!m.isMesh) return; m.castShadow = m.receiveShadow = true; if (m.isSkinnedMesh) m.frustumCulled = false; for (const x of [m.material].flat()) this.greyable(x); if (m.morphTargetDictionary) this.faces.push(m) }); this.lid = file.scene.getObjectByName('ceiling')
     const box = new THREE.Box3().setFromObject(file.scene, true), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3()), r = Math.max(size.length() / 2, .01), wide = Math.max(size.x, size.y, size.z)
-    const block = wide < .3 ? .01 : wide < .7 ? .1 : wide < 70 ? 1 : wide < 700 ? 10 : 100; this.ruler = this.blocks(block, size, mid, box); this.scene.add(this.ruler)
+    const block = wide < .3 ? .01 : wide < 2.5 ? .1 : wide < 70 ? 1 : wide < 700 ? 10 : 100; this.ruler = this.blocks(block, size, mid, box); this.scene.add(this.ruler)
     this.floor.position.set(mid.x, box.min.y - r * .0015, mid.z); this.floor.scale.setScalar(r * 12); this.sun.target.position.copy(mid); this.sun.position.copy(mid).add(new THREE.Vector3(.55, 1.15, .8).multiplyScalar(r * 2)); const c = this.sun.shadow.camera; c.left = c.bottom = -r * 1.35; c.right = c.top = r * 1.35; c.near = r * .1; c.far = r * 6; c.updateProjectionMatrix(); this.sun.shadow.normalBias = r * .002; this.sun.shadow.bias = -.0004
     if (!keep) this.frame(box.clone().expandByObject(this.ruler), mid, r)
     this.dirty = true; return { lid: !!this.lid, block: block < 1 ? `${block * 100} cm` : `${block} m`, motions: this.clips.map(c => c.name).sort(), faces: [...new Set(this.faces.flatMap(m => Object.keys(m.morphTargetDictionary)))] }
@@ -47,7 +52,7 @@ export class Viewer {
   /** Lets a material lose its colours by luminance in linear light, the same sum as tools/monochrome.py. */
   greyable(material) {
     const grey = v => `${v} = mix(${v}, vec3(dot(${v}, vec3(.2126, .7152, .0722))), grey);`
-    material.onBeforeCompile = s => { s.uniforms.grey = this.grey; s.fragmentShader = 'uniform float grey;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + grey('diffuseColor.rgb')).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + grey('totalEmissiveRadiance')) }
+    material.onBeforeCompile = s => { s.uniforms.grey = this.grey; s.fragmentShader = 'uniform float grey;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + grey('diffuseColor.rgb')).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + grey('totalEmissiveRadiance')); paintable(material, s) }
   }
   mono(on) { this.grey.value = +on; this.sun.color.set(on ? '#fff' : '#fff4e2'); this.dirty = true }
   mesh(on) { this.model?.traverse(m => { if (m.isMesh) for (const x of [m.material].flat()) x.wireframe = on }); this.dirty = true }

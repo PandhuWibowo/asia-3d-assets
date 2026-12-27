@@ -59,6 +59,13 @@
     <h2 id="v-title" tabindex="-1" autofocus></h2>
     <p id="v-style"></p>
     <fieldset id="v-steps"><legend>Level of detail</legend></fieldset>
+    <div class="paint" id="v-paint" role="group" aria-labelledby="v-paint-title" hidden>
+      <h3 id="v-paint-title">Colours</h3>
+      <p id="v-paint-hint">Choose a swatch, or press a part of the model.</p>
+      <div class="swatches" id="v-swatches"></div>
+      <div class="row"><button id="v-more" type="button"></button><button id="v-shuffle" type="button">Shuffle</button><button id="v-original" type="button" hidden>Original colours</button></div>
+    </div>
+    <a class="mix" id="v-mix" href="mix.html" hidden>Mix with other models</a>
     <dl id="v-facts"></dl>
     <div class="set"><label><input type="checkbox" id="v-mono"> Black and white</label><label><input type="checkbox" id="v-wire"> Show the mesh</label><label id="v-lid-row" hidden><input type="checkbox" id="v-lid"> Close the ceiling</label><label><input type="checkbox" id="v-kerb" checked> <span id="v-kerb-text">Kerb for scale</span></label></div>
     <div class="set" id="v-act"><label>Motion <select id="v-motion"></select></label><label>Face <select id="v-face"></select></label></div>
@@ -66,6 +73,7 @@
     <div class="get" id="v-get"></div>
     <button id="v-credit" type="button">Copy the credit line</button>
     <p id="v-note"></p>
+    <div class="take"><p id="v-making" role="status"></p><div id="v-main"></div></div>
   </aside>
 </dialog>
 </body>

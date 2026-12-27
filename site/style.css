@@ -22,6 +22,8 @@ button, select, input { font: inherit; color: inherit }
 h1 { margin: 0; max-width: 13ch; font-size: clamp(2.5rem, 6.4vw, 5.25rem); font-weight: 800; line-height: .98; letter-spacing: -.045em; text-wrap: balance }
 .lead p { max-width: 54ch; margin: 1.25rem 0 0; font-size: 1.075rem; font-weight: 500 }
 .play { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.25rem; padding: 0 1.25rem; background: var(--ink); color: #fff; border-radius: var(--round); font-weight: 700; text-decoration: none }
+.play + .play { margin-left: .5rem }
+.second { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink) }
 .play:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em }
 .street { overflow-x: auto; overflow-y: hidden; padding-top: 2.75rem; scrollbar-width: none; overscroll-behavior-x: contain }
 .street::-webkit-scrollbar { display: none }
@@ -104,10 +106,31 @@ dd { margin: 0; text-align: right; overflow-wrap: anywhere }
 .set input { width: 20px; height: 20px; accent-color: var(--text); margin: 0 }
 #v-act label { justify-content: space-between }
 #v-act select { width: 12rem; min-height: 44px }
+.paint { margin-top: 1.5rem }
+.paint h3, .panel h3 { margin: 0; font-size: 1rem; font-weight: 600 }
+.paint p { margin: .1rem 0 .6rem; font-size: .88rem; color: var(--soft) }
+.swatches { display: grid; gap: .3rem }
+.swatch { display: flex; align-items: center; gap: .5rem }
+.swatch label { flex: 1; min-width: 0; display: flex; align-items: center; gap: .7rem; min-height: 44px; cursor: pointer }
+.swatch label:hover span { text-decoration: underline; text-underline-offset: .2em }
+.swatch input { flex: none; width: 52px; height: 36px; padding: 0; border: 2px solid var(--text); border-radius: var(--round); background: none; cursor: pointer; overflow: hidden }
+.swatch input::-webkit-color-swatch-wrapper { padding: 0 }
+.swatch input::-webkit-color-swatch { border: 0; border-radius: 0 }
+.swatch input::-moz-color-swatch { border: 0; border-radius: 0 }
+.swatch button { min-height: 36px; padding: 0 .7rem; font-size: .88rem }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem }
+.row button { flex: 1 1 auto; white-space: nowrap }
+aside .mix { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: .5rem; border: 2px solid var(--text); border-radius: var(--round); font-weight: 600; text-decoration: none }
+aside .mix:hover { background: var(--text); color: var(--paper) }
+#v-making { margin: 0 0 .5rem; font-size: .92rem; font-weight: 600; overflow-wrap: anywhere }
+#v-making:empty { display: none }
+.get .wide { grid-column: 1 / -1 }
+aside button:disabled { opacity: .6; cursor: progress }
 .get { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1.5rem 0 .5rem }
-.get .main { grid-column: 1 / -1; min-height: 52px; background: var(--sign); color: var(--ink); border-color: var(--sign) }
-.get a:last-child:nth-child(even) { grid-column: 1 / -1 }
-.get .main:hover { background: #141414; color: #fff; border-color: #fff }
+.get > :last-child:nth-child(odd) { grid-column: 1 / -1 }
+.take { position: sticky; bottom: -2rem; margin: 1.5rem -1.5rem -2rem; padding: .75rem 1.5rem 1rem; background: var(--paper); border-top: 1px solid var(--line) }
+.take .main { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; background: var(--sign); color: var(--ink); border: 2px solid var(--sign); border-radius: var(--round); font-weight: 600; text-align: center; text-decoration: none; cursor: pointer }
+.take .main:hover { background: #141414; color: #fff; border-color: var(--text) }
 #v-credit { width: 100% }
 #v-note { margin: 1rem 0 0; font-size: .88rem; color: var(--soft) }
 [hidden] { display: none !important }
@@ -127,6 +150,7 @@ dd { margin: 0; text-align: right; overflow-wrap: anywhere }
   .sort select { max-width: 9.5rem }
   dialog[open] { grid-template-columns: 1fr; grid-template-rows: 52dvh 1fr }
   aside { padding: .75rem 1rem 2rem }
+  .take { margin-inline: -1rem; padding-inline: 1rem }
   .bar { margin-bottom: 1rem }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } .road a span { transition: opacity .12s } }

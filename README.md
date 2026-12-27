@@ -55,6 +55,12 @@ The pack covers everyday life in Asia and starts with Indonesia. An angkot is a 
 
 When the camera comes close, use the hero version of an asset. It has rounder shapes, scratches and dust, and textures in 8K, 4K, 2K, or 1K. So far <!-- hero -->19 of 172<!-- /hero --> models have one, and more follow one at a time. See them in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/?hero), or read [which size fits](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models).
 
+## In your own colours
+
+<a href="https://pandhuwibowo.github.io/asia-3d-assets/#angkot"><img src="docs/colours.webp" width="100%" alt="The same angkot five times side by side: orange with a black stripe, red with white, green with yellow, blue with yellow, and white with green"></a>
+
+One model, five liveries. Open a model in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/), pick new colours under **Colours**, and download it that way. Lettering, dust, and scratches stay as they are. [Change the colours](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Use-an-asset#change-the-colours) explains how, also for the 8K files.
+
 ## Put one on a web page
 
 Save this as an `.html` file and open it. The becak loads straight from this repository, and you can turn it with the mouse.
