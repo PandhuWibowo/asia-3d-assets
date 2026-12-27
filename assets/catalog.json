@@ -2735,6 +2735,18 @@
       "plastic_stool.glb": 153104,
       "plastic_stool_lod1.glb": 58460,
       "plastic_stool_lod2.glb": 7996
+    },
+    "hero": {
+      "triangles": 18598,
+      "release": "hero",
+      "files": {
+        "8k": 26806616,
+        "4k": 7792120,
+        "2k": 2603208,
+        "1k": 1290680
+      },
+      "web": 277640,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/plastic_stool_hero_{size}.glb"
     }
   },
   {
@@ -3839,6 +3851,18 @@
       "desktop_computer.glb": 236424,
       "desktop_computer_lod1.glb": 134700,
       "desktop_computer_lod2.glb": 94488
+    },
+    "hero": {
+      "triangles": 9266,
+      "release": "hero",
+      "files": {
+        "8k": 28044292,
+        "4k": 7752932,
+        "2k": 2344824,
+        "1k": 990292
+      },
+      "web": 223364,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/desktop_computer_hero_{size}.glb"
     }
   },
   {
