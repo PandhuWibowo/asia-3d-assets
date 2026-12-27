@@ -96,6 +96,18 @@
       "bakso_stall_carved.glb": 2658960,
       "bakso_stall_carved_lod1.glb": 1738664,
       "bakso_stall_carved_lod2.glb": 1025672
+    },
+    "hero": {
+      "triangles": 218854,
+      "release": "hero",
+      "files": {
+        "8k": 81673664,
+        "4k": 34315044,
+        "2k": 18586208,
+        "1k": 13485292
+      },
+      "web": 2417224,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bakso_stall_carved_hero_{size}.glb"
     }
   },
   {
@@ -869,6 +881,18 @@
       "minimarket.glb": 3072208,
       "minimarket_lod1.glb": 682828,
       "minimarket_lod2.glb": 533348
+    },
+    "hero": {
+      "triangles": 117046,
+      "release": "hero",
+      "files": {
+        "8k": 150712696,
+        "4k": 57783408,
+        "2k": 25771532,
+        "1k": 15999208
+      },
+      "web": 3212004,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/minimarket_hero_{size}.glb"
     }
   },
   {
@@ -3766,6 +3790,18 @@
       "gamelan_set.glb": 2996744,
       "gamelan_set_lod1.glb": 1543636,
       "gamelan_set_lod2.glb": 1310528
+    },
+    "hero": {
+      "triangles": 185534,
+      "release": "hero",
+      "files": {
+        "8k": 107476908,
+        "4k": 47913180,
+        "2k": 28246500,
+        "1k": 21886708
+      },
+      "web": 3895444,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gamelan_set_hero_{size}.glb"
     }
   },
   {
@@ -7931,6 +7967,18 @@
       "bakso_cart_printed.glb": 2548584,
       "bakso_cart_printed_lod1.glb": 1674944,
       "bakso_cart_printed_lod2.glb": 382752
+    },
+    "hero": {
+      "triangles": 233108,
+      "release": "hero",
+      "files": {
+        "8k": 72120144,
+        "4k": 33114848,
+        "2k": 19353764,
+        "1k": 14580568
+      },
+      "web": 2593640,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bakso_cart_printed_hero_{size}.glb"
     }
   },
   {
@@ -8035,6 +8083,18 @@
       "city_bus.glb": 1672092,
       "city_bus_lod1.glb": 1072344,
       "city_bus_lod2.glb": 225968
+    },
+    "hero": {
+      "triangles": 170072,
+      "release": "hero",
+      "files": {
+        "8k": 67662288,
+        "4k": 32026132,
+        "2k": 22019964,
+        "1k": 19254108
+      },
+      "web": 3062164,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/city_bus_hero_{size}.glb"
     }
   },
   {
@@ -8229,6 +8289,18 @@
       "intercity_bus.glb": 1736440,
       "intercity_bus_lod1.glb": 1152396,
       "intercity_bus_lod2.glb": 255168
+    },
+    "hero": {
+      "triangles": 167913,
+      "release": "hero",
+      "files": {
+        "8k": 62012468,
+        "4k": 29273752,
+        "2k": 20113128,
+        "1k": 17488848
+      },
+      "web": 2697544,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/intercity_bus_hero_{size}.glb"
     }
   },
   {
@@ -8431,6 +8503,18 @@
       "pickup_truck.glb": 1215248,
       "pickup_truck_lod1.glb": 828916,
       "pickup_truck_lod2.glb": 498348
+    },
+    "hero": {
+      "triangles": 117366,
+      "release": "hero",
+      "files": {
+        "8k": 100817492,
+        "4k": 40524392,
+        "2k": 22047692,
+        "1k": 17054076
+      },
+      "web": 3275948,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pickup_truck_hero_{size}.glb"
     }
   },
   {
