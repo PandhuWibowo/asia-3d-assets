@@ -1,0 +1,26 @@
+# Keeps CATALOG.md, assets/catalog.json, and the numbers in README.md up to date after a merge. The gallery and the wiki do not need it: publish.yml builds them from the assets.
+name: Update the catalog
+on:
+  push:
+    branches: [main]
+    paths: ["assets/**", "wiki/Wanted.md", "tools/catalog.py", "tools/site/readme.py", ".github/workflows/catalog.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: # the newest push counts
+  group: catalog
+  cancel-in-progress: true
+jobs:
+  catalog:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # to commit the three files
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, persist-credentials: false }
+      - name: Write the catalog, and commit it if something changed
+        env:
+          TOKEN: ${{ github.token }}
+        run: sh tools/site/commit_catalog.sh "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
