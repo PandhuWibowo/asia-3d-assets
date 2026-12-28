@@ -25,8 +25,8 @@ def make(name, work, out, size):
 def twin(name, work, out, glb, info):
     """The light copy of a model with very many triangles: its shape without those that nobody misses, painted again."""
     to = work / "twin"; (to / "made").mkdir(parents=True, exist_ok=True); lean = to / f"{name}.glb"; blender("lighter.py", glb, lean, 220000, 12000, 3); blender("make.py", name, lean, info, to, to / "made", 4096, env={"TWIN": "1"}); blender("web.py", to / "made" / f"{name}_hero_2k.glb", out / f"{name}_hero_web.glb")
-def paints_itself(name): return name not in MADE and re.search(r"^from (broken_road|water|plants|rice|floors|sewn) import", script(name).read_text(), re.M)
-def grows(name): return paints_itself(name) and re.search(r"^from (plants|rice) import", script(name).read_text(), re.M)
+def paints_itself(name): return name not in MADE and re.search(r"^from (broken_road|water|plants|rice|floors|sewn|paved) import", script(name).read_text(), re.M)
+def grows(name): return paints_itself(name) and re.search(r"^from (plants|rice|paved) import", script(name).read_text(), re.M)
 def lean(name, work, out):
     """The light copy of a plant with very many triangles: grown again with fewer leaves and simpler grains."""
     to = work / "lean"; to.mkdir(parents=True, exist_ok=True); paint(name, work / "lean_work", to, 2048, "1"); blender("web.py", to / f"{name}_hero_2k.glb", out / f"{name}_hero_web.glb")

@@ -24,7 +24,7 @@ def shade(P, angle=40):
         g = np.flatnonzero(count == k)
         for part in np.array_split(g, max(1, len(g) * k * k // 4000000)): rows = order[start[part][:, None] + np.arange(k)]; f = F[rows // 3]; near = np.einsum("gia,gja->gij", f, f) > lim; near |= np.eye(k, dtype=bool); out[rows] = np.einsum("gij,gj,gja->gia", near, w[rows], f)
     bad = np.linalg.norm(out, axis=1) < 1e-14; out[bad] = np.repeat(F, 3, 0)[bad]; return unit(out).reshape(-1, 3, 3)
-NAMES = []
+NAMES, SHADE = [], {}  # SHADE[material] = function (places n x 3, as Blender counts them) -> how much light the colour gives back there, n x 3, 0..1: dirt and wear that belong to a place, not to a picture
 def number(name):
     if name not in NAMES: NAMES.append(name)
     return NAMES.index(name)
@@ -64,7 +64,13 @@ def to_object(name, *pieces, at=(0, 0, 0)):
     turn = lambda a: np.stack([a[..., 1], -a[..., 0], a[..., 2]], -1); first, v = ids(P); v = v.reshape(-1, 3); again = np.ones(n, bool); again[np.unique(np.sort(v, 1), axis=0, return_index=True)[1]] = False; own, w = np.unique(v[again], return_inverse=True); v[again] = len(first) + w.reshape(-1, 3); first = np.r_[first, first[own]]  # the back of a leaf gets points of its own, or the export drops it as a double
     me = bpy.data.meshes.new(name); me.vertices.add(len(first)); me.vertices.foreach_set("co", turn(P).reshape(-1, 3)[first].astype(np.float32).ravel()); me.loops.add(n * 3); me.loops.foreach_set("vertex_index", v.astype(np.int32).ravel()); me.polygons.add(n); me.polygons.foreach_set("loop_start", np.arange(0, n * 3, 3, dtype=np.int32)); used, slot = np.unique(M, return_inverse=True)
     for i in used: me.materials.append(material(NAMES[i]))
-    me.polygons.foreach_set("material_index", slot.astype(np.int32).ravel()); me.polygons.foreach_set("use_smooth", np.ones(n, bool)); me.update(calc_edges=True); u = me.uv_layers.new(name="UVMap"); u.uv.foreach_set("vector", U.astype(np.float32).ravel()); me.normals_split_custom_set(turn(N).reshape(-1, 3).astype(np.float32)); o = bpy.data.objects.new(name, me); o.location = (at[1], -at[0], at[2]); bpy.context.scene.collection.objects.link(o); return o
+    me.polygons.foreach_set("material_index", slot.astype(np.int32).ravel()); me.polygons.foreach_set("use_smooth", np.ones(n, bool)); me.update(calc_edges=True); u = me.uv_layers.new(name="UVMap"); u.uv.foreach_set("vector", U.astype(np.float32).ravel()); me.normals_split_custom_set(turn(N).reshape(-1, 3).astype(np.float32)); o = bpy.data.objects.new(name, me); o.location = (at[1], -at[0], at[2]); bpy.context.scene.collection.objects.link(o)
+    if any(NAMES[i] in SHADE for i in used):
+        Q = turn(P).reshape(-1, 3) + np.array(o.location); c = np.ones((n * 3, 4), np.float32); at_ = np.repeat(M, 3)
+        for i in used:
+            if NAMES[i] in SHADE: k = at_ == i; c[k, :3] = SHADE[NAMES[i]](Q[k])
+        me.color_attributes.new("Color", "BYTE_COLOR", "CORNER").data.foreach_set("color", np.clip(c, 0, 1).ravel()); me.update()
+    return o
 
 # ---------------------------------------------------------------- bodies as distance fields: negative inside, positive outside
 class Field:

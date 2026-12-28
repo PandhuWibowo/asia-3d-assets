@@ -1,0 +1,26 @@
+{
+  "name": "double_yellow_highway",
+  "title": "Double yellow highway (jalan raya)",
+  "category": "street",
+  "style": "four lanes, a double yellow line, grass on both sides",
+  "size_m": {
+    "length": 8.281,
+    "width": 18.996,
+    "height": 0.555
+  },
+  "triangles": 52200,
+  "triangles_lod1": 6024,
+  "triangles_lod2": 908,
+  "parts": [
+    "double_yellow_highway"
+  ],
+  "material": [
+    "asphalt",
+    "road_yellow",
+    "road_white",
+    "verge",
+    "rice_blade",
+    "soil_cut",
+    "road_cut"
+  ]
+}
