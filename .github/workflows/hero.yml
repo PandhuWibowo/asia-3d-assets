@@ -42,7 +42,9 @@ jobs:
       - id: names
         env:
           ASSETS: ${{ inputs.assets }}
-        run: python3 tools/hero/hero.py --check $ASSETS >> "$GITHUB_OUTPUT"
+        run: |
+          read -ra names <<< "$ASSETS"
+          python3 tools/hero/hero.py --check "${names[@]}" >> "$GITHUB_OUTPUT"
       - id: kept
         uses: actions/cache@v6
         with: { path: /tmp/tools, key: "blender-${{ hashFiles('tools/farm/install.py') }}", lookup-only: true }

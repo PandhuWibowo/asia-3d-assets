@@ -4,9 +4,9 @@
     python3 tools/ci.py --all               everything
     git config core.hooksPath .githooks     once: from then on `git push` runs this first and stops at an error. `git push --no-verify` goes past it
 Needs Python and git. With pipx it also runs the linters, with Node.js it reads the scripts of the gallery. On GitHub nothing may be left out."""
-import argparse, os, pathlib, shutil, subprocess, sys, time
+import argparse, os, pathlib, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
-ROOT = pathlib.Path(__file__).resolve().parent.parent; STRICT = bool(os.environ.get("CI")); RUFF, ZIZMOR, ACTIONLINT = "ruff==0.17.8", "zizmor==1.33.1", "actionlint-py==1.7.12.25"
+ROOT = pathlib.Path(__file__).resolve().parent.parent; STRICT = bool(os.environ.get("CI")); RUFF, ZIZMOR, ACTIONLINT = "ruff==0.17.8", "zizmor==1.33.1", "actionlint-py==1.7.12.25"; SHELLCHECK = "shellcheck-py==0.12.0.1"
 def git(*a): return subprocess.run(["git", *a], cwd=ROOT, check=True, capture_output=True, text=True).stdout
 def run(*command): r = subprocess.run([str(c) for c in command], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); return r.returncode, r.stdout.strip()
 def files(*patterns): return [f for f in git("ls-files", "-z", *patterns).split("\0") if f and (ROOT / f).exists()]
@@ -23,7 +23,12 @@ def javascript(since):
     return int(bool(bad)), "\n".join(bad)
 def workflows(since):
     if since and not git("diff", "--name-only", f"{since}...HEAD", "--", ".github", "tools/ci.py"): return 0, "nothing changed"
-    a, b = pipx(ZIZMOR, "--offline", "--no-progress", "--format", "plain", "--min-severity", "medium", ".github/workflows"), pipx(ACTIONLINT, *files(".github/workflows/*.yml")); return (None, a[1] if a[0] is None else b[1]) if None in (a[0], b[0]) else (a[0] or b[0], "\n".join(t for c, t in (a, b) if c))
+    with tempfile.TemporaryDirectory() as d:
+        # GitHub's computers have a shellcheck of their own and yours may not: name one version, so that both find the same. SC2068: lists of names are split on purpose
+        sh = pathlib.Path(d, "shellcheck"); sh.write_text(f'#!/bin/sh\nexec pipx run --spec {SHELLCHECK} shellcheck "$@"\n'); sh.chmod(0o755)
+        found = [pipx(ZIZMOR, "--offline", "--no-progress", "--format", "plain", "--min-severity", "medium", ".github/workflows"), pipx(SHELLCHECK, "--severity", "warning", "--exclude", "SC2068", *files("*.sh", ".githooks/*"))]
+        found.append(pipx(ACTIONLINT, "-shellcheck", sh, "-pyflakes=", *files(".github/workflows/*.yml")))
+    lost = [t for c, t in found if c is None]; return (None, lost[0]) if lost else (max(c for c, _ in found), "\n".join(t for c, t in found if c))
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("--since", default="origin/main"); p.add_argument("--all", action="store_true"); a = p.parse_args(); since = None if a.all else a.since; start = time.time(); bad = 0
     def timed(f): t = time.time(); return *f(since), time.time() - t
