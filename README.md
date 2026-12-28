@@ -11,7 +11,7 @@
 
 <p align="center">
   Everything on this street is a model you can use in your own game.<br>
-  <!-- count -->214<!-- /count --> of them so far, at real size, free for commercial work.
+  <!-- count -->217<!-- /count --> of them so far, at real size, free for commercial work.
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ The pack covers everyday life in Asia and starts with Indonesia. An angkot is a 
 <!-- categories -->
 <table>
   <tr>
-    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Landmarks"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/landmarks-still.webp"><img src="docs/turn/landmarks.webp" width="180" alt=""></picture><br><b>Landmarks</b></a> 9</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Landmarks"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/landmarks-still.webp"><img src="docs/turn/landmarks.webp" width="180" alt=""></picture><br><b>Landmarks</b></a> 12</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Buildings"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/buildings-still.webp"><img src="docs/turn/buildings.webp" width="180" alt=""></picture><br><b>Buildings</b></a> 30</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Vehicles"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/vehicles-still.webp"><img src="docs/turn/vehicles.webp" width="180" alt=""></picture><br><b>Vehicles</b></a> 14</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Characters"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/characters-still.webp"><img src="docs/turn/characters.webp" width="180" alt=""></picture><br><b>Characters</b></a> 23</td>
@@ -57,7 +57,7 @@ The pack covers everyday life in Asia and starts with Indonesia. An angkot is a 
 
 <a href="https://pandhuwibowo.github.io/asia-3d-assets/?hero"><img src="docs/hero.webp" width="100%" alt="The hero version of the angkot on a wet street in front of a warung, with dust on the windows, dirt along the bottom, and its reflection in a puddle"></a>
 
-When the camera comes close, use the hero version of an asset. It has rounder shapes, scratches and dust, and textures in 8K, 4K, 2K, or 1K. So far <!-- hero -->152 of 214<!-- /hero --> models have one, and more follow one at a time. See them in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/?hero), or read [which size fits](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models).
+When the camera comes close, use the hero version of an asset. It has rounder shapes, scratches and dust, and textures in 8K, 4K, 2K, or 1K. So far <!-- hero -->152 of 217<!-- /hero --> models have one, and more follow one at a time. See them in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/?hero), or read [which size fits](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models).
 
 ## In your own colours
 
@@ -131,12 +131,15 @@ Each landmark is full size and stores its coordinates and bearing. Click a point
 ```geojson
 {"type": "FeatureCollection", "features": [
 {"type": "Feature", "geometry": {"type": "Point", "coordinates": [104.763715, -2.992024]}, "properties": {"name": "Ampera Bridge, Palembang", "height": "63 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [110.42749, -6.96817]}, "properties": {"name": "Blenduk Church, Semarang", "height": "33 m"}},
 {"type": "Feature", "geometry": {"type": "Point", "coordinates": [110.203815, -7.607955]}, "properties": {"name": "Borobudur, Magelang", "height": "39 m"}},
 {"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.802607, -6.218578]}, "properties": {"name": "Gelora Bung Karno main stadium, Jakarta", "height": "33 m"}},
 {"type": "Feature", "geometry": {"type": "Point", "coordinates": [107.618775, -6.902491]}, "properties": {"name": "Gedung Sate, Bandung", "height": "46 m"}},
 {"type": "Feature", "geometry": {"type": "Point", "coordinates": [101.703756, 3.152855]}, "properties": {"name": "Kuala Lumpur Tower (Menara KL)", "height": "421 m"}},
 {"type": "Feature", "geometry": {"type": "Point", "coordinates": [110.41042, -6.98394]}, "properties": {"name": "Lawang Sewu (building A), Semarang", "height": "26 m"}},
-{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.827166, -6.175404]}, "properties": {"name": "National Monument (Monas), Jakarta", "height": "132 m"}}
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [110.42789, -6.96854]}, "properties": {"name": "Marba Building, Semarang", "height": "15.7 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [106.827166, -6.175404]}, "properties": {"name": "National Monument (Monas), Jakarta", "height": "132 m"}},
+{"type": "Feature", "geometry": {"type": "Point", "coordinates": [110.4285, -6.9682]}, "properties": {"name": "Spiegel Building, Semarang", "height": "16.7 m"}}
 ]}
 ```
 <!-- /map -->

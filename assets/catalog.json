@@ -4841,6 +4841,45 @@
     }
   },
   {
+    "name": "blenduk_church",
+    "title": "Blenduk Church, Semarang",
+    "author": "Ghufrnainun",
+    "style": "Dutch colonial domed church of 1753, in its form of 1894-1895",
+    "rights": "Built in 1753 and given its present dome front, towers, and porch in 1894-1895 by the architects H.P.A. de Wilde and W. Westmaas, about 130 years ago. We did not find the years in which they died.",
+    "location": {
+      "lat": -6.96817,
+      "lon": 110.42749,
+      "heading_deg": 178
+    },
+    "category": "landmarks",
+    "triangles_lod2": 4429,
+    "triangles_lod1": 12797,
+    "triangles": 24626,
+    "size_m": {
+      "length": 39.38,
+      "width": 31.62,
+      "height": 32.7
+    },
+    "parts": [
+      "blenduk_church"
+    ],
+    "material": [
+      "copper_red",
+      "louvre",
+      "painted_metal",
+      "painted_wood",
+      "plaster",
+      "roof_sheet",
+      "window_glass"
+    ],
+    "folder": "assets/landmarks/blenduk_church",
+    "files": {
+      "blenduk_church.glb": 2828920,
+      "blenduk_church_lod1.glb": 1252188,
+      "blenduk_church_lod2.glb": 419840
+    }
+  },
+  {
     "name": "borobudur",
     "title": "Borobudur, Magelang",
     "style": "9th-century Buddhist temple of andesite, Sailendra dynasty",
@@ -5208,6 +5247,46 @@
     }
   },
   {
+    "name": "marba_building",
+    "title": "Marba Building, Semarang",
+    "author": "Ghufrnainun",
+    "style": "19th century Dutch colonial trading house of red brick and white plaster",
+    "rights": "Built in the 19th century in the old town of Semarang. We found no name of an architect in the sources we read.",
+    "location": {
+      "lat": -6.96854,
+      "lon": 110.42789,
+      "heading_deg": 41
+    },
+    "category": "landmarks",
+    "triangles_lod2": 1458,
+    "triangles_lod1": 4106,
+    "triangles": 5612,
+    "size_m": {
+      "length": 31.09,
+      "width": 34.77,
+      "height": 15.69
+    },
+    "parts": [
+      "marba_building"
+    ],
+    "material": [
+      "clay_tiles",
+      "old_plaster",
+      "painted_metal",
+      "painted_wood",
+      "red_brick",
+      "rubble",
+      "window_glass",
+      "zinc_roof"
+    ],
+    "folder": "assets/landmarks/marba_building",
+    "files": {
+      "marba_building.glb": 2112248,
+      "marba_building_lod1.glb": 618628,
+      "marba_building_lod2.glb": 184468
+    }
+  },
+  {
     "name": "monas",
     "title": "National Monument (Monas), Jakarta",
     "style": "1975 monument, marble obelisk with a gilded flame",
@@ -5260,6 +5339,45 @@
       },
       "web": 1873676,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/monas_hero_{size}.glb"
+    }
+  },
+  {
+    "name": "spiegel_building",
+    "title": "Spiegel Building, Semarang",
+    "author": "Ghufrnainun",
+    "style": "Dutch colonial shop of 1895 with a stepped gable",
+    "rights": "Built in 1895 as the shop of H. Spiegel, about 130 years ago. We found no name of an architect in the sources we read. The name on the walls of the real building is left out.",
+    "location": {
+      "lat": -6.9682,
+      "lon": 110.4285,
+      "heading_deg": 215
+    },
+    "category": "landmarks",
+    "triangles_lod2": 589,
+    "triangles_lod1": 1597,
+    "triangles": 3095,
+    "size_m": {
+      "length": 25.63,
+      "width": 27.14,
+      "height": 16.7
+    },
+    "parts": [
+      "spiegel_building"
+    ],
+    "material": [
+      "clay_tiles",
+      "painted_metal",
+      "painted_wood",
+      "plaster",
+      "red_brick",
+      "window_glass",
+      "zinc_roof"
+    ],
+    "folder": "assets/landmarks/spiegel_building",
+    "files": {
+      "spiegel_building.glb": 1463240,
+      "spiegel_building_lod1.glb": 350332,
+      "spiegel_building_lod2.glb": 101332
     }
   },
   {
