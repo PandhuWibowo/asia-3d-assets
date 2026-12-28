@@ -9515,6 +9515,18 @@
       "electric_suv.glb": 9088852,
       "electric_suv_lod1.glb": 3648772,
       "electric_suv_lod2.glb": 1456076
+    },
+    "hero": {
+      "triangles": 454107,
+      "release": "hero",
+      "files": {
+        "8k": 90580896,
+        "4k": 52837332,
+        "2k": 42635800,
+        "1k": 39551068
+      },
+      "web": 4612648,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/electric_suv_hero_{size}.glb"
     }
   },
   {
