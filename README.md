@@ -11,7 +11,7 @@
 
 <p align="center">
   Everything on this street is a model you can use in your own game.<br>
-  <!-- count -->213<!-- /count --> of them so far, at real size, free for commercial work.
+  <!-- count -->214<!-- /count --> of them so far, at real size, free for commercial work.
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@ The pack covers everyday life in Asia and starts with Indonesia. An angkot is a 
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Instruments"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/instruments-still.webp"><img src="docs/turn/instruments.webp" width="180" alt=""></picture><br><b>Instruments</b></a> 8</td>
   </tr>
   <tr>
-    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Street"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/street-still.webp"><img src="docs/turn/street.webp" width="180" alt=""></picture><br><b>Street</b></a> 18</td>
+    <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Street"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/street-still.webp"><img src="docs/turn/street.webp" width="180" alt=""></picture><br><b>Street</b></a> 19</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Nature"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/nature-still.webp"><img src="docs/turn/nature.webp" width="180" alt=""></picture><br><b>Nature</b></a> 18</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Water"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/water-still.webp"><img src="docs/turn/water.webp" width="180" alt=""></picture><br><b>Water</b></a> 7</td>
     <td width="20%" align="center"><a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Products"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/turn/products-still.webp"><img src="docs/turn/products.webp" width="180" alt=""></picture><br><b>Products</b></a> 14</td>
@@ -57,7 +57,7 @@ The pack covers everyday life in Asia and starts with Indonesia. An angkot is a 
 
 <a href="https://pandhuwibowo.github.io/asia-3d-assets/?hero"><img src="docs/hero.webp" width="100%" alt="The hero version of the angkot on a wet street in front of a warung, with dust on the windows, dirt along the bottom, and its reflection in a puddle"></a>
 
-When the camera comes close, use the hero version of an asset. It has rounder shapes, scratches and dust, and textures in 8K, 4K, 2K, or 1K. So far <!-- hero -->149 of 213<!-- /hero --> models have one, and more follow one at a time. See them in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/?hero), or read [which size fits](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models).
+When the camera comes close, use the hero version of an asset. It has rounder shapes, scratches and dust, and textures in 8K, 4K, 2K, or 1K. So far <!-- hero -->149 of 214<!-- /hero --> models have one, and more follow one at a time. See them in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/?hero), or read [which size fits](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models).
 
 ## In your own colours
 

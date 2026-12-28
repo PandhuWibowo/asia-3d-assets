@@ -1,0 +1,29 @@
+{
+  "name": "road_layers",
+  "title": "Road layers in a cut (lapisan jalan raya)",
+  "category": "street",
+  "style": "rolled asphalt, black gravel, river stones, laterite, and rubble, stone by stone",
+  "size_m": {
+    "length": 4.138,
+    "width": 5.309,
+    "height": 1.552
+  },
+  "triangles": 84507,
+  "triangles_lod1": 4088,
+  "triangles_lod2": 715,
+  "parts": [
+    "road_layers"
+  ],
+  "material": [
+    "layers",
+    "black_chip",
+    "river_stone",
+    "laterite",
+    "rubble",
+    "asphalt",
+    "road_cut",
+    "verge",
+    "rice_blade",
+    "layers_side"
+  ]
+}
