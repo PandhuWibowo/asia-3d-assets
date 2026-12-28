@@ -19,7 +19,8 @@ def textures(name, folder, color, orm, normal, cover, ao, sizes, alpha=False, gl
     n = normal.astype(np.float32); g = fill(glow.astype(np.float32), known) if glow is not None else None; size = len(c)
     for k in sizes:
         while size > k: c, o, n, g = half(c), half(o), half(n), half(g) if g is not None else None; size //= 2
-        u = n / np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6) * .5 + .5; u += (r.random(u.shape, np.float32) - r.random(u.shape, np.float32)) * .5 / 255  # noise hides the steps of 8 bits on smooth paint
+        u = n / np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6) * .5 + 128 / 255  # flat is exactly 128. Between 127 and 128 the noise would flip it, and glass and chrome show that as specks along every reflection
+        u += (r.random(u.shape, np.float32) - r.random(u.shape, np.float32)) * .5 / 255  # noise hides the steps of 8 bits on smooth paint
         base = f"{folder}/{name}_{k}"; f = out[k] = dict(color=write(f"{base}_color", np.dstack([srgb(c[..., :3]), c[..., 3:]]) if alpha else srgb(c), 0 if alpha else 97), orm=write(f"{base}_orm", o, 95), normal=write(f"{base}_normal", u, 97))
         if g is not None: f["glow"] = write(f"{base}_glow", srgb(np.clip(c[..., :3] * g, 0, 1)), 95)
         say(name, k, {s: f"{os.path.getsize(p) / 1e6:.1f} MB" for s, p in f.items()})
