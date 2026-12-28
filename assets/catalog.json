@@ -7814,6 +7814,18 @@
       "pocket_gimbal_camera.glb": 2141900,
       "pocket_gimbal_camera_lod1.glb": 490248,
       "pocket_gimbal_camera_lod2.glb": 191996
+    },
+    "hero": {
+      "triangles": 278233,
+      "release": "hero",
+      "files": {
+        "8k": 49872524,
+        "4k": 26539936,
+        "2k": 19274744,
+        "1k": 16811560
+      },
+      "web": 2145540,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pocket_gimbal_camera_hero_{size}.glb"
     }
   },
   {
