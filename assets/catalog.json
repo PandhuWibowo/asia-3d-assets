@@ -8689,6 +8689,18 @@
       "waterfront_road.glb": 26453804,
       "waterfront_road_lod1.glb": 3506784,
       "waterfront_road_lod2.glb": 1018736
+    },
+    "hero": {
+      "triangles": 313198,
+      "release": "hero",
+      "files": {
+        "8k": 594771624,
+        "4k": 192585460,
+        "2k": 67323596,
+        "1k": 31394656
+      },
+      "web": 12311216,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/waterfront_road_hero_{size}.glb"
     }
   },
   {
