@@ -140,9 +140,9 @@ def empty(t, size, n=40):
                     if area > best[0]: best = area, x - tall + 1, start, tall, y - start
                 stack.append((start, v))
         if best[0] < w * h * .04: break
-        _, x, y, a_, b_ = best; full[x:x + a_, y:y + b_] = True; out.append((x * cell, y * cell, a_ * cell, b_ * cell))
+        _, x, y, a_, b_ = best; full[x:x + a_, y:y + b_] = True; out.append((x * cell, y * cell, min(a_ * cell, size[0] - x * cell), min(b_ * cell, size[1] - y * cell)))  # the last cell can reach past the edge of the piece
     return out
-def place(w, h, holes, G):
+def place(w, h, holes, G, strip=0):
     """Puts rectangles, measured in cells and standing upright, into a square of G cells, the tallest first. holes = {number: empty rectangles inside it}. Gives the lower left corners and which ones lie on their side, or None if they do not fit."""
     n = len(w); X, Y, T = np.empty(n, int), np.empty(n, int), np.zeros(n, bool); sky = np.zeros(G, np.int64); free = np.empty((0, 4), np.int64); least = int(w.min())
     for i in np.argsort(-h * 100000 - w, kind="stable"):
@@ -157,7 +157,7 @@ def place(w, h, holes, G):
             m = np.maximum(m[:G - a + 1], m[a - k:a - k + G - a + 1]) if a > k else m[:G - a + 1]; C = np.r_[0, np.cumsum(sky)]; x = int((2 * m - (C[a:] - C[:G - a + 1]) / a).argmin()); y = int(m[x]); spot = x, y
             if y + b > G: return None
             low = sky[x:x + a]; e = np.flatnonzero(np.diff(low)) + 1; e = np.r_[0, e, a]; rest = [(x + int(p), int(low[p]), int(q - p), y - int(low[p])) for p, q in zip(e, e[1:]) if low[p] < y]; sky[x:x + a] = y + b
-        X[i], Y[i] = spot; rest = rest + [(spot[0] + (hy if T[i] else hx), spot[1] + (hx if T[i] else hy), hh if T[i] else hw, hw if T[i] else hh) for hx, hy, hw, hh in holes.get(int(i), [])]; rest = [r for r in rest if r[2] >= least and r[3] >= least]
+        X[i], Y[i] = spot; rest = rest + [(spot[0] + (int(h[i]) - strip - hy - hh if T[i] else hx), spot[1] + (hx if T[i] else hy), hh if T[i] else hw, hw if T[i] else hh) for hx, hy, hw, hh in holes.get(int(i), [])]; rest = [r for r in rest if r[2] >= least and r[3] >= least]
         if rest: free = np.concatenate([free, np.array(rest, np.int64)])
     return X, Y, T
 def pack(sizes, inner, margin):
@@ -165,7 +165,7 @@ def pack(sizes, inner, margin):
     n = len(sizes); G = 8192 if n > 1500 else 4096; strip = max(1, round(margin * G)); lo, hi, best = 0., G / math.sqrt((sizes[:, 0] * sizes[:, 1]).sum()), None; k = hi * .85
     for step in range(60):
         w, h = (np.ceil(sizes[:, i] * k).astype(int) + strip for i in (0, 1)); found = None
-        if w.max() <= G and h.max() <= G: found = place(w, h, {i: [(math.ceil(x * k), math.ceil(y * k), int(a * k), int(b * k)) for x, y, a, b in r] for i, r in inner.items()}, G)
+        if w.max() <= G and h.max() <= G: found = place(w, h, {i: [(math.ceil(x * k), math.ceil(y * k), int(a * k), int(b * k)) for x, y, a, b in r] for i, r in inner.items()}, G, strip)
         if found: lo, best = k, (k / G, np.stack(found[:2], 1) / G + strip / G / 2, found[2])
         else: hi = k
         if best and (hi / lo < 1.006 or step > 8): break
