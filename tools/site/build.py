@@ -1,7 +1,7 @@
 """Builds the gallery (GitHub Pages) and the wiki from every info.json, the pages in wiki/, and the files in site/.
     python3 tools/site/build.py OUT
 Writes OUT/gallery and OUT/wiki. Needs only Python and cwebp, and only the asset folders that are present."""
-import json, math, os, pathlib, re, shutil, struct, subprocess, sys, urllib.parse
+import json, math, os, pathlib, re, shutil, struct, subprocess, sys, tarfile, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
 from statistics import median
@@ -145,11 +145,16 @@ def build_wiki(out, items, cats):
         (out / f"{c['title']}.md").write_text(fill("\n\n".join(p for p in parts if p), f"wiki/category/{c['id']}.md"))
 
 # ---------------------------------------------------------------- gallery
+def pack_server(out):
+    """The MCP server as a package, so that npx can start it from the address of the gallery."""
+    def plain(i): i.mode, i.mtime, i.uid, i.gid, i.uname, i.gname = 0o644, 0, 0, 0, "", ""; return i
+    with tarfile.open(out / "mcp.tgz", "w:gz") as t:
+        for name, path in (("package.json", "tools/mcp/package.json"), ("server.mjs", "tools/mcp/server.mjs"), ("LICENSE", "tools/LICENSE")): t.add(ROOT / path, f"package/{name}", filter=plain)
 def build_gallery(out, items, cats):
     for d in ("thumbs", "models"): (out / d).mkdir(parents=True, exist_ok=True)
     for f in (ROOT / "site").iterdir():
         if f.is_file(): shutil.copy(f, out / f.name)
-    play.build(out / "play")
+    play.build(out / "play"); pack_server(out)
     for f in ("street.webp", "street.json", "street-wiki.webp", "social.png"):
         if (ROOT / "docs" / f).exists(): shutil.copy(ROOT / "docs" / f, out / f)
         else: print(f"docs/{f} is not in this copy, so the gallery goes without it")

@@ -3,7 +3,7 @@
     python3 tools/ci.py --since COMMIT      what changed since a commit
     python3 tools/ci.py --all               everything
     git config core.hooksPath .githooks     once: from then on `git push` runs this first and stops at an error. `git push --no-verify` goes past it
-Needs Python and git. With pipx it also runs the linters, with Node.js it reads the scripts of the gallery. On GitHub nothing may be left out."""
+Needs Python and git. With pipx it also runs the linters, with Node.js it reads the scripts of the gallery and tries the MCP server. On GitHub nothing may be left out."""
 import argparse, os, pathlib, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parent.parent; STRICT = bool(os.environ.get("CI")); RUFF, ZIZMOR, ACTIONLINT = "ruff==0.17.8", "zizmor==1.33.1", "actionlint-py==1.7.12.25"; SHELLCHECK = "shellcheck-py==0.12.0.1"
@@ -21,6 +21,7 @@ def javascript(since):
     if not shutil.which("node"): return None, "Node.js is missing"
     with ThreadPoolExecutor(4) as p: bad = [t for c, t in p.map(lambda f: run("node", "--check", f), files("*.js", "*.mjs")) if c]
     return int(bool(bad)), "\n".join(bad)
+def mcp(since): return run("node", "tools/mcp/test.mjs") if shutil.which("node") else (None, "Node.js is missing")
 def workflows(since):
     if since and not git("diff", "--name-only", f"{since}...HEAD", "--", ".github", "tools/ci.py"): return 0, "nothing changed"
     with tempfile.TemporaryDirectory() as d:
@@ -33,7 +34,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("--since", default="origin/main"); p.add_argument("--all", action="store_true"); a = p.parse_args(); since = None if a.all else a.since; start = time.time(); bad = 0
     def timed(f): t = time.time(); return *f(since), time.time() - t
     with ThreadPoolExecutor(4) as pool:
-        jobs = [(f.__name__, pool.submit(timed, f)) for f in (assets, python, javascript, workflows)]
+        jobs = [(f.__name__, pool.submit(timed, f)) for f in (assets, python, javascript, mcp, workflows)]
         for name, j in jobs:
             code, text, took = j.result(); wrong = code or (code is None and STRICT); bad += bool(wrong); print(f"{'ERROR' if wrong else 'left out' if code is None else 'ok':9}{name}  {took:.1f} s" + (f"  ({text})" if code is None else ""), flush=True)
             if code and name != "assets" or name == "assets" and text: print("\n".join("    " + l for l in text.splitlines()))

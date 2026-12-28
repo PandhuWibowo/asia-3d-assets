@@ -115,6 +115,20 @@ The files are GLB with PBR materials. They are tested in Godot 4.8, Blender 5.3,
 > [!NOTE]
 > Nobody has reported a test in Unity or Unreal yet. If you try it, [tell us how it went](https://github.com/PandhuWibowo/asia-3d-assets/discussions/new?category=show-and-tell).
 
+## Or let an assistant fetch them
+
+If your code editor or chat app speaks MCP, an AI assistant can search the pack, show you a picture, and save the model in your project. You need Node.js 20 or newer. Add this to the MCP settings of the app:
+
+```json
+{
+  "mcpServers": {
+    "asia-3d-assets": { "command": "npx", "args": ["-y", "https://pandhuwibowo.github.io/asia-3d-assets/mcp.tgz"] }
+  }
+}
+```
+
+Then ask for "a food cart with fewer than 5,000 triangles". [Use with an assistant](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Use-with-an-assistant) explains the settings and what the server can and cannot do.
+
 ## Play a game made with them
 
 <a href="https://pandhuwibowo.github.io/asia-3d-assets/play/"><img src="docs/game.webp" width="100%" alt="The delivery game: an ojol rider follows a yellow arrow past a bakso cart and a mosque, with the order, the clock, and a map on the screen"></a>

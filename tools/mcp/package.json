@@ -1,0 +1,12 @@
+{
+  "name": "asia-3d-assets-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Asia 3D Assets: search free 3D models of everyday Asia, look at them, and download them into your project",
+  "type": "module",
+  "bin": { "asia-3d-assets-mcp": "server.mjs" },
+  "files": ["server.mjs"],
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "homepage": "https://github.com/PandhuWibowo/asia-3d-assets/wiki/Use-with-an-assistant",
+  "repository": { "type": "git", "url": "git+https://github.com/PandhuWibowo/asia-3d-assets.git", "directory": "tools/mcp" }
+}

@@ -3,7 +3,7 @@ name: Publish the gallery and the wiki
 on:
   push:
     branches: [main]
-    paths: ["assets/**", "docs/**", "site/**", "wiki/**", "tools/site/**", "tools/lib/**", ".github/workflows/publish.yml"]
+    paths: ["assets/**", "docs/**", "site/**", "wiki/**", "tools/site/**", "tools/lib/**", "tools/mcp/**", ".github/workflows/publish.yml"]
   workflow_dispatch:
 permissions:
   contents: read
