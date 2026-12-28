@@ -1,0 +1,33 @@
+{
+  "name": "spiegel_building",
+  "title": "Spiegel Building, Semarang",
+  "author": "Ghufrnainun",
+  "style": "Dutch colonial shop of 1895 with a stepped gable",
+  "rights": "Built in 1895 as the shop of H. Spiegel, about 130 years ago. We found no name of an architect in the sources we read. The name on the walls is the historic name of the building in plain letters.",
+  "location": {
+    "lat": -6.9682,
+    "lon": 110.4285,
+    "heading_deg": 215
+  },
+  "category": "landmarks",
+  "triangles_lod2": 589,
+  "triangles_lod1": 1819,
+  "triangles": 3317,
+  "size_m": {
+    "length": 25.63,
+    "width": 27.14,
+    "height": 16.7
+  },
+  "parts": [
+    "spiegel_building"
+  ],
+  "material": [
+    "clay_tiles",
+    "painted_metal",
+    "painted_wood",
+    "plaster",
+    "red_brick",
+    "window_glass",
+    "zinc_roof"
+  ]
+}
