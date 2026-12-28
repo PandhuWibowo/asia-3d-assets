@@ -8,6 +8,7 @@ YOUNG = (("#5f8d1f", "#a5cd44", "#d6e68f", "#c3b650", .03, 0.), ("#68972a", "#b3
 GREEN = (("#3d6a1d", "#83ad3b", "#bccf74", "#b7a94b", .03, 0.), ("#437222", "#8eb643", "#c4d57c", "#c0ae50", .05, .1), ("#36611c", "#78a137", "#b2c76c", "#b09c47", .04, .3), ("#4b7926", "#99bd4b", "#ccd985", "#c4ad55", .07, .2), ("#416d23", "#88ab40", "#bfcf78", "#a88f45", .10, .6), ("#517d21", "#a3c053", "#d3dc8c", "#b39a4b", .06, 0.), ("#7b882d", "#bab650", "#d9cf85", "#9c8042", .28, 1.), ("#8a6c38", "#c2a566", "#d8c28d", "#7d5f36", .5, .5))
 RIPE = (("#7f8a2e", "#c3bd52", "#dcd58c", "#c9ac58", .20, .3), ("#93902f", "#d1c257", "#e4d893", "#c2a150", .28, .5), ("#a5953a", "#dcc765", "#ecdc9c", "#bb9850", .35, .4), ("#b09a45", "#e2cd77", "#efe0a8", "#b08c4b", .40, .6), ("#6f8230", "#b0b64f", "#d3d085", "#c5a955", .16, .3), ("#a88e4a", "#dcc583", "#eadba9", "#a58350", .5, .6), ("#8d6f3d", "#c9ab6d", "#dcc692", "#80613a", .6, .7), ("#7a5c33", "#b39460", "#cbb07f", "#6d5132", .6, .8))
 WILD = (("#3f611c", "#8aa53c", "#b9c274", "#b9a350", .06, .1), ("#4a6d22", "#9ab046", "#c6cb80", "#c2a856", .10, .2), ("#39581d", "#7c9836", "#adb76b", "#a88f49", .05, .3), ("#5a7526", "#a9b74e", "#cfd088", "#bfa055", .14, .3), ("#4c6a20", "#93a640", "#bfc278", "#a58945", .20, .6), ("#7d7c30", "#b9ab54", "#d2c485", "#9a7d45", .35, .8), ("#97793f", "#cfb375", "#dfc99a", "#8a6a3f", .5, .5), ("#7d6136", "#b69864", "#cdb384", "#6f5434", .6, .6))
+BANK = (("#4d7c22", "#9cc048", "#cbdb85", "#c0ae58", .05, .1), ("#58892a", "#acca54", "#d3e08c", "#c4b05a", .08, .1), ("#447020", "#8db441", "#c0d27a", "#b8a451", .05, .2), ("#699331", "#b9d062", "#dbe296", "#c6b161", .12, .2), ("#5c8128", "#a4bd4c", "#cdd584", "#b69c50", .18, .5), ("#8d9338", "#c9c363", "#ded394", "#a98c4c", .30, .6), ("#a08848", "#d3bd80", "#e0cd9f", "#937647", .5, .4), ("#527d24", "#9fc24a", "#cddc88", "#bca955", .06, .1))
 def blade(k, dark, light, rib, tip, dry, spots):
     """A blade: narrow at its collar, widest after a third, then a long point. Its veins run side by side from end to end."""
     dark, light, rib, tip = map(hexa, (dark, light, rib, tip)); q = np.random.default_rng(70 + k); w = q.uniform(0, 6.283, 12); sick = [(q.uniform(.12, .85), q.uniform(-.7, .7), q.uniform(.010, .026), q.uniform(.14, .30)) for _ in range(int(round(9 * spots)))]
@@ -80,11 +81,12 @@ def rows(wide, long, step, seed=1, wild=.016):
 
 # ---------------------------------------------------------------- whole hills as pictures, for wide fields
 def portrait(kind, wide=.5, high=.82, px=512, seed=1):
-    """One hill, drawn blade by blade: "green", "ripe", or "grass" (which is drawn 2.4 times as large as it is)."""
-    q = np.random.default_rng(seed); s = Spray(wide, high, px); tones = dict(green=GREEN, ripe=RIPE, grass=WILD)[kind]; looks = [blade(k + 20, *t) for k, t in enumerate(tones)]; U = q.uniform
+    """One hill, drawn blade by blade: "green", "ripe", or "young" (drawn twice as large as it is)."""
+    q = np.random.default_rng(seed); s = Spray(wide, high, px); tones = dict(green=GREEN, ripe=RIPE, young=YOUNG)[kind]; looks = [blade(k + 20, *t) for k, t in enumerate(tones)]; U = q.uniform
     def one(x, angle, long, broad, k, bend, tone): s.leaf((x, .004), angle, long, broad, looks[k], bend, (0, 0), tone, .30, int(q.integers(99)))
-    if kind == "grass":
-        for i in range(92): f = i / 91; x = float(np.clip(q.normal(0, .085), -.2, .2)); a = float(np.clip(q.normal(0, .26) + x * 1.8, -.8, .8)); one(x, a, U(.16, .80) ** .8 * (1 - .22 * f), U(.0075, .0140), int(q.choice(8, p=[.20, .18, .16, .15, .12, .08, .06, .05])), a * 1.1 + q.normal(0, .55), -.30 + .34 * f + U(-.06, .06))
+    if kind == "young":
+        for i in range(9): x = q.normal(0, .016); a = q.normal(0, .12) + x * 4; h = U(.20, .34); s.stem([(x, .0), (x + a * h, h)], .0052, .0036, ("#93ad4c", "#a3ba58", "#86a043")[i % 3], .55)
+        for i in range(20): f = i / 19; x = q.normal(0, .014); a = float(np.clip(q.normal(0, .17) + x * 5, -.42, .42)); one(x + a * .10, a, U(.42, .80) * (1 - .15 * f), U(.0135, .0195), int(q.choice(6, p=[.26, .24, .22, .16, .09, .03])), a * .9 + q.normal(0, .45), -.18 + .24 * f + U(-.05, .05))
         return s
     ripe = kind == "ripe"
     for i in range(16): x = q.normal(0, .020); a = q.normal(0, .10) + x * 3.; h = U(.50, .66) if ripe else U(.18, .34); s.stem([(x, .0), (x + a * h * .5, h * .5), (x + a * h * 1.1, h)], .0030, .0020, ("#a99a55", "#b9a75c", "#8f8a45")[i % 3] if ripe else ("#7f9a3e", "#93a94c", "#6f8a35")[i % 3], .55)
@@ -99,11 +101,12 @@ def portrait(kind, wide=.5, high=.82, px=512, seed=1):
             for j in range(4, m):
                 for r in range(3): a = e[j] + (r - 1) * U(.25, .55) + q.normal(0, .12); s.leaf((X[j] + (r - 1) * .0030, Y[j] + q.normal(0, .0015)), float(a), U(.0088, .0108), U(.0038, .0046), grain, 0, (0, 0), -.20 + .28 * f + U(-.08, .08), .22, int(q.integers(99)))
     return s
-CARDS = ("green", "green", "green", "ripe", "ripe", "ripe", "grass", "grass")
+CARDS = ("green", "green", "green", "ripe", "ripe", "ripe", "young", "young")
+SUN = dict(green=(1.36, 1.26, .92), ripe=(1.06, 1.04, .98), young=(1.12, 1.08, .92))  # sunlight that comes through the leaves
 def card_skin(name="rice_hill", kinds=CARDS, light=1.10):
     """Several hills side by side; little light reaches their feet."""
     all_ = [portrait(k, px=1024 * (SHARP if HERO else 2) / (.5 * len(kinds)), seed=81 + i) for i, k in enumerate(kinds)]
-    for s, k in zip(all_, kinds): s.c *= (.52 + .48 * ss((np.arange(s.H) + .5) / s.H, .0, .16 if k == "grass" else .42))[:, None, None].astype(F32)
+    for s, k in zip(all_, kinds): low, to = (.85, .12) if k == "young" else (.52, .42); s.c *= ((low + (1 - low) * ss((np.arange(s.H) + .5) / s.H, .0, to))[:, None, None] * np.array(SUN[k])).astype(F32); s.r = np.minimum(s.r + .06, 1)
     m = atlas(name, all_, light); m.use_backface_culling = False; return m
 def standing(at, tall, columns, seed=1, n=3, lean=.18, up=None, mat="rice_hill", of=len(CARDS), wide=.5, high=.82, soft=.72):
     """Pictures of hills that stand crosswise at the places (m x 3), `tall` metres high; up = the way they grow (m x 3), columns = which pictures."""
