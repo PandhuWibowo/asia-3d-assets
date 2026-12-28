@@ -623,7 +623,7 @@
         "2k": 239906156,
         "1k": 218627928
       },
-      "web": 32682756,
+      "web": 32633568,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/colonial_long_block_hero_{size}.glb"
     }
   },
@@ -4694,7 +4694,7 @@
         "2k": 52601464,
         "1k": 40599416
       },
-      "web": 6298372,
+      "web": 6243156,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/office_room_hero_{size}.glb"
     }
   },
@@ -4733,7 +4733,7 @@
         "2k": 21391288,
         "1k": 13337252
       },
-      "web": 2692788,
+      "web": 2605452,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/potted_plant_hero_{size}.glb"
     }
   },
@@ -5413,7 +5413,7 @@
         "2k": 23817660,
         "1k": 22912504
       },
-      "web": 1468688,
+      "web": 625660,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bamboo_clump_hero_{size}.glb"
     }
   },
@@ -5518,7 +5518,7 @@
         "2k": 24827368,
         "1k": 19379156
       },
-      "web": 2818764,
+      "web": 1857268,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/coconut_palm_hero_{size}.glb"
     }
   },
@@ -5545,6 +5545,18 @@
       "grass_clump.glb": 101024,
       "grass_clump_lod1.glb": 43304,
       "grass_clump_lod2.glb": 17432
+    },
+    "hero": {
+      "triangles": 53334,
+      "release": "hero",
+      "files": {
+        "8k": 35083788,
+        "4k": 13611252,
+        "2k": 6202780,
+        "1k": 3670828
+      },
+      "web": 628820,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/grass_clump_hero_{size}.glb"
     }
   },
   {
@@ -5637,6 +5649,18 @@
       "paddy_field.glb": 1859756,
       "paddy_field_lod1.glb": 1559568,
       "paddy_field_lod2.glb": 1390656
+    },
+    "hero": {
+      "triangles": 950825,
+      "release": "hero",
+      "files": {
+        "8k": 199020900,
+        "4k": 101315956,
+        "2k": 65167732,
+        "1k": 53614260
+      },
+      "web": 3270980,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/paddy_field_hero_{size}.glb"
     }
   },
   {
@@ -5754,6 +5778,18 @@
       "rice_growing.glb": 109188,
       "rice_growing_lod1.glb": 102188,
       "rice_growing_lod2.glb": 93232
+    },
+    "hero": {
+      "triangles": 132712,
+      "release": "hero",
+      "files": {
+        "8k": 29078236,
+        "4k": 14159280,
+        "2k": 8924784,
+        "1k": 7221452
+      },
+      "web": 715084,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/rice_growing_hero_{size}.glb"
     }
   },
   {
@@ -5779,6 +5815,18 @@
       "rice_plants.glb": 197436,
       "rice_plants_lod1.glb": 190432,
       "rice_plants_lod2.glb": 181472
+    },
+    "hero": {
+      "triangles": 1017968,
+      "release": "hero",
+      "files": {
+        "8k": 85031784,
+        "4k": 63413936,
+        "2k": 55932160,
+        "1k": 53373652
+      },
+      "web": 1763308,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/rice_plants_hero_{size}.glb"
     }
   },
   {
@@ -5804,6 +5852,18 @@
       "rice_seedlings.glb": 99324,
       "rice_seedlings_lod1.glb": 92324,
       "rice_seedlings_lod2.glb": 92328
+    },
+    "hero": {
+      "triangles": 26700,
+      "release": "hero",
+      "files": {
+        "8k": 21597532,
+        "4k": 8143392,
+        "2k": 3496632,
+        "1k": 1912728
+      },
+      "web": 270740,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/rice_seedlings_hero_{size}.glb"
     }
   },
   {
@@ -5831,6 +5891,18 @@
       "rice_sheaf.glb": 266868,
       "rice_sheaf_lod1.glb": 224132,
       "rice_sheaf_lod2.glb": 199460
+    },
+    "hero": {
+      "triangles": 655956,
+      "release": "hero",
+      "files": {
+        "8k": 66468804,
+        "4k": 44859000,
+        "2k": 37382424,
+        "1k": 34826164
+      },
+      "web": 1250512,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/rice_sheaf_hero_{size}.glb"
     }
   },
   {
@@ -5860,6 +5932,18 @@
       "rice_terrace.glb": 4766408,
       "rice_terrace_lod1.glb": 3344812,
       "rice_terrace_lod2.glb": 2685184
+    },
+    "hero": {
+      "triangles": 1542484,
+      "release": "hero",
+      "files": {
+        "8k": 321440720,
+        "4k": 171048736,
+        "2k": 125593688,
+        "1k": 112622092
+      },
+      "web": 4463068,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/rice_terrace_hero_{size}.glb"
     }
   },
   {
@@ -6534,7 +6618,7 @@
         "2k": 63794748,
         "1k": 61532676
       },
-      "web": 7077580,
+      "web": 2873904,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_frame_hero_{size}.glb"
     }
   },
@@ -7842,6 +7926,41 @@
     }
   },
   {
+    "name": "country_road",
+    "title": "Country road (jalan desa)",
+    "category": "street",
+    "style": "fresh asphalt, white edge lines painted by hand, gravel and low weeds beside it",
+    "size_m": {
+      "length": 8.103,
+      "width": 7.382,
+      "height": 0.491
+    },
+    "triangles": 150080,
+    "triangles_lod1": 11446,
+    "triangles_lod2": 1008,
+    "parts": [
+      "country_road"
+    ],
+    "material": [
+      "asphalt",
+      "road_white",
+      "crumb",
+      "verge",
+      "rice_blade",
+      "gravel",
+      "weed_leaf",
+      "dry_leaf",
+      "soil_cut",
+      "road_cut"
+    ],
+    "folder": "assets/street/country_road",
+    "files": {
+      "country_road.glb": 23000504,
+      "country_road_lod1.glb": 2599796,
+      "country_road_lod2.glb": 684172
+    }
+  },
+  {
     "name": "cracked_road",
     "title": "Cracked road (jalan retak)",
     "category": "street",
@@ -7897,7 +8016,7 @@
       "width": 18.996,
       "height": 0.555
     },
-    "triangles": 52200,
+    "triangles": 52210,
     "triangles_lod1": 6024,
     "triangles_lod2": 908,
     "parts": [
@@ -7914,9 +8033,45 @@
     ],
     "folder": "assets/street/double_yellow_highway",
     "files": {
-      "double_yellow_highway.glb": 15187968,
-      "double_yellow_highway_lod1.glb": 1967340,
-      "double_yellow_highway_lod2.glb": 621684
+      "double_yellow_highway.glb": 15188628,
+      "double_yellow_highway_lod1.glb": 1967380,
+      "double_yellow_highway_lod2.glb": 621724
+    }
+  },
+  {
+    "name": "grooved_highway",
+    "title": "Grooved highway (jalan tol)",
+    "category": "street",
+    "style": "grooves along the lanes, dashed and solid lines, dry grass, marker posts",
+    "size_m": {
+      "length": 8.313,
+      "width": 14.022,
+      "height": 1.539
+    },
+    "triangles": 38472,
+    "triangles_lod1": 5248,
+    "triangles_lod2": 1568,
+    "parts": [
+      "grooved_highway"
+    ],
+    "material": [
+      "asphalt",
+      "road_white",
+      "tar_seal",
+      "shoulder",
+      "verge",
+      "rice_blade",
+      "post_white",
+      "post_black",
+      "reflector",
+      "soil_cut",
+      "road_cut"
+    ],
+    "folder": "assets/street/grooved_highway",
+    "files": {
+      "grooved_highway.glb": 21270340,
+      "grooved_highway_lod1.glb": 2846204,
+      "grooved_highway_lod2.glb": 986260
     }
   },
   {
@@ -7964,6 +8119,40 @@
       },
       "web": 16774416,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/muddy_road_hero_{size}.glb"
+    }
+  },
+  {
+    "name": "open_highway",
+    "title": "Open highway (jalan lintas)",
+    "category": "street",
+    "style": "worn asphalt with bright stones, white and yellow lines, sand beside it",
+    "size_m": {
+      "length": 8.128,
+      "width": 13.365,
+      "height": 0.676
+    },
+    "triangles": 46152,
+    "triangles_lod1": 5998,
+    "triangles_lod2": 648,
+    "parts": [
+      "open_highway"
+    ],
+    "material": [
+      "asphalt",
+      "road_white",
+      "road_yellow",
+      "crumb",
+      "verge",
+      "rice_blade",
+      "gravel",
+      "soil_cut",
+      "road_cut"
+    ],
+    "folder": "assets/street/open_highway",
+    "files": {
+      "open_highway.glb": 19511796,
+      "open_highway_lod1.glb": 2598776,
+      "open_highway_lod2.glb": 818024
     }
   },
   {
@@ -8100,6 +8289,47 @@
       },
       "web": 11056204,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/potholed_road_hero_{size}.glb"
+    }
+  },
+  {
+    "name": "three_lane_road",
+    "title": "Three-lane city road (jalan kota tiga lajur)",
+    "category": "street",
+    "style": "black and white kerb stones, gutters with iron grates, a footpath, a green fence",
+    "size_m": {
+      "length": 8.056,
+      "width": 16.309,
+      "height": 1.763
+    },
+    "triangles": 37534,
+    "triangles_lod1": 5514,
+    "triangles_lod2": 1558,
+    "parts": [
+      "three_lane_road"
+    ],
+    "material": [
+      "asphalt",
+      "road_white",
+      "road_yellow",
+      "gutter",
+      "mortar",
+      "iron",
+      "pit",
+      "kerb_white",
+      "kerb_black",
+      "path",
+      "verge",
+      "rice_blade",
+      "fence_paint",
+      "dry_leaf",
+      "soil_cut",
+      "road_cut"
+    ],
+    "folder": "assets/street/three_lane_road",
+    "files": {
+      "three_lane_road.glb": 22370264,
+      "three_lane_road_lod1.glb": 3193896,
+      "three_lane_road_lod2.glb": 1007552
     }
   },
   {
@@ -8263,6 +8493,43 @@
       },
       "web": 11016488,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/washed_out_road_hero_{size}.glb"
+    }
+  },
+  {
+    "name": "waterfront_road",
+    "title": "Waterfront road (jalan tepi teluk)",
+    "category": "street",
+    "style": "granite slabs of many sizes, a concrete planter with a trimmed hedge",
+    "size_m": {
+      "length": 8.084,
+      "width": 11.95,
+      "height": 1.159
+    },
+    "triangles": 68630,
+    "triangles_lod1": 4478,
+    "triangles_lod2": 1460,
+    "parts": [
+      "waterfront_road"
+    ],
+    "material": [
+      "asphalt",
+      "road_yellow",
+      "road_white",
+      "granite",
+      "mortar",
+      "planter",
+      "verge",
+      "hedge_core",
+      "hedge_leaf",
+      "dry_leaf",
+      "soil_cut",
+      "road_cut"
+    ],
+    "folder": "assets/street/waterfront_road",
+    "files": {
+      "waterfront_road.glb": 26453804,
+      "waterfront_road_lod1.glb": 3506784,
+      "waterfront_road_lod2.glb": 1018736
     }
   },
   {
@@ -8782,7 +9049,7 @@
         "2k": 73214232,
         "1k": 67174732
       },
-      "web": 9161888,
+      "web": 5994136,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/downhill_bike_hero_{size}.glb"
     }
   },
@@ -8948,6 +9215,18 @@
       "maxi_scooter_elegant.glb": 3398628,
       "maxi_scooter_elegant_lod1.glb": 1320240,
       "maxi_scooter_elegant_lod2.glb": 532504
+    },
+    "hero": {
+      "triangles": 278933,
+      "release": "hero",
+      "files": {
+        "8k": 55142332,
+        "4k": 24460108,
+        "2k": 15937232,
+        "1k": 13201560
+      },
+      "web": 1658300,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/maxi_scooter_elegant_hero_{size}.glb"
     }
   },
   {
@@ -9133,7 +9412,7 @@
         "2k": 62849236,
         "1k": 58112788
       },
-      "web": 7319844,
+      "web": 4588288,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/underbone_motorcycle_hero_{size}.glb"
     }
   },

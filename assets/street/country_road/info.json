@@ -1,0 +1,29 @@
+{
+  "name": "country_road",
+  "title": "Country road (jalan desa)",
+  "category": "street",
+  "style": "fresh asphalt, white edge lines painted by hand, gravel and low weeds beside it",
+  "size_m": {
+    "length": 8.103,
+    "width": 7.382,
+    "height": 0.491
+  },
+  "triangles": 150080,
+  "triangles_lod1": 11446,
+  "triangles_lod2": 1008,
+  "parts": [
+    "country_road"
+  ],
+  "material": [
+    "asphalt",
+    "road_white",
+    "crumb",
+    "verge",
+    "rice_blade",
+    "gravel",
+    "weed_leaf",
+    "dry_leaf",
+    "soil_cut",
+    "road_cut"
+  ]
+}

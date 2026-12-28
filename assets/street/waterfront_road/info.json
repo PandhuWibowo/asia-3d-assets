@@ -1,0 +1,31 @@
+{
+  "name": "waterfront_road",
+  "title": "Waterfront road (jalan tepi teluk)",
+  "category": "street",
+  "style": "granite slabs of many sizes, a concrete planter with a trimmed hedge",
+  "size_m": {
+    "length": 8.084,
+    "width": 11.95,
+    "height": 1.159
+  },
+  "triangles": 68630,
+  "triangles_lod1": 4478,
+  "triangles_lod2": 1460,
+  "parts": [
+    "waterfront_road"
+  ],
+  "material": [
+    "asphalt",
+    "road_yellow",
+    "road_white",
+    "granite",
+    "mortar",
+    "planter",
+    "verge",
+    "hedge_core",
+    "hedge_leaf",
+    "dry_leaf",
+    "soil_cut",
+    "road_cut"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "grooved_highway",
+  "title": "Grooved highway (jalan tol)",
+  "category": "street",
+  "style": "grooves along the lanes, dashed and solid lines, dry grass, marker posts",
+  "size_m": {
+    "length": 8.313,
+    "width": 14.022,
+    "height": 1.539
+  },
+  "triangles": 38472,
+  "triangles_lod1": 5248,
+  "triangles_lod2": 1568,
+  "parts": [
+    "grooved_highway"
+  ],
+  "material": [
+    "asphalt",
+    "road_white",
+    "tar_seal",
+    "shoulder",
+    "verge",
+    "rice_blade",
+    "post_white",
+    "post_black",
+    "reflector",
+    "soil_cut",
+    "road_cut"
+  ]
+}

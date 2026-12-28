@@ -3,6 +3,7 @@ Blender coordinates in metres: x = across the road, y = along it, z = up; the fr
 Asphalt and paint repeat every few metres and stay sharp that way; what changes from place to place (wheel tracks, dirt, oil) lies in the colours of the corners, see SHADE in solid.py."""
 from ground import *
 from solid import *
+import rice
 import solid
 UP = np.array((0., 0., 1.)); ring = (slice(1, -1),) * 2
 class Tile(Plan): tile = True
@@ -51,7 +52,9 @@ def cement(w, tones=("#8d887e", "#b3aea3"), worn=.35, dirt=.35, joints=None, see
     for i, (size, share) in enumerate(((.0050, .70), (.0098, .42))):
         if size * w.px < 1.6: continue
         top, on, (a, b, e, f) = chips(w, size, s + 10 + i, share); on = on * rub; c = mix(c, table(b, ANDESITE) * (1.06 + .10 * grit)[..., None], on * .8); h = h - .0006 * rub * (1 - top) * (i == 1)
-    x, y, (a, b, e, f) = scattered(w, .021, s + 20, 4); d = np.sqrt(x * x + y * y); hole = ss(d, .0011 + .0022 * a, .0004 + .0010 * a) * (b < pore); h = h - .0016 * hole; c = c * (1 - .50 * hole)[..., None]
+    crowd = ss(n(.16, s + 24, 3) + .4 * spot, .0, 1.1); hole = np.zeros_like(h)
+    for size, k in ((.027, 0), (.0155, 1), (.0088, 2)): x, y, (a, b, e, f) = scattered(w, size, s + 20 + k * 7, 4, 1.); r = size * (.03 + .17 * a ** 3); hole = np.maximum(hole, ss(np.sqrt(x * x + y * y), r, r * .45) * (b < pore * (.10 + .65 * crowd)))
+    h = h - .0014 * hole; c = c * (1 - .42 * hole)[..., None]
     far, _ = w.plates(.55, s + 21, 1.4, .95, (.07 * n(.25, s + 22, 4, .65), .07 * n(.25, s + 23, 4, .65))); crack = ss(far, .0062, .0018) * ss(spot - .3 * mid, .15, .9); h = h - .0012 * crack; c = c * (1 - .55 * crack)[..., None]
     grime = ss(.55 * spot + .45 * mid + .12 * fine, .95 - dirt * 1.5, 1.7 - dirt); c = mix(c, hexa(stain) * (1 + .12 * fine)[..., None], grime * .55); return c, h.astype(F32), np.clip(ro, 0, 1).astype(F32), (1 - .25 * hole - .2 * crack).astype(F32)
 def coated(w, tint, flake=.30, scrape=.4, seed=1, old=.5, **k):
@@ -97,11 +100,11 @@ def words(text, at, high=1.6, wide=None, turn=0.):
     """Long letters for drivers, their feet at `at`; high = how long they are along the road, wide = how much of the lane they fill."""
     from underbone.marks import outlines
     G = outlines(text, 1., 5); lo, hi = np.vstack([g[0] for g in G]).min(0)[0], np.vstack([g[0] for g in G]).max(0)[0]; k = (wide / (hi - lo)) if wide else high * .42; return [[turned2((l - ((lo + hi) / 2, 0)) * (k, high), turn, at) for l in g] for g in G]
-def ragged(g, step, much, ends, q):
-    """The same outline with the small unevenness of a line that people drew; what lies on the ends of the piece stays there."""
+def ragged(g, step, much, ends, q, slow=0.):
+    """The same outline with the small unevenness of a line on rough ground, and, with slow, that of a hand that drew it; what lies on the ends of the piece stays there."""
     g = np.asarray(g, float); h = np.roll(g, -1, 0); out = np.concatenate([p + (r - p) * (np.arange(n) / n)[:, None] for p, r in zip(g, h) for n in [max(1, int(math.ceil(np.linalg.norm(r - p) / step)))]])
-    if not much: return out
-    d = np.roll(out, -1, 0) - np.roll(out, 1, 0); n = np.stack([d[:, 1], -d[:, 0]], 1) / np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]; a = q.normal(0, 1, len(out)); a = (a + np.roll(a, 1) + np.roll(a, -1)) / 1.73; keep = (np.abs(out[:, 0]) < ends[0] - 1e-6) & (np.abs(out[:, 1]) < ends[1] - 1e-6); return out + n * (a * much * keep)[:, None]
+    if not much and not slow: return out
+    d = np.roll(out, -1, 0) - np.roll(out, 1, 0); n = np.stack([d[:, 1], -d[:, 0]], 1) / np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]; soft = lambda a, k: sum(np.roll(a, i) for i in range(-k, k + 1)) / math.sqrt(2 * k + 1); a = much * (.8 * soft(q.normal(0, 1, len(out)), 1) + .4 * q.normal(0, 1, len(out))) + slow * soft(soft(q.normal(0, 1, len(out)), 3), 3) * .42; keep = (np.abs(out[:, 0]) < ends[0] - 1e-6) & (np.abs(out[:, 1]) < ends[1] - 1e-6); return out + n * (a * keep)[:, None]
 def inside_of(P, g):
     """Which places lie inside a closed line."""
     lo, hi = g.min(0), g.max(0); near = np.flatnonzero(((P >= lo) & (P <= hi)).all(1)); out = np.zeros(len(P), bool); h = np.roll(g, -1, 0)
@@ -110,11 +113,11 @@ def inside_of(P, g):
 class Deck:
     """A flat surface with paint let into it: nothing lies on top of each other, so nothing flickers. height(P) = its height at the places P (n x 2); holes = outlines that stay open."""
     def __init__(d, outline, mat="asphalt", height=None, tile=(4., 4.), step=None, ends=None, holes=(), off=(0., 0.)): d.outline, d.mat, d.height, d.tile, d.step, d.holes, d.off = np.asarray(outline, float), mat, height or (lambda P: 0 * P[:, 0]), tile, step or pick(.07, .30, .8, 2.), [np.asarray(h, float) for h in holes], off; d.ends = ends or tuple(np.abs(d.outline).max(0)); d.marks = []
-    def mark(d, shapes, mat="road_white", tile=(1., 4.), lift=.0016, rough=.0013): d.marks += [(g, mat, tile, lift, rough) for g in shapes]; return d
+    def mark(d, shapes, mat="road_white", tile=(1., 4.), lift=.0016, rough=.0012, slow=.0004): d.marks += [(g, mat, tile, lift, rough, slow) for g in shapes]; return d
     def up(d, P, e=.02): dx, dy = ((d.height(P + v) - d.height(P - v)) / (2 * e) for v in ((e, 0), (0, e))); return unit(np.stack([-dx, -dy, np.ones(len(P))], 1))
     def face(d, P, T, mat, tile, lift): use, T = np.unique(T, return_inverse=True); P = P[use]; return piece(np.c_[P, d.height(P) + lift], T.reshape(-1, 3), mat, d.up(P), (P + d.off) / tile)
     def build(d):
-        q = np.random.default_rng(5); fine = pick(.025, .12, .5, 9.); shapes = [([ragged(l, fine, r * (LEVEL[0] < 2), d.ends, q) for l in g], m, t, z) for g, m, t, z, r in d.marks]; out_ = ragged(d.outline, pick(.10, .30, .8, 4.), 0, d.ends, q); holes = [ragged(h, pick(.05, .2, .6, 4.), 0, d.ends, q) for h in d.holes]; lo, hi = d.outline.min(0), d.outline.max(0); x, y = np.meshgrid(np.arange(lo[0] + d.step / 2, hi[0], d.step), np.arange(lo[1] + d.step / 2, hi[1], d.step)); more = np.stack([x.ravel(), y.ravel()], 1); more = more + q.uniform(-.2, .2, more.shape) * d.step; loops = [out_, *holes, *(l for s in shapes for l in s[0])]
+        q = np.random.default_rng(5); fine = pick(.014, .12, .5, 9.); shapes = [([ragged(l, fine, r * (LEVEL[0] < 2), d.ends, q, u * (LEVEL[0] < 2)) for l in g], m, t, z) for g, m, t, z, r, u in d.marks]; out_ = ragged(d.outline, pick(.10, .30, .8, 4.), 0, d.ends, q); holes = [ragged(h, pick(.05, .2, .6, 4.), 0, d.ends, q) for h in d.holes]; lo, hi = d.outline.min(0), d.outline.max(0); x, y = np.meshgrid(np.arange(lo[0] + d.step / 2, hi[0], d.step), np.arange(lo[1] + d.step / 2, hi[1], d.step)); more = np.stack([x.ravel(), y.ravel()], 1); more = more + q.uniform(-.2, .2, more.shape) * d.step; loops = [out_, *holes, *(l for s in shapes for l in s[0])]
         P = np.vstack([*loops, more]); E, k = [], 0
         for g in loops: E += [(k + i, k + (i + 1) % len(g)) for i in range(len(g))]; k += len(g)
         size = np.abs(P).max(); v, _, F, *_ = delaunay_2d_cdt([Vector(p) for p in (P / size).tolist()], E, [], 0, 1e-8); P = np.array([tuple(p) for p in v]) * size; T = np.array([f for f in F if len(f) == 3], int); a = P[T]; s = np.cross(a[:, 1] - a[:, 0], a[:, 2] - a[:, 0]); T[s < 0] = T[s < 0][:, ::-1]; T = T[np.abs(s) > 2e-8]; c = P[T].mean(1); on = inside_of(c, out_)
@@ -138,7 +141,7 @@ def swept(line, ys, mat, seed=1, bevel=.004, uneven=.0006, off=0., chips_=0, smo
     return bag(body, *caps)
 def kerb(x, way, y0, y1, colours=("kerb_white", "kerb_black"), block=.5, wide=.15, high=.16, z=0., seed=1, foot=.10, joint=.007):
     """A row of kerb stones. x = their face, way = 1 if the footpath lies at larger x; z = height of the gutter at their foot. The number of stones is even, so that the colours go on in the next piece."""
-    n = max(1, round((y1 - y0) / block)); step = (y1 - y0) / n; r = .020; arc = np.linspace(0, np.pi / 2, pick(9, 4, 2, 2)); a = np.stack([.014 + r - r * np.cos(arc), high - r + r * np.sin(arc)], 1); b = np.stack([wide - .010 + .010 * np.sin(arc), high - .010 + .010 * np.cos(arc)], 1); up = np.linspace(-foot, high - r, pick(14, 3, 2, 2)); front = np.stack([.014 * np.clip(up / (high - r), 0, 1), up], 1); top = np.linspace(.014 + r, wide - .010, pick(8, 3, 2, 2))[1:-1]; P = np.r_[front, a[1:], np.c_[top, np.full(len(top), high)], b, [[wide, high - .07]]]; q = np.random.default_rng(seed); out = []
+    n = max(1, round((y1 - y0) / block)); step = (y1 - y0) / n; r = .020; arc = np.linspace(0, np.pi / 2, pick(9, 4, 2, 2)); a = np.stack([.014 + r - r * np.cos(arc), high - r + r * np.sin(arc)], 1); b = np.stack([wide - .010 + .010 * np.sin(arc), high - .010 + .010 * np.cos(arc)], 1); up = np.linspace(-foot, high - r, pick(14, 3, 2, 2)); front = np.stack([.014 * np.clip(up / (high - r), 0, 1), up], 1); top = np.linspace(.014 + r, wide - .010, pick(8, 3, 2, 2))[1:-1]; P = np.r_[front, a[1:], np.c_[top, np.full(len(top), high)], b, [[wide, -foot]]]; q = np.random.default_rng(seed); out = []
     for i in range(n):
         s = P * (way, 1) + (x + way * q.normal(0, .0016), z + q.normal(0, .0012)); s = s if way > 0 else s[::-1]; g = joint / 2; out.append(swept(s, (y0 + i * step + g, y0 + (i + 1) * step - g), colours[i % len(colours)], seed * 100 + i, off=q.uniform(0, 2), chips_=q.integers(1, 5)))
     m = P * .97 * (way, 1) + (x + way * .004, z - .003); m = m if way > 0 else m[::-1]; out.append(swept(m, (y0, y1), "mortar", 1, uneven=0, bevel=1e-4)); return bag(*out)
@@ -154,11 +157,11 @@ def slabs(xs, ys, mats, height, joint=.006, bevel=.0035, seed=1, uneven=.0012, b
         B = np.array(B); n = len(B); C = np.stack([(B[:, 0] + B[:, 1]) / 2, (B[:, 2] + B[:, 3]) / 2], 1); H = np.stack([(B[:, 1] - B[:, 0]) / 2, (B[:, 3] - B[:, 2]) / 2], 1); z = height(C) + q.normal(0, uneven, n); lean = q.normal(0, uneven * .8, (n, 2)); corner = np.array([(-1, -1), (1, -1), (1, 1), (-1, 1)], float); V = np.stack([np.concatenate([C[:, None] + corner[None] * (H[:, None] - d), np.broadcast_to((z + h)[:, None, None], (n, 4, 1))], -1) for d, h in rings_], 1); V[..., 2] += ((V[..., :2] - C[:, None, None]) * lean[:, None, None]).sum(-1); R = len(rings_); I = np.arange(n * R * 4).reshape(n, R, 4); F = [np.stack([I[:, a, c], I[:, a, (c + 1) % 4], I[:, a + 1, (c + 1) % 4], I[:, a + 1, c]], -1) for a in range(R - 1) for c in range(4)] + [I[:, -1]]; F = np.concatenate(F); U = (V[..., :2] + q.uniform(0, 4, (n, 1, 1, 2))) / off; res.append(piece(V.reshape(-1, 3), np.r_[F[:, :3], F[:, [0, 2, 3]]], m, None, U.reshape(-1, 2), 40))
     return bag(*res)
 def bed(x0, x1, y0, y1, height, mat, tile=2., step=None, off=(0, 0)): return Deck(box2(x0, y0, x1, y1), mat, height, (tile, tile), step or pick(.25, .6, 1.5, 4.), off=off).build()
-def verge(x0, x1, y0, y1, height, seed=1, mat="verge", tall=(.05, .15), dense=520, tile=2., lump=.018, keep=None, edge=0.):
-    """Grass and soil: a bumpy strip, and blades that stand in tufts. keep(P) = how much grass grows there, 0..1."""
+def verge(x0, x1, y0, y1, height, seed=1, mat="verge", tall=(.05, .15), dense=520, tile=2., lump=.018, keep=None, edge=0., bend=3, step=.045):
+    """Grass and soil: a bumpy strip, and blades that stand in tufts. keep(P) = how much grass grows there, 0..1; bend = in how many parts a blade can bend (1 is enough for a mown lawn)."""
     from paddy import tufts
-    plan = Plan(x1 - x0, y1 - y0); mid = np.array(((x0 + x1) / 2, (y0 + y1) / 2)); w = Window(plan, 40, pad=0); q = np.random.default_rng(seed); m = (w.noise(.55, seed + 1, 3) * lump + w.noise(.10, seed + 2, 3) * lump * .35).astype(F32); rim_ = lambda P: np.clip(np.minimum(P[:, 0] - x0, x1 - P[:, 0]) / .10, 0, 1); z = lambda P: height(P) + (look(m, 40, plan, P - mid) + lump * .7) * rim_(P); out = [Deck(box2(x0, y0, x1, y1), mat, z, (tile, tile), pick(.045, .22, .6, 2.), off=(seed * .37, 0)).build()]
-    n = int((x1 - x0) * (y1 - y0) * dense * pick(1, .42, .09, .014)); P = np.stack([q.uniform(x0 + edge, x1 - edge, n), q.uniform(y0 + .02, y1 - .02, n)], 1); thick = look(w.noise(.45, seed + 3, 3), 40, plan, P - mid); on = q.random(n) < np.clip(.55 + .45 * thick, .08, 1) * (1 if keep is None else keep(P)); P, thick = P[on], thick[on]; out.append(tufts(np.c_[P, z(P) - .004], q.uniform(*tall, len(P)) * (1 + .4 * np.clip(thick, -.5, 1)), seed + 4, pick(4, 3, 3, 3), pick(3, 2, 1, 1))); return bag(*out)
+    plan = Plan(x1 - x0, y1 - y0); mid = np.array(((x0 + x1) / 2, (y0 + y1) / 2)); w = Window(plan, 40, pad=0); q = np.random.default_rng(seed); m = (w.noise(.55, seed + 1, 3) * lump + w.noise(.10, seed + 2, 3) * lump * .35).astype(F32); rim_ = lambda P: np.clip(np.minimum(np.minimum(P[:, 0] - x0, x1 - P[:, 0]), np.minimum(P[:, 1] - y0, y1 - P[:, 1])) / .10, 0, 1); z = lambda P: height(P) + (look(m, 40, plan, P - mid) + lump * .7) * rim_(P); out = [Deck(box2(x0, y0, x1, y1), mat, z, (tile, tile), pick(step, .22, .6, 2.), off=(seed * .37, 0)).build()]
+    n = int((x1 - x0) * (y1 - y0) * dense * pick(1, .42, .09, .014)); P = np.stack([q.uniform(x0 + edge, x1 - edge, n), q.uniform(y0 + .02, y1 - .02, n)], 1); thick = look(w.noise(.45, seed + 3, 3), 40, plan, P - mid); on = q.random(n) < np.clip(.55 + .45 * thick, .08, 1) * (1 if keep is None else keep(P)); P, thick = P[on], thick[on]; out.append(tufts(np.c_[P, z(P) - .004], q.uniform(*tall, len(P)) * (1 + .4 * np.clip(thick, -.5, 1)), seed + 4, pick(4, 3, 3, 3), min(bend, pick(3, 2, 1, 1)))); return bag(*out)
 DEEP = dict(road_cut=.5, soil_cut=1.)  # how much of the ground each picture of a cut shows, from the top down
 def sides(cuts, long, low=-.45):
     """The cut ends and flanks of a piece. cuts = [(x0, x1, height(P), material)] from left to right: the upper line follows each strip."""
@@ -180,6 +183,133 @@ def traffic(lanes, wide, long, seed=1, track=.13, oil=.16, edge=None):
             k = k - oil * np.exp(-((x - m + .04 * b(P)) / .20) ** 2) * np.clip(.45 + .5 * a(P) + .45 * c(P), 0, 1.2)
         return np.clip(k, .35, 1)[:, None] * np.ones(3)
     return f
+# ---------------------------------------------------------------- edges, loose stones, and weeds
+def wander(long, seed, parts=((1.3, .045), (.22, .016), (.05, .007))):
+    """A line that strays to both sides, the same at both ends of the piece: y -> metres."""
+    q = np.random.default_rng(seed); K = [(max(3, round(long / s)), a) for s, a in parts]; R = [q.uniform(-1, 1, n) for n, _ in K]
+    def f(y):
+        out = 0 * np.asarray(y, float)
+        for (n, a), r in list(zip(K, R))[:pick(9, 2, 2, 1)]: u = (np.asarray(y, float) / long + .5) * n; j = np.floor(u).astype(int); t = u - j; t = t * t * (3 - 2 * t); out = out + a * (r[j % n] * (1 - t) + r[(j + 1) % n] * t)
+        return out
+    return f
+def strip(left, right, long, step=None):
+    """The outline of a strip between two lines x = left(y) and x = right(y)."""
+    y = np.linspace(-long / 2, long / 2, int(long / (step or pick(.012, .08, .4, 2.))) + 1); return np.r_[np.c_[right(y), y], np.c_[left(y[::-1]), y[::-1]]]
+def crumbled(edge, way, top, foot, long, wide=.07, mat="asphalt", tile=None, seed=1, lump=.0035, dip=.012, bits=520, size=(.007, .019)):
+    """The rough slope where a layer of asphalt ends: x = edge(y), way = 1 or -1 for the side on which it ends, top(P) and foot(P) = the heights of the layer and of the ground, bits = how many stones stick out of a metre of it."""
+    q = np.random.default_rng(seed); n = pick(720, 110, 20, 4); m = pick(8, 3, 2, 1); y = np.linspace(-long / 2, long / 2, n + 1); t = np.linspace(0, 1, m + 1); tile = tile or M
+    def rough(a, b): r = q.normal(0, 1, (n, m + 1)); r = r + a * np.roll(r, 1, 0) + a * np.roll(r, -1, 0); r[:, 1:] += b * r[:, :-1]; r = r / r.std(); return np.r_[r, r[:1]]
+    x = edge(y)[:, None]; W = wide * (1 + .35 * rough(1, 0)[:, :1].clip(-1.5, 2.)); X = x + way * W * t[None]; Y = np.broadcast_to(y[:, None], X.shape); a = top(np.c_[x[:, 0], y])[:, None]; b = foot(np.c_[X[:, -1], y])[:, None] - dip; Z = a + (b - a) * (1 - np.sqrt(np.clip(1 - t[None] ** 2.2, 0, 1))); k = np.clip(t * 4, 0, 1)[None] * lump * (LEVEL[0] < 2); g = rough(.8, .6); X = X + way * k * g * .8; Z = Z + k * rough(.8, .6) * .8 * np.clip((1 - t[None]) * 4, 0, 1)
+    arc = np.concatenate([0 * x, np.cumsum(np.hypot(np.diff(X, axis=1), np.diff(Z, axis=1)), 1)], 1); I = np.arange(X.size).reshape(X.shape); f = np.stack([I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]], -1).reshape(-1, 4); f = f if way > 0 else f[:, ::-1]; out = piece(np.stack([X, Y, Z], -1).reshape(-1, 3), np.r_[f[:, :3], f[:, [0, 2, 3]]], mat, None, np.stack([(x + way * arc) / tile, Y / tile], -1).reshape(-1, 2), 60)
+    k = int(bits * long * pick(1, .22, .03, 0))
+    if not k: return out
+    v, u = q.uniform(-long / 2 + .008, long / 2 - .008, k), 1 - (1 - q.random(k)) ** 1.6; e = edge(v); w = wide * (1 + .2 * q.normal(0, 1, k).clip(-1, 1.5)); a = top(np.c_[e, v]); b = foot(np.c_[e + way * w, v]); return bag(out, stones(np.c_[e + way * w * u, v, a + (b - a) * (1 - np.sqrt(np.clip(1 - u ** 2.2, 0, 1))) - .002], sizes_of(k, *size, seed, .5) * pick(1, 1.5, 2, 1), "crumb", seed + 5, .42, 1.2))
+def stones(P, sizes, mat="gravel", seed=1, sink=.30, tilt=.5, kinds=None, round_=0.):
+    """Loose stones at the places P (n x 3)."""
+    return strew(np.asarray(P), np.asarray(sizes), [rock(k + seed * 10, round_ if LEVEL[0] < 2 else 0, pick(13, 8, 6, 5), .75, 0) for k in range(kinds or pick(9, 5, 3, 2))], mat, seed, sink=sink, tilt=tilt, smooth=30, metres=.10)
+def scatter(n, box_, seed=1, where=None):
+    """Places in a rectangle (x0, y0, x1, y1); where(P) = how likely a place is kept."""
+    q = np.random.default_rng(seed); n = max(1, int(n * pick(1, .35, .08, .015))); P = np.stack([q.uniform(box_[0], box_[2], n), q.uniform(box_[1], box_[3], n)], 1); return P if where is None else P[q.random(n) < where(P)]
+def sizes_of(n, least, most, seed=1, power=.55): return np.clip(least * (1 - np.random.default_rng(seed + 77).random(n)) ** -power, least, most) * pick(1, 1.25, 2., 4.)
+def weeds(at, seed=1, size=(.012, .027), spread=.055, high=(.008, .055), mat="weed_leaf", many=None):
+    """Low plants with small round leaves that cover the ground: at = roots (n x 3)."""
+    q = np.random.default_rng(seed); k = many or pick(14, 9, 4, 2); n = len(at) * k; a = q.uniform(0, 6.283, n); r = spread * np.sqrt(q.random(n)); z = q.uniform(*high, n) * (1.15 - .6 * r / spread); B = np.repeat(np.asarray(at, float), k, 0) + np.c_[np.cos(a) * r, np.sin(a) * r, z]; L = q.uniform(*size, n) * pick(1, 1.35, 2.2, 4.5); e = q.uniform(-.15, .55, n); b = a + q.normal(0, .7, n); D = np.c_[np.cos(b) * np.cos(e), np.sin(b) * np.cos(e), np.sin(e)]; S = np.c_[-np.sin(b), np.cos(b), 0 * b]; S = unit(S + UP * q.normal(0, .25, n)[:, None]); F = unit(np.cross(D, S)); t = np.linspace(0, 1, pick(4, 3, 3, 2)); c = np.array([-1., 0, 1]) if LEVEL[0] < 2 else np.array([-1., 1]); w = (np.sin(np.pi * np.clip(t, .03, .97) ** .78) ** .75 * .36); w = w if len(t) > 2 else np.array([.30, .30])
+    G = B[:, None, None] + D[:, None, None] * (L[:, None, None] * t[None, :, None])[..., None] + S[:, None, None] * (L[:, None, None] * w[None, :, None] * c[None, None])[..., None] + F[:, None, None] * (L[:, None, None] * (.16 * w[None, :, None] * np.abs(c)[None, None] - .22 * t[None, :, None] ** 2))[..., None]; N = unit(F[:, None, None] * .55 + UP * .65 - S[:, None, None] * (c * .22)[None, None, :, None]); kind = q.integers(0, 4, n); U = np.stack(np.broadcast_arrays((kind[:, None, None] + .5 + c[None, None] * w[None, :, None] * 1.25) / 4, np.clip(t, .02, .98)[None, :, None]), -1); I = np.arange(G[..., 0].size).reshape(G.shape[:3]); f = np.stack([I[:, :-1, :-1], I[:, 1:, :-1], I[:, 1:, 1:], I[:, :-1, 1:]], -1).reshape(-1, 4); return piece(G.reshape(-1, 3), np.r_[f[:, :3], f[:, [0, 2, 3]]], mat, np.broadcast_to(N, G.shape).reshape(-1, 3), U.reshape(-1, 2))
+def weed_skin(name="weed_leaf", tones=("#5f9420", "#7db336", "#4c7f1c", "#93bd48")):
+    """Four small leaves side by side: a pale rib, side veins, and darker rims."""
+    size = 256 * FINER * 2; u, v = np.meshgrid((np.arange(size) + .5) / size, (np.arange(size // 2) + .5) / (size // 2)); k = np.minimum((u * 4).astype(int), 3); x = (u * 4) % 1 - .5; t = np.stack([hexa(c) for c in tones])[k]; vein = np.exp(-(np.abs(x) / .016) ** 2) + .5 * np.exp(-(((v * 8 - np.abs(x) * 7) % 1 - .5) / .08) ** 2) * (np.abs(x) < .45); n = Plan(1., .5).paint(size, lambda w: [w.noise(.05, 5, 4, .65)[ring]])[0]; return skin(name, t * (1 + .16 * n + .22 * vein - .35 * np.abs(x))[..., None], rough=.5, both=True)
+def dusty(clean, scale=.9, seed=1, much=.5, wide=8., long=8., also=None):
+    """Clean asphalt and paler patches of dust: the picture shows the dusty road, and the colours of the corners darken it where it is clean."""
+    a, b, d = patches(wide, long, scale, seed, 4), patches(wide, long, scale * 2.8, seed + 1, 2), patches(wide, long, .10, seed + 2, 3); clean = np.asarray(clean, float)
+    def f(P): k = ss(a(P) + .55 * b(P) + .22 * d(P), .95 - much, 1.9 - much); k = np.clip(k + (also(P) if also else 0), 0, 1)[:, None]; return clean * (1 + .10 * b(P) + .05 * d(P))[:, None] * (1 - k) + k
+    return f
+# ---------------------------------------------------------------- steel, drains, fences, and round corners
+def steel(w, tint, rust=.25, seed=1, dirt=.35, metal=0.):
+    """Painted steel: a soft grain, dust that settled, and rust that comes through; with metal = 1 bare iron."""
+    n, s = w.noise, seed * 100 + 70; spot, mid, fine, grit = n(.35, s, 4, .6), n(.05, s + 1, 4, .64), n(.007, s + 2, 3, .6), n(.0016, s + 3, 2, .7); c = hexa(tint) * (1 + .035 * mid + .03 * fine + .025 * grit)[..., None]; r = ss(.55 * spot + .5 * mid + .28 * fine, 1.25 - rust, 1.42 - rust); bleed = ss(.55 * spot + .5 * mid + .15 * fine, .95 - rust, 1.42 - rust) * (1 - r); c = mix(c, c * np.array((.88, .68, .48), F32), bleed * .6); c = mix(c, mix(hexa("#4e2a17"), hexa("#9a5527"), np.clip(.5 + .35 * fine + .25 * grit, 0, 1)), r); film = ss(mid + .5 * spot, -.3, 1.3) * dirt; c = mix(c, hexa("#8b8474"), film * .40); return c, (.00012 * fine + .00003 * grit - .00030 * r + .00012 * grit * r).astype(F32), (.40 + .20 * film + .42 * r + .05 * fine).astype(F32), 1 + 0 * r, (metal * (1 - r) * (1 - film)).astype(F32)
+def metal(name, tint, size=1., **k): return surface(name, size, size, lambda w: steel(w, tint, **k), 1024 * SHARP / size / (2 if SHARP > 2 else 1))
+def grate(x, y, half, height, bars=8, mat="iron"):
+    """An iron grate over a drain, flush with the ground, and the dark pit below it. half = (half its size across the road, along it)."""
+    from broken_road import box
+    a, b = half; z = float(height(np.array([(x, y)]))[0]); slope = math.degrees(math.atan((float(height(np.array([(x + .1, y)]))[0]) - float(height(np.array([(x - .1, y)]))[0])) / .2)); d = .030; e = .0025; f = .022; out = [box((0, s * (b - f / 2), -d), (2 * a, f, d), 0, mat, e) for s in (-1, 1)] + [box((s * (a - f / 2), 0, -d), (f, 2 * (b - f), d), 0, mat, e) for s in (-1, 1)]; g = 2 * (b - f) / bars; out += [box((0, -b + f + (i + .5) * g, -d - .001), (2 * (a - f) + .004, g * .42, d - .002), 0, mat, e) for i in range(bars)] if LEVEL[0] < 3 else []; top = bag(*out).turn(slope, (1, 0, 0)).move(-y, x, z - .0015); k = [(-a, -b), (a, -b), (a, b), (-a, b)]; V = np.array([(*q, h) for h in (-.005, -.42) for q in k]); F = [t for i in range(4) for t in ((i, i + 4, (i + 1) % 4 + 4), (i, (i + 1) % 4 + 4, (i + 1) % 4))] + [(4, 7, 6), (4, 6, 5)]; return bag(top, piece(V + (x, y, z), np.array(F), "pit", None, np.c_[V[:, 0] + V[:, 1], V[:, 2]], 20))
+def gutter(x0, x1, height, long, inlets=(), block=2., mat="gutter", half=(.15, .22), at=None, seed=1):
+    """A concrete channel beside the kerb, cast piece by piece, with iron grates over its drains (inlets = their places along the road, at = their middle across it)."""
+    n = round(long / block); at = (x0 + x1) / 2 if at is None else at; hole = lambda y: box2(at - half[0], y - half[1], at + half[0], y + half[1]); out = []
+    for i in range(n): a, b = -long / 2 + i * block, -long / 2 + (i + 1) * block; out.append(Deck(box2(x0, a + .004 * (i > 0), x1, b - .004 * (i < n - 1)), mat, height, (1., 2.), pick(.05, .2, .6, 2.), holes=[hole(y) for y in inlets if a < y < b], off=(seed * .3, i * .37)).build())
+    return bag(*out, Deck(box2(x0, -long / 2, x1, long / 2), "mortar", lambda P: height(P) - .014, (1., 1.), 1., holes=[hole(y) for y in inlets]).build(), *(grate(at, y, half, height) for y in inlets))
+def bars_(ends, r, mat, n=8, tile=1.):
+    """Many round bars at once: ends (m x 2 x 3)."""
+    E = np.asarray(ends, float); m = len(E); n = max(3, int(round(n * pick(2., 1, .6, .4)))); T = unit(E[:, 1] - E[:, 0]); a = unit(np.cross(T, np.where(np.abs(T[:, 2:]) < .9, UP, (1., 0, 0)))); b = np.cross(T, a); k = np.linspace(0, 2 * np.pi, n + 1); N = a[:, None] * np.cos(k)[None, :, None] + b[:, None] * np.sin(k)[None, :, None]; G = E[:, :, None] + N[:, None] * r; l = np.linalg.norm(E[:, 1] - E[:, 0], axis=1); U = np.stack(np.broadcast_arrays(k[None, None] * r / tile, np.stack([0 * l, l], 1)[:, :, None] / tile + np.arange(m)[:, None, None] * .13), -1); I = np.arange(m * 2 * (n + 1)).reshape(m, 2, n + 1); f = np.stack([I[:, 0, :-1], I[:, 0, 1:], I[:, 1, 1:], I[:, 1, :-1]], -1).reshape(-1, 4); caps = [piece(G[:, j].reshape(-1, 3), np.concatenate([np.stack([I[:, 0, 0] // 2 * 0 + np.arange(m) * (n + 1), np.arange(m) * (n + 1) + (i if j else i + 1), np.arange(m) * (n + 1) + (i + 1 if j else i)], 1) for i in range(1, n - 1)]), mat, np.repeat(T * (1 if j else -1), n + 1, 0), G[:, j].reshape(-1, 3)[:, :2] / tile) for j in (0, 1)] if LEVEL[0] < 2 else []; return bag(piece(G.reshape(-1, 3), np.r_[f[:, :3], f[:, [0, 2, 3]]], mat, np.broadcast_to(N[:, None], G.shape).reshape(-1, 3), U.reshape(-1, 2)), *caps)
+def railing(x, y0, y1, height, high=1.10, step=2., gap=.105, mat="fence_paint", seed=1):
+    """A steel fence: square posts, two rails, and round bars between them."""
+    from broken_road import box
+    n = round((y1 - y0) / step); step = (y1 - y0) / n; z = float(height(np.array([(x, 0.)]))[0]); out = [box((x, y0 + (i + .5) * step, z - .05), (.050, .050, high + .11), 0, mat, .003) for i in range(n)]; out += [box((x, (y0 + y1) / 2, z + h), (.024, y1 - y0, .040), 0, mat, .002) for h in (.10, high - .06)]; k = round((y1 - y0) / gap); y = y0 + (np.arange(k) + .5) * (y1 - y0) / k; y = y[np.abs((y - y0) / step % 1 - .5) * step > .045]; y = y[::pick(1, 1, 2, 5)]; return bag(*out, bars_(np.stack([np.c_[0 * y + x, y, 0 * y + z + .02], np.c_[0 * y + x, y, 0 * y + z + high]], 1), .0075 * pick(1, 1, 1.4, 2.4), mat, 8))
+def rounded(p, centre, radius, start=0., way=1):
+    """Bends a piece that was built along y into an arc: its line x = 0 becomes a circle, y runs along it from the angle `start` (degrees), and +x points away from the centre (way = 1) or to it (-1)."""
+    q = p.copy(); x, y, z = p.P[..., 1], -p.P[..., 0], p.P[..., 2]; a = math.radians(start) + y / radius; r = radius + way * x; c, s = np.cos(a), np.sin(a); X, Y = centre[0] + r * c, centre[1] + r * s; q.P = np.stack([-Y, X, z], -1); nx, ny = p.N[..., 1] * way, -p.N[..., 0]; X, Y = nx * c - ny * s, nx * s + ny * c; q.N = np.stack([-Y, X, p.N[..., 2]], -1); return q if way > 0 else q._flip()
+def fallen(places, seed=3, size=(.035, .085)):
+    """Dry leaves on the ground, one layer that is seen from both sides."""
+    from broken_road import leaves
+    p = leaves(None, places, seed, size); n = len(p.P) // 2
+    for k in "PNUM": setattr(p, k, getattr(p, k)[:n])
+    return p
+def leaf_skins(tones=("#a8672f", "#c0853f", "#87502a", "#c9a058")):
+    from broken_road import leaf_skin
+    m = leaf_skin(tones=tones); m.use_backface_culling = False; return m
+# ---------------------------------------------------------------- hedges, granite, and slabs of many sizes
+def leafy(w, tones=("#2f4a18", "#41661f", "#55802a", "#6b9636"), size=.034, seed=1, gloom="#121a09", layers=5):
+    """Leaves over leaves, as a trimmed hedge shows them."""
+    n, s = w.noise, seed * 100; mid, fine = n(.12, s, 3, .6), n(.006, s + 1, 3, .6); c = np.ones((*mid.shape, 3), F32) * hexa(gloom); h = np.full(mid.shape, -.018, F32); o = np.full(mid.shape, .35, F32)
+    for i in range(layers):
+        x, y, (a, b, e, f) = scattered(w, size, s + 10 + i, 4, 1.); t = a * 6.2832; u, v = x * np.cos(t) + y * np.sin(t), y * np.cos(t) - x * np.sin(t); L = size * (.62 + .22 * b); g = np.clip(1 - (u / L) ** 2, 0, 1) ** .85 * L * (.40 + .12 * e); on = ss(1 - np.abs(v) / np.maximum(g, 1e-5), 0, .10) * (f < .90); k = i / (layers - 1); rib = np.exp(-(v / (L * .035)) ** 2); vein = np.exp(-(((u / L * 4 - np.abs(v) / L * 5) % 1 - .5) / .13) ** 2); leaf = table(np.clip(.15 + .60 * k + .30 * (b - .5) + .15 * mid, 0, .999), tones) * (.80 + .28 * k + .10 * fine + .20 * rib + .07 * vein + .22 * v / np.maximum(g, 1e-5) * .5)[..., None]; c = mix(c, leaf, on); h = h * (1 - on) + (-.018 + .018 * (k + .3 * b) + .10 * np.abs(v) - .0010 * rib + .004 * (e - .5) * u / L) * on; o = o * (1 - on) + (.45 + .55 * k) * on
+    return c, h.astype(F32), (.52 + .10 * fine).astype(F32), o.astype(F32)
+def leaves_on(P, N, seed=1, size=(.026, .044), mat="hedge_leaf", kinds=4, lay=.5, curl=.25, broad=.36):
+    """Single leaves at the places P of a plant whose surface looks towards N."""
+    q = np.random.default_rng(seed); n = len(P); L = q.uniform(*size, n) * pick(1, 1.4, 2.4, 5.); r = q.normal(size=(n, 3)); D = unit(np.cross(N, unit(r)) + N * q.uniform(-.15, .9, n)[:, None] * lay + UP * .15); S = unit(np.cross(D, N + r * .28)); F = np.cross(S, D); t = np.linspace(0, 1, pick(4, 3, 2, 2)); c = np.array([-1., 0, 1]) if LEVEL[0] < 2 else np.array([-1., 1]); w = np.sin(np.pi * np.clip(t, .03, .97) ** .80) ** .7 * broad if len(t) > 2 else np.array([broad, broad]) * .9; G = P[:, None, None] + D[:, None, None] * (L[:, None, None] * t[None, :, None])[..., None] + S[:, None, None] * (L[:, None, None] * w[None, :, None] * c[None, None])[..., None] + F[:, None, None] * (L[:, None, None] * (.22 * w[None, :, None] * np.abs(c)[None, None] - curl * t[None, :, None] ** 2))[..., None]
+    M_ = unit(N[:, None, None] * .75 + F[:, None, None] * .45 - S[:, None, None] * (c * .2)[None, None, :, None]); kind = q.integers(0, kinds, n); U = np.stack(np.broadcast_arrays((kind[:, None, None] + .5 + c[None, None] * w[None, :, None] * .45 / broad) / kinds, np.clip(t, .02, .98)[None, :, None]), -1); I = np.arange(G[..., 0].size).reshape(G.shape[:3]); f = np.stack([I[:, :-1, :-1], I[:, :-1, 1:], I[:, 1:, 1:], I[:, 1:, :-1]], -1).reshape(-1, 4); return piece(G.reshape(-1, 3), np.r_[f[:, :3], f[:, [0, 2, 3]]], mat, np.broadcast_to(M_, G.shape).reshape(-1, 3), U.reshape(-1, 2))
+def hedge(x0, x1, y0, y1, z0, high, seed=1, dense=1900, wild=.022, size=(.026, .044), ends=False, core="hedge_core", mat="hedge_leaf", shape=None, thin=.03):
+    """A trimmed hedge: a dark body, and single leaves all over it. shape(y) = how high it is at that place, compared to high; it is the same at both ends of the piece."""
+    long = y1 - y0; ny, nx, nz = pick(120, 40, 12, 2), pick(8, 4, 3, 2), pick(8, 4, 2, 2); y = np.linspace(y0, y1, ny + 1); wx, r = (x1 - x0) / 2, min(.10, high * .3); mid = (x0 + x1) / 2; z0_ = z0 if callable(z0) else (lambda P: 0 * P[:, 0] + z0); a = np.linspace(0, np.pi / 2, pick(6, 3, 2, 2)); side = np.linspace(0, high - r, nz); prof = np.r_[np.c_[np.full(nz, -wx), side], np.c_[-wx + r - r * np.cos(a), high - r + r * np.sin(a)][1:], np.c_[np.linspace(-wx + r, 0, nx), np.full(nx, high)][1:]]; prof = np.r_[prof, np.c_[-prof[-2::-1, 0], prof[-2::-1, 1]]]; n = len(prof); d = np.gradient(prof, axis=0); pn = np.stack([-d[:, 1], d[:, 0]], 1); pn = pn / np.linalg.norm(pn, axis=1)[:, None]
+    A, B = (wander(long, seed * 7 + k, ((.8, wild), (.22, wild * .6), (.09, wild * .3))) for k in (1, 2)); l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(prof, axis=0), axis=1))]
+    def at(i, v):
+        """Places and normals of the surface: i = place along the profile (float), v = along the hedge."""
+        j = np.minimum(i.astype(int), n - 2); t = (i - j)[:, None]; g = prof[j] * (1 - t) + prof[j + 1] * t; m = pn[j] * (1 - t) + pn[j + 1] * t; k = A(v + i * .13) + B(v * 1. - i * .21); h = shape(v) if shape else 1.; x = g[:, 0] + m[:, 0] * k; z = g[:, 1] * h + m[:, 1] * k; P = np.stack([mid + x, v], 1); return np.c_[P, z0_(P) + z], unit(np.c_[m[:, 0], 0 * v, m[:, 1]])
+    I, V = np.meshgrid(np.arange(n, dtype=float), y, indexing="ij"); P, N = at(I.ravel(), V.ravel()); P = P - N * thin; k = np.arange(n * (ny + 1)).reshape(n, ny + 1); f = np.stack([k[:-1, :-1], k[1:, :-1], k[1:, 1:], k[:-1, 1:]], -1).reshape(-1, 4); out = [piece(P, np.r_[f[:, :3], f[:, [0, 2, 3]]], core, N, np.c_[np.interp(I.ravel(), np.arange(n), l), V.ravel()])]
+    q = np.random.default_rng(seed); m = int(l[-1] * long * dense * pick(1, .38, .07, .012)); i = np.interp(q.uniform(0, l[-1], m), l, np.arange(n)); v = q.uniform(y0 + .01, y1 - .01, m); P, N = at(i, v); out.append(leaves_on(P + N * (q.uniform(-.035, .006, m)[:, None]), N, seed, size, mat))
+    for s in (0, 1): g, m = at(np.arange(n, dtype=float), np.full(n, (y0, y1)[s])); g = g - m * thin; c = np.r_[g, [g.mean(0)]]; k = np.arange(n); F = np.c_[k, (k + 1) % n, 0 * k + n]; F = F if s else F[:, ::-1]; out.append(piece(c, F, core, (0, 1 if s else -1, 0), np.c_[c[:, 0], c[:, 2]]))
+    return bag(*out)
+def hedge_skins(tones=("#3c5f1c", "#517c27", "#67933a", "#456c22"), core=("#22360f", "#33521a", "#456a24", "#578030"), size=.034): surface("hedge_core", 1., 1., lambda w: leafy(w, core, size), 1024 * SHARP / (2 if SHARP > 2 else 1)); return weed_skin("hedge_leaf", tones)
+def granite(w, tones=("#a09e99", "#aeaba6", "#bab7b1", "#c5c1b9", "#918f8a", "#a8a59f"), dark="#656462", seed=1, dirt=.3, cut=0.):
+    """Granite with a flamed face: crystals of grey, white, and black."""
+    n, s = w.noise, seed * 100; spot, mid, fine, grit = n(.8, s + 1, 4, .6), n(.09, s + 2, 4, .62), n(.010, s + 3, 3, .6), n(.0020, s + 4, 2, .7); c = np.ones((*mid.shape, 3), F32) * hexa(tones[1]); h = .0005 * mid + .0004 * fine + .00016 * grit
+    for i, size in enumerate((.0105, .0062, .0038)):
+        if size * w.px < 1.6: continue
+        x, y, (a, b, e, f) = scattered(w, size, s + 10 + i, 4, 1., [size * .5 * n(size * .8, s + 20 + i * 2 + k, 2) for k in (0, 1)] if size * w.px > 5 else None); on = f < .62; g = table(a, tones); g = np.where((b < .08)[..., None], hexa(dark), g); c = np.where(on[..., None], g, c); h = h + (e - .5) * .00040 * on
+    c = c * (1 + .06 * spot + .05 * mid + .06 * fine)[..., None]; film = ss(.6 * spot + .5 * mid + .1 * fine, 1.05 - dirt * 1.6, 2.0 - dirt * 1.6); c = mix(c, hexa("#6b655a"), film * .45); return c, h.astype(F32), (.74 + .06 * fine).astype(F32), 1 + 0 * h
+def paving(cells, mat, height, joint=.006, bevel=.0030, seed=1, uneven=.0010, off=2., thick=.03):
+    """Paving stones: cells = their rectangles (n x 4: x0, x1, y0, y1); every stone is a body of its own with an eased rim, not quite level with its neighbours."""
+    B = np.array(cells, float) + np.array((joint / 2, -joint / 2, joint / 2, -joint / 2)); q = np.random.default_rng(seed); n = len(B); k = np.linspace(0, np.pi / 2, pick(3, 2, 1, 1) + 1); rows = [(0., -thick)] + [(bevel * (1 - math.cos(v)), -bevel * (1 - math.sin(v))) for v in k]; C = np.stack([(B[:, 0] + B[:, 1]) / 2, (B[:, 2] + B[:, 3]) / 2], 1); H = np.stack([(B[:, 1] - B[:, 0]) / 2, (B[:, 3] - B[:, 2]) / 2], 1); lean = q.normal(0, uneven * .8, (n, 2)); step = q.normal(0, uneven, n); corner = np.array([(-1, -1), (1, -1), (1, 1), (-1, 1)], float); V = np.zeros((n, len(rows), 4, 3))
+    for j, (d, h) in enumerate(rows): Q = C[:, None] + corner[None] * (H[:, None] - d); V[:, j, :, :2] = Q; V[:, j, :, 2] = height(Q.reshape(-1, 2)).reshape(n, 4) + step[:, None] + h + ((Q - C[:, None]) * lean[:, None]).sum(-1)
+    R = len(rows); I = np.arange(n * R * 4).reshape(n, R, 4); F = np.concatenate([np.stack([I[:, a, c], I[:, a, (c + 1) % 4], I[:, a + 1, (c + 1) % 4], I[:, a + 1, c]], -1) for a in range(R - 1) for c in range(4)] + [I[:, -1]]); U = (V[..., :2] + q.uniform(0, 4, (n, 1, 1, 2))) / off; return piece(V.reshape(-1, 3), np.r_[F[:, :3], F[:, [0, 2, 3]]], mat, None, U.reshape(-1, 2), 40)
+def ashlar(x0, x1, y0, y1, unit_=.4, sizes=((2, 2, 5), (2, 1, 3), (1, 2, 3), (1, 1, 2), (2, 3, 3), (3, 2, 2)), seed=1):
+    """Rectangles of many sizes that fill an area without a gap."""
+    q = np.random.default_rng(seed); nx, ny = round((x1 - x0) / unit_), round((y1 - y0) / unit_); free = np.ones((nx, ny), bool); out = []; w = np.array([s[2] for s in sizes], float)
+    for j in range(ny):
+        for i in range(nx):
+            if not free[i, j]: continue
+            for k in q.permutation(len(sizes)) if False else q.choice(len(sizes), len(sizes), False, w / w.sum()):
+                a, b, _ = sizes[k]
+                if i + a <= nx and j + b <= ny and free[i:i + a, j:j + b].all(): break
+            else: a = b = 1
+            free[i:i + a, j:j + b] = False; out.append((x0 + i * unit_, x0 + (i + a) * unit_, y0 + j * unit_, y0 + (j + b) * unit_))
+    return out
+def each(cells, spread=.14, seed=1, also=None):
+    """A function for SHADE that gives every stone a tone of its own."""
+    B = np.array(cells, float); t = 1 - np.random.default_rng(seed).random(len(B)) * spread
+    def f(Q):
+        c = Q.reshape(-1, 3, 3)[:, :, :2].mean(1); on = (c[:, None, 0] > B[None, :, 0]) & (c[:, None, 0] < B[None, :, 1]) & (c[:, None, 1] > B[None, :, 2]) & (c[:, None, 1] < B[None, :, 3]) if len(c) < 60000 else None
+        k = on.argmax(1) if on is not None else np.zeros(len(c), int); r = np.repeat(t[k], 3)[:, None] * np.ones(3); return r * also(Q) if also else r
+    return f
 # ---------------------------------------------------------------- the usual skins and the place for the photos
 M = 4. if SHARP > 1 else 2.  # metres of asphalt on one picture
 def lay(name="asphalt", **k): return surface(name, M, M, lambda w: asphalt(w, **k))
@@ -195,10 +325,11 @@ def grass(tones=None, name="rice_blade"):
 def again(o, far, back=2, step=None):
     """Repeats an object along the road, without using more memory for it."""
     v = np.array([p.co for p in o.data.vertices]); long = step or round(float(np.ptp(v[:, 1])) * 2) / 2; g = bpy.data.node_groups.new("again", "GeometryNodeTree"); [g.interface.new_socket("Geometry", in_out=w, socket_type="NodeSocketGeometry") for w in ("INPUT", "OUTPUT")]; a, b, l, i, t = (g.nodes.new(x) for x in ("NodeGroupInput", "NodeGroupOutput", "GeometryNodeMeshLine", "GeometryNodeInstanceOnPoints", "GeometryNodeGeometryToInstance")); l.inputs["Count"].default_value = far + back + 1; l.inputs["Start Location"].default_value = (0, -back * long, 0); l.inputs["Offset"].default_value = (0, long, 0); link = g.links.new; link(a.outputs[0], t.inputs[0]); link(l.outputs[0], i.inputs["Points"]); link(t.outputs[0], i.inputs["Instance"]); link(i.outputs[0], b.inputs[0]); m = o.modifiers.new("again", "NODES"); m.node_group = g; w = np.abs(v[:, 0]).max(); return float(v[np.abs(v[:, 0]) > w - 1e-3, 2].max()) if (np.abs(v[:, 0]) > w - 1e-3).any() else 0.
-def horizon(size, wh, far=36, land=("#66743a", "#a39a5e"), clouds=.52, hills=1., sun=(54, -58), light=.30, step=8., lens=34):
+def horizon(size, wh, far=36, sea=False, land=("#66743a", "#a39a5e"), clouds=.52, hills=1., sun=(54, -58), light=.30, step=8., lens=34):
     """The place for the photos: the piece again and again until the horizon, open land beside it, far hills in the haze, and a blue sky with small clouds."""
     import scenery; k = scenery.outdoors(size, wh); s = bpy.context.scene; s.view_settings.exposure = light; bpy.data.objects["_sun"].rotation_euler = (math.radians(sun[0]), 0, math.radians(sun[1])); k.data.clip_end = 6000; k.data.clip_start = .05; k.data.lens = lens; z = min([again(o, far, step=step) for o in s.objects if o.type == "MESH" and o.name[0] != "_"] or [0.])
     f = bpy.data.objects["_floor"]; f.location.z = z - .012; f.scale = (400 / size,) * 3; N = f.data.materials[0].node_tree; b = N.nodes["Principled BSDF"]; link, new = N.links.new, N.nodes.new; at = new("ShaderNodeNewGeometry"); n1, n2, mx = new("ShaderNodeTexNoise"), new("ShaderNodeTexNoise"), new("ShaderNodeMix"); n1.inputs["Scale"].default_value, n1.inputs["Detail"].default_value = .11, 9; n2.inputs["Scale"].default_value, n2.inputs["Detail"].default_value = 2.6, 6; [link(at.outputs["Position"], n.inputs["Vector"]) for n in (n1, n2)]; ad = new("ShaderNodeMath"); ad.operation = "MULTIPLY_ADD"; ad.inputs[1].default_value, ad.inputs[2].default_value = 1.1, -.55; plus = new("ShaderNodeMath"); link(n2.outputs[0], ad.inputs[0]); link(ad.outputs[0], plus.inputs[0]); link(n1.outputs[0], plus.inputs[1]); mx.data_type = "RGBA"; link(plus.outputs[0], mx.inputs[0]); mx.inputs[6].default_value, mx.inputs[7].default_value = ((*np.power(hexa(c), 2.2), 1) for c in land); link(mx.outputs[2], b.inputs["Base Color"]); bump = new("ShaderNodeBump"); bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = .7, .10; link(n2.outputs[0], bump.inputs["Height"]); link(bump.outputs[0], b.inputs["Normal"])
+    if sea: b.inputs["Roughness"].default_value = .09; bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value, n2.inputs["Scale"].default_value = .35, .06, .8
     W = s.world.node_tree; link, new = W.links.new, W.nodes.new; bg = next(n for n in W.nodes if n.type == "BACKGROUND"); sky = bg.inputs[0].links[0].from_socket; co = new("ShaderNodeTexCoord"); sep, over, com, no, ramp, mx, hi = (new(x) for x in ("ShaderNodeSeparateXYZ", "ShaderNodeMath", "ShaderNodeVectorMath", "ShaderNodeTexNoise", "ShaderNodeMapRange", "ShaderNodeMix", "ShaderNodeMapRange")); link(co.outputs["Generated"], sep.inputs[0]); over.operation = "ADD"; over.inputs[1].default_value = .10; link(sep.outputs[2], over.inputs[0]); com.operation = "DIVIDE"; link(co.outputs["Generated"], com.inputs[0]); link(over.outputs[0], com.inputs[1]); no.inputs["Scale"].default_value, no.inputs["Detail"].default_value, no.inputs["Roughness"].default_value = 1.35, 10, .56; link(com.outputs[0], no.inputs["Vector"]); ramp.inputs[1].default_value, ramp.inputs[2].default_value = 1.05 - clouds, 1.19 - clouds; r = next((n for n in W.nodes if n.type == "VALTORGB"), None); w = next((n for n in W.nodes if n.type == "MAP_RANGE" and n not in (ramp, hi)), None); w.inputs[1].default_value, w.inputs[2].default_value = -.02, .50; r.color_ramp.elements[0].color, r.color_ramp.elements[1].color = (.60, .74, .86, 1), (.055, .19, .56, 1); r.color_ramp.interpolation = "EASE"; bg.inputs[1].default_value = .68; bpy.data.objects["_sun"].data.energy = 5.2; ramp.interpolation_type = "SMOOTHSTEP"; link(no.outputs[0], ramp.inputs[0]); hi.inputs[1].default_value, hi.inputs[2].default_value = .01, .07; link(sep.outputs[2], hi.inputs[0]); t = new("ShaderNodeMath"); t.operation = "MULTIPLY"; link(ramp.outputs[0], t.inputs[0]); link(hi.outputs[0], t.inputs[1]); mx.data_type = "RGBA"; link(t.outputs[0], mx.inputs[0]); link(sky, mx.inputs[6]); mx.inputs[7].default_value = (1., .99, .97, 1); link(mx.outputs[2], bg.inputs[0])
     q = np.random.default_rng(4)
     for i, (d, h, c) in enumerate(((430, 9, "#5d6e58"), (1300, 62, "#8097a0"), (2600, 165, "#9db2c2"))) if hills else ():

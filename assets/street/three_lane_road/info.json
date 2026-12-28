@@ -1,0 +1,35 @@
+{
+  "name": "three_lane_road",
+  "title": "Three-lane city road (jalan kota tiga lajur)",
+  "category": "street",
+  "style": "black and white kerb stones, gutters with iron grates, a footpath, a green fence",
+  "size_m": {
+    "length": 8.056,
+    "width": 16.309,
+    "height": 1.763
+  },
+  "triangles": 37534,
+  "triangles_lod1": 5514,
+  "triangles_lod2": 1558,
+  "parts": [
+    "three_lane_road"
+  ],
+  "material": [
+    "asphalt",
+    "road_white",
+    "road_yellow",
+    "gutter",
+    "mortar",
+    "iron",
+    "pit",
+    "kerb_white",
+    "kerb_black",
+    "path",
+    "verge",
+    "rice_blade",
+    "fence_paint",
+    "dry_leaf",
+    "soil_cut",
+    "road_cut"
+  ]
+}

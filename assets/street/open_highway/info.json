@@ -1,0 +1,28 @@
+{
+  "name": "open_highway",
+  "title": "Open highway (jalan lintas)",
+  "category": "street",
+  "style": "worn asphalt with bright stones, white and yellow lines, sand beside it",
+  "size_m": {
+    "length": 8.128,
+    "width": 13.365,
+    "height": 0.676
+  },
+  "triangles": 46152,
+  "triangles_lod1": 5998,
+  "triangles_lod2": 648,
+  "parts": [
+    "open_highway"
+  ],
+  "material": [
+    "asphalt",
+    "road_white",
+    "road_yellow",
+    "crumb",
+    "verge",
+    "rice_blade",
+    "gravel",
+    "soil_cut",
+    "road_cut"
+  ]
+}
