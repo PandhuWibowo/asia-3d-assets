@@ -1329,6 +1329,18 @@
       "small_mosque.glb": 1967340,
       "small_mosque_lod1.glb": 1929420,
       "small_mosque_lod2.glb": 1633348
+    },
+    "hero": {
+      "triangles": 61849,
+      "release": "hero",
+      "files": {
+        "8k": 143506088,
+        "4k": 53098924,
+        "2k": 22266468,
+        "1k": 13226512
+      },
+      "web": 2954512,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/small_mosque_hero_{size}.glb"
     }
   },
   {
@@ -4672,6 +4684,18 @@
       "office_room.glb": 5321972,
       "office_room_lod1.glb": 2600328,
       "office_room_lod2.glb": 1729876
+    },
+    "hero": {
+      "triangles": 222692,
+      "release": "hero",
+      "files": {
+        "8k": 245229964,
+        "4k": 97137264,
+        "2k": 52601464,
+        "1k": 40599416
+      },
+      "web": 6298372,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/office_room_hero_{size}.glb"
     }
   },
   {
@@ -5573,6 +5597,18 @@
       "mango_tree.glb": 1751172,
       "mango_tree_lod1.glb": 1440924,
       "mango_tree_lod2.glb": 1367724
+    },
+    "hero": {
+      "triangles": 296270,
+      "release": "hero",
+      "files": {
+        "8k": 58583508,
+        "4k": 29776080,
+        "2k": 19664140,
+        "1k": 16167488
+      },
+      "web": 1866248,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/mango_tree_hero_{size}.glb"
     }
   },
   {
