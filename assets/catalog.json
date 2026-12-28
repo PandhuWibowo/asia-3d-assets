@@ -7909,6 +7909,18 @@
       "city_avenue.glb": 31797496,
       "city_avenue_lod1.glb": 4969484,
       "city_avenue_lod2.glb": 1682752
+    },
+    "hero": {
+      "triangles": 1176194,
+      "release": "hero",
+      "files": {
+        "8k": 565019232,
+        "4k": 229188544,
+        "2k": 123662952,
+        "1k": 93443212
+      },
+      "web": 12336728,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/city_avenue_hero_{size}.glb"
     }
   },
   {
@@ -7998,6 +8010,18 @@
       "country_road.glb": 23000504,
       "country_road_lod1.glb": 2599796,
       "country_road_lod2.glb": 684172
+    },
+    "hero": {
+      "triangles": 1135542,
+      "release": "hero",
+      "files": {
+        "8k": 435520868,
+        "4k": 196765428,
+        "2k": 123921028,
+        "1k": 104357576
+      },
+      "web": 10070340,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/country_road_hero_{size}.glb"
     }
   },
   {
@@ -8076,6 +8100,18 @@
       "double_yellow_highway.glb": 15188628,
       "double_yellow_highway_lod1.glb": 1967380,
       "double_yellow_highway_lod2.glb": 621724
+    },
+    "hero": {
+      "triangles": 536398,
+      "release": "hero",
+      "files": {
+        "8k": 383169072,
+        "4k": 135522340,
+        "2k": 59761904,
+        "1k": 39643520
+      },
+      "web": 8297960,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/double_yellow_highway_hero_{size}.glb"
     }
   },
   {
@@ -8112,6 +8148,18 @@
       "grooved_highway.glb": 21270340,
       "grooved_highway_lod1.glb": 2846204,
       "grooved_highway_lod2.glb": 986260
+    },
+    "hero": {
+      "triangles": 390828,
+      "release": "hero",
+      "files": {
+        "8k": 605955592,
+        "4k": 196809600,
+        "2k": 70470572,
+        "1k": 35595864
+      },
+      "web": 13040632,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/grooved_highway_hero_{size}.glb"
     }
   },
   {
@@ -8193,6 +8241,18 @@
       "open_highway.glb": 19511796,
       "open_highway_lod1.glb": 2598776,
       "open_highway_lod2.glb": 818024
+    },
+    "hero": {
+      "triangles": 364670,
+      "release": "hero",
+      "files": {
+        "8k": 451699492,
+        "4k": 162338836,
+        "2k": 73261512,
+        "1k": 48961776
+      },
+      "web": 11504120,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/open_highway_hero_{size}.glb"
     }
   },
   {
@@ -8608,6 +8668,18 @@
       "yellow_box_junction.glb": 20943288,
       "yellow_box_junction_lod1.glb": 2459956,
       "yellow_box_junction_lod2.glb": 1037620
+    },
+    "hero": {
+      "triangles": 563768,
+      "release": "hero",
+      "files": {
+        "8k": 490502784,
+        "4k": 173622008,
+        "2k": 72559236,
+        "1k": 43256064
+      },
+      "web": 8708128,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/yellow_box_junction_hero_{size}.glb"
     }
   },
   {
