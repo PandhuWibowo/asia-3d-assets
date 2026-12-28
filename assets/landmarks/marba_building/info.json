@@ -1,0 +1,34 @@
+{
+  "name": "marba_building",
+  "title": "Marba Building, Semarang",
+  "author": "Ghufrnainun",
+  "style": "19th century Dutch colonial trading house of red brick and white plaster",
+  "rights": "Built in the 19th century in the old town of Semarang. We found no name of an architect in the sources we read.",
+  "location": {
+    "lat": -6.96854,
+    "lon": 110.42789,
+    "heading_deg": 41
+  },
+  "category": "landmarks",
+  "triangles_lod2": 1458,
+  "triangles_lod1": 4106,
+  "triangles": 5612,
+  "size_m": {
+    "length": 31.09,
+    "width": 34.77,
+    "height": 15.69
+  },
+  "parts": [
+    "marba_building"
+  ],
+  "material": [
+    "clay_tiles",
+    "old_plaster",
+    "painted_metal",
+    "painted_wood",
+    "red_brick",
+    "rubble",
+    "window_glass",
+    "zinc_roof"
+  ]
+}
