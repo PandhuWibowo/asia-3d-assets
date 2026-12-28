@@ -7872,6 +7872,46 @@
     }
   },
   {
+    "name": "city_avenue",
+    "title": "City avenue with lane names (jalan protokol)",
+    "category": "street",
+    "style": "yellow and black kerb stones, lane names, arrows, a guard rail, and a planted edge",
+    "size_m": {
+      "length": 24.149,
+      "width": 14.814,
+      "height": 1.418
+    },
+    "triangles": 196940,
+    "triangles_lod1": 26710,
+    "triangles_lod2": 7404,
+    "parts": [
+      "city_avenue"
+    ],
+    "material": [
+      "asphalt",
+      "road_white",
+      "road_yellow",
+      "tar",
+      "kerb_yellow",
+      "kerb_black",
+      "mortar",
+      "verge",
+      "rice_blade",
+      "rail_white",
+      "hedge_core",
+      "hedge_leaf",
+      "dry_leaf",
+      "soil_cut",
+      "road_cut"
+    ],
+    "folder": "assets/street/city_avenue",
+    "files": {
+      "city_avenue.glb": 31797496,
+      "city_avenue_lod1.glb": 4969484,
+      "city_avenue_lod2.glb": 1682752
+    }
+  },
+  {
     "name": "collapsed_road",
     "title": "Collapsed road (jalan amblas)",
     "category": "street",

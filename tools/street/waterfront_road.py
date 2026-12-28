@@ -19,7 +19,7 @@ def build():
     top = lambda P: 0 * P[:, 0] + ZB + SOIL; out += [bed(B + .19, C - .19, -y, y, top, "verge", 2.), hedge(B + .20, C - .20, -y, y, ZB + SOIL, GREEN, 3)]
     q = np.random.default_rng(8); n = pick(34, 18, 5, 2); X = np.r_[q.uniform(B - .5, B - .03, n), q.uniform(PAVE + .1, A - .1, n // 2)]; F = np.c_[X, q.uniform(-y + .05, y - .05, len(X))]; out.append(fallen(np.c_[F, np.where(F[:, 0] > 0, road(F), walk(F) + .001)], 5, (.022, .05)))
     flat = lambda z: (lambda P: 0 * P[:, 0] + z); return bag(*out, sides([(PAVE, A, lambda P: walk(P) - .006, "soil_cut"), (A, B, road, "road_cut"), (B, B + .20, flat(ZB - .04), "road_cut"), (B + .20, C - .20, flat(ZB + SOIL), "soil_cut"), (C - .20, C, flat(ZB - .04), "road_cut")], LONG, -.45))
-VIEWS, STAGE = ((58, 9, -.4, .6, .35, 8.6), (28, 24)), lambda size, wh: horizon(size, wh, sea=True, land=("#3f6474", "#547f8e"), clouds=.50, light=.38)
+VIEWS, STAGE = ((58, 9, -.4, .6, .35, 8.6), (28, 24)), lambda size, wh: horizon(size, wh, sea=True, drop=2.5, land=("#3f6474", "#547f8e"), left=("#a9a69e", "#bdbab2"), clouds=.50, light=.38)
 CLOSE = (-30, 28, -4.05, -.8, 0, 1.6)
 if __name__ == "__main__":
     from release import release
