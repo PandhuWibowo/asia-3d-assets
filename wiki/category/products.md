@@ -1,6 +1,10 @@
-Groceries, drinks, and phones, most of invented brands.
+Groceries, drinks, phones, and a pocket camera, most of invented brands.
 
 <!-- below the models -->
+
+## Notes
+
+- `pocket_gimbal_camera` films on a three-axis gimbal. The screen, the dial, and the three axes are separate parts, each with its origin on its own axis. Without touching each other the screen turns from 0 to 90 degrees, `gimbal_pan` to 180, `gimbal_roll` from -45 to 20, and `gimbal_tilt` 90 to both sides.
 
 ## Invented brands
 
@@ -22,6 +26,7 @@ The shops and groceries use brands invented for this project. They look at home 
 | Lembaya | condensed milk | `condensed_milk` |
 | Tirtala | bottled water | `water_gallon` |
 | Velara | smartphone | `smartphone` |
+| Rekala | pocket camera | `pocket_gimbal_camera` |
 | Kelanara | intercity coaches | `intercity_bus` |
 | Lintaraya | city buses | `city_bus` |
 | Bentala | electric cars | `electric_suv` |
