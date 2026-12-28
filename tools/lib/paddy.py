@@ -9,8 +9,8 @@ class Wet:
         g.wide, g.long, g.shape, g.low, g.mud, g.water, g.green, g.seed, g.weed, g.straw, g.tol = wide, long, shape, low, mud, water, green, seed, weed, straw, tol; g.plan = Plan(wide, long); g.px = px or (420 if HERO else 200); g.dense = 1024 * SHARP / max(wide, long); h, level = shape(Window(g.plan, g.px, pad=0)); g.h, g.level = h.astype(F32), np.broadcast_to(level, h.shape).astype(F32); g.turf = None; g.deep = g.level - g.h; g.open = shade_map(g.h, g.px, open_)
     def at(g, P, a=None): return look(g.h if a is None else a, g.px, g.plan, P)
     def ground(g):
-        """The mud with its banks, and the four cut sides down to `low`."""
-        t = g.tol or 1.; P = relief(g.h, g.px, g.plan, pick(.0022, .012, .03, .06) * t, pick(5, 6, 6, 7)); P, F = triangles_of([], P); V = np.c_[P, g.at(P)]; out = [piece(V, F, "wet_mud", None, flat_uv(P, g.plan), 80)]; a, b = g.wide / 2, g.long / 2
+        """The mud with its banks (its normal picture holds the whole shape), and the four cut sides down to `low`."""
+        t = g.tol or 1.; P = relief(g.h, g.px, g.plan, pick(.0022, .012, .03, .06) * t, pick(5, 6, 6, 7)); P, F = triangles_of([], P); V = np.c_[P, g.at(P)]; out = [piece(V, F, "wet_mud", UP, flat_uv(P, g.plan))]; a, b = g.wide / 2, g.long / 2
         for p, d, L in (((-a, -b), (1, 0), g.wide), ((a, -b), (0, 1), g.long), ((a, b), (-1, 0), g.wide), ((-a, b), (0, -1), g.long)):
             p, d = np.array(p, float), np.array(d, float); on = np.abs((V[:, 0] - p[0]) * d[1] - (V[:, 1] - p[1]) * d[0]) < 2e-4; e = V[on]; s = (e[:, :2] - p) @ d; i = np.argsort(s); e, s = e[i], s[i]; n = len(s); k = np.arange(n - 1); out.append(piece(np.r_[np.c_[e[:, :2], np.full(n, g.low)], e], np.r_[np.c_[k, k + 1, k + n + 1], np.c_[k, k + n + 1, k + n]], "soil_cut", None, np.r_[np.c_[s / 4, 0 * s], np.c_[s / 4, e[:, 2] - g.low]]))
         return out
