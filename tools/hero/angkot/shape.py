@@ -4,13 +4,14 @@ of angkot.py (1 unit = 0.6 m); the front faces -Y and the door side is +X."""
 import sys, os
 REPO = os.path.abspath(f"{os.path.dirname(os.path.abspath(__file__))}/../../..")
 sys.path.insert(0, f"{REPO}/tools/lib")
-import bus
+import bus, labels
 from bus import *
 
 SHARP = int(os.environ.get("SHARP", 8))  # the livery is drawn this much larger than in angkot.py: 8 = 1600 pixels per metre
+MORE = SHARP // labels.SHARP  # labels.py draws larger by itself once SHARP is set
 class SharpCanvas(Canvas):
-    def __init__(self, w, h, top, bottom=None): super().__init__(w * SHARP, h * SHARP, top, bottom); self.w, self.h = w, h
-    def triangles(self, T, c): return super().triangles(np.asarray(T, float) * SHARP, c)
+    def __init__(self, w, h, top, bottom=None): super().__init__(w * MORE, h * MORE, top, bottom); self.w, self.h = w, h
+    def triangles(self, T, c): return super().triangles(np.asarray(T, float) * MORE, c)
     def oval(self, x, y, a, b, c, turn=0): t = np.linspace(0, 2 * np.pi, 96, endpoint=False); q = math.radians(turn); X, Y = a * np.cos(t), b * np.sin(t); return self.fan(np.c_[x + X * math.cos(q) - Y * math.sin(q), y + X * math.sin(q) + Y * math.cos(q)], c)
     def text(self, s, x, y, size, c, bold=.02, outline=None, edge=.05, shear=0, fit=None, font=None, turn=0):
         """Like Canvas.text, with rounder letters."""
