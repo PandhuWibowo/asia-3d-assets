@@ -24,5 +24,6 @@ The shops and groceries use brands invented for this project. They look at home 
 | Velara | smartphone | `smartphone` |
 | Kelanara | intercity coaches | `intercity_bus` |
 | Lintaraya | city buses | `city_bus` |
+| Bentala | electric cars | `electric_suv` |
 
 The names were checked with a web search, not with a trademark search, so check them yourself before using one as a real brand. The barcodes are only decoration.

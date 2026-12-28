@@ -16,6 +16,7 @@ export const SEATS = {
   angkot: [seat('Driver', -.38, .76, .75, { floor: .55, lean: .08, hands: [[-.2, 1.04, 1.2], [-.52, 1.04, 1.2]], grip: true }), ...rows(.76, .55, [['Beside the driver', .42, .76]]), ...rows(.77, .4, [['Behind, left', .6, -.85, { turn: -HALF }], ['Behind, right', -.6, -.85, { turn: HALF }], ['Back corner, left', .6, -1.35, { turn: -HALF }], ['Back corner, right', -.6, -1.35, { turn: HALF }]])],
   pickup_truck: [seat('Driver', -.395, .82, .56, { floor: .5, lean: .12, hands: [[-.187, 1.01, 1.06], [-.557, 1.01, 1.06]], grip: true }), ...rows(.82, .5, [['Beside the driver', .42, .52]])],
   luxury_mpv: [seat('Driver', -.43, .84, .44, { floor: .43, hands: [[-.235, 1.1, .79], [-.605, 1.1, .79]], grip: true }), ...rows(.84, .43, [['Beside the driver', .44, .44], ['Second row, left', .44, -.6], ['Second row, right', -.44, -.6], ['Third row, left', .44, -1.5], ['Third row, right', -.44, -1.5]])],
+  electric_suv: [seat('Driver', -.365, .57, -.13, { floor: .32, hands: [[-.19, .98, .27], [-.54, .98, .27]], grip: true }), ...rows(.57, .32, [['Beside the driver', .365, -.13], ['Behind, left', .42, -1], ['Behind, right', -.42, -1], ['Behind, middle', 0, -1]])],
   office_chair: rows(.51, 0, [['Seat', 0, -.06]]), wooden_chair: rows(.45, 0, [['Seat', 0, -.04]]), plastic_chair: rows(.43, 0, [['Seat', 0, -.04]]), plastic_stool: rows(.46, 0, [['Seat', 0, 0]]),
 }
 const BARE = ['civil_servant_man', 'doctor', 'shopkeeper', 'tax_officer', 'villager_man', 'javanese_man', 'police_officer', 'soldier'] // a helmet covers their hair or cap

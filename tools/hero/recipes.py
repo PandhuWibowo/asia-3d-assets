@@ -27,7 +27,7 @@ def sort(name, metal, alpha, glow, cut):
     return "bare" if metal > .6 else "plastic"
 # How much a kind of thing is used: 0 = from the shop, 1 = years in the street. dirt = dust and mud from outside.
 USE = dict(vehicles=(.5, .55), street=(.65, .6), market=(.7, .55), buildings=(.6, .5), instruments=(.28, .12), furniture=(.32, .15), interiors=(.22, .12), gear=(.25, .15), products=(.12, .05), landmarks=(.5, .4), nature=(.3, .3), parts=(.30, .16), textiles=(.06, .02))
-OWN = dict(luxury_mpv=(.06, .10), maxi_scooter_elegant=(.14, .13), maxi_scooter_sport=(.14, .13), underbone_motorcycle=(.32, .35), becak=(.62, .6), delman=(.42, .4), city_bus=(.4, .55), intercity_bus=(.35, .5), pickup_truck=(.5, .5), gas_cylinder=(1., .45), water_gallon=(.35, .1), office_desk=(.14, .05), office_chair=(.2, .1), meeting_table=(.12, .05),
+OWN = dict(luxury_mpv=(.06, .10), electric_suv=(.05, .08), maxi_scooter_elegant=(.14, .13), maxi_scooter_sport=(.14, .13), underbone_motorcycle=(.32, .35), becak=(.62, .6), delman=(.42, .4), city_bus=(.4, .55), intercity_bus=(.35, .5), pickup_truck=(.5, .5), gas_cylinder=(1., .45), water_gallon=(.35, .1), office_desk=(.14, .05), office_chair=(.2, .1), meeting_table=(.12, .05),
     filing_cabinet=(.4, .12), plastic_chair=(.45, .35), plastic_stool=(.45, .35), wooden_crate=(.8, .5), delivery_bag=(.45, .35), ojol_helmet=(.35, .2), desktop_computer=(.18, .1), smartphone=(.1, .02), feature_phone=(.5, .1), bubble_tea_stand=(.2, .15), downhill_bike=(.55, .50))
 class Thing:
     """Masks that all recipes of one model share. low = height up to which the road splashes."""
@@ -210,6 +210,7 @@ OWN_SHAPE["underbone_motorcycle"] = dict(kinds=UNDERBONE, tol=.0001, budget=9000
 SCOOTER = dict(paint="enamel", paint2="enamel", plastic="grained", plastic_smooth="plastic", grey="plastic", engine="cast", rim="alloy", steel="bare", steel_dark="paint", gold="anodized", seat="leather", brake_disc="rotor", plate="plastic", plate_text="plastic", rubber="tyre", screen="plastic")
 for n in "elegant", "sport": OWN_SHAPE[f"maxi_scooter_{n}"] = dict(kinds=SCOOTER, tol=.0002, budget=340000, reach=.12, fine=1.6)
 OWN_SHAPE["luxury_mpv"] = dict(kinds=dict(paint="enamel", plastic="grained", plastic_smooth="plastic", screen="plastic", brake_disc="rotor", steel="alloy", plate="plastic", plate_text="plastic", rubber="tyre", fabric="cloth", seat_leather="leather"), tol=.0004, budget=420000)
+OWN_SHAPE["electric_suv"] = dict(kinds=dict(paint="enamel", plastic="grained", trim_dark="grained", plastic_smooth="plastic", screen="plastic", brake_disc="rotor", silver="alloy", fins="paint", plate="plastic", plate_text="plastic", rubber="tyre", seat_leather="leather", piping="leather", seat_belt="cloth", buckle="plastic"), tol=.0004, budget=520000)
 def settings(name):
     """What OWN_SHAPE says about an asset. The spare parts of the bike take the kinds of the bike."""
     return OWN_SHAPE.get(name) or (dict(kinds=OWN_SHAPE["downhill_bike"]["kinds"], budget=520000) if name.startswith("bike_") else {})
