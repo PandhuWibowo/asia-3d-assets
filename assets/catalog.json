@@ -7770,6 +7770,53 @@
     }
   },
   {
+    "name": "pocket_gimbal_camera",
+    "title": "Pocket gimbal camera",
+    "category": "products",
+    "style": "three-axis gimbal, turning screen, woven grip",
+    "brand": "Rekala",
+    "size_m": {
+      "length": 0.0471,
+      "width": 0.05,
+      "height": 0.1394
+    },
+    "triangles": 49929,
+    "parts": [
+      "handle",
+      "screen",
+      "dial",
+      "gimbal_pan",
+      "gimbal_roll",
+      "gimbal_tilt"
+    ],
+    "material": [
+      "anodized_black",
+      "anodized_graphite",
+      "button_dark",
+      "cable_black",
+      "coated_glass",
+      "coated_glass_blue",
+      "coated_glass_violet",
+      "glass_window",
+      "gold_contact",
+      "grip_rubber",
+      "led_teal",
+      "plastic_black",
+      "print_white",
+      "ring_teal",
+      "saku_screen",
+      "steel_bright"
+    ],
+    "triangles_lod1": 10176,
+    "triangles_lod2": 2834,
+    "folder": "assets/products/pocket_gimbal_camera",
+    "files": {
+      "pocket_gimbal_camera.glb": 2141900,
+      "pocket_gimbal_camera_lod1.glb": 490248,
+      "pocket_gimbal_camera_lod2.glb": 191996
+    }
+  },
+  {
     "name": "smartphone",
     "category": "products",
     "title": "Smartphone",
@@ -9390,6 +9437,72 @@
       },
       "web": 5994136,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/downhill_bike_hero_{size}.glb"
+    }
+  },
+  {
+    "name": "electric_suv",
+    "title": "Electric SUV",
+    "category": "vehicles",
+    "style": "five-seat electric SUV of an invented make, with doors that open",
+    "size_m": {
+      "length": 4.416,
+      "width": 2.204,
+      "height": 1.647
+    },
+    "triangles": 292172,
+    "parts": [
+      "bodywork",
+      "cabin",
+      "steering_wheel",
+      "door_left_front",
+      "door_right_front",
+      "door_left_rear",
+      "door_right_rear",
+      "tailgate",
+      "wheel_left_front",
+      "wheel_right_front",
+      "wheel_left_rear",
+      "wheel_right_rear"
+    ],
+    "material": [
+      "ambient",
+      "brake_disc",
+      "brake_light_on",
+      "buckle",
+      "carpet",
+      "chrome",
+      "fins",
+      "glass",
+      "glass_dark",
+      "led",
+      "lining",
+      "mirror",
+      "paint",
+      "picture",
+      "picture_field",
+      "picture_hill",
+      "picture_light",
+      "piping",
+      "plastic",
+      "plastic_smooth",
+      "plate",
+      "plate_text",
+      "red",
+      "rubber",
+      "screen",
+      "seat_belt",
+      "seat_leather",
+      "silver",
+      "steel_dark",
+      "trim_dark"
+    ],
+    "triangles_lod1": 101575,
+    "triangles_lod2": 34777,
+    "folder": "assets/vehicles/electric_suv",
+    "files": {
+      "electric_suv.glb": 9088852,
+      "electric_suv_lod1.glb": 3648772,
+      "electric_suv_lod2.glb": 1456076
     }
   },
   {
