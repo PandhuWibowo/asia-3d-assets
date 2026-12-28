@@ -8465,6 +8465,18 @@
       "three_lane_road.glb": 22370264,
       "three_lane_road_lod1.glb": 3193896,
       "three_lane_road_lod2.glb": 1007552
+    },
+    "hero": {
+      "triangles": 404988,
+      "release": "hero",
+      "files": {
+        "8k": 553073440,
+        "4k": 185648324,
+        "2k": 66949332,
+        "1k": 32052920
+      },
+      "web": 11645676,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/three_lane_road_hero_{size}.glb"
     }
   },
   {
