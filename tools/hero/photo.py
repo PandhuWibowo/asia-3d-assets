@@ -20,7 +20,17 @@ P, M, names = triangles(sets[0]); lo, hi = P.reshape(-1, 3).min(0), P.reshape(-1
 class Own:
     """The place and the views that an asset brings along."""
     def __init__(s, path, size): sys.path.append(os.path.join(HERE, "..", "lib")); q = importlib.util.spec_from_file_location("own", path); m = importlib.util.module_from_spec(q); os.environ["CPU"] = "1"; q.loader.exec_module(m); s.views, s.size = [*m.VIEWS, *([m.CLOSE] if hasattr(m, "CLOSE") else [])], size; s.near = hasattr(m, "CLOSE"); s.cam = m.STAGE(size, (WIDTH, WIDTH * 2 // 3)); r = bpy.context.scene.render; c = bpy.context.scene.cycles; c.samples = SAMPLES * 2; c.adaptive_threshold = .008; r.threads_mode, r.threads, r.image_settings.file_format = "FIXED", int(os.environ.get("THREADS", os.cpu_count())), "PNG"; s.W, s.H = WIDTH, WIDTH * 2 // 3
-    def place(s, view, near=1.): v = s.views[view]; t = Vector(v[2:5]) if len(v) > 2 else Vector((*((lo + hi) / 2)[:2], (lo + hi)[2] / 4)); a, e = math.radians(v[0]), math.radians(v[1]); out = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); s.cam.location = t + out * (v[5] if len(v) > 2 else s.size * 1.25) * near; s.cam.rotation_euler = (-out).to_track_quat("-Z", "Y").to_euler()
+    def place(s, view, near=1.):
+        v = s.views[view]; t = Vector(v[2:5]) if len(v) > 2 else Vector((*((lo + hi) / 2)[:2], (lo + hi)[2] / 4)); a, e = math.radians(v[0]), math.radians(v[1]); out = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); far = v[5] if len(v) > 2 else s.size * 1.25
+        if len(v) == 2 and (hi - lo)[2] > .45 * (hi - lo)[:2].max(): t, far = s.fit(np.array(out))
+        s.cam.location = t + out * far * near; s.cam.rotation_euler = (-out).to_track_quat("-Z", "Y").to_euler()
+    def fit(s, out, fill=.86):
+        """The middle and the distance at which something tall fills the picture without being cut off."""
+        X = P.reshape(-1, 3)[:: max(1, len(P) // 9000)]; right = np.cross(-out, (0, 0, 1.)); right /= np.linalg.norm(right); up = np.cross(right, -out); half = s.cam.data.sensor_width / 2 / s.cam.data.lens; sides = [(right, half * fill), (up, half * s.H / s.W * fill)]; t = (lo + hi) / 2
+        for _ in range(4):
+            far = max(float((np.abs((X - t) @ d) / w + (X - t) @ out).max()) for d, w in sides); deep = far - (X - t) @ out
+            for d, w in sides: k = (X - t) @ d / deep; t = t + d * float(k.max() + k.min()) / 2 * far
+        return Vector(t), far
     shoot = Stage.shoot; sc = property(lambda s: bpy.context.scene)
 class Room(Stage):
     """The inside of a room, seen with a wide lens in the light of its own lamps and of a pale sky behind its openings."""

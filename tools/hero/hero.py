@@ -25,10 +25,14 @@ def make(name, work, out, size):
 def twin(name, work, out, glb, info):
     """The light copy of a model with very many triangles: its shape without those that nobody misses, painted again."""
     to = work / "twin"; (to / "made").mkdir(parents=True, exist_ok=True); lean = to / f"{name}.glb"; blender("lighter.py", glb, lean, 220000, 12000, 3); blender("make.py", name, lean, info, to, to / "made", 4096, env={"TWIN": "1"}); blender("web.py", to / "made" / f"{name}_hero_2k.glb", out / f"{name}_hero_web.glb")
-def paints_itself(name): return name not in MADE and re.search(r"^from (broken_road|water|plants|floors|sewn) import", script(name).read_text(), re.M)
-def paint(name, work, out, size):
+def paints_itself(name): return name not in MADE and re.search(r"^from (broken_road|water|plants|rice|floors|sewn) import", script(name).read_text(), re.M)
+def grows(name): return paints_itself(name) and re.search(r"^from (plants|rice) import", script(name).read_text(), re.M)
+def lean(name, work, out):
+    """The light copy of a plant with very many triangles: grown again with fewer leaves and simpler grains."""
+    to = work / "lean"; to.mkdir(parents=True, exist_ok=True); paint(name, work / "lean_work", to, 2048, "1"); blender("web.py", to / f"{name}_hero_2k.glb", out / f"{name}_hero_web.glb")
+def paint(name, work, out, size, detail="0"):
     """Roads, water, and plants paint their large pictures themselves, straight from the simulated ground, the waves, and the drawn leaves."""
-    r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", script(name), "--", work], env={**ENV, "HERO": str(out), "SHARP": str(size // 1024), "FAST": "1", "CPU": "1", "DETAIL": "0"}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); print("\n".join(l for l in r.stdout.splitlines() if l.startswith(("HERO", "PARTS"))), flush=True)
+    r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", script(name), "--", work], env={**ENV, "HERO": str(out), "SHARP": str(size // 1024), "FAST": "1", "CPU": "1", "DETAIL": detail}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); print("\n".join(l for l in r.stdout.splitlines() if l.startswith(("HERO", "PARTS"))), flush=True)
     if r.returncode or not (out / f"{name}_hero.json").exists(): sys.exit(r.stdout[-4000:])
 def try_(name, work, out): to = out / "look" / name; to.mkdir(parents=True, exist_ok=True); blender("try.py", name, *source(name, work), to / "close.png", "whole,close")
 def surfaces(glb):
@@ -55,11 +59,13 @@ def main():
             if a.photos: look(n, out); continue
             if a.web:
                 (out / f"{n}_hero_web.glb").unlink(missing_ok=True)
-                if n not in MADE and not paints_itself(n) and heavy(out / f"{n}_hero_2k.glb"): twin(n, work, out, *source(n, work))
+                if n not in MADE and heavy(out / f"{n}_hero_2k.glb") and (grows(n) or not paints_itself(n)): lean(n, work, out) if grows(n) else twin(n, work, out, *source(n, work))
                 look(n, out, False); continue
             if a.look: print(f"{n} has no recipes to look at") if paints_itself(n) else try_(n, work, out); continue
             if n in MADE: subprocess.run(["bash", MADE[n], work, out, str(a.size)], check=True, env=ENV)
-            elif paints_itself(n): paint(n, work, out, a.size)
+            elif paints_itself(n):
+                paint(n, work, out, a.size)
+                if grows(n) and heavy(out / f"{n}_hero_1k.glb"): lean(n, work, out)
             else: make(n, work, out, a.size)
         look(n, out)
 if __name__ == "__main__": main()
