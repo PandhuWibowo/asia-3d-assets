@@ -1,0 +1,33 @@
+{
+  "name": "blenduk_church",
+  "title": "Blenduk Church, Semarang",
+  "author": "Ghufrnainun",
+  "style": "Dutch colonial domed church of 1753, in its form of 1894-1895",
+  "rights": "Built in 1753 and given its present dome front, towers, and porch in 1894-1895 by the architects H.P.A. de Wilde and W. Westmaas, about 130 years ago. We did not find the years in which they died.",
+  "location": {
+    "lat": -6.96817,
+    "lon": 110.42749,
+    "heading_deg": 178
+  },
+  "category": "landmarks",
+  "triangles_lod2": 4429,
+  "triangles_lod1": 12797,
+  "triangles": 24626,
+  "size_m": {
+    "length": 39.38,
+    "width": 31.62,
+    "height": 32.7
+  },
+  "parts": [
+    "blenduk_church"
+  ],
+  "material": [
+    "copper_red",
+    "louvre",
+    "painted_metal",
+    "painted_wood",
+    "plaster",
+    "roof_sheet",
+    "window_glass"
+  ]
+}
