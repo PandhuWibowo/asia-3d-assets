@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs the checks before every push. Turn it on once with: git config core.hooksPath .githooks
+exec python3 "$(git rev-parse --show-toplevel)/tools/ci.py" < /dev/null

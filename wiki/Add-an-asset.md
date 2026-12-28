@@ -88,6 +88,12 @@ python3 tools/site/check.py bamboo_bench
 
 It needs only Python and reads your files the way the check on GitHub does. [Asset rules](Asset-rules) explains each line it prints.
 
+If you changed scripts too, run `python3 tools/ci.py`. It checks everything that is different from `main`, code and assets. To run it before every push by itself, turn it on once:
+
+```sh
+git config core.hooksPath .githooks
+```
+
 ## 5. Open a pull request
 
 Push your branch and open the pull request. The check runs again there, and its page shows the result as a table. On your first pull request it waits until a maintainer starts it. Leave `catalog.json` and `CATALOG.md` alone; they are updated after the merge.

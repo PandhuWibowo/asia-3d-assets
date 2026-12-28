@@ -3,8 +3,10 @@
     python3 tools/site/check.py                   everything that is present
     python3 tools/site/check.py --since origin/main    assets changed since a commit
 Errors end with exit code 1; notes are hints. On GitHub the table also goes to the page of the run."""
-import json, math, os, pathlib, re, struct, subprocess, sys
+import json, math, os, pathlib, re, struct, subprocess, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import blend
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent; SIDES = dict(length=2, width=0, height=1)
+KINDS = {".glb": b"glTF", ".png": b"\x89PNG\r\n\x1a\n", ".webp": b"RIFF", ".json": b"", ".blend": b""}  # what may lie in the folder of an asset, and how it begins
 def read(path):
     with open(path, "rb") as f:
         head = f.read(12)
@@ -47,7 +49,13 @@ def check(here):
         if not info.get("title"): errors.append("`title` is missing in info.json")
         if (cat == "landmarks" or info.get("location")) and not info.get("rights"): errors.append("`rights` is missing in info.json: say in one or two sentences why a model of this real building can be shared, see the wiki page Building rights")
         if info.get("author") == "YOUR-NAME": errors.append("put your GitHub name in `author`, or remove it")
-    for f in sorted(here.iterdir()) if here.is_dir() else ():
+        elif info.get("author") and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", str(info["author"])): errors.append("`author` has to be a GitHub name: only letters, digits, and hyphens")
+    for f in sorted(here.rglob("*")) if here.is_dir() else ():
+        if f.name == ".DS_Store" or f.is_dir() and not f.is_symlink(): continue
+        if f.is_symlink() or f.suffix not in KINDS: errors.append(f"`{f.name}` does not belong here. The folder of an asset holds only these files: {', '.join(sorted(KINDS))}"); continue
+        with open(f, "rb") as h:
+            if not h.read(8).startswith(KINDS[f.suffix]): errors.append(f"`{f.name}` is not really a {f.suffix[1:]} file")
+        if f.suffix == ".blend": errors += [f"`{f.name}` {w}" for w in blend.look(f)]
         if f.stat().st_size > 50e6: errors.append(f"`{f.name}` is {f.stat().st_size / 1e6:.0f} MB, the limit is 50 MB")
     if (here / "hero.json").exists():
         try: h = json.loads((here / "hero.json").read_text())
@@ -74,6 +82,8 @@ def check(here):
                 if off: notes.append("`size_m` differs: " + "; ".join(off))
             tall = max(hi[1] - lo[1], .01)
             if abs(lo[1]) > max(.02, tall * .02): notes.append(f"the lowest point is at y = {lo[1]:.2f} m, not on the ground")
+    a, b = (here / f"{name}{x}.glb" for x in ("", "_lod1"))
+    if a.exists() and b.exists() and a.stat().st_size > 5e5 and b.stat().st_size > .8 * a.stat().st_size: notes.append(f"`{b.name}` is nearly as large as the full model ({b.stat().st_size / 1e6:.1f} of {a.stat().st_size / 1e6:.1f} MB); smaller pictures inside make it lighter")
     missing = [f"`{name}{x}.glb`" for x in ("_lod1", "_lod2") if not (here / f"{name}{x}.glb").exists()]
     if missing and not info.get("motion"): notes.append("lighter versions are missing: " + ", ".join(missing))
     said = " / ".join(f"{c:,}" for c in counts)

@@ -1,0 +1,7 @@
+# Only real mistakes, not style: code that cannot run, names that do not exist, comparisons that are always the same.
+target-version = "py312"
+[lint]
+select = ["E9", "F63", "F7", "F82"]
+[lint.per-file-ignores]
+"tools/characters/*.py" = ["F821"]  # these files run inside character.py and share its names
+"tools/hero/large.py" = ["F821"]  # `free` is set in the first round of the loop

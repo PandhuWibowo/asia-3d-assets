@@ -1,27 +1,60 @@
-# Checks the assets that a pull request adds or changes, and that the gallery and the wiki still build.
+# Runs on every push to main and on every pull request: the same checks as tools/ci.py on your computer, and pictures of the assets in a pull request.
 name: Check
 on:
+  push:
+    branches: [main]
   pull_request:
-    paths: ["assets/**", "site/**", "wiki/**", "tools/site/**", ".github/workflows/check.yml"]
-  workflow_dispatch: # by hand: checks every asset
+  workflow_dispatch: # by hand: checks everything
 permissions:
   contents: read
+concurrency: # a new push to a pull request takes the place of the check that still runs
+  group: check-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 jobs:
   assets:
+    name: Code and assets
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2 # the merge commit and the branch it goes into
-      - name: Check the changed assets
-        if: github.event_name == 'pull_request'
-        run: python3 tools/site/check.py --since HEAD^1
-      - name: Check every asset
-        if: github.event_name != 'pull_request'
-        run: python3 tools/site/check.py
+        with: { fetch-depth: 0, filter: "blob:none", persist-credentials: false } # all commits, but only the newest files
+      - name: Check what changed
+        env:
+          BEFORE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ] && git rev-parse --quiet --verify "$BEFORE^{commit}" > /dev/null; then python3 tools/ci.py --since "$BEFORE"; else python3 tools/ci.py --all; fi
       - name: Build the gallery and the wiki
         if: ${{ !cancelled() }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq webp
           python3 tools/site/build.py out
+  pictures:
+    name: Pictures for the review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 2, sparse-checkout: tools, filter: "blob:none", persist-credentials: false }
+      - id: changed
+        run: git diff --quiet HEAD^1 HEAD -- assets || echo "assets=true" >> "$GITHUB_OUTPUT"
+      - id: kept
+        if: steps.changed.outputs.assets
+        uses: actions/cache/restore@v6
+        with: { path: /tmp/tools, key: "blender-${{ hashFiles('tools/farm/install.py') }}" }
+      - if: steps.changed.outputs.assets && steps.kept.outputs.cache-hit != 'true'
+        run: python3 tools/farm/install.py /tmp/tools
+      - name: Front and back of every asset
+        if: steps.changed.outputs.assets
+        env:
+          BLENDER: /tmp/tools/blender/blender
+          LD_LIBRARY_PATH: /tmp/tools/lib
+        run: python3 tools/site/look.py --since HEAD^1 --out look
+      - id: kept-pictures
+        if: ${{ !cancelled() && steps.changed.outputs.assets }}
+        uses: actions/upload-artifact@v7
+        with: { name: pictures, path: look, retention-days: 14, if-no-files-found: ignore }
+      - if: ${{ !cancelled() && steps.kept-pictures.outputs.artifact-url }}
+        env:
+          URL: ${{ steps.kept-pictures.outputs.artifact-url }}
+        run: echo "[Download the pictures]($URL) of the front and the back of every asset." >> "$GITHUB_STEP_SUMMARY"
