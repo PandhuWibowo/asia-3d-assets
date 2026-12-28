@@ -1,0 +1,32 @@
+{
+  "name": "yellow_box_junction",
+  "title": "Yellow box junction (persimpangan kotak kuning)",
+  "category": "street",
+  "style": "a yellow box, guide lines, arrows, rounded kerbs, pavers, tactile tiles, and manhole covers",
+  "size_m": {
+    "length": 30.0,
+    "width": 30.0,
+    "height": 0.646
+  },
+  "triangles": 121245,
+  "triangles_lod1": 14400,
+  "triangles_lod2": 9294,
+  "parts": [
+    "yellow_box_junction"
+  ],
+  "material": [
+    "asphalt",
+    "road_yellow",
+    "road_white",
+    "iron",
+    "pit",
+    "kerb_black",
+    "kerb_white",
+    "mortar",
+    "pavers",
+    "tactile",
+    "soil_cut",
+    "road_cut",
+    "dry_leaf"
+  ]
+}
