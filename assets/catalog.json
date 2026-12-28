@@ -8424,6 +8424,18 @@
       "road_layers.glb": 18605420,
       "road_layers_lod1.glb": 1841744,
       "road_layers_lod2.glb": 521216
+    },
+    "hero": {
+      "triangles": 1001333,
+      "release": "hero",
+      "files": {
+        "8k": 413500380,
+        "4k": 171987976,
+        "2k": 96068476,
+        "1k": 74654700
+      },
+      "web": 9504204,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/road_layers_hero_{size}.glb"
     }
   },
   {
