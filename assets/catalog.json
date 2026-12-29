@@ -38,12 +38,12 @@
       "triangles": 187370,
       "release": "hero",
       "files": {
-        "8k": 157034196,
-        "4k": 73642888,
-        "2k": 45842592,
-        "1k": 37694908
+        "8k": 175861872,
+        "4k": 74133028,
+        "2k": 44349396,
+        "1k": 37340600
       },
-      "web": 5781900,
+      "web": 5613840,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/apartment_block_hero_{size}.glb"
     }
   },
@@ -101,12 +101,12 @@
       "triangles": 218854,
       "release": "hero",
       "files": {
-        "8k": 81673664,
-        "4k": 34315044,
-        "2k": 18586208,
-        "1k": 13485292
+        "8k": 80852856,
+        "4k": 34141588,
+        "2k": 18539896,
+        "1k": 13473364
       },
-      "web": 2325516,
+      "web": 2330192,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bakso_stall_carved_hero_{size}.glb"
     }
   },
@@ -150,15 +150,15 @@
       "bubble_tea_stand_lod2.glb": 183568
     },
     "hero": {
-      "triangles": 30978,
+      "triangles": 30994,
       "release": "hero",
       "files": {
-        "8k": 35433972,
-        "4k": 13880840,
-        "2k": 7329700,
-        "1k": 5457188
+        "8k": 35486088,
+        "4k": 13830140,
+        "2k": 7267960,
+        "1k": 5433300
       },
-      "web": 1000444,
+      "web": 994440,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bubble_tea_stand_hero_{size}.glb"
     }
   },
@@ -251,12 +251,12 @@
       "triangles": 147148,
       "release": "hero",
       "files": {
-        "8k": 245764036,
-        "4k": 90048500,
-        "2k": 35413396,
-        "1k": 19099112
+        "8k": 245055768,
+        "4k": 89829516,
+        "2k": 35346212,
+        "1k": 19085508
       },
-      "web": 4443616,
+      "web": 4441128,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/cluster_gate_hero_{size}.glb"
     }
   },
@@ -803,15 +803,15 @@
       "kampung_house_lod2.glb": 2005176
     },
     "hero": {
-      "triangles": 136010,
+      "triangles": 136046,
       "release": "hero",
       "files": {
-        "8k": 241568272,
-        "4k": 92233456,
-        "2k": 41182056,
-        "1k": 25882064
+        "8k": 240606152,
+        "4k": 91968804,
+        "2k": 41075572,
+        "1k": 25822508
       },
-      "web": 4781056,
+      "web": 4799384,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/kampung_house_hero_{size}.glb"
     }
   },
@@ -3075,12 +3075,12 @@
       "triangles": 200786,
       "release": "hero",
       "files": {
-        "8k": 35488956,
-        "4k": 17907480,
-        "2k": 12998244,
-        "1k": 11690452
+        "8k": 35467776,
+        "4k": 17957752,
+        "2k": 13073444,
+        "1k": 11706520
       },
-      "web": 1285120,
+      "web": 1290052,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/plastic_chair_hero_{size}.glb"
     }
   },
@@ -4035,12 +4035,12 @@
       "triangles": 185534,
       "release": "hero",
       "files": {
-        "8k": 107476908,
-        "4k": 47913180,
-        "2k": 28246500,
-        "1k": 21886708
+        "8k": 107588680,
+        "4k": 47934520,
+        "2k": 28239088,
+        "1k": 21901472
       },
-      "web": 3801348,
+      "web": 3733168,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gamelan_set_hero_{size}.glb"
     }
   },
@@ -4127,15 +4127,15 @@
       "gong_lod2.glb": 457188
     },
     "hero": {
-      "triangles": 93652,
+      "triangles": 85204,
       "release": "hero",
       "files": {
-        "8k": 44818708,
-        "4k": 17258400,
-        "2k": 8546344,
-        "1k": 5837512
+        "8k": 42359136,
+        "4k": 15956856,
+        "2k": 7606888,
+        "1k": 5000548
       },
-      "web": 991312,
+      "web": 962444,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/gong_hero_{size}.glb"
     }
   },
@@ -4220,12 +4220,12 @@
       "triangles": 110182,
       "release": "hero",
       "files": {
-        "8k": 53982560,
-        "4k": 21106388,
-        "2k": 10433956,
-        "1k": 6915288
+        "8k": 53864168,
+        "4k": 21134212,
+        "2k": 10450964,
+        "1k": 6920572
       },
-      "web": 1200012,
+      "web": 1207920,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/kenong_hero_{size}.glb"
     }
   },
@@ -5332,12 +5332,12 @@
       "triangles": 62636,
       "release": "hero",
       "files": {
-        "8k": 74777400,
-        "4k": 29641896,
-        "2k": 15378708,
-        "1k": 11168724
+        "8k": 73087828,
+        "4k": 29216360,
+        "2k": 15270008,
+        "1k": 11140448
       },
-      "web": 1873676,
+      "web": 1873928,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/monas_hero_{size}.glb"
     }
   },
@@ -6244,15 +6244,15 @@
       "bike_brake_front_lod2.glb": 194216
     },
     "hero": {
-      "triangles": 253016,
+      "triangles": 253014,
       "release": "hero",
       "files": {
-        "8k": 40413192,
-        "4k": 22507304,
-        "2k": 17249388,
-        "1k": 15756456
+        "8k": 43673452,
+        "4k": 23505844,
+        "2k": 17548344,
+        "1k": 15867736
       },
-      "web": 1707604,
+      "web": 1740988,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_{size}.glb"
     }
   },
@@ -6310,15 +6310,15 @@
       "bike_brake_rear_lod2.glb": 245168
     },
     "hero": {
-      "triangles": 317214,
+      "triangles": 317204,
       "release": "hero",
       "files": {
-        "8k": 48980104,
-        "4k": 27723352,
-        "2k": 21443000,
-        "1k": 19675348
+        "8k": 48520524,
+        "4k": 27562364,
+        "2k": 21398004,
+        "1k": 19652452
       },
-      "web": 2118808,
+      "web": 2109172,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_rear_hero_{size}.glb"
     }
   },
@@ -6368,12 +6368,12 @@
       "triangles": 135890,
       "release": "hero",
       "files": {
-        "8k": 33699384,
-        "4k": 16085400,
-        "2k": 10249584,
-        "1k": 8258660
+        "8k": 33609960,
+        "4k": 16077992,
+        "2k": 10248480,
+        "1k": 8257684
       },
-      "web": 1210556,
+      "web": 1214276,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_cassette_hero_{size}.glb"
     }
   },
@@ -6535,15 +6535,15 @@
       "bike_crankset_lod2.glb": 159312
     },
     "hero": {
-      "triangles": 216968,
+      "triangles": 216924,
       "release": "hero",
       "files": {
-        "8k": 38331904,
-        "4k": 20721884,
-        "2k": 15510096,
-        "1k": 14018464
+        "8k": 38088448,
+        "4k": 20642744,
+        "2k": 15499176,
+        "1k": 14035644
       },
-      "web": 1580260,
+      "web": 1575628,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_crankset_hero_{size}.glb"
     }
   },
@@ -6596,15 +6596,15 @@
       "bike_derailleur_lod2.glb": 118300
     },
     "hero": {
-      "triangles": 185732,
+      "triangles": 185730,
       "release": "hero",
       "files": {
-        "8k": 38562188,
-        "4k": 19057856,
-        "2k": 13299632,
-        "1k": 11692340
+        "8k": 37803504,
+        "4k": 18776048,
+        "2k": 13205392,
+        "1k": 11671164
       },
-      "web": 1373792,
+      "web": 1341548,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_derailleur_hero_{size}.glb"
     }
   },
@@ -6662,15 +6662,15 @@
       "bike_fork_lod2.glb": 291468
     },
     "hero": {
-      "triangles": 472426,
+      "triangles": 472440,
       "release": "hero",
       "files": {
-        "8k": 56283964,
-        "4k": 38414240,
-        "2k": 33056724,
-        "1k": 31399292
+        "8k": 55591580,
+        "4k": 38211260,
+        "2k": 32991648,
+        "1k": 31370988
       },
-      "web": 2065196,
+      "web": 2064912,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_fork_hero_{size}.glb"
     }
   },
@@ -6731,12 +6731,12 @@
       "triangles": 909998,
       "release": "hero",
       "files": {
-        "8k": 91597172,
-        "4k": 70529496,
-        "2k": 63794748,
-        "1k": 61532676
+        "8k": 90196848,
+        "4k": 70028548,
+        "2k": 63597148,
+        "1k": 61458856
       },
-      "web": 2873904,
+      "web": 2870276,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_frame_hero_{size}.glb"
     }
   },
@@ -6789,12 +6789,12 @@
       "triangles": 165870,
       "release": "hero",
       "files": {
-        "8k": 38584804,
-        "4k": 17858440,
-        "2k": 11792444,
-        "1k": 10078168
+        "8k": 38124132,
+        "4k": 17728216,
+        "2k": 11750140,
+        "1k": 10068800
       },
-      "web": 1097592,
+      "web": 1089620,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_handlebar_hero_{size}.glb"
     }
   },
@@ -6858,15 +6858,15 @@
       "bike_pedal_lod2.glb": 91640
     },
     "hero": {
-      "triangles": 160796,
+      "triangles": 160734,
       "release": "hero",
       "files": {
-        "8k": 35656944,
-        "4k": 15984012,
-        "2k": 10315260,
-        "1k": 8869440
+        "8k": 35196184,
+        "4k": 15825512,
+        "2k": 10270776,
+        "1k": 8862924
       },
-      "web": 883344,
+      "web": 868396,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_pedal_hero_{size}.glb"
     }
   },
@@ -6938,12 +6938,12 @@
       "triangles": 30240,
       "release": "hero",
       "files": {
-        "8k": 26882544,
-        "4k": 8466140,
-        "2k": 3370508,
-        "1k": 1996932
+        "8k": 27100500,
+        "4k": 8536132,
+        "2k": 3435540,
+        "1k": 1995840
       },
-      "web": 354228,
+      "web": 342332,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_rim_hero_{size}.glb"
     }
   },
@@ -6994,15 +6994,15 @@
       "bike_saddle_lod2.glb": 54976
     },
     "hero": {
-      "triangles": 122706,
+      "triangles": 122702,
       "release": "hero",
       "files": {
-        "8k": 38569404,
-        "4k": 15763784,
-        "2k": 8016100,
-        "1k": 6056064
+        "8k": 41478976,
+        "4k": 16946992,
+        "2k": 8360900,
+        "1k": 6147116
       },
-      "web": 560988,
+      "web": 609928,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_saddle_hero_{size}.glb"
     }
   },
@@ -7052,15 +7052,15 @@
       "bike_seatpost_lod2.glb": 77176
     },
     "hero": {
-      "triangles": 101198,
+      "triangles": 101118,
       "release": "hero",
       "files": {
-        "8k": 33507584,
-        "4k": 13567304,
-        "2k": 7725108,
-        "1k": 6190648
+        "8k": 32747832,
+        "4k": 13289976,
+        "2k": 7624564,
+        "1k": 6156028
       },
-      "web": 755176,
+      "web": 727764,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_seatpost_hero_{size}.glb"
     }
   },
@@ -7112,15 +7112,15 @@
       "bike_shifter_lod2.glb": 78792
     },
     "hero": {
-      "triangles": 81162,
+      "triangles": 81166,
       "release": "hero",
       "files": {
-        "8k": 33108044,
-        "4k": 13171720,
-        "2k": 7256520,
-        "1k": 5645312
+        "8k": 33045624,
+        "4k": 13168860,
+        "2k": 7272796,
+        "1k": 5665380
       },
-      "web": 750312,
+      "web": 749496,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_shifter_hero_{size}.glb"
     }
   },
@@ -7175,15 +7175,15 @@
       "bike_shock_lod2.glb": 124196
     },
     "hero": {
-      "triangles": 204342,
+      "triangles": 204564,
       "release": "hero",
       "files": {
-        "8k": 33973452,
-        "4k": 17546956,
-        "2k": 12493680,
-        "1k": 11002860
+        "8k": 33917812,
+        "4k": 17490080,
+        "2k": 12458456,
+        "1k": 10982912
       },
-      "web": 1178264,
+      "web": 1158572,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_shock_hero_{size}.glb"
     }
   },
@@ -7253,12 +7253,12 @@
       "triangles": 143136,
       "release": "hero",
       "files": {
-        "8k": 56341376,
-        "4k": 25138844,
-        "2k": 15006060,
-        "1k": 11466740
+        "8k": 56560668,
+        "4k": 25266856,
+        "2k": 15100128,
+        "1k": 11519640
       },
-      "web": 1925180,
+      "web": 1940188,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_tyre_hero_{size}.glb"
     }
   },
@@ -7318,12 +7318,12 @@
       "triangles": 270450,
       "release": "hero",
       "files": {
-        "8k": 62177452,
-        "4k": 31471888,
-        "2k": 21326512,
-        "1k": 17597700
+        "8k": 62560180,
+        "4k": 31690884,
+        "2k": 21438388,
+        "1k": 17668548
       },
-      "web": 2423524,
+      "web": 2428840,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_front_hero_{size}.glb"
     }
   },
@@ -7383,12 +7383,12 @@
       "triangles": 273036,
       "release": "hero",
       "files": {
-        "8k": 62519728,
-        "4k": 31666468,
-        "2k": 21466476,
-        "1k": 17716192
+        "8k": 62619488,
+        "4k": 31776428,
+        "2k": 21532100,
+        "1k": 17764776
       },
-      "web": 2428220,
+      "web": 2434148,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_rear_hero_{size}.glb"
     }
   },
@@ -7608,12 +7608,12 @@
       "triangles": 18484,
       "release": "hero",
       "files": {
-        "8k": 13811748,
-        "4k": 4421420,
-        "2k": 1716556,
-        "1k": 964860
+        "8k": 15995668,
+        "4k": 5159956,
+        "2k": 1937988,
+        "1k": 1034680
       },
-      "web": 140556,
+      "web": 156936,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/chili_sauce_hero_{size}.glb"
     }
   },
@@ -7725,12 +7725,12 @@
       "triangles": 17358,
       "release": "hero",
       "files": {
-        "8k": 14668792,
-        "4k": 4693312,
-        "2k": 1786592,
-        "1k": 965152
+        "8k": 16805972,
+        "4k": 5426192,
+        "2k": 2001840,
+        "1k": 1029044
       },
-      "web": 146308,
+      "web": 158676,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/energy_drink_hero_{size}.glb"
     }
   },
@@ -7767,15 +7767,15 @@
       "feature_phone_lod2.glb": 38140
     },
     "hero": {
-      "triangles": 30026,
+      "triangles": 25178,
       "release": "hero",
       "files": {
-        "8k": 26926940,
-        "4k": 8331216,
-        "2k": 3004492,
-        "1k": 1669836
+        "8k": 26921664,
+        "4k": 8251772,
+        "2k": 2900496,
+        "1k": 1548936
       },
-      "web": 256336,
+      "web": 246940,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/feature_phone_hero_{size}.glb"
     }
   },
@@ -7810,12 +7810,12 @@
       "triangles": 16494,
       "release": "hero",
       "files": {
-        "8k": 12532988,
-        "4k": 4112136,
-        "2k": 1640160,
-        "1k": 919360
+        "8k": 13678060,
+        "4k": 4530880,
+        "2k": 1778688,
+        "1k": 965020
       },
-      "web": 136452,
+      "web": 144684,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/fish_sauce_hero_{size}.glb"
     }
   },
@@ -8045,15 +8045,15 @@
       "smartphone_lod2.glb": 76896
     },
     "hero": {
-      "triangles": 14634,
+      "triangles": 9738,
       "release": "hero",
       "files": {
-        "8k": 19800472,
-        "4k": 6110452,
-        "2k": 2099664,
-        "1k": 1040428
+        "8k": 14254216,
+        "4k": 4253788,
+        "2k": 1453612,
+        "1k": 720580
       },
-      "web": 211300,
+      "web": 146628,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/smartphone_hero_{size}.glb"
     }
   },
@@ -9270,12 +9270,12 @@
       "triangles": 238510,
       "release": "hero",
       "files": {
-        "8k": 79894872,
-        "4k": 35020876,
-        "2k": 19751396,
-        "1k": 14577320
+        "8k": 79792680,
+        "4k": 35010228,
+        "2k": 19753484,
+        "1k": 14580784
       },
-      "web": 2549556,
+      "web": 2563416,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bakso_cart_hero_{size}.glb"
     }
   },
@@ -9335,12 +9335,12 @@
       "triangles": 136066,
       "release": "hero",
       "files": {
-        "8k": 54194512,
-        "4k": 22366804,
-        "2k": 11381860,
-        "1k": 7887912
+        "8k": 53827952,
+        "4k": 22257244,
+        "2k": 11352632,
+        "1k": 7882316
       },
-      "web": 1328380,
+      "web": 1323948,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bakso_cart_aluminium_hero_{size}.glb"
     }
   },
@@ -9404,12 +9404,12 @@
       "triangles": 233108,
       "release": "hero",
       "files": {
-        "8k": 72120144,
-        "4k": 33114848,
-        "2k": 19353764,
-        "1k": 14580568
+        "8k": 71798844,
+        "4k": 33009980,
+        "2k": 19311600,
+        "1k": 14565348
       },
-      "web": 2528988,
+      "web": 2531968,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bakso_cart_printed_hero_{size}.glb"
     }
   },
@@ -9584,15 +9584,15 @@
       "delman_lod2.glb": 1281192
     },
     "hero": {
-      "triangles": 228668,
+      "triangles": 221668,
       "release": "hero",
       "files": {
-        "8k": 78205228,
-        "4k": 33144012,
-        "2k": 18840696,
-        "1k": 13995348
+        "8k": 76215044,
+        "4k": 32556468,
+        "2k": 18525420,
+        "1k": 13861180
       },
-      "web": 2571876,
+      "web": 2515272,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delman_hero_{size}.glb"
     }
   },
@@ -9915,12 +9915,12 @@
       "triangles": 278933,
       "release": "hero",
       "files": {
-        "8k": 55142332,
-        "4k": 24460108,
-        "2k": 15937232,
-        "1k": 13201560
+        "8k": 54555060,
+        "4k": 24326160,
+        "2k": 15906036,
+        "1k": 13194996
       },
-      "web": 1658300,
+      "web": 1655228,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/maxi_scooter_elegant_hero_{size}.glb"
     }
   },
@@ -10042,12 +10042,12 @@
       "triangles": 117366,
       "release": "hero",
       "files": {
-        "8k": 100817492,
-        "4k": 40524392,
-        "2k": 22047692,
-        "1k": 17054076
+        "8k": 100417528,
+        "4k": 40438116,
+        "2k": 21957236,
+        "1k": 17001996
       },
-      "web": 3226256,
+      "web": 3220780,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pickup_truck_hero_{size}.glb"
     }
   },
@@ -10099,15 +10099,15 @@
       "underbone_motorcycle_lod2.glb": 397192
     },
     "hero": {
-      "triangles": 912369,
+      "triangles": 912364,
       "release": "hero",
       "files": {
-        "8k": 120198108,
-        "4k": 76648572,
-        "2k": 62849236,
-        "1k": 58112788
+        "8k": 119099220,
+        "4k": 76327500,
+        "2k": 62804880,
+        "1k": 58081568
       },
-      "web": 4588288,
+      "web": 4586660,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/underbone_motorcycle_hero_{size}.glb"
     }
   },
