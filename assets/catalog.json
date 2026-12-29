@@ -10664,15 +10664,15 @@
       "maxi_scooter_sport_lod2.glb": 509040
     },
     "hero": {
-      "triangles": 280193,
+      "triangles": 274539,
       "release": "hero",
       "files": {
-        "8k": 55240476,
-        "4k": 24178856,
-        "2k": 15802640,
-        "1k": 13158560
+        "8k": 55208896,
+        "4k": 23667288,
+        "2k": 15194452,
+        "1k": 12528672
       },
-      "web": 1637552,
+      "web": 1529604,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/maxi_scooter_sport_hero_{size}.glb"
     }
   },
