@@ -1,0 +1,52 @@
+{
+  "name": "pool_deck",
+  "title": "House pool with a wooden deck",
+  "category": "buildings",
+  "style": "light blue mosaic, dark hardwood, planter and frangipani tree, basin 1.40 m deep",
+  "size_m": {
+    "length": 9.9,
+    "width": 6.4666,
+    "height": 4.5656
+  },
+  "triangles": 85973,
+  "parts": [
+    "ground",
+    "water",
+    "deck",
+    "planter",
+    "plants",
+    "tree",
+    "wall",
+    "chair_left",
+    "chair_right",
+    "table"
+  ],
+  "material": [
+    "bark_green",
+    "bark_grey",
+    "chrome",
+    "concrete_bed",
+    "concrete_cut",
+    "deck_dark",
+    "deck_edge",
+    "glass_clear",
+    "lamp_pool",
+    "leaf_frangipani",
+    "leaf_song",
+    "mosaic_sky",
+    "mosaic_sky_floor",
+    "paver_grey",
+    "petal_white",
+    "planter_grey",
+    "plastic_white",
+    "pool_water",
+    "soil_dark",
+    "steel_black",
+    "trim_black",
+    "wall_dark",
+    "wicker_black"
+  ],
+  "triangles_lod1": 29868,
+  "triangles_lod2": 3401,
+  "origin": "the ground around the pool lies at the height 0, the basin goes 1.60 m down"
+}
