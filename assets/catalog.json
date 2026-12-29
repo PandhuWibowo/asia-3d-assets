@@ -7393,6 +7393,191 @@
     }
   },
   {
+    "name": "camera_battery_handle",
+    "title": "Battery handle for a pocket camera",
+    "category": "products",
+    "style": "stands under the camera, woven grip, a wheel turns the stud",
+    "brand": "Rekala",
+    "size_m": {
+      "length": 0.0332,
+      "width": 0.0404,
+      "height": 0.0781
+    },
+    "triangles": 32916,
+    "parts": [
+      "handle",
+      "wheel"
+    ],
+    "material": [
+      "anodized_graphite",
+      "button_dark",
+      "gold_contact",
+      "grip_rubber",
+      "led_teal",
+      "plastic_black",
+      "print_white",
+      "ring_teal",
+      "steel_bright"
+    ],
+    "triangles_lod1": 4094,
+    "triangles_lod2": 1028,
+    "folder": "assets/products/camera_battery_handle",
+    "files": {
+      "camera_battery_handle.glb": 1479636,
+      "camera_battery_handle_lod1.glb": 188572,
+      "camera_battery_handle_lod2.glb": 59840
+    }
+  },
+  {
+    "name": "camera_clip_microphone",
+    "title": "Clip microphone with wind muff",
+    "category": "products",
+    "style": "smoked window over the board, woven steel grille, spring clip, fur",
+    "brand": "Rekala",
+    "size_m": {
+      "length": 0.0313,
+      "width": 0.0614,
+      "height": 0.0432
+    },
+    "triangles": 39072,
+    "parts": [
+      "microphone",
+      "clip",
+      "muff"
+    ],
+    "material": [
+      "anodized_graphite",
+      "board_teal",
+      "button_dark",
+      "chip_black",
+      "fur_0",
+      "fur_1",
+      "fur_2",
+      "fur_3",
+      "fur_4",
+      "gold_contact",
+      "grip_rubber",
+      "led_teal",
+      "part_tan",
+      "plastic_black",
+      "pouch_silver",
+      "print_white",
+      "ring_teal",
+      "smoke_clear",
+      "steel_bright",
+      "tape_amber",
+      "trace_teal",
+      "wire_steel"
+    ],
+    "triangles_lod1": 3444,
+    "triangles_lod2": 954,
+    "folder": "assets/products/camera_clip_microphone",
+    "files": {
+      "camera_clip_microphone.glb": 2666452,
+      "camera_clip_microphone_lod1.glb": 235052,
+      "camera_clip_microphone_lod2.glb": 78324
+    }
+  },
+  {
+    "name": "camera_cover",
+    "title": "Cover for a pocket camera",
+    "category": "products",
+    "style": "open shell with a felt lining, rails, and places for two filters",
+    "brand": "Rekala",
+    "size_m": {
+      "length": 0.0417,
+      "width": 0.0481,
+      "height": 0.1465
+    },
+    "triangles": 22114,
+    "parts": [
+      "cover"
+    ],
+    "material": [
+      "felt_black",
+      "grip_rubber",
+      "plastic_black",
+      "print_white",
+      "ring_teal",
+      "shell_graphite",
+      "steel_bright"
+    ],
+    "triangles_lod1": 4359,
+    "triangles_lod2": 1184,
+    "folder": "assets/products/camera_cover",
+    "files": {
+      "camera_cover.glb": 902872,
+      "camera_cover_lod1.glb": 218220,
+      "camera_cover_lod2.glb": 74884
+    }
+  },
+  {
+    "name": "camera_mini_tripod",
+    "title": "Mini tripod for a pocket camera",
+    "category": "products",
+    "style": "three folding legs that close to a round grip, woven panels, steel pins",
+    "brand": "Rekala",
+    "size_m": {
+      "length": 0.1402,
+      "width": 0.1594,
+      "height": 0.0607
+    },
+    "triangles": 29996,
+    "parts": [
+      "hub",
+      "leg_1",
+      "leg_2",
+      "leg_3"
+    ],
+    "material": [
+      "anodized_graphite",
+      "grip_rubber",
+      "print_white",
+      "ring_teal",
+      "steel_bright"
+    ],
+    "triangles_lod1": 5696,
+    "triangles_lod2": 1664,
+    "folder": "assets/products/camera_mini_tripod",
+    "files": {
+      "camera_mini_tripod.glb": 650540,
+      "camera_mini_tripod_lod1.glb": 150024,
+      "camera_mini_tripod_lod2.glb": 68252
+    }
+  },
+  {
+    "name": "camera_wrist_strap",
+    "title": "Wrist strap for a pocket camera",
+    "category": "products",
+    "style": "two braided cords, soft tab, steel slide",
+    "brand": "Rekala",
+    "size_m": {
+      "length": 0.2305,
+      "width": 0.0592,
+      "height": 0.0071
+    },
+    "triangles": 19466,
+    "parts": [
+      "strap"
+    ],
+    "material": [
+      "cord_black",
+      "grip_rubber",
+      "plastic_black",
+      "print_white",
+      "ring_teal",
+      "steel_bright"
+    ],
+    "triangles_lod1": 3416,
+    "triangles_lod2": 1412,
+    "folder": "assets/products/camera_wrist_strap",
+    "files": {
+      "camera_wrist_strap.glb": 1248196,
+      "camera_wrist_strap_lod1.glb": 143148,
+      "camera_wrist_strap_lod2.glb": 64000
+    }
+  },
+  {
     "name": "chili_sauce",
     "category": "products",
     "title": "Chilli sauce bottle",
@@ -7961,6 +8146,40 @@
       "tea_bottle.glb": 109204,
       "tea_bottle_lod1.glb": 83964,
       "tea_bottle_lod2.glb": 69432
+    }
+  },
+  {
+    "name": "usb_c_cable",
+    "title": "USB-C cable",
+    "category": "products",
+    "style": "braided cable in a coil, woven tie, plugs with eight sides",
+    "brand": "Rekala",
+    "size_m": {
+      "length": 0.0882,
+      "width": 0.14,
+      "height": 0.0066
+    },
+    "triangles": 35342,
+    "parts": [
+      "cable"
+    ],
+    "material": [
+      "anodized_graphite",
+      "cord_black",
+      "gold_contact",
+      "grip_rubber",
+      "plastic_black",
+      "print_white",
+      "steel_bright",
+      "tie_teal"
+    ],
+    "triangles_lod1": 7194,
+    "triangles_lod2": 3472,
+    "folder": "assets/products/usb_c_cable",
+    "files": {
+      "usb_c_cable.glb": 2167744,
+      "usb_c_cable_lod1.glb": 301744,
+      "usb_c_cable_lod2.glb": 152116
     }
   },
   {
