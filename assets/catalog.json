@@ -7969,6 +7969,18 @@
       "camera_mini_tripod.glb": 650540,
       "camera_mini_tripod_lod1.glb": 150024,
       "camera_mini_tripod_lod2.glb": 68252
+    },
+    "hero": {
+      "triangles": 239588,
+      "release": "hero",
+      "files": {
+        "8k": 32341512,
+        "4k": 13484732,
+        "2k": 7868208,
+        "1k": 6183340
+      },
+      "web": 961676,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/camera_mini_tripod_hero_{size}.glb"
     }
   },
   {
