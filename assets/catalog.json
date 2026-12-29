@@ -5199,12 +5199,12 @@
       "triangles": 222692,
       "release": "hero",
       "files": {
-        "8k": 244958444,
-        "4k": 96987668,
-        "2k": 52550624,
-        "1k": 40581452
+        "8k": 244958648,
+        "4k": 96987872,
+        "2k": 52550828,
+        "1k": 40581656
       },
-      "web": 6240908,
+      "web": 6241108,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/office_room_hero_{size}.glb"
     }
   },
