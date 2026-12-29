@@ -11,6 +11,30 @@ const SKIES = {
   deep: [[-1, '#01131c'], [-.5, '#032a38'], [-.1, '#064a5c'], [.15, '#08667a'], [.5, '#0c8a94'], [.8, '#35c0b4'], [.95, '#a8f5e4'], [1, '#ffffff']],
 }
 
+const SUN = new THREE.Vector3(.55, 1.15, .8)
+
+// Light that falls through a leaf from behind, as KHR_materials_diffuse_transmission describes it. three.js does not know that extension yet, so its two sums of soft light are wrapped here:
+// a share of what falls on the back comes out at the front, in the colours of the leaf. The shadow is looked up a little closer to the sun, or every leaf would stand in its own shadow.
+const BEHIND = 'KHR_materials_diffuse_transmission', GIVEN = 'const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material, inout ReflectedLight reflectedLight', HANDED = 'geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight'
+const LEAF = `#include <lights_physical_pars_fragment>
+uniform float behind; uniform vec3 behindTint;
+void RE_Direct_Leaf(const in IncidentLight directLight, ${GIVEN}) {
+  vec3 before = reflectedLight.directDiffuse; RE_Direct_Physical(directLight, ${HANDED});
+  reflectedLight.directDiffuse = mix(reflectedLight.directDiffuse, before + saturate(-dot(geometryNormal, directLight.direction)) * directLight.color * BRDF_Lambert(material.diffuseColor * behindTint), behind);
+}
+void RE_IndirectDiffuse_Leaf(const in vec3 irradiance, ${GIVEN}) {
+  vec3 before = reflectedLight.indirectDiffuse; RE_IndirectDiffuse_Physical(irradiance, ${HANDED});
+  #ifdef USE_ENVMAP
+  reflectedLight.indirectDiffuse = mix(reflectedLight.indirectDiffuse, before + getIBLIrradiance(-geometryNormal) * BRDF_Lambert(material.diffuseColor * behindTint), behind);
+  #endif
+}
+#undef RE_Direct
+#undef RE_IndirectDiffuse
+#define RE_Direct RE_Direct_Leaf
+#define RE_IndirectDiffuse RE_IndirectDiffuse_Leaf`, CLOSER = `{ vec4 kept = worldPosition; worldPosition.xyz += closer;
+#include <shadowmap_vertex>
+worldPosition = kept; }`
+
 export class Viewer {
   constructor(canvas) {
     this.canvas = canvas; this.gl = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); this.gl.setPixelRatio(Math.min(devicePixelRatio, 2)); this.gl.toneMapping = THREE.NeutralToneMapping; this.gl.shadowMap.enabled = true
@@ -20,7 +44,7 @@ export class Viewer {
     this.camera = new THREE.PerspectiveCamera(32, 1, .1, 100); this.orbit = new OrbitControls(this.camera, canvas); this.orbit.enableDamping = true; this.orbit.listenToKeyEvents(canvas); this.orbit.addEventListener('change', () => this.dirty = true)
     // A short press without moving is a question about the part under it
     let down; canvas.addEventListener('pointerdown', e => { down = e.isPrimary ? [e.clientX, e.clientY, e.timeStamp] : null }); canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6 && e.timeStamp - down[2] < 500) this.onpress?.(this.under(e)); down = null })
-    this.grey = { value: 0 }; this.clock = new THREE.Timer(); this.loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/draco/gltf/')); new ResizeObserver(() => this.fit()).observe(canvas.parentElement); this.fit(); this.gl.setAnimationLoop(() => this.tick())
+    this.grey = { value: 0 }; this.closer = { value: new THREE.Vector3() }; this.clock = new THREE.Timer(); this.loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/libs/draco/gltf/')); new ResizeObserver(() => this.fit()).observe(canvas.parentElement); this.fit(); this.gl.setAnimationLoop(() => this.tick())
   }
   /** Clear things show what lies behind them, and an empty page would turn water into white paint. So water gets a sky, and everything else the room and no background. */
   surround(kind) {
@@ -55,7 +79,7 @@ export class Viewer {
   }
   /** Sun, shadow, and floor for things of radius r around mid that stand at the height low. */
   lit(mid, r, low) {
-    this.floor.position.set(mid.x, low - r * .0015, mid.z); this.floor.scale.setScalar(r * 12); this.sun.target.position.copy(mid); this.sun.position.copy(mid).add(new THREE.Vector3(.55, 1.15, .8).multiplyScalar(r * 2)); const c = this.sun.shadow.camera; c.left = c.bottom = -r * 1.35; c.right = c.top = r * 1.35; c.near = r * .1; c.far = r * 6; c.updateProjectionMatrix(); this.sun.shadow.normalBias = r * .002; this.sun.shadow.bias = -.0004
+    this.floor.position.set(mid.x, low - r * .0015, mid.z); this.floor.scale.setScalar(r * 12); this.sun.target.position.copy(mid); this.sun.position.copy(mid).addScaledVector(SUN, r * 2); this.closer.value.copy(SUN).multiplyScalar(r * .004); const c = this.sun.shadow.camera; c.left = c.bottom = -r * 1.35; c.right = c.top = r * 1.35; c.near = r * .1; c.far = r * 6; c.updateProjectionMatrix(); this.sun.shadow.normalBias = r * .002; this.sun.shadow.bias = -.0004
   }
   /** Moves the camera so that the box, or a list of boxes, just fits. back = from the model to the camera. The model keeps turning around its own middle, unless aside lets the camera move to the side as well. */
   frame(box, mid, r, back = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(77), THREE.MathUtils.degToRad(30)), aside) {
@@ -74,7 +98,11 @@ export class Viewer {
   /** Lets a material lose its colours by luminance in linear light, the same sum as tools/monochrome.py. */
   greyable(material) {
     const grey = v => `${v} = mix(${v}, vec3(dot(${v}, vec3(.2126, .7152, .0722))), grey);`
-    material.onBeforeCompile = s => { s.uniforms.grey = this.grey; s.fragmentShader = 'uniform float grey;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + grey('diffuseColor.rgb')).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + grey('totalEmissiveRadiance')); paintable(material, s) }
+    const leaf = material.userData.gltfExtensions?.[BEHIND]; if (leaf) material.customProgramCacheKey = () => 'leaf' + material.onBeforeCompile
+    material.onBeforeCompile = s => {
+      if (leaf) { s.uniforms.behind = { value: leaf.diffuseTransmissionFactor ?? 0 }; s.uniforms.behindTint = { value: new THREE.Color().fromArray(leaf.diffuseTransmissionColorFactor ?? [1, 1, 1]) }; s.uniforms.closer = this.closer; s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', LEAF); s.vertexShader = 'uniform vec3 closer;\n' + s.vertexShader.replace('#include <shadowmap_vertex>', CLOSER) }
+      s.uniforms.grey = this.grey; s.fragmentShader = 'uniform float grey;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + grey('diffuseColor.rgb')).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + grey('totalEmissiveRadiance')); paintable(material, s)
+    }
   }
   mono(on) { this.grey.value = +on; this.sun.color.set(on ? '#fff' : '#fff4e2'); this.dirty = true }
   mesh(on) { this.model?.traverse(m => { if (m.isMesh) for (const x of [m.material].flat()) x.wireframe = on }); this.dirty = true }

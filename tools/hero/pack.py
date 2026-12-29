@@ -1,5 +1,6 @@
 """Writes the textures in every size and puts them into copies of one GLB, so that all sizes share the same shape."""
 import json, os, struct, numpy as np, OpenImageIO as oiio
+import thin
 from bake import fill, say
 def srgb(c): return np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055)
 def half(a): h, w = a.shape[:2]; return ((a[::2, ::2].astype(np.float32) + a[1::2, ::2] + a[::2, 1::2] + a[1::2, 1::2]) / 4) if h > 1 and w > 1 else a
@@ -39,6 +40,6 @@ def swap(source, target, files):
         if i in pictures and pictures[i]["name"] in files: im = pictures[i]; p = files[im["name"]]; b = open(p, "rb").read(); im["mimeType"] = "image/jpeg" if p.endswith("jpg") else "image/png"
         else: b = data[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]]
         blob += b"\0" * (-len(blob) % 4); views.append({**v, "byteOffset": len(blob), "byteLength": len(b)}); blob += b
-    blob += b"\0" * (-len(blob) % 4); j["bufferViews"] = views; j["buffers"] = [{"byteLength": len(blob)}]; t = json.dumps(j, separators=(",", ":")).encode(); t += b" " * (-len(t) % 4)
+    blob += b"\0" * (-len(blob) % 4); j["bufferViews"] = views; j["buffers"] = [{"byteLength": len(blob)}]; thin.note(j); t = json.dumps(j, separators=(",", ":")).encode(); t += b" " * (-len(t) % 4)
     with open(target, "wb") as f: f.write(struct.pack("<4sII", b"glTF", 2, 28 + len(t) + len(blob)) + struct.pack("<I4s", len(t), b"JSON") + t + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
     return os.path.getsize(target)

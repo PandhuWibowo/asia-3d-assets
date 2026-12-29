@@ -4,10 +4,10 @@ Writes hero.webp and hero_closeup.webp. SAMPLES and WIDTH change the quality. A 
 import bpy, importlib.util, math, os, pathlib, sys, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
 from mathutils import Vector
 from stage import Stage
-import large, recipes, views
+import large, recipes, thin, views
 name, normal, hero, out = sys.argv[sys.argv.index("--") + 1:][:4]; WIDTH, SAMPLES = int(os.environ.get("WIDTH", 1800)), int(os.environ.get("SAMPLES", 160)); os.makedirs(out, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); sets = []
-for f in normal, hero: old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f); sets.append([o for o in bpy.data.objects if o not in old])
+for f in normal, hero: old, before = set(bpy.data.objects), set(bpy.data.materials); bpy.ops.import_scene.gltf(filepath=f); sets.append([o for o in bpy.data.objects if o not in old]); thin.glow(f, [m for m in bpy.data.materials if m not in before])
 bpy.context.view_layer.update(); large.coloured(sets[1])
 def triangles(objects):
     """Corners and materials of everything the objects show."""
