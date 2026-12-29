@@ -239,7 +239,7 @@ def bow(mat, w=17., long=(118., 96.), seed=0.):
     S = np.array([(-.35, -w / 2), (.35, -w / 2), (.35, w / 2), (-.35, w / 2)]); S = S if LEVEL[0] else rounded2(S, .3, 2); n = pick(9, 5, 3, 1); k = 21.6 + seed; strip = lambda p, up, size=1.: hose(curve_part(np.asarray(p, float), False, n) * .001, np.asarray(size) * .001, mat, section=S, up=up, exact=True, smooth=60)
     out = [strip([(0, 21.2, 4), (0, 21.4, 11), (0, 19.4, 14.4), (0, 15, 14.4), (0, 12.6, 11), (0, 12.4, 0), (0, 12.6, -11), (0, 15, -14.4), (0, 19.4, -14.4), (0, 21.4, -11), (0, 21.2, -4)], (1, 0, 0))]; t = np.linspace(0, 1, 13)
     for d, a, L, h in ((1, .52, 47., 21.), (-1, .40, 43., 19.)): u, v = L * np.sin(np.pi * t) ** .8, h * np.sin(2 * np.pi * t) * .55; out.append(strip(np.c_[d * (u * math.cos(a) - v * math.sin(a)), k + 2 + .5 * d + 1.6 * (t - .5) + u * math.sin(a) + v * math.cos(a), -2 - 5 * np.sin(np.pi * t) * d], (0, .12 * d, 1)))
-    for d, L in ((1, long[0]), (-1, long[1])): q = np.array([(0, k + 2, -4), (d * 7, k + 3.5, -14), (d * 15, k - 8, -23), (d * 21, 3.6, -33), (d * 26, 1.6, -47), (d * 31, 3.4, -33 - (L - 33) * .55), (d * 33, 1.4, -L)], float); out.append(strip(q, (1, 0, .35 * d)))
+    for d, L in ((1, long[0]), (-1, long[1])): q = np.array([(0, k + 2 + .45 * d, -4), (d * 7, k + 3.5 + .45 * d, -14), (d * 15, k - 8, -23), (d * 21, 3.6, -33), (d * 26, 1.6, -47), (d * 31, 3.4, -33 - (L - 33) * .55), (d * 33, 1.4, -L)], float); out.append(strip(q, (1, 0, .35 * d)))
     knot = within(.0012, block(mm(0, k + 2.4, 0), mm(8.6, 5.2, 9.2), .0036), Field(lambda s, x, z: np.abs(s) - .0068 - .0022 * (np.abs(z) / .009) ** 2, mm(-9, 14, -11), mm(9, 34, 11))); return bag(*out, solid_(knot, .0010, mat, 3000) if LEVEL[0] < 2 else bag())
 # ---------------------------------------------------------------- soft cases and bags
 def stripes(b, side, unit_, extra=(), step=60.):
@@ -263,7 +263,7 @@ def patch(w, h, words, mat="leather_tan", size=7.5):
     return bag(*out)
 def pocket(w, h, deep, mat, r=20.):
     """A flat soft pocket, drawn flat around its middle."""
-    k = deep / 20.; return loft(rect(w, h, r), pick([(0, -2), (0, 9 * k), (.7, 12.5 * k), (2.2, 15.6 * k), (4.6, 17.8 * k), (9, 19.2 * k), (22, 20.4 * k), (45, 21 * k)], [(0, -2), (0, 10 * k), (1.8, 15.4 * k), (6, 18.4 * k), (22, 20.4 * k)], [(0, -2), (0, 11 * k), (5, 18.5 * k)], [(0, -2), (2, 19 * k)]), mat, smooth=62)
+    k = deep / 20.; return loft(rect(w, h, r), pick([(0, -2), (0, 9 * k), (.7, 12.5 * k), (2.2, 15.6 * k), (4.6, 17.8 * k), (9, 19.2 * k), (22, 20.4 * k), (45, 21 * k), (45.6, 21 * k)], [(0, -2), (0, 10 * k), (1.8, 15.4 * k), (6, 18.4 * k), (22, 20.4 * k)], [(0, -2), (0, 11 * k), (5, 18.5 * k)], [(0, -2), (2, 19 * k)]), mat, smooth=62)
 MATERIALS.update(leather_tan=("#8a4f2a", 0, .52, {}), leather_brown=("#5b2f1a", 0, .50, {}), thread_cream=("#d9cdae", 0, .8, {}), gold_foil=("#c9a45a", 1, .34, {}), card_print=("#efe9da", 0, .7, {}))
 def band(line, across, w, t, mat, n=8, smooth=55, taper=None):
     """A flat strap along points (s, x, z) in millimetres; across = the way its width lies at every point, w and t = its width and thickness."""

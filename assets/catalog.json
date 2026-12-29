@@ -3403,6 +3403,68 @@
     }
   },
   {
+    "name": "suitcase_lurik",
+    "title": "Soft suitcase, striped cloth",
+    "category": "gear",
+    "style": "covered with lurik cloth, leather corners, two pockets, and a name tag, invented brand",
+    "brand": "Rantara",
+    "size_m": {
+      "length": 0.2912,
+      "width": 0.4339,
+      "height": 0.6414
+    },
+    "triangles": 112675,
+    "parts": [
+      "body",
+      "front",
+      "pull_middle",
+      "pull_grip",
+      "dial_1",
+      "dial_2",
+      "dial_3",
+      "caster_front_left",
+      "wheel_front_left",
+      "caster_front_right",
+      "wheel_front_right",
+      "caster_rear_left",
+      "wheel_rear_left",
+      "caster_rear_right",
+      "wheel_rear_right"
+    ],
+    "material": [
+      "aluminium_tube",
+      "button_dark",
+      "canvas_cloth",
+      "card_print",
+      "dial_ivory",
+      "gold_foil",
+      "leather_tan",
+      "lining_cloth",
+      "lurik_cloth_cream",
+      "lurik_cloth_indigo",
+      "lurik_cloth_ochre",
+      "lurik_cloth_rust",
+      "print_dark",
+      "print_white",
+      "rubber_black",
+      "steel_bright",
+      "strap_cloth",
+      "tape_cloth",
+      "thread_cream",
+      "trim_dark",
+      "wheel_grey",
+      "zip_teeth"
+    ],
+    "triangles_lod1": 32232,
+    "triangles_lod2": 5400,
+    "folder": "assets/gear/suitcase_lurik",
+    "files": {
+      "suitcase_lurik.glb": 4333300,
+      "suitcase_lurik_lod1.glb": 1119560,
+      "suitcase_lurik_lod2.glb": 198812
+    }
+  },
+  {
     "name": "suitcase_river",
     "title": "Large suitcase",
     "category": "gear",

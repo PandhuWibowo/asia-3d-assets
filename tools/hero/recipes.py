@@ -166,6 +166,11 @@ def net(g, t, b): return cloth(g, t, b, min(max(t.size * .0019, .0016), .0040), 
 def leather(g, t, b):
     m = t.masks(g); w = t.wear; cell, _ = g.dots(420 * g.k, feature="DISTANCE_TO_EDGE"); fold = g.fine(24, 5, .55, stretch=(1, 2.2, 1), warp=1.2, gain=1.6); crack = g.ss((g.fine(60, 4, .6, seed=2) - .5).abs(), .012, .002) * g.ss(m["mid"], .72 - .2 * w, .90 - .2 * w); rub = (m["edge"] * .5 + g.ss(m["big"], .45, .8) * .4 * m["up"]).clamp() * w
     c = g.mix(rub * .45, b["color"], g.mix(.55, b["color"], "#b49a7c")); c = g.mix(crack * .4, c, "#7d6a55"); c = g.mix(m["cav"] * .5, c, g.mix(.75, b["color"], "#0a0705")); return soiled(g, m, dict(color=c, rough=b["rough"] - rub * .12 + (m["mid"] - .5) * .16 + crack * .3, metal=0., height=(g.ss(cell, 0., .12) * .00009 + fold * .0011 - crack * .0004) / g.k), t, .7, .5, .4)
+def hide(g, t, b):
+    """Leather of a bag that is nearly new: small soft grains side by side, a darker line between them, and hardly a crease."""
+    m = t.masks(g); cell, _ = g.dots(640 * g.k, feature="DISTANCE_TO_EDGE"); top = g.ss(cell, .0, .17); rub = (m["edge"] * t.wear).clamp(); soft = g.fine(14, 4, .5, gain=1.4)
+    c = g.mix((1. - top) * .20, b["color"], g.mix(.6, b["color"], "#17100b")); c = g.mix(rub * .30, c, g.mix(.5, b["color"], "#b49a7c")); c = g.mix((m["cav"] * .40).clamp(), c, g.mix(.7, b["color"], "#0a0705"))
+    return soiled(g, m, dict(color=c, rough=b["rough"] + (1. - top) * .12 + (m["mid"] - .5) * .08 - rub * .08, metal=0., height=(top * .00011 + soft * .00035 + g.fine(1500, 2, seed=4) * .00002) / g.k), t, .35, .40, .3)
 def printed(g, t, b):
     m = t.masks(g); w = t.wear; gone = g.ss(g.fine(60, 6, .72, gain=1.5) + m["edge"] * .16, 1.02 - .28 * w, 1.06 - .28 * w); s = scratches(g, .2 + w * .7); c = g.mix((m["big"] * .14 * w).clamp(), b["color"], g.mix(.5, b["color"], "#d9d2be")); c = g.mix((gone * .8 + s * .35).clamp(), c, g.mix(.7, b["color"], "#d2d0c8")); return soiled(g, m, dict(color=c, rough=b["rough"] + gone * .3 + (m["mid"] - .5) * .16 + s * .15, metal=b["metal"], height=(g.fine(300, 2) * .00002 - gone * .00008) / g.k), t, .8, .7, .55)
 def paper(g, t, b): m = t.masks(g); fib = g.fine(380, 5, .75); return soiled(g, m, dict(color=g.mix((m["big"] * .2 + m["edge"] * .3).clamp(), g.mix((fib - .5).abs() * .3, b["color"], "#8d7f63"), g.mix(.6, b["color"], "#c9b48c")), rough=b["rough"], metal=0., height=(fib * .00012 + g.fine(9, 3) * .0006) / g.k), t, .4, .2, .3)
@@ -190,7 +195,7 @@ def fur(g, t, b): m = t.masks(g); n = g.fine(520, 3, .6, stretch=(1, 1, .14)); c
 def mirror(g, t, b): f = film(g, t) * .7; return dict(color=g.mix(f, b["color"], HAZE), rough=.02 + f * .45, metal=1. - f, height=0.)
 def leaf(g, t, b): return {**b, "metal": 0.}
 def alloy(g, t, b): return paint(g, t, b, "#8f9294", 0.)
-KINDS = dict(lacquer=lacquer, enamel=enamel, cast=cast, grained=grained, anodized=anodized, slick=slick, greasy=greasy, rotor=rotor, paint=paint, alloy=alloy, laminate=laminate, bare=bare, chrome=chrome, gilt=gilt, rust=rust, plastic=plastic, rubber=rubber, tyre=tyre, wood=wood, cloth=cloth, knit=knit, net=net, leather=leather, print=printed, paper=paper, food=food, fruit=fruit, liquid=liquid, stone=stone, glass=glass, clear=clear, water=water, mirror=mirror, leaf=leaf, lens=lens, fur=fur)
+KINDS = dict(lacquer=lacquer, enamel=enamel, cast=cast, grained=grained, anodized=anodized, slick=slick, greasy=greasy, rotor=rotor, paint=paint, alloy=alloy, laminate=laminate, bare=bare, chrome=chrome, gilt=gilt, rust=rust, plastic=plastic, rubber=rubber, tyre=tyre, wood=wood, cloth=cloth, knit=knit, net=net, leather=leather, hide=hide, print=printed, paper=paper, food=food, fruit=fruit, liquid=liquid, stone=stone, glass=glass, clear=clear, water=water, mirror=mirror, leaf=leaf, lens=lens, fur=fur)
 # Signs, plates, and labels get finer texture than the rest, dark insides less.
 SHARPER = dict(print=1.7, paper=1.2, glass=.7, clear=.8, mirror=.6, stone=.8, liquid=.6)
 # Settings of single assets for make.py: kinds = {material: kind}, sharper = {material: factor}, budget = triangles, reach, tol, keep_hidden, ground
@@ -211,7 +216,7 @@ SCOOTER = dict(paint="enamel", paint2="enamel", plastic="grained", plastic_smoot
 for n in "elegant", "sport": OWN_SHAPE[f"maxi_scooter_{n}"] = dict(kinds=SCOOTER, tol=.0002, budget=340000, reach=.12, fine=1.6)
 OWN_SHAPE["luxury_mpv"] = dict(kinds=dict(paint="enamel", plastic="grained", plastic_smooth="plastic", screen="plastic", brake_disc="rotor", steel="alloy", plate="plastic", plate_text="plastic", rubber="tyre", fabric="cloth", seat_leather="leather"), tol=.0004, budget=420000)
 OWN_SHAPE["electric_suv"] = dict(kinds=dict(paint="enamel", plastic="grained", trim_dark="grained", plastic_smooth="plastic", screen="plastic", brake_disc="rotor", silver="alloy", fins="paint", plate="plastic", plate_text="plastic", rubber="tyre", seat_leather="leather", piping="leather", seat_belt="cloth", buckle="plastic"), tol=.0004, budget=520000)
-for n in "suitcase_river", "suitcase_horizon", "suitcase_anyaman", "suitcase_terrace", "suitcase_doors", "suitcase_lurik", "leather_weekender", "golf_bag": OWN_SHAPE[n] = dict(kinds=dict(trim_dark="grained", thread_cream="cloth", lurik_cloth_rust="cloth"), budget=420000)
+for n in "suitcase_river", "suitcase_horizon", "suitcase_anyaman", "suitcase_terrace", "suitcase_doors", "suitcase_lurik", "leather_weekender", "golf_bag": OWN_SHAPE[n] = dict(kinds=dict(trim_dark="grained", thread_cream="cloth", lurik_cloth_rust="cloth", **{f"leather_{k}": "hide" for k in ("white", "black", "tan", "brown", "dark")}), budget=420000)
 def settings(name):
     """What OWN_SHAPE says about an asset. The spare parts of the bike take the kinds of the bike."""
     return OWN_SHAPE.get(name) or (dict(kinds=OWN_SHAPE["downhill_bike"]["kinds"], budget=520000) if name.startswith("bike_") else {})
