@@ -4992,12 +4992,12 @@
       "triangles": 1640,
       "release": "hero",
       "files": {
-        "8k": 13842472,
-        "4k": 3967248,
-        "2k": 1179852,
-        "1k": 406332
+        "8k": 13902920,
+        "4k": 3987680,
+        "2k": 1186992,
+        "1k": 408264
       },
-      "web": 107992,
+      "web": 109192,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/glass_door_hero_{size}.glb"
     }
   },
@@ -7145,12 +7145,12 @@
       "triangles": 909998,
       "release": "hero",
       "files": {
-        "8k": 90196848,
-        "4k": 70028548,
-        "2k": 63597148,
-        "1k": 61458856
+        "8k": 73747452,
+        "4k": 54000624,
+        "2k": 47660616,
+        "1k": 45537720
       },
-      "web": 2870276,
+      "web": 2519756,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_frame_hero_{size}.glb"
     }
   },
@@ -7589,15 +7589,15 @@
       "bike_shock_lod2.glb": 124196
     },
     "hero": {
-      "triangles": 204564,
+      "triangles": 198118,
       "release": "hero",
       "files": {
-        "8k": 33917812,
-        "4k": 17490080,
-        "2k": 12458456,
-        "1k": 10982912
+        "8k": 31989900,
+        "4k": 15728364,
+        "2k": 10742688,
+        "1k": 9277924
       },
-      "web": 1158572,
+      "web": 870008,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_shock_hero_{size}.glb"
     }
   },
@@ -8601,15 +8601,15 @@
       "smartphone_lod2.glb": 76896
     },
     "hero": {
-      "triangles": 9738,
+      "triangles": 9690,
       "release": "hero",
       "files": {
-        "8k": 14254216,
-        "4k": 4253788,
-        "2k": 1453612,
-        "1k": 720580
+        "8k": 13020644,
+        "4k": 3977416,
+        "2k": 1401400,
+        "1k": 698384
       },
-      "web": 146628,
+      "web": 144272,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/smartphone_hero_{size}.glb"
     }
   },
@@ -10369,15 +10369,15 @@
       "intercity_bus_lod2.glb": 255168
     },
     "hero": {
-      "triangles": 167913,
+      "triangles": 157905,
       "release": "hero",
       "files": {
-        "8k": 60420288,
-        "4k": 28871536,
-        "2k": 20013832,
-        "1k": 17454184
+        "8k": 59876860,
+        "4k": 28190436,
+        "2k": 19259088,
+        "1k": 16639036
       },
-      "web": 2603612,
+      "web": 2539036,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/intercity_bus_hero_{size}.glb"
     }
   },
@@ -10480,15 +10480,15 @@
       "maxi_scooter_elegant_lod2.glb": 532504
     },
     "hero": {
-      "triangles": 278933,
+      "triangles": 275181,
       "release": "hero",
       "files": {
-        "8k": 54555060,
-        "4k": 24326160,
-        "2k": 15906036,
-        "1k": 13194996
+        "8k": 53736104,
+        "4k": 23655476,
+        "2k": 15327552,
+        "1k": 12640916
       },
-      "web": 1655228,
+      "web": 1545808,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/maxi_scooter_elegant_hero_{size}.glb"
     }
   },
