@@ -99,7 +99,8 @@ def main_deck():
     if L2(): w += [house.rope(side, .010, "chrome", .002, True, 6), house.reveal(door, 0, -.10, "trim_black")]
     p.append(bag(*w).both())
     # the wall where the side deck ends, with its door
-    p.append(bag(plate(np.array([(2.8, 3.8), (3.75, 3.8), (3.75, 6.25), (2.8, 6.25)]), 0, .10, "paint_white", 0).to((4.55, 0, 0), (0, 1, 0), (-1, 0, 0), (0, 0, 1)), *([block_((4.44, 3.26, 4.86), (.05, .70, 1.86), "paint_white", .02), block_((4.41, 3.26, 5.30), (.02, .34, .52), "glass_dark", .05), bar_((4.38, 2.99, 4.74), (4.38, 2.99, 4.94), .010, "chrome")] if L2() else [])).both())
+    z = np.linspace(3.8, 6.25, 9); foot = np.minimum(inner_x(4.5, z) + .06, 3.75)  # it ends inside the side of the hull, which is narrower below
+    p.append(bag(plate(np.vstack([[(2.8, 3.8)], np.stack([foot, z], 1), [(2.8, 6.25)]]), 0, .10, "paint_white", 0).to((4.55, 0, 0), (0, 1, 0), (-1, 0, 0), (0, 0, 1)), *([block_((4.44, 3.17, 4.86), (.05, .66, 1.86), "paint_white", .02), block_((4.41, 3.17, 5.30), (.02, .34, .52), "glass_dark", .05), bar_((4.38, 2.92, 4.74), (4.38, 2.92, 4.94), .010, "chrome")] if L2() else [])).both())
     # behind the saloon: sofa, table, chairs, stair to the upper deck, two steel columns
     p += [sofa((-14.02, 0, MAIN), 4.3, 1.0, pillows=((-1.5, "cushion_navy", 12), (-1.05, "leather_cognac", -8), (1.45, "cushion_navy", -10)) if L2() else ()), table((-12.55, .25, MAIN), 1.05, 2.5)]
     p += [chair((-11.55, x, MAIN), 180 + t) for x, t in ((-.55, 4), (.25, 0), (1.05, -5))] if L3() else []

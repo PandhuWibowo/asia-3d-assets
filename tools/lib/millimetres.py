@@ -40,6 +40,13 @@ def loft(G, line, mat, top=True, low=False, smooth=38, back=None):
         if yes: r = r[np.linalg.norm(r - np.roll(r, 1, 0), axis=1) > 1e-9]; A, T = filled([r[:, [0, 2]]]); q = np.insert(A, 1, r[0, 1], axis=1)[T]; out.append(q[:, ::-1] if turn_ else q)
     q = np.concatenate(out); return Piece(q[np.linalg.norm(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]), axis=1) > 1e-13], mat, smooth=smooth)
 def lathe(line, mat, n=64, edge=.12, **k): return turned(mm(line), mat, n, edge * .001, **k)
+def blunt(g, least=14):
+    """The outline without the thin thorns that a bolder letter gets where a curve meets a straight line."""
+    while len(g) > 3:
+        a, b = np.roll(g, 1, 0) - g, np.roll(g, -1, 0) - g; c = (a * b).sum(1) / np.maximum(np.linalg.norm(a, axis=1) * np.linalg.norm(b, axis=1), 1e-15); i = int(np.argmax(c))
+        if c[i] < math.cos(math.radians(least)): return g
+        g = np.delete(g, i, 0)
+    return g
 def letters(words, high, mat="print_white", track=1.12, bold=.004, thick=.16, around=None):
     """Printed letters, centred; around = radius of the circle on which they stand."""
     k = bpy.data.curves.new("t", "FONT"); k.body = words; k.align_x = "CENTER"; k.align_y = "CENTER"; k.space_character = track; k.resolution_u = pick(5, 2, 1, 1); k.offset = bold; k.font = bpy.data.fonts.load(os.path.join(labels.FONTS, "Inter.woff2"), check_existing=True)
@@ -49,7 +56,7 @@ def letters(words, high, mat="print_white", track=1.12, bold=.004, thick=.16, ar
     while nxt:
         a = min(nxt); g = [a]
         while a in nxt: a = nxt.pop(a); g.append(a)
-        loops.append(V[g[:-1]])
+        loops.append(blunt(V[g[:-1]]))
     inside = lambda p, g: bool(poly(g)(p[0], p[1]) < 0); big = [g for g in loops if area(g) > 0]; out = []
     for g in big:
         p = plate([g] + [h for h in loops if area(h) < 0 and inside(h[0], g)], 0, thick * .001, mat, 0, 30); p.P = p.P[p.N[:, 0, 1] > -.5]  # nobody sees the side they stick to
