@@ -10600,15 +10600,15 @@
       "maxi_scooter_elegant_lod2.glb": 532504
     },
     "hero": {
-      "triangles": 275181,
+      "triangles": 273079,
       "release": "hero",
       "files": {
-        "8k": 53736104,
-        "4k": 23655476,
-        "2k": 15327552,
-        "1k": 12640916
+        "8k": 53595344,
+        "4k": 23547092,
+        "2k": 15224536,
+        "1k": 12553212
       },
-      "web": 1545808,
+      "web": 1532872,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/maxi_scooter_elegant_hero_{size}.glb"
     }
   },
