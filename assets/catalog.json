@@ -9189,12 +9189,12 @@
       "triangles": 536398,
       "release": "hero",
       "files": {
-        "8k": 383169072,
-        "4k": 135522340,
-        "2k": 59761904,
-        "1k": 39643520
+        "8k": 383169308,
+        "4k": 135522576,
+        "2k": 59762140,
+        "1k": 39643756
       },
-      "web": 8297960,
+      "web": 8298180,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/double_yellow_highway_hero_{size}.glb"
     }
   },
@@ -9237,12 +9237,12 @@
       "triangles": 390828,
       "release": "hero",
       "files": {
-        "8k": 605955592,
-        "4k": 196809600,
-        "2k": 70470572,
-        "1k": 35595864
+        "8k": 605955828,
+        "4k": 196809836,
+        "2k": 70470808,
+        "1k": 35596100
       },
-      "web": 13040632,
+      "web": 13040852,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/grooved_highway_hero_{size}.glb"
     }
   },
@@ -9330,12 +9330,12 @@
       "triangles": 364670,
       "release": "hero",
       "files": {
-        "8k": 451699492,
-        "4k": 162338836,
-        "2k": 73261512,
-        "1k": 48961776
+        "8k": 451699728,
+        "4k": 162339072,
+        "2k": 73261748,
+        "1k": 48962016
       },
-      "web": 11504120,
+      "web": 11504336,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/open_highway_hero_{size}.glb"
     }
   },
@@ -9828,12 +9828,12 @@
       "triangles": 563768,
       "release": "hero",
       "files": {
-        "8k": 490502784,
-        "4k": 173622008,
-        "2k": 72559236,
-        "1k": 43256064
+        "8k": 490503024,
+        "4k": 173622248,
+        "2k": 72559472,
+        "1k": 43256300
       },
-      "web": 8708128,
+      "web": 8708348,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/yellow_box_junction_hero_{size}.glb"
     }
   },
