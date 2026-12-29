@@ -11,3 +11,4 @@ What a rider carries, and suitcases and bags for a journey.
 - `suitcase_terrace` has the steps of rice terraces, and a small metal field hut stands on one of them.
 - `suitcase_lurik` is the soft one, covered with lurik, the striped cloth of Yogyakarta and Klaten. It opens near the front, so the half behind is the deep one.
 - `suitcase_horizon` is the small one for the cabin. Its ribs are waves that get narrower up to a metal sun.
+- The shell of `suitcase_anyaman` is pressed like a woven bamboo mat: strips that go over two and under two.
