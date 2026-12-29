@@ -1318,6 +1318,67 @@
     }
   },
   {
+    "name": "pool_night",
+    "title": "House pool for the evening",
+    "category": "buildings",
+    "style": "dark blue mosaic, lamps under water, black granite, steel ladder, curved balustrade, basin 1.40 m deep",
+    "size_m": {
+      "length": 7.768,
+      "width": 5.48,
+      "height": 4.27
+    },
+    "triangles": 45750,
+    "parts": [
+      "ground",
+      "water",
+      "deck",
+      "ladder",
+      "balustrade",
+      "wall_left",
+      "wall_back",
+      "lamps",
+      "plants"
+    ],
+    "material": [
+      "andesite",
+      "bark_green",
+      "chrome",
+      "concrete_bed",
+      "concrete_cut",
+      "deck_amber",
+      "deck_edge",
+      "glass_clear",
+      "granite_black",
+      "lamp_pool",
+      "lamp_strip",
+      "lamp_wall",
+      "leaf_broad",
+      "mosaic_cobalt",
+      "mosaic_cobalt_floor",
+      "paver_sand",
+      "pebble_grey",
+      "plastic_white",
+      "pool_water",
+      "pot_stone",
+      "rubber_black",
+      "slats_dark",
+      "soil_dark",
+      "steel_black",
+      "trim_black",
+      "wall_white",
+      "wood_rail"
+    ],
+    "triangles_lod1": 30815,
+    "triangles_lod2": 5370,
+    "origin": "the ground around the pool lies at the height 0, the basin goes 1.60 m down",
+    "folder": "assets/buildings/pool_night",
+    "files": {
+      "pool_night.glb": 10943268,
+      "pool_night_lod1.glb": 3754604,
+      "pool_night_lod2.glb": 900884
+    }
+  },
+  {
     "name": "shophouse",
     "category": "buildings",
     "title": "Shophouse (ruko)",

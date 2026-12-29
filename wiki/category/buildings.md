@@ -23,6 +23,7 @@ Shop names and brands are invented.
 
 - The pools are those of houses in Indonesia, all of them invented designs.
 - `pool_deck` has light blue mosaic, a deck of dark hardwood, a long planter, and a frangipani tree.
+- `pool_night` is made for the evening: dark blue mosaic, lamps under water, a steel ladder, and a curved balustrade above a line of light.
 - The ground around a pool lies at the height 0 and the basin goes below it, so your terrain needs a hole. The first lines of its script in [`tools/buildings`]({{hub}}/tree/main/tools/buildings) say how large.
 - The water is a part of its own with small still waves. Swap it for the water of your engine, or hide it for an empty pool.
 - Chairs, plants, walls, and other things around the pool are separate parts, so you can hide or move them.
