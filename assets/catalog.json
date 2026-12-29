@@ -6414,6 +6414,18 @@
       "boulders.glb": 2060592,
       "boulders_lod1.glb": 1261444,
       "boulders_lod2.glb": 1222176
+    },
+    "hero": {
+      "triangles": 162096,
+      "release": "hero",
+      "files": {
+        "8k": 155987524,
+        "4k": 53855268,
+        "2k": 19198264,
+        "1k": 9388036
+      },
+      "web": 3846340,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/boulders_hero_{size}.glb"
     }
   },
   {
