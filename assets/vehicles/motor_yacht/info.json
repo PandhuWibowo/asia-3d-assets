@@ -8,7 +8,7 @@
     "width": 7.886,
     "height": 14.47
   },
-  "triangles": 262044,
+  "triangles": 262074,
   "parts": [
     "hull",
     "decks",
@@ -68,6 +68,6 @@
     "wood_varnish",
     "wood_walnut"
   ],
-  "triangles_lod1": 86524,
-  "triangles_lod2": 13772
+  "triangles_lod1": 86554,
+  "triangles_lod2": 13820
 }
