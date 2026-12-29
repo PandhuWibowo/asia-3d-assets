@@ -10,3 +10,4 @@ What a rider carries, and suitcases and bags for a journey.
 - `handle_front` and `handle_rear` of `leather_weekender` fall to the sides, and `flap` opens upwards. The flap is a gunungan, the mountain of the shadow play, standing on its tip.
 - `suitcase_terrace` has the steps of rice terraces, and a small metal field hut stands on one of them.
 - `suitcase_lurik` is the soft one, covered with lurik, the striped cloth of Yogyakarta and Klaten. It opens near the front, so the half behind is the deep one.
+- `suitcase_horizon` is the small one for the cabin. Its ribs are waves that get narrower up to a metal sun.
