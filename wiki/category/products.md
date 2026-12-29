@@ -35,7 +35,7 @@ The shops and groceries use brands invented for this project. They look at home 
 | Tirtala | bottled water | `water_gallon` |
 | Velara | smartphone | `smartphone` |
 | Rekala | pocket camera and its accessories | `pocket_gimbal_camera`, `camera_battery_handle`, `camera_mini_tripod`, `camera_wrist_strap`, `camera_cover`, `camera_clip_microphone`, `usb_c_cable`, `camera_strap_mount`, `camera_pouch` |
-| Rantara | suitcases and bags | `golf_bag` |
+| Rantara | suitcases and bags | `golf_bag`, `suitcase_river` |
 | Kelanara | intercity coaches | `intercity_bus` |
 | Lintaraya | city buses | `city_bus` |
 | Bentala | electric cars | `electric_suv` |

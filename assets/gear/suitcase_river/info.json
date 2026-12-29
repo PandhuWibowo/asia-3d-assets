@@ -1,0 +1,48 @@
+{
+  "name": "suitcase_river",
+  "title": "Large suitcase",
+  "category": "gear",
+  "style": "hard shell with ribs that flow around a stone, invented brand",
+  "brand": "Rantara",
+  "size_m": {
+    "length": 0.2976,
+    "width": 0.5039,
+    "height": 0.7635
+  },
+  "triangles": 146030,
+  "parts": [
+    "body",
+    "front",
+    "pull_middle",
+    "pull_grip",
+    "dial_1",
+    "dial_2",
+    "dial_3",
+    "caster_front_left",
+    "wheel_front_left",
+    "caster_front_right",
+    "wheel_front_right",
+    "caster_rear_left",
+    "wheel_rear_left",
+    "caster_rear_right",
+    "wheel_rear_right"
+  ],
+  "material": [
+    "aluminium_tube",
+    "button_dark",
+    "dial_ivory",
+    "lining_cloth",
+    "print_dark",
+    "print_white",
+    "rubber_black",
+    "shell_grey",
+    "steel_bright",
+    "strap_cloth",
+    "tape_cloth",
+    "trim_dark",
+    "wheel_grey",
+    "zip_teeth"
+  ],
+  "triangles_lod1": 23454,
+  "triangles_lod2": 5252
+}
