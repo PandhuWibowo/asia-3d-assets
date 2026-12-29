@@ -1303,6 +1303,18 @@
       "pool_deck.glb": 13979748,
       "pool_deck_lod1.glb": 3837364,
       "pool_deck_lod2.glb": 686276
+    },
+    "hero": {
+      "triangles": 511871,
+      "release": "hero",
+      "files": {
+        "8k": 306477896,
+        "4k": 136894884,
+        "2k": 78690900,
+        "1k": 60837204
+      },
+      "web": 8776444,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pool_deck_hero_{size}.glb"
     }
   },
   {
