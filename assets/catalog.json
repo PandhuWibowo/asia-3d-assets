@@ -1452,12 +1452,12 @@
       "triangles": 445161,
       "release": "hero",
       "files": {
-        "8k": 254387124,
-        "4k": 115927464,
-        "2k": 69622512,
-        "1k": 55966856
+        "8k": 262239592,
+        "4k": 118285428,
+        "2k": 70212512,
+        "1k": 56097528
       },
-      "web": 7628004,
+      "web": 7664832,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pool_night_hero_{size}.glb"
     }
   },
