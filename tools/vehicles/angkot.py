@@ -3,12 +3,12 @@ import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
 from bus import *
 clear_scene()
 K = .6  # modelled as a small bus, then scaled down
-b = Bus(length=6.3, height=3.1, belt=1.62, top=2.62, sill=.34, front=(1.50, 2.66), axles=(-2.05, 1.95), R=.47, lean=.95, floor=.62, pitch=1.9, corner=.34, scale=K, open_doors=True, coach=False); b.doors = ((b.left(.05), 1.35, 0),)
+b = Bus(length=6.3, height=3.1, belt=1.62, top=2.62, sill=.34, front=(1.50, 2.66), axles=(-2.05, 1.95), R=.47, lean=.95, floor=.62, pitch=1.9, corner=.34, scale=K, open_doors=True, coach=False); b.doors = ((b.left(.05), 1.35, 0),); b.side_lamps = {1: (-1.15, 1.0), -1: (-1.15, .55)}  # clear of the door posts and the panel gaps
 PLAIN.update(bench_vinyl=("#3a2f2b", 0, .5, {}))
 def art():
     c = Canvas(2048, 384, "#1f7f63"); X = lambda s: s / b.S * 2048; Y = lambda z: z / b.height * 384; c.rect(0, Y(1.02), 2048, Y(1.30), "#f2c230"); c.rect(0, Y(.97), 2048, Y(1.0), "#f3ead2")
     for front, d in ((b.left(-b.length / 2), 1), (b.right(-b.length / 2), -1)):
-        c.text("ANGKOT 07", X(front + d * 5.05), Y(1.16), 24, "#1b2a26", .03); c.text("PASAR - TERMINAL", *((X(front + 1.55), Y(1.16), 11, "#1b2a26") if d > 0 else (X(front - 3.45), Y(.86), 13, "#f3ead2")), .02)
+        c.text("ANGKOT 07", X(front + d * 5.05), Y(1.16), 24, "#1b2a26", .03); c.text("PASAR - TERMINAL", *((X(front + 1.55), Y(1.16), 11, "#1b2a26") if d > 0 else (X(front - 3.03), Y(1.16), 11, "#1b2a26")), .02)
         for y in (-.98, -2.72) if d > 0 else (.75, -.98, -2.72): q = X(front + d * (y + b.length / 2)); c.rect(q, Y(.40), q + 1.6, Y(1.62), "#15543f")
     c.text("07", X(b.S / 2), Y(1.16), 30, "#1b2a26", .03); return c
 label("bus_livery", art, .3)

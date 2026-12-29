@@ -9883,9 +9883,9 @@
     ],
     "folder": "assets/vehicles/angkot",
     "files": {
-      "angkot.glb": 1038944,
-      "angkot_lod1.glb": 553332,
-      "angkot_lod2.glb": 193912
+      "angkot.glb": 1038772,
+      "angkot_lod1.glb": 553160,
+      "angkot_lod2.glb": 193740
     },
     "hero": {
       "triangles": 312637,
