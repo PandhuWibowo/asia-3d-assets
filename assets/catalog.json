@@ -6178,12 +6178,12 @@
       "triangles": 53334,
       "release": "hero",
       "files": {
-        "8k": 35083788,
-        "4k": 13611252,
-        "2k": 6202780,
-        "1k": 3670828
+        "8k": 35084024,
+        "4k": 13611488,
+        "2k": 6203016,
+        "1k": 3671064
       },
-      "web": 628820,
+      "web": 629040,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/grass_clump_hero_{size}.glb"
     }
   },
@@ -6524,12 +6524,12 @@
       "triangles": 655956,
       "release": "hero",
       "files": {
-        "8k": 66468804,
-        "4k": 44859000,
-        "2k": 37382424,
-        "1k": 34826164
+        "8k": 66469040,
+        "4k": 44859236,
+        "2k": 37382660,
+        "1k": 34826400
       },
-      "web": 1250512,
+      "web": 1250732,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/rice_sheaf_hero_{size}.glb"
     }
   },
@@ -9099,12 +9099,12 @@
       "triangles": 1135542,
       "release": "hero",
       "files": {
-        "8k": 435520868,
-        "4k": 196765428,
-        "2k": 123921028,
-        "1k": 104357576
+        "8k": 435521472,
+        "4k": 196766032,
+        "2k": 123921628,
+        "1k": 104358180
       },
-      "web": 10070340,
+      "web": 10070924,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/country_road_hero_{size}.glb"
     }
   },
@@ -9566,12 +9566,12 @@
       "triangles": 404988,
       "release": "hero",
       "files": {
-        "8k": 553073440,
-        "4k": 185648324,
-        "2k": 66949332,
-        "1k": 32052920
+        "8k": 553073860,
+        "4k": 185648744,
+        "2k": 66949752,
+        "1k": 32053340
       },
-      "web": 11645676,
+      "web": 11646076,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/three_lane_road_hero_{size}.glb"
     }
   },
