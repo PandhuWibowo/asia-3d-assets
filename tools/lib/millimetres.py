@@ -14,13 +14,25 @@ def rect(w, h, r, c=(0, 0), n=8): w, h, r = w / 2, h / 2, r if r > pick(0, 0, .6
 def pill(w, h, c=(0, 0), n=10): return rect(w, h, min(w, h) / 2 * .999, c, n)
 def box_(w, h, r, c=(0, 0)): w, h = w / 2, h / 2; return poly(mm([(c[0] - w, c[1] - h), (c[0] + w, c[1] - h), (c[0] + w, c[1] + h), (c[0] - w, c[1] + h)]), r * .001)  # rect and pill once more, as fields for solid()
 def slot(w, h, c=(0, 0)): d = abs(w - h) / 2; e = (d, 0) if w > h else (0, d); return bar(mm([(c[0] - e[0], c[1] - e[1]), (c[0] + e[0], c[1] + e[1])]), min(w, h) * .0005)
+def smaller(G, d):
+    """Moves an outline inwards. A round corner that is smaller than d ends in a point, where the two sides next to it meet."""
+    q = shrink(G, d); n = len(G); e = unit(np.roll(G, -1, 0) - G)
+    for _ in range(4):
+        s = np.roll(q, -1, 0) - q; gone = dot(s, e) < -1e-9
+        if not gone.any() or gone.all(): return q
+        for i in np.flatnonzero(gone & ~np.roll(gone, 1)):
+            j = i
+            while gone[j % n]: j += 1
+            a, u, b, w = q[i - 1], e[i - 1], q[j % n], e[j % n]; turn = u[0] * w[1] - u[1] * w[0]
+            if abs(turn) > 1e-6: q[np.arange(i, j + 1) % n] = a + u * (((b - a)[0] * w[1] - (b - a)[1] * w[0]) / turn)
+    return q
 def loft(G, line, mat, top=True, low=False, smooth=38, back=None):
     """An outline that shrinks on its way outwards: line = [(how much smaller, height), ...] in millimetres, from the bottom to the top."""
-    G = simpler(np.asarray(G, float), solid.LOOSE[LEVEL[0]]); G = G if area(G) > 0 else G[::-1]; rows = [np.insert(shrink(G, d * .001) if d else G, 1, x * .001, axis=1) for d, x in line][::-1]; out = []
+    G = simpler(np.asarray(G, float), solid.LOOSE[LEVEL[0]]); G = G if area(G) > 0 else G[::-1]; rows = [np.insert(smaller(G, d * .001) if d else G, 1, x * .001, axis=1) for d, x in line][::-1]; out = []
     for a, b in zip(rows, rows[1:]): c, d = np.roll(a, -1, 0), np.roll(b, -1, 0); out += [np.stack([a, c, b], 1), np.stack([c, d, b], 1)]
     for r, yes, turn_ in ((rows[0], top, True), (rows[-1], low, False)):
-        if yes: A, T = filled([r[:, [0, 2]]]); q = np.insert(A, 1, r[0, 1], axis=1)[T]; out.append(q[:, ::-1] if turn_ else q)
-    return Piece(np.concatenate(out), mat, smooth=smooth)
+        if yes: r = r[np.linalg.norm(r - np.roll(r, 1, 0), axis=1) > 1e-9]; A, T = filled([r[:, [0, 2]]]); q = np.insert(A, 1, r[0, 1], axis=1)[T]; out.append(q[:, ::-1] if turn_ else q)
+    q = np.concatenate(out); return Piece(q[np.linalg.norm(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]), axis=1) > 1e-13], mat, smooth=smooth)
 def lathe(line, mat, n=64, edge=.12, **k): return turned(mm(line), mat, n, edge * .001, **k)
 def letters(words, high, mat="print_white", track=1.12, bold=.004, thick=.16, around=None):
     """Printed letters, centred; around = radius of the circle on which they stand."""

@@ -54,8 +54,8 @@ def bag(*pieces):
     """Several pieces as one."""
     out = []
     for p in pieces: out += [p] if isinstance(p, Piece) else [bag(*p)] if p else []
-    q = object.__new__(Piece)
-    for k in "PNUM": setattr(q, k, np.concatenate([getattr(p, k) for p in out]))
+    q = object.__new__(Piece); none = dict(P=np.zeros((0, 3, 3)), N=np.zeros((0, 3, 3)), U=np.zeros((0, 3, 2)), M=np.zeros(0, int))
+    for k in "PNUM": setattr(q, k, np.concatenate([getattr(p, k) for p in out]) if out else none[k])
     return q
 def to_object(name, *pieces, at=(0, 0, 0)):
     """A Blender object whose origin sits at `at`. Triangles without texture coordinates get box projected ones, 1 unit = 1 metre."""
@@ -196,11 +196,17 @@ def solid(f, h, mat, count=None, smooth=38, true=True, out_of=None, exact=False,
     if true: p = settle(f, p, h)
     if crisp: p = onto_edges(f, p, T, h, 2)
     q = Piece(p[T], mat, smooth=smooth)
-    if exact and not LEVEL[0]:
-        e = h * .5; g = lambda a: np.stack([f(*(a[:, k] + (e if k == i else 0) for k in range(3))) - f(*(a[:, k] - (e if k == i else 0) for k in range(3))) for i in range(3)], 1); order = np.lexsort(np.floor(p / .04).astype(int).T); n = np.empty_like(p)
-        for part, a in zip(np.array_split(order, len(order) // 2000 + 1), POOL.map(lambda i: g(p[i]), np.array_split(order, len(order) // 2000 + 1))): n[part] = a
-        n = unit(n)[T]; q.N = np.where((dot(n, q.N) > math.cos(math.radians(smooth * .6)))[..., None], n, q.N)
+    if exact and not LEVEL[0]: q.N = true_normals(f, p, T, h, q.N, math.cos(math.radians(smooth * .6)))
     return q
+def true_normals(f, p, T, h, N, near):
+    """Normals from the field itself, where they fit the shading N. A point on a rounded rim leans as the rim does, and a long triangle of the flat side next to it would carry that lean far into the flat side. There the normal does not change evenly between the corner and the middle of the triangle, and the corner gets the normal that the inside of its own triangle leads to."""
+    def at(a, e):
+        order = np.lexsort(np.floor(a / .04).astype(int).T); parts = np.array_split(order, len(order) // 2000 + 1); out = np.empty_like(a)
+        for part, n in zip(parts, POOL.map(lambda i: slope(f, a[i], e), parts)): out[part] = n
+        return unit(out)
+    P = p[T]; c = P.mean(1); n = at(p, h * .5)[T]; way = unit(2 * at(((P + c[:, None]) / 2).reshape(-1, 3), h * .12).reshape(-1, 3, 3) - at(c, h * .12)[:, None]); F = unit(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]))[:, None]
+    long = np.linalg.norm(P - np.roll(P, 1, 1), axis=2).max(1)[:, None]; even = np.linalg.norm(n - way, axis=2) < np.minimum(.026, 1.6e-4 / long)  # a lean of one degree at the end of a side bends it by two thousandths of its length
+    return np.where((even & (dot(n, N) > near))[..., None], n, np.where((~even & (dot(way, F) > near))[..., None], way, N))
 def by_place(p):
     """Groups of points that lie close together, so that a field can skip everything far away from them."""
     key = np.floor(p / .04).astype(int); order = np.lexsort(key.T); cuts = np.flatnonzero(np.any(np.diff(key[order], axis=0), axis=1)) + 1; return [g for part in np.split(order, cuts) for g in np.array_split(part, len(part) // 3000 + 1)]

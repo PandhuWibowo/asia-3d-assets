@@ -16,7 +16,7 @@ def plug(place, way):
     fine = LEVEL[0] < 2; w, h, c = 5.9, 3.15, 1.7; G = rounded2(mm([(-w + c, -h), (w - c, -h), (w, -h + c), (w, h - c), (w - c, h), (-w + c, h), (-w, h - c), (-w, -h + c)]), .0006, 5); out = [loft(G, [(1.5, 0), (.4, .9), (0, 2.2), (0, 18.6), (.35, 19.4), (1.1, 19.8)], "anodized_graphite", low=True)]
     out += [plate([pill(8.3, 2.5), pill(7.6, 1.85)], .0197, .0266, "steel_bright", .00018), plate(pill(8.0, 2.2), .0197, .0200, "plastic_black", 0)]
     if fine: out += [plate(rect(6.6, .72, .16), .0199, .0259, "plastic_black", .0001), *(plate(rect(.26, .80, .02, (x, 0)), .0215, .0254, "gold_contact", 0) for x in np.arange(-5, 6) * .52), on(bag(mark(3.5)), ((1, 0, 0), (0, 0, 1), (0, 1, 0)), 0, 0, 0).move(0, .0112, .00001 + h * .001)]
-    ribs = [(1.9, -9.6)] + ([q for i in range(5) for q in ((2.15 + i * .13, -9.4 + i * 1.75), (2.35 + i * .13, -9.0 + i * 1.75), (2.35 + i * .13, -8.2 + i * 1.75), (1.95 + i * .13, -7.95 + i * 1.75))] if fine else [(2.2, -9.4), (2.9, -.5)]) + [(2.9, .3)]; out.append(turned(mm(ribs), "grip_rubber", 28, .00012))
+    ribs = [(1.9, -9.6)] + ([q for i in range(5) for q in ((2.15 + i * .13, -9.4 + i * 1.75), (2.35 + i * .13, -9.0 + i * 1.75), (2.35 + i * .13, -8.2 + i * 1.75), (1.95 + i * .13, -7.95 + i * 1.75))] if fine else [(2.2, -9.4), (2.9, -.5)]) + [(2.9, .3)]; out.append(turned(mm(ribs), "grip_rubber", pick(60, 28), .00012))
     d = unit(np.array(way, float)); return bag(*out).to(mm(*place, h + .04), (-d[1], d[0], 0), (d[0], d[1], 0), (0, 0, 1))
 def way():
     """The cable from sleeve to sleeve."""

@@ -7403,7 +7403,7 @@
       "width": 0.0404,
       "height": 0.0781
     },
-    "triangles": 32916,
+    "triangles": 32612,
     "parts": [
       "handle",
       "wheel"
@@ -7423,7 +7423,7 @@
     "triangles_lod2": 1028,
     "folder": "assets/products/camera_battery_handle",
     "files": {
-      "camera_battery_handle.glb": 1479636,
+      "camera_battery_handle.glb": 1453492,
       "camera_battery_handle_lod1.glb": 188572,
       "camera_battery_handle_lod2.glb": 59840
     }
@@ -7436,10 +7436,10 @@
     "brand": "Rekala",
     "size_m": {
       "length": 0.0313,
-      "width": 0.0614,
+      "width": 0.0611,
       "height": 0.0432
     },
-    "triangles": 39072,
+    "triangles": 43572,
     "parts": [
       "microphone",
       "clip",
@@ -7473,9 +7473,9 @@
     "triangles_lod2": 954,
     "folder": "assets/products/camera_clip_microphone",
     "files": {
-      "camera_clip_microphone.glb": 2666452,
+      "camera_clip_microphone.glb": 3125076,
       "camera_clip_microphone_lod1.glb": 235052,
-      "camera_clip_microphone_lod2.glb": 78324
+      "camera_clip_microphone_lod2.glb": 78328
     }
   },
   {
@@ -7595,7 +7595,7 @@
       "width": 0.0838,
       "height": 0.1492
     },
-    "triangles": 51696,
+    "triangles": 51504,
     "parts": [
       "mount",
       "arm",
@@ -7622,7 +7622,7 @@
     "triangles_lod2": 2391,
     "folder": "assets/products/camera_strap_mount",
     "files": {
-      "camera_strap_mount.glb": 1954904,
+      "camera_strap_mount.glb": 1938068,
       "camera_strap_mount_lod1.glb": 337608,
       "camera_strap_mount_lod2.glb": 132332
     }
@@ -7638,7 +7638,7 @@
       "width": 0.0592,
       "height": 0.0071
     },
-    "triangles": 19466,
+    "triangles": 19406,
     "parts": [
       "strap"
     ],
@@ -7654,7 +7654,7 @@
     "triangles_lod2": 1412,
     "folder": "assets/products/camera_wrist_strap",
     "files": {
-      "camera_wrist_strap.glb": 1248196,
+      "camera_wrist_strap.glb": 1243164,
       "camera_wrist_strap_lod1.glb": 143148,
       "camera_wrist_strap_lod2.glb": 64000
     }
@@ -8241,7 +8241,7 @@
       "width": 0.14,
       "height": 0.0066
     },
-    "triangles": 35342,
+    "triangles": 35278,
     "parts": [
       "cable"
     ],
@@ -8255,12 +8255,12 @@
       "steel_bright",
       "tie_teal"
     ],
-    "triangles_lod1": 7194,
+    "triangles_lod1": 7186,
     "triangles_lod2": 3472,
     "folder": "assets/products/usb_c_cable",
     "files": {
-      "usb_c_cable.glb": 2167744,
-      "usb_c_cable_lod1.glb": 301744,
+      "usb_c_cable.glb": 2160160,
+      "usb_c_cable_lod1.glb": 301024,
       "usb_c_cable_lod2.glb": 152116
     }
   },

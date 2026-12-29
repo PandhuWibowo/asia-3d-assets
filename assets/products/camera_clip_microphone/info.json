@@ -6,10 +6,10 @@
   "brand": "Rekala",
   "size_m": {
     "length": 0.0313,
-    "width": 0.0614,
+    "width": 0.0611,
     "height": 0.0432
   },
-  "triangles": 39072,
+  "triangles": 43572,
   "parts": [
     "microphone",
     "clip",
