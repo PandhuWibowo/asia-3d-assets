@@ -4,7 +4,7 @@ from building import *
 def build(b):
     W, Y, D, H = 5, -3.4, 4, 4.2; b.part = "ground"; b.box("paving_red", -5.6, 5.6, -6.6, 4.4, 0, .12)
     b.part = "walls"; b.box("tiles_red", -W, -W + 2.2, Y - .2, D, .12, H + .5); b.box("wall_cream", W - .25, W, Y, D, .12, H); b.box("wall_cream", -W + 2.2, W - .25, D - .2, D, .12, H); b.box("glass_blue", -W + 2.2, W - .25, Y + .15, Y + .2, .12, 3.2); b.box("roof_slab", -W + 2.2, W - .25, Y + .2, D - .2, H - .3, H - .15)
-    b.part = "frame"; [b.box("wood_dark", x - .05, x + .05, Y + .04, Y + .2, .12, 3.2) for x in np.linspace(-W + 2.25, W - .3, 6)]; b.box("wood_dark", -W + 2.2, W - .25, Y + .04, Y + .2, .12, .3)
+    b.part = "frame"; [b.box("wood_dark", x - .05, x + .05, Y + .04, Y + .215, .12, 3.2) for x in np.linspace(-W + 2.253, W - .303, 6)]; b.box("wood_dark", -W + 2.21, W - .26, Y + .05, Y + .208, .12, .3)
     b.part = "canopy"; b.box("wood_dark", -W + 2.2, W + .1, Y - 1.2, Y + .3, 3.2, 3.32, bottom=True); b.box("cladding_brown", -W + 2.2, W + .05, Y - .02, Y + .3, 3.32, H + .05)
     if b.level < 2: [b.box("wood_warm", x - .05, x + .05, Y - 1.24, Y + .02, 3.32, 3.5) for x in np.linspace(-W + 2.3, W, b.pick(30, 15))]
     b.part = "sign"; b.text("sign_white", "KOPI & ROTI", (1.1, Y - .06, 3.58), .46, depth=.06)

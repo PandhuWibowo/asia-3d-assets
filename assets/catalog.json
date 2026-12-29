@@ -457,9 +457,9 @@
     ],
     "folder": "assets/buildings/coffee_shop_glass",
     "files": {
-      "coffee_shop_glass.glb": 329872,
-      "coffee_shop_glass_lod1.glb": 270740,
-      "coffee_shop_glass_lod2.glb": 206308
+      "coffee_shop_glass.glb": 329852,
+      "coffee_shop_glass_lod1.glb": 270720,
+      "coffee_shop_glass_lod2.glb": 206292
     },
     "hero": {
       "triangles": 47890,
@@ -8029,9 +8029,9 @@
     "triangles_lod2": 2301,
     "folder": "assets/products/camera_pouch",
     "files": {
-      "camera_pouch.glb": 1226448,
-      "camera_pouch_lod1.glb": 208376,
-      "camera_pouch_lod2.glb": 114228
+      "camera_pouch.glb": 1226324,
+      "camera_pouch_lod1.glb": 208024,
+      "camera_pouch_lod2.glb": 113844
     }
   },
   {
