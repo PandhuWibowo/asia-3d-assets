@@ -16,14 +16,15 @@ def labels(T, n):
         if (new == lab).all(): return np.unique(lab[T[:, 0]], return_inverse=True)[1].ravel()
         lab = new
 def eased(q, widest=32., least=1.5):
-    """Smooth normals where flat strips stand for a curve, like the eight sides of a small pipe. One fold alone, like a roof, stays sharp: a curve needs a strip that turns the same way on both sides. An edge whose two sides already share their normals, like those of a windscreen, is left as it is."""
+    """Smooth normals where flat strips stand for a curve, like the eight sides of a small pipe. One fold alone, like a roof, stays sharp: a curve needs a strip that turns the same way on both sides. An edge whose two sides already share their normals is left as it is, and so is a face that is shaded round already, like a windscreen: the rim of a pane must not pull at the reflections beside it."""
     P = q["P"].astype(float); n = len(P); first, v = ids(P); v = v.reshape(n, 3); nv = len(first); c = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); size = np.linalg.norm(c, axis=1); F = c / np.maximum(size, 1e-14)[:, None]; a, b = v, np.roll(v, -1, 1); key = np.minimum(a, b).ravel() * nv + np.maximum(a, b).ravel(); _, e, count = np.unique(key, return_inverse=True, return_counts=True); e = e.ravel(); order = np.argsort(e, kind="stable"); ends = np.cumsum(count); two = count == 2
     i, j = order[ends[two] - 2], order[ends[two] - 1]; f1, f2 = i // 3, j // 3; Q = q["N"].astype(float).reshape(-1, 3); after = lambda k: k - k % 3 + (k % 3 + 1) % 3; broken = np.minimum(dot(Q[i], Q[after(j)]), dot(Q[after(i)], Q[j])) < math.cos(math.radians(.3)); ang = np.degrees(np.arccos(np.clip(dot(F[f1], F[f2]), -1, 1))); flat = ang < least / 3; facet = np.arange(n)
     while True:  # triangles that lie in one plane belong together
         new = facet.copy(); m = np.minimum(new[f1[flat]], new[f2[flat]]); np.minimum.at(new, f1[flat], m); np.minimum.at(new, f2[flat], m); new = new[new]
         if (new == facet).all(): break
         facet = new
-    bend = (ang > least) & (ang < widest) & broken; pairs = np.unique(np.sort(np.stack([facet[f1[bend]], facet[f2[bend]]], 1), 1), axis=0)
+    own = q["N"].astype(float); smooth = np.zeros(n, bool); smooth[facet[(dot(own, np.roll(own, 1, 1)) < math.cos(math.radians(least / 10))).any(1)]] = True
+    bend = (ang > least) & (ang < widest) & broken & ~smooth[facet[f1]] & ~smooth[facet[f2]]; pairs = np.unique(np.sort(np.stack([facet[f1[bend]], facet[f2[bend]]], 1), 1), axis=0)
     if not len(pairs): return q
     near = np.bincount(pairs.ravel(), minlength=n); curve = near >= 2; ok = curve[pairs].any(1); curve[pairs[ok].ravel()] = True; good = set(map(int, pairs[ok][:, 0] * n + pairs[ok][:, 1])); N = q["N"].astype(float).copy(); plain = dot(N, F[:, None]) > .9995; r = v.ravel(); order = np.argsort(r, kind="stable"); deg = np.bincount(r, minlength=nv); begin = np.r_[0, np.cumsum(deg)[:-1]]; w = np.arccos(np.clip(-dot(unit(np.roll(P, -1, 1) - P), np.roll(unit(np.roll(P, -1, 1) - P), 1, 1)), -1, 1)) * size[:, None]
     table = np.sort(np.fromiter(good, np.int64, len(good))) if good else np.array([-1])
