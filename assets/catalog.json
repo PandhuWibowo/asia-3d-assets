@@ -10667,15 +10667,15 @@
       "underbone_motorcycle_lod2.glb": 397192
     },
     "hero": {
-      "triangles": 912364,
+      "triangles": 912369,
       "release": "hero",
       "files": {
-        "8k": 119099220,
-        "4k": 76327500,
-        "2k": 62804880,
-        "1k": 58081568
+        "8k": 112441380,
+        "4k": 69549828,
+        "2k": 55971792,
+        "1k": 51215028
       },
-      "web": 4586660,
+      "web": 4276568,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/underbone_motorcycle_hero_{size}.glb"
     }
   },
