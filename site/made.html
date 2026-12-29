@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made with Asia 3D Assets</title>
+<meta name="description" content="Games and videos that other people made with the free models of Asia 3D Assets, and what they wrote about the pack.">
+<meta property="og:title" content="Made with Asia 3D Assets">
+<meta property="og:description" content="Games and videos that other people made with the free models of the pack.">
+<meta property="og:image" content="https://pandhuwibowo.github.io/asia-3d-assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc61a">
+<script>try { const t = localStorage.theme; if (t) document.documentElement.dataset.theme = t } catch {}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans@6.0.0/index.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script type="module" src="made.js"></script>
+</head>
+<body class="made">
+<a class="skip" href="#games">Skip to the games</a>
+<header class="hero">
+  <nav class="top" aria-label="Project">
+    <a class="name" href="./">Asia 3D Assets</a>
+    <a href="made.html" aria-current="page">Made with it</a>
+    <a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki">Wiki</a>
+    <a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Add-an-asset">Add an asset</a>
+    <a href="https://github.com/PandhuWibowo/asia-3d-assets">GitHub</a>
+    <button id="theme" type="button">Dark</button>
+  </nav>
+  <div class="lead">
+    <h1>Where the models went</h1>
+    <p>People took {{models}} of the models into {{games_count}} games and {{videos_count}} videos. Everything here links to the person who made it.</p>
+    <a class="play" href="https://github.com/PandhuWibowo/asia-3d-assets/discussions/new?category=show-and-tell">Show what you made</a>
+  </div>
+</header>
+<main>
+  <section id="games">
+    <h2>Games</h2>
+    <p>They all run in the browser. The pictures are the models that each game uses.</p>
+{{games}}
+  </section>
+  <section id="videos">
+    <h2>Videos</h2>
+    <p>Press one to watch it here. YouTube is only contacted after that.</p>
+    <div class="films">
+{{videos}}
+    </div>
+  </section>
+  <section id="posts">
+    <h2>Posts about the pack</h2>
+    <ul class="posts">
+{{posts}}
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>Did you use a model in a game, a video, or something else? <a href="https://github.com/PandhuWibowo/asia-3d-assets/discussions/new?category=show-and-tell">Show it</a> and it gets a place here.</p>
+  <p>Is something wrong, or would you rather not be on this page? <a href="https://github.com/PandhuWibowo/asia-3d-assets/issues/new?title=Made%20with%20it%3A%20">Say so</a> and we change it.</p>
+</footer>
+<dialog id="screen" class="screen" aria-labelledby="s-title">
+  <div class="bar"><h2 id="s-title"></h2><a id="s-link">YouTube</a><button id="s-close" type="button">Close</button></div>
+  <div id="s-film"></div>
+</dialog>
+</body>
+</html>

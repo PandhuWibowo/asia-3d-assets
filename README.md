@@ -137,6 +137,8 @@ Then ask for "a food cart with fewer than 5,000 triangles". [Use with an assista
 
 It is also an example to take apart. The [source](site/play) is plain JavaScript with three.js, without a build step, and [play.py](tools/site/play.py) shows how to make the models light enough for the web.
 
+Other people build with the models too. [Made with it](https://pandhuwibowo.github.io/asia-3d-assets/made.html) shows their games and videos, with a link to each maker.
+
 ## Landmarks, where they really stand
 
 Each landmark is full size and stores its coordinates and bearing. Click a point to see its name and height.
