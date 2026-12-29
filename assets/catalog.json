@@ -8663,15 +8663,15 @@
       "store_shelf_lod2.glb": 14216
     },
     "hero": {
-      "triangles": 117874,
+      "triangles": 118252,
       "release": "hero",
       "files": {
-        "8k": 41186080,
-        "4k": 16785496,
-        "2k": 9062432,
-        "1k": 6609796
+        "8k": 40950428,
+        "4k": 16694856,
+        "2k": 9028904,
+        "1k": 6590896
       },
-      "web": 910668,
+      "web": 901436,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/store_shelf_hero_{size}.glb"
     }
   },
