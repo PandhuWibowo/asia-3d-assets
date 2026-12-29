@@ -22,7 +22,7 @@ def away(P, mat, smooth=60):
 def cloth(u, x, out, mat, smooth=60): U, X = np.meshgrid(u, x, indexing="ij"); return away(quads(skin(U, X, out if np.ndim(out) < 1 else np.asarray(out)[:, None]))[0], mat, smooth)
 def lying(p, u, x):
     """A flat thing laid onto the cloth: its middle comes to the place (u, x), its upper side towards the zip."""
-    q = p.P * 1000; return dressed(skin(u - q[..., 2], x + q[..., 0], q[..., 1] + .06), p)
+    q = p.P * 1000; return dressed(skin(u - q[..., 2], x + q[..., 0], q[..., 1] + .16), p)
 def dressed(P, p): q = Piece(P, "print_white", smooth=30); q.M = p.M.copy(); return q
 def seam(u, x, mat, out=.10, **k):
     """A seam along the cloth."""
