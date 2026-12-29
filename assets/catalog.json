@@ -6647,6 +6647,18 @@
       "pond.glb": 1492804,
       "pond_lod1.glb": 1355880,
       "pond_lod2.glb": 1302276
+    },
+    "hero": {
+      "triangles": 381055,
+      "release": "hero",
+      "files": {
+        "8k": 312940756,
+        "4k": 110367280,
+        "2k": 45804784,
+        "1k": 28515568
+      },
+      "web": 2520588,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pond_hero_{size}.glb"
     }
   },
   {
