@@ -35,7 +35,7 @@ def make(m):
         facade(m, "mint_wall", L, H, holes, t, back=True)
         for k, h in enumerate(holes):
             a, c, b, d = h; i = k // 2; p, q, lo, hi = a - .2, b + .2, c - .2 if c else 0, d + .2; m.quad("dark_room", (p, 1.0, lo), (q, 1.0, lo), (q, 1.0, hi), (p, 1.0, hi)); m.quad("dark_room", (p, t, lo), (p, 1.0, lo), (p, 1.0, hi), (p, t, hi)); m.quad("dark_room", (q, 1.0, lo), (q, t, lo), (q, t, hi), (q, 1.0, hi)); m.quad("dark_room" if c else "tile_floor", (p, t, lo), (q, t, lo), (q, 1.0, lo), (p, 1.0, lo)); m.quad("dark_room", (p, 1.0, hi), (q, 1.0, hi), (q, t, hi), (p, t, hi)); [m.box("wood_black", p, q, 0) for p, q in (((a + .04, .08, (c + d) / 2), (.08, .2, d - c)), ((b - .04, .08, (c + d) / 2), (.08, .2, d - c)), (((a + b) / 2, .08, d - .04), (b - a - .01, .19, .08)))]
-            if c: m.box("stone_grey", ((a + b) / 2, -.04, c - .04), (b - a + .14, .3, .08)); m.box("wood_black", ((a + b) / 2, .09, (c + d) / 2), (.05, .06, d - c), 1); i % 3 == 1 and m.quad("pane_dusty", (a + .08, .1, c), ((a + b) / 2, .1, c), ((a + b) / 2, .1, d - .08), (a + .08, .1, d - .08))
+            if c: m.box("stone_grey", ((a + b) / 2, -.04, c - .037), (b - a + .14, .3, .08)); m.box("wood_black", ((a + b) / 2, .09, (c + d) / 2), (.05, .06, d - c), 1); i % 3 == 1 and m.quad("pane_dusty", (a + .08, .1, c), ((a + b) / 2, .1, c), ((a + b) / 2, .1, d - .08), (a + .08, .1, d - .08))
             else:
                 m.box("wood_black", ((a + b) / 2, .08, 2.14), (b - a - .1, .12, .07), 1)
                 if i % 2: e = m.at(a + .08, .16, 0, turn=62 + 9 * i); e.__enter__(); m.box("door_rot", (.4, 0, 1.06), (.8, .045, 2.06)); e.__exit__(None, None, None)
@@ -44,7 +44,7 @@ def make(m):
     # the far end: a doorway into the dark
     with m.at(x0, y1 - .3, 0): facade(m, "mint_wall", W, H, [(.75, 0, 2.05, 2.4)], .28, 6, back=True); m.quad("dark_room", (.6, .29, 0), (2.2, .29, 0), (2.2, .29, 2.6), (.6, .29, 2.6))
     # outside of the right wall and rooms: a plain box
-    m.quad("outer_wall", (x1 + 1.32, y0, 0), (x1 + 1.32, y1, 0), (x1 + 1.32, y1, H), (x1 + 1.32, y0, H)); m.quad("outer_wall", (x1 + t, y0, 0), (x1 + 1.32, y0, 0), (x1 + 1.32, y0, H), (x1 + t, y0, H)); m.quad("outer_wall", (x1 + 1.32, y1, 0), (x0 - t, y1, 0), (x0 - t, y1, H), (x1 + 1.32, y1, H)); m.box("outer_wall", (x1 + .85, 0, H + .15), (1.0, L, .28), skip="z")
+    m.quad("outer_wall", (x1 + 1.32, y0, 0), (x1 + 1.32, y1, 0), (x1 + 1.32, y1, H), (x1 + 1.32, y0, H)); m.quad("outer_wall", (x1 + t, y0, 0), (x1 + 1.32, y0, 0), (x1 + 1.32, y0, H), (x1 + t, y0, H)); m.quad("outer_wall", (x1 + 1.32, y1 + .004, 0), (x0 - t, y1 + .004, 0), (x0 - t, y1 + .004, H), (x1 + 1.32, y1 + .004, H)); m.box("outer_wall", (x1 + .85, 0, H + .15), (1.0, L, .28), skip="z")
     # ivy over the parapet, dust in the corners, bits of plaster on the floor
     r = np.random.default_rng(5)
     for i, (y, s) in enumerate(((-9.6, 1.15), (-6.4, .8), (-1.6, 1.0), (2.6, .7), (7.2, 1.1))):

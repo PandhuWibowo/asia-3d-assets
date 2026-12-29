@@ -16,7 +16,7 @@ def make(m):
             with m.at(turn=side), m.at(-W / 2, -D / 2, z):
                 q = [e for i in range(bays) for e in ((i * b + .4, .08, i * b + 1.7, 2.35), (i * b + 2.15, .95, i * b + 3.1, 2.35))]; m.wall("wall_white" if f % 2 else "wall", W, F, q, .2); [m.window(*e, "frame_white", 2 if k % 2 == 0 else 1, None) for k, e in enumerate(q)]
                 for i in range(bays):
-                    c = i * b + 1.35; m.box("concrete", (c, -.55, -.03), (2.3, 1.15, .16)); m.box("wall_b", (c, -1.09, .5), (2.3, .07, .95)); [m.box("wall_b", (c + s * 1.115, -.55, .5), (.07, 1.1, .95)) for s in (-1, 1)]; m.box("metal_dark", (c, -1.09, 1.02), (2.34, .09, .06), 1)
+                    c = i * b + 1.35; m.box("concrete", (c, -.55, -.03), (2.3, 1.15, .16)); m.box("wall_b", (c, -1.09, .5), (2.3, .07, .95)); [m.box("wall_b", (c + s * 1.115, -.5275, .5), (.07, 1.055, .95)) for s in (-1, 1)]; m.box("metal_dark", (c, -1.09, 1.02), (2.34, .09, .06), 1)
                     if r.random() < .75: m.box("white_plastic", (i * b + 2.63, -.2, .45), (.75, .28, .52), 1); m.tube("metal_dark", [(i * b + 2.53, -.342, .45), (i * b + 2.53, -.35, .45)], .2, 12, 2)
                     if r.random() < .45: m.box(("cloth_red", "tarp_blue", "tank_orange", "frame_white")[r.integers(4)], (c + r.uniform(-.6, .4), -1.14, .72), (r.uniform(.4, .8), .02, .65), 1)
         for x, t in ((W / 2, 90), (-W / 2, -90)):

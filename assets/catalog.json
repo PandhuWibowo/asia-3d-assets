@@ -30,9 +30,9 @@
     ],
     "folder": "assets/buildings/apartment_block",
     "files": {
-      "apartment_block.glb": 2835460,
-      "apartment_block_lod1.glb": 2649656,
-      "apartment_block_lod2.glb": 1379000
+      "apartment_block.glb": 2835416,
+      "apartment_block_lod1.glb": 2649612,
+      "apartment_block_lod2.glb": 1378956
     },
     "hero": {
       "triangles": 187370,
@@ -295,9 +295,9 @@
     ],
     "folder": "assets/buildings/cluster_house",
     "files": {
-      "cluster_house.glb": 210320,
-      "cluster_house_lod1.glb": 201040,
-      "cluster_house_lod2.glb": 199624
+      "cluster_house.glb": 210192,
+      "cluster_house_lod1.glb": 200916,
+      "cluster_house_lod2.glb": 199500
     },
     "hero": {
       "triangles": 60754,
@@ -1280,9 +1280,9 @@
     ],
     "folder": "assets/buildings/shophouse",
     "files": {
-      "shophouse.glb": 1777804,
-      "shophouse_lod1.glb": 1757744,
-      "shophouse_lod2.glb": 1609448
+      "shophouse.glb": 1777696,
+      "shophouse_lod1.glb": 1757636,
+      "shophouse_lod2.glb": 1609340
     },
     "hero": {
       "triangles": 64638,
@@ -1550,9 +1550,9 @@
     ],
     "folder": "assets/buildings/warung",
     "files": {
-      "warung.glb": 1807188,
-      "warung_lod1.glb": 1751480,
-      "warung_lod2.glb": 1673336
+      "warung.glb": 1807056,
+      "warung_lod1.glb": 1751348,
+      "warung_lod2.glb": 1673200
     },
     "hero": {
       "triangles": 50650,
@@ -4726,9 +4726,9 @@
     ],
     "folder": "assets/interiors/abandoned_corridor",
     "files": {
-      "abandoned_corridor.glb": 2742072,
-      "abandoned_corridor_lod1.glb": 2645780,
-      "abandoned_corridor_lod2.glb": 2337436
+      "abandoned_corridor.glb": 2740956,
+      "abandoned_corridor_lod1.glb": 2644664,
+      "abandoned_corridor_lod2.glb": 2336476
     }
   },
   {
@@ -9279,9 +9279,9 @@
     ],
     "folder": "assets/street/pedestrian_bridge",
     "files": {
-      "pedestrian_bridge.glb": 454392,
-      "pedestrian_bridge_lod1.glb": 206428,
-      "pedestrian_bridge_lod2.glb": 131148
+      "pedestrian_bridge.glb": 454340,
+      "pedestrian_bridge_lod1.glb": 206376,
+      "pedestrian_bridge_lod2.glb": 131096
     },
     "hero": {
       "triangles": 80314,
@@ -9818,9 +9818,9 @@
     ],
     "folder": "assets/vehicles/bakso_cart",
     "files": {
-      "bakso_cart.glb": 2585276,
-      "bakso_cart_lod1.glb": 1739656,
-      "bakso_cart_lod2.glb": 1102676
+      "bakso_cart.glb": 2585112,
+      "bakso_cart_lod1.glb": 1739492,
+      "bakso_cart_lod2.glb": 1102512
     },
     "hero": {
       "triangles": 238510,
@@ -9883,9 +9883,9 @@
     ],
     "folder": "assets/vehicles/bakso_cart_aluminium",
     "files": {
-      "bakso_cart_aluminium.glb": 1322028,
-      "bakso_cart_aluminium_lod1.glb": 983692,
-      "bakso_cart_aluminium_lod2.glb": 199356
+      "bakso_cart_aluminium.glb": 1321920,
+      "bakso_cart_aluminium_lod1.glb": 983584,
+      "bakso_cart_aluminium_lod2.glb": 199380
     },
     "hero": {
       "triangles": 136066,
@@ -9952,9 +9952,9 @@
     ],
     "folder": "assets/vehicles/bakso_cart_printed",
     "files": {
-      "bakso_cart_printed.glb": 2548584,
-      "bakso_cart_printed_lod1.glb": 1674944,
-      "bakso_cart_printed_lod2.glb": 382752
+      "bakso_cart_printed.glb": 2548200,
+      "bakso_cart_printed_lod1.glb": 1674560,
+      "bakso_cart_printed_lod2.glb": 382500
     },
     "hero": {
       "triangles": 233108,

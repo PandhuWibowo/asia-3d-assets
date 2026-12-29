@@ -10,5 +10,5 @@ def body(m, a=.80, b=.35, z0=.30, zc=.95, zt=1.97):
     cabinet(m, O, -a + .055, .10, b - .008, zc, 1.60, 2, False); signs(m, "print", K, a, b, 1.64, 1.83); ring(m, K, a, b, 1.89, .13); pot(m, .42, .08, zc)
     with m.at(turn=270): board(m, "bakso_menu", 0, 1.30, .20, .27, -a - .004)
     m.box(K, (-a + .001, 0, 1.30), (.008, .21, .28)); condiments(m, .18, -b - .05, zc); jar(m, "jar_orange", .42, -b - .05, zc); jar(m, "rim_blue", .53, -b - .05, zc); cutlery(m, .66, -b - .05, zc); bowls(m, .20, .16, zc, 7)
-    gable(m, O, K, a, b, zt, .10, .11, fringe="cart_fringe"); handles(m, O, a, b, .84); axle(m, -.26, b); [m.box("metal_dark", (-.26, s * (b - .03), .31), (.07, .03, .09)) for s in (-1, 1)]; lamp(m, .42, 0, 1.65)
+    gable(m, O, K, a, b, zt, .10, .11, fringe="cart_fringe"); handles(m, O, a, b, .84); axle(m, -.26, b); [m.box("metal_dark", (-.26, s * (b - .03), .306), (.07, .03, .09)) for s in (-1, 1)]; lamp(m, .42, 0, 1.65)
 export_cart("bakso_cart_printed", "Printed bakso cart", "black and orange with printed panels", body, cycle_wheel, (("wheel_front", (-.26, -.41, .33)), ("wheel_back", (-.26, .41, .33))))

@@ -6,7 +6,7 @@ def build(b):
     m = "paint_red"; r = b.pick(.09, .1, .12); s = b.pick(8, 5, 4); b.part = "deck"; b.box("concrete", -L - 2.4, L + 2.4, -W, W, Z - .25, Z, bottom=True)
     b.part = "truss"; n = 12; x = [-L + 2 * L * i / n for i in range(n + 1)]
     for y in (-W, W):
-        for z in (Z - .1, Z + 1.15, Z + T): b.rod(m, (-L - 2.4, y, z), (L + 2.4, y, z), r * 1.3 if z != Z + 1.15 else r * .6, s)
+        for z in (Z - .1, Z + 1.15, Z + T): b.rod(m, (-L - 2.42, y, z), (L + 2.42, y, z), r * 1.3 if z != Z + 1.15 else r * .6, s)
         for i in range(n + 1):
             b.rod(m, (x[i], y, Z), (x[i], y, Z + T), r, s)
             if i < n and b.level < 2: up = i % 2; b.rod(m, (x[i], y, Z + T * up), (x[i + 1], y, Z + T * (1 - up)), r * .8, s)

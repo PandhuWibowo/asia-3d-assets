@@ -3,7 +3,7 @@ import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
 from foodcart import *
 clear_scene()
 def body(m, a=.72, b=.36, z0=.13, zc=.88, zt=1.90):
-    A, W = "aluminium", "cart_white"; posts(m, A, a, b, z0, zt, .04); m.box("metal_dark", (0, 0, z0 - .01), (2 * a, 2 * b, .03)); [ring(m, A, a, b, z, .04) for z in (zc - .02, 1.66, zt - .02)]
+    A, W = "aluminium", "cart_white"; posts(m, A, a, b, z0, zt, .04); m.box("metal_dark", (0, 0, z0 - .01), (2 * a, 2 * b, .03)); [ring(m, A, a, b, z, .04) for z in (zc - .023, 1.66, zt - .02)]
     for turn, w, d in around(a, b):
         with m.at(turn=turn):
             h = w / 2 - .04; [m.box(A, (0, -d + .012 - .003 * (i % 2), z0 + .02 + .018 * i), (2 * h, .02, .017), 1 if i else 0) for i in range(5)]; lo, hi = z0 + .11, zc - .04

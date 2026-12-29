@@ -4,7 +4,7 @@ from scenery import *
 clear_scene()
 def make(m):
     W, D = 3.4, 2.6; m.box("concrete", (0, 0, .06), (W + .4, D + .5, .12)); P4 = [(x, y) for x in (-W / 2, W / 2) for y in (-D / 2, D / 2)]
-    for x, y in P4: m.box("planks_old", (x, y, .1 + (1.3 if y < 0 else 1.11)), (.1, .1, 2.6 if y < 0 else 2.22))
+    for x, y in P4: m.box("planks_old", (x, y, .1 + (1.3 if y < 0 else 1.11)), (.11, .11, 2.6 if y < 0 else 2.22))
     with m.at(-W / 2, -D / 2, .12): m.wall("planks_warm", W, .95, thick=.05)
     m.box("timber", (0, -D / 2 - .12, 1.1), (W + .25, .55, .05), along="x"); m.box("timber", (0, -D / 2 - .7, .5), (2.7, .28, .05), along="x"); [m.box("timber", (x, -D / 2 - .7 + y, .3), (.06, .05, .38), 1) for x in (-1.2, 1.2) for y in (-.09, .09)]
     for x, t in ((W / 2, 90), (-W / 2, -90)):

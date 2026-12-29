@@ -93,11 +93,11 @@ class Model:
     def window(self, x0, z0, x1, z1, frame="frame", bars=2, sill="concrete", louvre=False):
         w, h = x1 - x0, z1 - z0; t = .06; cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
         for q in ((x0 + t / 2, cz, t, h), (x1 - t / 2, cz, t, h)): self.box(frame, (q[0], .06, q[1]), (q[2], .1, q[3]), 1)
-        for q in (z0 + t / 2, z1 - t / 2): self.box(frame, (cx, .06, q), (w, .1, t), 1, "x")
+        for q in (z0 + t / 2, z1 - t / 2): self.box(frame, (cx, .06, q), (w, .096, t), 1, "x")  # a little thinner than the uprights: two surfaces on one spot flicker
         for i in range(1, bars): self.box(frame, (x0 + w * i / bars, .06, cz), (t, .07, h), 1)
         self.quad("window_glass", (x0, .09, z0), (x1, .09, z0), (x1, .09, z1), (x0, .09, z1))
         if louvre: [self.box(frame, (cx, .05, z), (w - t, .05, .018), 2) for z in np.arange(z0 + .12, z1 - .08, .075)]
-        if sill: self.box(sill, (cx, -.03, z0 - .03), (w + .16, .22, .06), 1)
+        if sill: self.box(sill, (cx, -.03, z0 - .027), (w + .16, .22, .06), 1)
     def door(self, x0, x1, h, frame="frame", leaf="timber", leaves=2, z=0):
         w = x1 - x0; self.box(frame, (x0 + .04, .06, z + h / 2), (.08, .14, h)); self.box(frame, (x1 - .04, .06, z + h / 2), (.08, .14, h)); self.box(frame, ((x0 + x1) / 2, .06, z + h - .04), (w, .14, .08), along="x")
         for i in range(leaves):
