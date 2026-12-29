@@ -1527,6 +1527,18 @@
       "pool_patio.glb": 16112484,
       "pool_patio_lod1.glb": 5705640,
       "pool_patio_lod2.glb": 1453204
+    },
+    "hero": {
+      "triangles": 941201,
+      "release": "hero",
+      "files": {
+        "8k": 397794516,
+        "4k": 212218940,
+        "2k": 151892256,
+        "1k": 134318980
+      },
+      "web": 17002936,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pool_patio_hero_{size}.glb"
     }
   },
   {
