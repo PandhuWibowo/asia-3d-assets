@@ -6448,12 +6448,12 @@
       "triangles": 1017968,
       "release": "hero",
       "files": {
-        "8k": 85031784,
-        "4k": 63413936,
-        "2k": 55932160,
-        "1k": 53373652
+        "8k": 85032020,
+        "4k": 63414172,
+        "2k": 55932396,
+        "1k": 53373888
       },
-      "web": 1763308,
+      "web": 1763528,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/rice_plants_hero_{size}.glb"
     }
   },
@@ -8998,12 +8998,12 @@
       "triangles": 1176194,
       "release": "hero",
       "files": {
-        "8k": 565019232,
-        "4k": 229188544,
-        "2k": 123662952,
-        "1k": 93443212
+        "8k": 565019832,
+        "4k": 229189148,
+        "2k": 123663552,
+        "1k": 93443812
       },
-      "web": 12336728,
+      "web": 12337308,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/city_avenue_hero_{size}.glb"
     }
   },
