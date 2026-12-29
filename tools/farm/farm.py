@@ -20,8 +20,12 @@ VERSION = hashlib.sha256("".join(re.findall(r"^(?:BLENDER|GODOT|LIBRARIES) = .*"
 WAIT = 'mkdir -p "$TMPDIR" "$HOME"; until [ -e go ]; do sleep 2; done; bash go 2>&1; echo "FARM exit $?"; until [ -e bye ]; do sleep 5; done'
 
 def ssh(command, **k): return subprocess.run([*SSH, NODES[0], command], **k)
+class Failed(SystemExit): """The command on the server ended with an error."""
 def kube(command, data=None, must=True):
-    r = ssh(f"{IN} {command}", input=data, capture_output=True, text=True)
+    for _ in range(20):
+        r = ssh(f"{IN} {command}", input=data, capture_output=True, text=True)
+        if r.returncode != 255: break  # 255 = ssh itself: the line is down for a moment, and the job on the server goes on
+        time.sleep(10)
     if must and r.returncode: sys.exit(f"kubectl {command.split(' --')[0]}: {r.stderr.strip()}")
     return r.stdout
 def apply(*things): kube("apply -f -", json.dumps({"apiVersion": "v1", "kind": "List", "items": things}))
@@ -74,7 +78,7 @@ def follow(role, pods, extra=lambda: "", every=15):
         lines = {n: kube(f"logs {p} --tail=60", must=False) for n, p in left.items()}
         for n, text in lines.items():
             if m := re.search(r"FARM exit (\d+)", text):
-                if m[1] != "0": sys.exit(f"{n} stopped with an error:\n" + "\n".join(text.splitlines()[-25:]))
+                if m[1] != "0": raise Failed(f"{n} stopped with an error:\n" + "\n".join(text.splitlines()[-25:]))
                 del left[n]; yield n
             elif not text and n not in pod_of(role): sys.exit(f"{n}: the pod is gone. The same command starts its share again.")
         state = "  ".join(f"{n} {(re.findall(r'FARM at (.*)', t) or ['starts'])[-1]}" for n, t in lines.items() if n in left) + "  " + extra()
@@ -145,7 +149,7 @@ def run(a):
         go([pod], [f"tar xf in.tar && rm in.tar && cd job && touch ../began && sleep 1 && {shlex.join(command)} || exit; find . -type f -newer ../began -print0 | tar cf ../out.tar --null -T -"])
         try:
             for _ in follow("run", {a.node: pod}): print(kube(f"logs {pod} --tail=15"), end="")
-        except SystemExit: end("run", [a.node]); raise  # the command failed: nothing stays behind on the server
+        except Failed: end("run", [a.node]); raise  # nothing stays behind on the server
         fetch(pod, "out.tar", f"{t}/out.tar")
         with tarfile.open(f"{t}/out.tar") as f: names = f.getnames(); f.extractall(folder, filter="data")
     end("run", [a.node]); print(f"{len(names)} files came back:", *names[:20])
