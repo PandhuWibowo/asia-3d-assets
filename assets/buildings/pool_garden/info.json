@@ -8,7 +8,7 @@
     "width": 6.5221,
     "height": 4.3689
   },
-  "triangles": 280222,
+  "triangles": 284202,
   "parts": [
     "ground",
     "water",
@@ -59,7 +59,7 @@
     "wall_white",
     "water_fall"
   ],
-  "triangles_lod1": 75988,
-  "triangles_lod2": 12462,
+  "triangles_lod1": 77408,
+  "triangles_lod2": 12693,
   "origin": "the ground around the pool lies at the height 0, the basin goes 1.55 m down"
 }

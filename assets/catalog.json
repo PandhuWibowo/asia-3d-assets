@@ -1327,7 +1327,7 @@
       "width": 6.5221,
       "height": 4.3689
     },
-    "triangles": 280222,
+    "triangles": 284202,
     "parts": [
       "ground",
       "water",
@@ -1378,14 +1378,14 @@
       "wall_white",
       "water_fall"
     ],
-    "triangles_lod1": 75988,
-    "triangles_lod2": 12462,
+    "triangles_lod1": 77408,
+    "triangles_lod2": 12693,
     "origin": "the ground around the pool lies at the height 0, the basin goes 1.55 m down",
     "folder": "assets/buildings/pool_garden",
     "files": {
-      "pool_garden.glb": 25094556,
-      "pool_garden_lod1.glb": 6811120,
-      "pool_garden_lod2.glb": 1462988
+      "pool_garden.glb": 25320804,
+      "pool_garden_lod1.glb": 6910520,
+      "pool_garden_lod2.glb": 1473372
     }
   },
   {
