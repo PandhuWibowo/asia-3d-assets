@@ -3533,6 +3533,18 @@
       "suitcase_doors.glb": 3475336,
       "suitcase_doors_lod1.glb": 776568,
       "suitcase_doors_lod2.glb": 238972
+    },
+    "hero": {
+      "triangles": 642314,
+      "release": "hero",
+      "files": {
+        "8k": 87812700,
+        "4k": 41964144,
+        "2k": 29639856,
+        "1k": 26977740
+      },
+      "web": 2022428,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_doors_hero_{size}.glb"
     }
   },
   {
@@ -3587,6 +3599,18 @@
       "suitcase_horizon.glb": 3040884,
       "suitcase_horizon_lod1.glb": 482788,
       "suitcase_horizon_lod2.glb": 180040
+    },
+    "hero": {
+      "triangles": 607221,
+      "release": "hero",
+      "files": {
+        "8k": 100845272,
+        "4k": 44830472,
+        "2k": 29432952,
+        "1k": 26268176
+      },
+      "web": 2262156,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_horizon_hero_{size}.glb"
     }
   },
   {
@@ -3757,6 +3781,18 @@
       "suitcase_terrace.glb": 3548008,
       "suitcase_terrace_lod1.glb": 594680,
       "suitcase_terrace_lod2.glb": 178072
+    },
+    "hero": {
+      "triangles": 682571,
+      "release": "hero",
+      "files": {
+        "8k": 98985172,
+        "4k": 46498680,
+        "2k": 33155768,
+        "1k": 30370968
+      },
+      "web": 2330240,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_terrace_hero_{size}.glb"
     }
   },
   {
