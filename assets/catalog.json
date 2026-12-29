@@ -8071,6 +8071,18 @@
       "camera_wrist_strap.glb": 1243164,
       "camera_wrist_strap_lod1.glb": 143148,
       "camera_wrist_strap_lod2.glb": 64000
+    },
+    "hero": {
+      "triangles": 196883,
+      "release": "hero",
+      "files": {
+        "8k": 70467596,
+        "4k": 33014848,
+        "2k": 19924432,
+        "1k": 15084076
+      },
+      "web": 2699600,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/camera_wrist_strap_hero_{size}.glb"
     }
   },
   {
