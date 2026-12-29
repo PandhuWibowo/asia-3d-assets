@@ -8984,12 +8984,12 @@
       "triangles": 312637,
       "release": "hero",
       "files": {
-        "8k": 91122488,
-        "4k": 37124940,
-        "2k": 19431404,
-        "1k": 13923588
+        "8k": 86371956,
+        "4k": 36692608,
+        "2k": 19446272,
+        "1k": 13918328
       },
-      "web": 2202608,
+      "web": 2210496,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/angkot_hero_{size}.glb"
     }
   },
