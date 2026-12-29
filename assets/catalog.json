@@ -8536,12 +8536,12 @@
       "triangles": 278233,
       "release": "hero",
       "files": {
-        "8k": 49797716,
-        "4k": 26564144,
-        "2k": 19287448,
-        "1k": 16812596
+        "8k": 48050676,
+        "4k": 25314744,
+        "2k": 18146124,
+        "1k": 15717932
       },
-      "web": 2147588,
+      "web": 1902628,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pocket_gimbal_camera_hero_{size}.glb"
     }
   },
@@ -9747,12 +9747,12 @@
       "triangles": 312637,
       "release": "hero",
       "files": {
-        "8k": 86371956,
-        "4k": 36692608,
-        "2k": 19446272,
-        "1k": 13918328
+        "8k": 86455656,
+        "4k": 36721748,
+        "2k": 19455888,
+        "1k": 13921524
       },
-      "web": 2210496,
+      "web": 2211468,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/angkot_hero_{size}.glb"
     }
   },
