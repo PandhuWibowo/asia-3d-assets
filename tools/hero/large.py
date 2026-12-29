@@ -242,7 +242,7 @@ def dressed(look, spec, px, shade=None):
         if np.ndim(value): x = N.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1; N.links.new(s, x.inputs[6]); x.inputs[7].default_value = (*map(float, value), 1); N.links.new(x.outputs[2], b.inputs[socket])
         else: x = N.nodes.new("ShaderNodeMath"); x.operation = "MULTIPLY"; N.links.new(s, x.inputs[0]); x.inputs[1].default_value = float(value); N.links.new(x.outputs[0], b.inputs[socket])
     times("Base Color", f)
-    if painter is surfaces.coated: times("Roughness", min(1., look.rough / .8)); times("Metallic", look.metal)
+    if painter in (surfaces.coated, surfaces.gelcoat): times("Roughness", min(1., look.rough / .8) if painter is surfaces.coated else look.rough / .5); times("Metallic", look.metal)
     if shade:
         g = next(x for x in N.nodes if x.type == "GROUP"); l = g.inputs[0].links[0]; N.links.remove(l); t, u, s = N.nodes.new("ShaderNodeTexImage"), N.nodes.new("ShaderNodeUVMap"), N.nodes.new("ShaderNodeSeparateColor"); t.image = shade; u.uv_map = "Hero"; N.links.new(u.outputs[0], t.inputs[0]); N.links.new(t.outputs[0], s.inputs[0]); N.links.new(s.outputs[0], g.inputs[0])
     return m
