@@ -7840,6 +7840,18 @@
       "camera_battery_handle.glb": 1453492,
       "camera_battery_handle_lod1.glb": 188572,
       "camera_battery_handle_lod2.glb": 59840
+    },
+    "hero": {
+      "triangles": 231883,
+      "release": "hero",
+      "files": {
+        "8k": 42587576,
+        "4k": 21816808,
+        "2k": 15413392,
+        "1k": 13153592
+      },
+      "web": 1571856,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/camera_battery_handle_hero_{size}.glb"
     }
   },
   {
@@ -8688,6 +8700,18 @@
       "usb_c_cable.glb": 2160160,
       "usb_c_cable_lod1.glb": 301024,
       "usb_c_cable_lod2.glb": 152116
+    },
+    "hero": {
+      "triangles": 212764,
+      "release": "hero",
+      "files": {
+        "8k": 83125408,
+        "4k": 40282180,
+        "2k": 24619496,
+        "1k": 18650728
+      },
+      "web": 3701224,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/usb_c_cable_hero_{size}.glb"
     }
   },
   {
