@@ -1386,6 +1386,18 @@
       "pool_garden.glb": 27492756,
       "pool_garden_lod1.glb": 9400764,
       "pool_garden_lod2.glb": 4310936
+    },
+    "hero": {
+      "triangles": 1319054,
+      "release": "hero",
+      "files": {
+        "8k": 394723404,
+        "4k": 207670356,
+        "2k": 141354252,
+        "1k": 120770040
+      },
+      "web": 17996464,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pool_garden_hero_{size}.glb"
     }
   },
   {
