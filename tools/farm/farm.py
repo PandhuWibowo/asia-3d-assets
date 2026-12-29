@@ -48,7 +48,7 @@ def start(role, nodes, command=WAIT, memory="3584Mi"):
     for n in nodes: kube(f"wait --for=create pod -l batch.kubernetes.io/job-name={role}-{n} --timeout=60s"); kube(f"wait --for=condition=Ready pod -l batch.kubernetes.io/job-name={role}-{n} --timeout=170s"); pods[n] = pod_of(role)[n]
     return pods
 def pod_of(role): return {p["spec"]["nodeName"]: p["metadata"]["name"] for p in json.loads(kube(f"get pods -l role={role} -o json"))["items"] if p["status"]["phase"] == "Running" and "deletionTimestamp" not in p["metadata"]}
-def end(role, nodes): kube(f"delete job --ignore-not-found --wait=true {' '.join(f'{role}-{n}' for n in nodes)}")
+def end(role, nodes): kube(f"delete job --ignore-not-found --cascade=foreground --wait=true {' '.join(f'{role}-{n}' for n in nodes)}")  # foreground: waits until the pods are gone too, or the next start would wait for a dying pod
 def digest(path):
     with open(path, "rb") as f: return hashlib.file_digest(f, "sha256").hexdigest()
 def send(pods, path, name):
@@ -142,7 +142,9 @@ def run(a):
     folder = pathlib.Path(a.folder).resolve(); command = a.command[1:] if a.command[:1] == ["--"] else a.command
     if a.node not in servers()[1]: sys.exit(f"{a.node} is not ready, or has no tools")
     if a.node in pod_of("run"): sys.exit(f"{a.node} is still busy, see: farm.py status")
-    end("run", [a.node]); pod = start("run", [a.node])[a.node]
+    end("run", [a.node])
+    try: pod = start("run", [a.node])[a.node]
+    except SystemExit: end("run", [a.node]); raise  # it never became ready: no idle job stays on the server
     with tempfile.TemporaryDirectory() as t:
         with tarfile.open(f"{t}/in.tar", "w") as f: f.add(folder, "job")
         send([pod], f"{t}/in.tar", "in.tar")
