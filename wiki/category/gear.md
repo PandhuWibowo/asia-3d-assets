@@ -8,3 +8,4 @@ What a rider carries, and suitcases and bags for a journey.
 - `golf_bag` comes without clubs and has seven wells for them. The print on its pockets is kawung, an old batik pattern from Java. `towel` swings on its ring.
 - The ribs of `suitcase_river` part around a stone, the way a river does.
 - `handle_front` and `handle_rear` of `leather_weekender` fall to the sides, and `flap` opens upwards. The flap is a gunungan, the mountain of the shadow play, standing on its tip.
+- `suitcase_terrace` has the steps of rice terraces, and a small metal field hut stands on one of them.

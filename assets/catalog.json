@@ -3457,6 +3457,60 @@
     }
   },
   {
+    "name": "suitcase_terrace",
+    "title": "Medium suitcase",
+    "category": "gear",
+    "style": "hard shell with steps like rice terraces, invented brand",
+    "brand": "Rantara",
+    "size_m": {
+      "length": 0.2586,
+      "width": 0.4479,
+      "height": 0.6635
+    },
+    "triangles": 103972,
+    "parts": [
+      "body",
+      "front",
+      "pull_middle",
+      "pull_grip",
+      "dial_1",
+      "dial_2",
+      "dial_3",
+      "caster_front_left",
+      "wheel_front_left",
+      "caster_front_right",
+      "wheel_front_right",
+      "caster_rear_left",
+      "wheel_rear_left",
+      "caster_rear_right",
+      "wheel_rear_right"
+    ],
+    "material": [
+      "aluminium_tube",
+      "button_dark",
+      "dial_ivory",
+      "lining_cloth",
+      "print_dark",
+      "print_white",
+      "rubber_black",
+      "shell_mint",
+      "steel_bright",
+      "strap_cloth",
+      "tape_cloth",
+      "trim_dark",
+      "wheel_grey",
+      "zip_teeth"
+    ],
+    "triangles_lod1": 20148,
+    "triangles_lod2": 5294,
+    "folder": "assets/gear/suitcase_terrace",
+    "files": {
+      "suitcase_terrace.glb": 3548008,
+      "suitcase_terrace_lod1.glb": 594680,
+      "suitcase_terrace_lod2.glb": 178072
+    }
+  },
+  {
     "name": "hair_bob",
     "title": "Chin-length bob, side part",
     "category": "hair",
