@@ -1,0 +1,33 @@
+{
+  "name": "leather_weekender",
+  "title": "Leather travel bag",
+  "category": "gear",
+  "style": "two rolled handles, shoulder strap, and a flap shaped like a gunungan, invented brand",
+  "brand": "Rantara",
+  "size_m": {
+    "length": 0.3948,
+    "width": 0.6055,
+    "height": 0.4093
+  },
+  "triangles": 36752,
+  "parts": [
+    "body",
+    "handle_front",
+    "handle_rear",
+    "wrap",
+    "flap",
+    "shoulder_strap"
+  ],
+  "material": [
+    "brass_bright",
+    "gold_foil",
+    "leather_brown",
+    "leather_dark",
+    "steel_bright",
+    "tape_cloth",
+    "thread_cream",
+    "zip_teeth"
+  ],
+  "triangles_lod1": 6842,
+  "triangles_lod2": 2974
+}
