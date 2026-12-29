@@ -4,6 +4,7 @@ Nodes: ground (basin, bed, rim, pebbles) > water, lawn, wall, bowls > falls, pla
     blender -b -P tools/buildings/pool_garden.py -- assets"""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 from pool import *
+from paved import hedge, leafy, surface
 NAME, FLOOR, LOW, LEVEL_, RIM = "pool_garden", -1.35, -1.55, -.05, .03
 OUT = box2(-7.3, 7.6, -3.3, 3.1)
 POOL = box2(-6., 6., -1.3, 1.3)
@@ -16,7 +17,7 @@ def pictures_():
     stone("sandstone_pale", "#d9c7a8", bands=.7, grain=.08, seed=4); stone("andesite", "#55585a", grain=.16, pits=.9, rough=.9, seed=6); stone("stone_pale", "#cdc8bd", wide=.8, grain=.12, pits=.4, rough=.8, seed=7); stone("pot_stone", "#4a4540", wide=.5, grain=.2, pits=.7, rough=.88, seed=9)
     stone("bark_grey", "#a39b8d", wide=.8, bands=.5, grain=.09, seed=12); stone("bark_green", "#7c8a4d", wide=.3, seed=15); stone("turf_green", "#4f7a2c", wide=1., grain=.22, rough=.95, seed=16)
     leaf_picture("leaf_frangipani", ("#3b6a30", "#467a38", "#588a48"), None, wide=.12, veins=15, seed=9); leaf_picture("petal_white", ("#f8efc8", "#fffdf6", "#ffffff"), None, wide=.05, heart="#f2b526", rough=.55, seed=11); leaf_picture("leaf_agave", ("#8fa58a", "#7d9a83", "#6d8c78"), "#c9cf9a", wide=.12, rough=.55, seed=17); leaf_picture("leaf_red", ("#5a7a34", "#8a3a34", "#b02c3a"), None, wide=.06, seed=18)
-    leaf_picture("leaf_fern", ("#4f8a2e", "#5f9c36", "#76ae44"), None, wide=.03, seed=19); leaf_picture("leaf_hedge", ("#35662a", "#477f33", "#6ea346"), None, wide=.03, rough=.32, seed=20); leaf_picture("leaf_lilyturf", ("#2f5a24", "#3f7430", "#5b9340"), None, wide=.02, seed=23); leaf_picture("leaf_lime", ("#2f6a28", "#3f8231", "#5c9a3c"), None, wide=.05, veins=9, rough=.30, seed=21); leaf_picture("leaf_grass_short", ("#3f6a22", "#5a8c2f", "#86b04a"), None, wide=.01, rough=.6, seed=22); leaf_picture("leaf_song", ("#5f8f2a", "#7fae35", "#8cbc3c"), "#e2dc6a", wide=.05, seed=7); leaf_picture("leaf_broad", ("#cfdc8a", "#a9c765", "#5f9440", "#3f7a34"), "#2f6a2e", wide=.10, veins=11, seed=14)
+    leaf_picture("leaf_fern", ("#4f8a2e", "#5f9c36", "#76ae44"), None, wide=.03, seed=19); leaf_picture("leaf_hedge", ("#35662a", "#477f33", "#6ea346"), None, wide=.03, rough=.32, seed=20); surface("leaf_core", 1., 1., lambda w: leafy(w, ("#22401a", "#2c5423", "#3a6a2c", "#4a7f36"), .046)); leaf_picture("leaf_lilyturf", ("#2f5a24", "#3f7430", "#5b9340"), None, wide=.02, seed=23); leaf_picture("leaf_lime", ("#2f6a28", "#3f8231", "#5c9a3c"), None, wide=.05, veins=9, rough=.30, seed=21); leaf_picture("leaf_grass_short", ("#3f6a22", "#5a8c2f", "#86b04a"), None, wide=.01, rough=.6, seed=22); leaf_picture("leaf_song", ("#5f8f2a", "#7fae35", "#8cbc3c"), "#e2dc6a", wide=.05, seed=7); leaf_picture("leaf_broad", ("#cfdc8a", "#a9c765", "#5f9440", "#3f7a34"), "#2f6a2e", wide=.10, veins=11, seed=14)
     aggregate("gravel_white", "#8d877c", ("#e6e1d6", "#cfc8ba", "#f2efe8", "#b9b1a3", "#d9d3c6"), wide=1.4, seed=24)
     from ground import stone_tiles; stone_tiles("pebble_white", ("#efece4", "#dcd7cb", "#f6f4ee", "#cfc8ba", "#e5dfd2", "#c4bba9"), rough=.6)
 def ground_():
@@ -61,7 +62,9 @@ def plants():
     for i, (s, k) in enumerate(((-5.1, -.26), (-1.5, -.28), (.1, .10), (2.0, -.10), (3.9, .18), (6.3, .14), (-3.35, -.30))): p.append(fern((s, y(k), .02), 13, .42, seed=140 + i))
     for i, (s, k) in enumerate(((-5.2, .16), (-2.5, .20), (1.9, .22), (3.7, -.28), (5.3, -.30), (7.0, -.18))): p.append(song((s, y(k), .0), 7, .42, .17, seed=160 + i))
     return bag(*p)
-def hedge_(): return bag(*(hedge((s, 2.82 + .03 * math.sin(s * 5), .0), (.56, .44, .40 + .05 * math.sin(s * 3)), 560, seed=80 + i) for i, s in enumerate(np.linspace(-6.7, 4.1, 28))))
+def hedge_():
+    """The clipped hedge at the edge of the lawn, in one piece. The library of the roads counts across and then along, with the front at the lower end."""
+    return hedge(2.60, 3.04, -4.38, 6.98, 0., .43, 80, 1300, .030, (.034, .056), core="leaf_core", mat="leaf_hedge", shape=lambda v: 1 + .06 * np.sin(v * 1.9 + 1) + .04 * np.sin(v * 4.3 + 2))
 def build():
     m = lambda *q: tuple(1000 * np.asarray(q, float)); tree, small = (-6.72, 1.25, .0), (5.7, 2.55, .34)
     return [("ground", None, ground_(), (0, 0, 0)), ("water", "ground", water(POOL, LEVEL_, "green_water", seed=8, tall=.006), m(0, 0, LEVEL_)), ("lawn", "ground", lawn_(), (0, 0, 0)), ("wall", "ground", wall(), (0, 0, 0)), ("bowls", "ground", bowls(), (0, 0, 0)), ("falls", "bowls", falls(), (0, 0, 0)),

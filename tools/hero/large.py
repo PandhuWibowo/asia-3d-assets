@@ -233,10 +233,11 @@ def surface(spec, px):
     return MADE[key]
 def dressed(look, spec, px, shade=None):
     """The material: a repeating picture in a neutral colour, times the colour of the asset. shade = stand-in picture with the shade of the corners, in the second texture layout."""
-    from ground import skin
-    painter, wide, long, ref, options, name = spec
+    from ground import hexa, skin
+    painter, wide, long, ref, options, name = spec; want = tint(look) / getattr(look, "dim", 1.)
+    if ref and name not in surfaces.FINAL and (want / linear(hexa(ref))).max() > .96: ref = hexed(np.minimum(np.maximum(linear(hexa(ref)), want * 1.15), 1)); name = f"{name}_{ref[1:]}"  # a factor only darkens: a colour lighter than the paint gets a picture of its own in lighter paint
     if name not in MADE: c, n, o = surfaces.painted(painter, wide, long, ref, options, min(px, 4 * px / max(wide, long))); MADE[name] = linear(c.astype(np.float32)[::3, ::3]).mean((0, 1)), skin(name, c.astype(np.float32), n.astype(np.float32), o.astype(np.float32)); MADE[name][1].name += "_base"; del c, n, o; say("surface", name, f"{wide:g} x {long:g} m")
-    mean, base = MADE[name]; m = base.copy(); m.name = look.name; N = m.node_tree; b = N.nodes["Principled BSDF"]; f = np.clip(tint(look) / np.maximum(mean * getattr(look, "dim", 1.), 1e-4), 0, 1) if ref and name not in surfaces.FINAL else np.ones(3)
+    mean, base = MADE[name]; m = base.copy(); m.name = look.name; N = m.node_tree; b = N.nodes["Principled BSDF"]; f = np.clip(want / np.maximum(mean, 1e-4), 0, 1) if ref and name not in surfaces.FINAL else np.ones(3)
     def times(socket, value):
         l = b.inputs[socket].links[0]; s = l.from_socket; N.links.remove(l)
         if np.ndim(value): x = N.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1; N.links.new(s, x.inputs[6]); x.inputs[7].default_value = (*map(float, value), 1); N.links.new(x.outputs[2], b.inputs[socket])

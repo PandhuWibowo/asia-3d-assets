@@ -167,10 +167,6 @@ def fern(o, n=16, L=.55, seed=1, mat="leaf_fern"):
         out.append(sweep(np.vstack([(0, 0, 0), c[pick(0, 1)::pick(1, 2)]]), .0025, "bark_green", n=pick(5, 3))) if LEVEL[0] < 2 else None
     edge = ((0, .12, .5, .85, 1), (.35, 1, .92, .5, .06)) if LEVEL[0] < 2 else ((0, 1), (1, .4))
     out.append(leaves(np.concatenate(B), np.concatenate(W), np.concatenate(S), np.concatenate(H), mat, .22, .12, m=pick(4, 2, 1), across=pick(3, 2, 2), seed=seed, roll=np.concatenate(turn), shape=lambda t: np.interp(t, *edge))); return bag(*out).move(*o)
-def hedge(o, size, n=420, leaf=.045, seed=1, mat="leaf_hedge"):
-    """A clipped little shrub: leaves on the outside of a round body, dark twigs inside."""
-    r = np.random.default_rng(seed); n = int(n * pick(1.4, 1., .4, .10)); q = unit(r.normal(size=(n, 3))); q[:, 2] = np.abs(q[:, 2]); h = np.asarray(size, float) / 2 * (1, 1, 2); lump = 1 + .13 * np.sin(q @ np.array((5., 3, 4)) + seed) + .10 * np.sin(q @ np.array((-4., 7, 2)) + 2 * seed); P = q * h * (lump * r.uniform(.80, 1., n))[:, None]; D = unit(q + r.normal(0, .55, (n, 3)) + (0, 0, .35)); k = leaf * pick(1, 1, 1.6, 3.2)
-    t = np.linspace(0, np.pi / 2, pick(7, 5, 4, 3)); return bag(leaves(P, D, k * r.uniform(.7, 1.2, n), k * .30, mat, .25, m=pick(3, 2, 1, 1), across=pick(3, 2, 2, 2), seed=seed), turned([(math.cos(a) * .80, math.sin(a) * .80) for a in t], "leaf_dark", 18, 0, smooth=70).aim((0, 0, 0), (0, 0, 1)).to(a=(h[0], 0, 0), b=(0, h[1], 0), c=(0, 0, h[2]))).move(*o)
 def lawn(G, z, each=900, seed=1):
     """Short grass: a green ground and single blades."""
     G = np.asarray(G, float); r = np.random.default_rng(seed); lo, hi = G.min(0), G.max(0); n = int(np.prod(hi - lo) * each * pick(2., 1., .25, 0)); q = r.uniform(lo, hi, (n, 2)); q = q[is_inside(q, G)] if n else q; n = len(q); out = [level_([G], z, "turf_green", uv=lambda A: A[:, ::-1] / 1.)]
