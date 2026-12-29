@@ -9128,6 +9128,18 @@
       "tea_bottle.glb": 109204,
       "tea_bottle_lod1.glb": 83964,
       "tea_bottle_lod2.glb": 69432
+    },
+    "hero": {
+      "triangles": 36798,
+      "release": "hero",
+      "files": {
+        "8k": 15186004,
+        "4k": 5497388,
+        "2k": 2561576,
+        "1k": 1683316
+      },
+      "web": 210840,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/tea_bottle_hero_{size}.glb"
     }
   },
   {
