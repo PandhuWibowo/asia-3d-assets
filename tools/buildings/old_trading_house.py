@@ -15,7 +15,7 @@ def make(m):
         facade(m, "harbour_wall", L, F1, holes, .42)
         for i, h in enumerate(holes):
             x0, z0, x1, z1, r = h; surround(m, "harbour_wall", h, .2, .06); fan(m, x0, x1, z1, r, .2); m.box("wood_grey", ((x0 + x1) / 2, .2, z1 - .04), (x1 - x0, .14, .1), 1)
-            if i == 2: sash(m, x0, z0, x1, z1 - .08, 4, 2, "wood_grey", "old_glass", .2, .07, missing=((1, 0), (3, 1))); m.box("stone_grey", ((x0 + x1) / 2, -.05, z0 - .06), (2.3, .2, .12), 1)
+            if i == 2: sash(m, x0, z0, x1, z1 - .08, 4, 2, "wood_grey", "old_glass", .2, .07, missing=((1, 0), (3, 1))); m.box("stone_grey", ((x0 + x1) / 2, -.05, z0 - .057), (2.3, .2, .12), 1)
             else: plank_door(m, x0, 0, x1, z1 - .08, "door_green" if i in (1, 4) else "door_maroon", 2, .24)
         for i in range(N + 1): m.box("harbour_wall", (min(max(BAY * i, .22), L - .22), -.05, F1 / 2), (.44, .1, F1), 0)
     for s in (-1, 1):
@@ -43,7 +43,7 @@ def make(m):
                 for s, t in ((-1, -112), (1, 74)):
                     with m.at(x0 if s < 0 else x1, 0, 0, turn=t if s < 0 else t): sash(m, *((0, zb + .02, 1.1, zt - .02) if s < 0 else (-1.1, zb + .02, 0, zt - .02)), 1, 4, "paint_white_old", "old_glass", 0, .08)
             else: [sash(m, p, zb, p + w, zt, 1 if i != 1 else 2, 4, "paint_white_old", "old_glass", .06, .08, missing=miss) for p, w, miss in ((x0, (x1 - x0) / 2, ((0, 0),) if i in (0, 5) else ()), (c, (x1 - x0) / 2, ((0, 2),) if i == 3 else ()))]
-            if m.level < 2 and i in (1, 3, 5): m.box("wood_black", (c + .1, -.02, .5), (.62, .08, .42), 1); m.box("wood_grey", (c + .1, -.05, .5), (.5, .06, .05), 2)
+            if m.level < 2 and i in (1, 3, 5): m.box("wood_black", (c + .1, -.026, .5), (.62, .08, .42), 1); m.box("wood_grey", (c + .1, -.05, .5), (.5, .06, .05), 2)
         for i in range(2 * N + 1): x = min(max(BAY / 2 * i, .08), L - .08); (m.box("flaked_panel", (x, -.05, F2 / 2), (.13, .1, F2), 1) if i % 2 == 0 else m.box("flaked_panel", (x, -.055, .42), (.09, .07, .7), 1))
         for i in range(4 * N): m.box("flaked_panel", (BAY / 4 * (i + .5), -.07, .46), (.72, .025, .5), 2)
     for s in (-1, 1):

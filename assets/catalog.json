@@ -508,9 +508,9 @@
     ],
     "folder": "assets/buildings/colonial_corner_building",
     "files": {
-      "colonial_corner_building.glb": 3885624,
-      "colonial_corner_building_lod1.glb": 3519048,
-      "colonial_corner_building_lod2.glb": 2819040
+      "colonial_corner_building.glb": 3884592,
+      "colonial_corner_building_lod1.glb": 3518016,
+      "colonial_corner_building_lod2.glb": 2818008
     },
     "hero": {
       "triangles": 97908,
@@ -558,9 +558,9 @@
     ],
     "folder": "assets/buildings/colonial_house",
     "files": {
-      "colonial_house.glb": 3355592,
-      "colonial_house_lod1.glb": 2725764,
-      "colonial_house_lod2.glb": 2513460
+      "colonial_house.glb": 3354940,
+      "colonial_house_lod1.glb": 2725112,
+      "colonial_house_lod2.glb": 2512808
     },
     "hero": {
       "triangles": 283765,
@@ -1031,9 +1031,9 @@
     ],
     "folder": "assets/buildings/old_trading_house",
     "files": {
-      "old_trading_house.glb": 5221684,
-      "old_trading_house_lod1.glb": 4645240,
-      "old_trading_house_lod2.glb": 4251632
+      "old_trading_house.glb": 5220976,
+      "old_trading_house_lod1.glb": 4644532,
+      "old_trading_house_lod2.glb": 4250924
     },
     "hero": {
       "triangles": 336335,
@@ -1094,9 +1094,9 @@
     ],
     "folder": "assets/buildings/ottoman_house",
     "files": {
-      "ottoman_house.glb": 4624548,
-      "ottoman_house_lod1.glb": 4356408,
-      "ottoman_house_lod2.glb": 4239820
+      "ottoman_house.glb": 4623244,
+      "ottoman_house_lod1.glb": 4355104,
+      "ottoman_house_lod2.glb": 4238516
     },
     "hero": {
       "triangles": 1068775,

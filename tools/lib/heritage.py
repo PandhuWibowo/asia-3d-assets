@@ -99,7 +99,9 @@ def facade(m, mat, width, height, holes=(), thick=.3, u=0, bend=None, back=False
             r = [a, b, (b[0], height), (a[0], height)]; quad(r)
             if back: quad(r, thick, True)
         x = h[2]; e = e + [e[0]]
-        for a, b in zip(e, e[1:]): P_ = [(a[0], 0, a[1]), (a[0], thick, a[1]), (b[0], thick, b[1]), (b[0], 0, b[1])]; m.mesh(inside or mat, [bend.place(*q) if bend else q for q in P_], [(0, 1, 2, 3)], [(q[0] + q[1] + u, q[2] + floor) for q in P_], detail)
+        for a, b in zip(e, e[1:]):
+            low = .003 * (a[1] == b[1] == h[1] < 1e-6); P_ = [(a[0], 0, a[1] - low), (a[0], thick, a[1] - low), (b[0], thick, b[1] - low), (b[0], 0, b[1] - low)]  # the threshold of a door lies under the floor
+            m.mesh(inside or mat, [bend.place(*q) if bend else q for q in P_], [(0, 1, 2, 3)], [(q[0] + q[1] + u, q[2] + floor) for q in P_], detail)
     rect(x, width, 0, height); m.mesh(mat, V, F, UV, detail, NO, bool(bend))
 def panel(m, mat, hole, y, detail=0, u=0): e = outline(m, hole); m.mesh(mat, [(a, y, b) for a, b in reversed(e)], [range(len(e))], [(a + u, b) for a, b in reversed(e)], detail)
 def surround(m, mat, hole, w=.14, out=.04, detail=1, sill=False):
@@ -118,7 +120,7 @@ def sash(m, x0, z0, x1, z1, cols=2, rows=3, frame="paint_white_old", glass="old_
     for p, q in (((x0 + t / 2, y, cz), (t, .09, h)), ((x1 - t / 2, y, cz), (t, .09, h)), ((cx, y, z0 + t / 2), (w - .02, .08, t)), ((cx, y, z1 - t / 2), (w - .02, .08, t))): m.box(frame, p, q, 0 if t > .07 else 1)
     a, b = (w - 2 * t) / cols, (h - 2 * t) / rows
     for i in range(1, cols): m.box(frame, (x0 + t + a * i, y + .01, cz), (bar, .05, h - 2 * t), 1)
-    for j in range(1, rows): m.box(frame, (cx, y + .01, z0 + t + b * j), (w - 2 * t, .05, bar), 1)
+    for j in range(1, rows): m.box(frame, (cx, y + .011, z0 + t + b * j), (w - 2 * t, .046, bar), 1)  # 3 mm behind the upright bars, so that no two faces lie on the same spot
     if not panes and not missing or m.level == 2: m.quad(glass, (x0, y + .03, z0), (x1, y + .03, z0), (x1, y + .03, z1), (x0, y + .03, z1)); return
     m.quad("dark_room", (x0, y + .25, z0), (x1, y + .25, z0), (x1, y + .25, z1), (x0, y + .25, z1))
     for i in range(cols):
@@ -135,7 +137,7 @@ def plank_door(m, x0, z0, x1, z1, mat, leaves=2, y=.14, frame=None, rails=(.18, 
     w = (x1 - x0) / leaves; h = z1 - z0
     for i in range(leaves):
         a = x0 + w * i; m.box(mat, (a + w / 2, y, (z0 + z1) / 2), (w - .012, .05, h)); [m.box(mat, (a + w / 2, y - .035, z0 + h * r), (w - .06, .03, .11), 1, "x") for r in rails]; s = 1 if i == 0 else -1; m.box(knob, (a + w / 2 + s * (w / 2 - .08), y - .06, z0 + 1.0), (.03, .05, .16), 2)
-    if frame: [m.box(frame, (p, y - .02, (z0 + z1) / 2), (.08, .12, h + .08)) for p in (x0 - .0, x1 + .0)]; m.box(frame, ((x0 + x1) / 2, y - .02, z1 + .03), (x1 - x0 + .08, .12, .08), along="x")
+    if frame: [m.box(frame, (p, y - .022, (z0 + z1) / 2), (.08, .124, h + .08)) for p in (x0 - .0, x1 + .0)]; m.box(frame, ((x0 + x1) / 2, y - .025, z1 + .033), (x1 - x0 + .088, .13, .08), along="x")
 def fan(m, x0, x1, z, rise, y, mat="iron_black", spokes=6, rings=(.42, .75), glass="dark_room"):
     """The half-round grille over an old door."""
     c, w = (x0 + x1) / 2, (x1 - x0) / 2; panel(m, glass, (x0, z, x1, z, rise), y + .05); n = 12 if m.level == 0 else 6; arc = lambda k: [(c - w * k * math.cos(math.pi * i / n), y, z + rise * k * math.sin(math.pi * i / n)) for i in range(n + 1)]

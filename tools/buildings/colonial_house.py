@@ -11,7 +11,7 @@ def make(m):
     front = [(.75, .95, 3.55, 2.72), (4.55, 0, 6.35, 1.68, .82), (8.1, 0, 9.2, 2.75)]; side = [(1.2, .95, 2.9, 2.6), (6.3, .95, 8.0, 2.6)]
     with m.at(-a, -b, Z):
         facade(m, "cream_wall", W, H, front, .32); x0, z0, x1, z1 = front[0]
-        sash(m, x0, z0, x1, z0 + 1.15, 1, 1, "paint_cream", y=.1, t=.09); sash(m, x0, z0 + 1.15, x1, z1, 1, 1, "paint_cream", y=.1, t=.09); [m.box("paint_cream", (x, .1, (z0 + z1) / 2), (.09, .1, z1 - z0), 1) for x in (x0 + .72, x1 - .72)]; m.box("cream_wall", ((x0 + x1) / 2, -.04, z0 - .05), (x1 - x0 + .2, .16, .1), 1)
+        sash(m, x0, z0, x1, z0 + 1.15, 1, 1, "paint_cream", y=.1, t=.09); sash(m, x0, z0 + 1.15, x1, z1, 1, 1, "paint_cream", y=.1, t=.09); [m.box("paint_cream", (x, .1, (z0 + z1) / 2), (.09, .1, z1 - z0), 1) for x in (x0 + .72, x1 - .72)]; m.box("cream_wall", ((x0 + x1) / 2, -.04, z0 - .047), (x1 - x0 + .2, .16, .1), 1)
         # the porch behind the arch
         x0, _, x1, _, _ = front[1]; X0, X1, deep = x0 - .25, x1 + .25, 1.7
         with m.at(X0, deep, 0): facade(m, "cream_wall", X1 - X0, 3.1, [(.2, 0, 1.2, 2.1), (1.45, 0, 2.1, 2.35)], .2, 2); plank_door(m, .2, 0, 1.2, 2.1, "door_white", 1, .08, "paint_cream"); m.quad("dark_room", (1.45, .15, 0), (2.1, .15, 0), (2.1, .15, 2.35), (1.45, .15, 2.35))
@@ -20,7 +20,7 @@ def make(m):
         x0, _, x1, z1 = front[2]; plank_door(m, x0, 0, x1, 2.2, "door_white", 1, .1, "paint_cream"); louvres(m, x0, 2.24, x1, z1, "wood_black", .1, .1); m.box("box_grey", (7.0, -.07, 1.95), (.2, .14, .3), 1); m.tube("iron_black", [(7.0, -.03, 2.1), (7.0, -.03, 3.0)], .012, 6, 2)
         for x in (.12, 7.5, W - .12): m.box("cream_wall", (x, -.04, 1.55), (.24, .09, 3.1), 1)
     for x, y, t in ((a, -b, 90), (-a, b, -90)):
-        with m.at(x, y, Z, turn=t): facade(m, "cream_wall", D, H, side, .32, 3.1); [sash(m, *q, 3, 2, "paint_cream", y=.1, t=.08, missing=((1, 1),) if q is side[1] else ()) for q in side]; [m.box("cream_wall", ((q[0] + q[2]) / 2, -.04, q[1] - .05), (1.9, .16, .1), 1) for q in side]
+        with m.at(x, y, Z, turn=t): facade(m, "cream_wall", D, H, side, .32, 3.1); [sash(m, *q, 3, 2, "paint_cream", y=.1, t=.08, missing=((1, 1),) if q is side[1] else ()) for q in side]; [m.box("cream_wall", ((q[0] + q[2]) / 2, -.04, q[1] - .047), (1.9, .16, .1), 1) for q in side]
     back = [(1.6, .95, 3.2, 2.6), (5.0, 0, 6.0, 2.2), (7.6, .95, 9.2, 2.6)]
     with m.at(a, b, Z, turn=180): facade(m, "cream_wall", W, H, back, .32, 5.3); [sash(m, *back[i], 3, 2, "paint_cream", y=.1, t=.08) for i in (0, 2)]; plank_door(m, 5.0, 0, 6.0, 2.2, "door_white", 1, .1, "paint_cream")
     # vents between the two roofs: groups of narrow slots

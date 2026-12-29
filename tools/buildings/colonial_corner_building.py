@@ -22,14 +22,14 @@ def wing(m, side):
     for i, h in zip(order, ground):
         x = c(i)
         if i % 2: surround(m, "smooth_white", h, .3, .07); m.box("smooth_white", (x, -.1, 3.75), (.42, .2, .62), 1); fan(m, h[0], h[2], 2.3, 1.35, .3, "iron_black", 8, (.35, .68)); (plank_door(m, h[0], 0, h[2], 2.24, "door_wood", 2, .36) if i == 1 else [m.quad("dark_room", (h[0], .5, 0), (h[2], .5, 0), (h[2], .5, 2.3), (h[0], .5, 2.3))] + [m.tube("iron_black", [(q, .3, 0), (q, .3, 2.3)], .018, 5, 1) for q in np.arange(h[0] + .12, h[2], .17)])
-        else: [sash(m, x + s * .6 - .53, 1.5, x + s * .6 + .53, 3.4, 2, 2, "paint_white_old", "old_glass", .16, .07, .035) for s in (-1, 1)]; m.box("rustic_wall", (x, .06, 2.45), (.16, .2, 1.9)); m.box("smooth_white", (x, -.05, 1.44), (2.6, .2, .12), 1)
+        else: [sash(m, x + s * .6 - .53, 1.5, x + s * .6 + .53, 3.4, 2, 2, "paint_white_old", "old_glass", .16, .07, .035) for s in (-1, 1)]; m.box("rustic_wall", (x, .06, 2.45), (.16, .2, 1.9)); m.box("smooth_white", (x, -.05, 1.443), (2.6, .2, .12), 1)
     band(m, "smooth_white", -.1 if side < 0 else 0, WING + (.1 if side > 0 else 0), [(o, z + F1 - .15) for o, z in STRING])
     for z, h, t in ((F1, F2, 2.75), (F1 + F2, F3, 2.55)):
         holes = [(c(i) + s * .62 - .52, .85, c(i) + s * .62 + .52, .85 + t) for i in order for s in (-1, 1)]
         with m.at(0, 0, z):
             facade(m, "rustic_wall", WING, h, holes, .4, 1.1, floor=3.4 if z < F1 + 1 else .2 + 3.6)
             for q in holes: tall(m, (q[0] + q[2]) / 2, q[1], q[2] - q[0], q[3] - q[1])
-            for i in order: m.box("smooth_white", (c(i), -.06, .80), (2.6, .22, .12), 1); m.box("smooth_white", (c(i), -.04, .85 + t + .1), (2.5, .1, .2), 1)
+            for i in order: m.box("smooth_white", (c(i), -.06, .803), (2.6, .22, .12), 1); m.box("smooth_white", (c(i), -.04, .85 + t + .1), (2.5, .1, .2), 1)
     band(m, "smooth_white", 0 if side > 0 else -.68, WING + (.68 if side > 0 else 0), [(o, z + TOP) for o, z in CORNICE])
     if m.level < 2: [m.box("smooth_white", (x, -.36, TOP + .3), (.14, .3, .14), 2) for x in np.arange(.2, WING, .42)]
     railing(m, 0, WING, TOP + .8)
@@ -60,7 +60,7 @@ def make(m):
         with m.at(0, 0, z): facade(m, "rustic_wall", 2 * arc, h, [(a + arc, b, c + arc, d) for a, b, c, d in holes], .4, .6, Half(R), floor=fl)
     shifted(0, F1, low, 0); shifted(F1, F2, [(x - .42, .5, x + .42, 3.75) for x in X], 3.4); shifted(F1 + F2, F3, [(x - .42, .45, x + .42, 3.45) for x in X], 3.8)
     for a, b, c, d in low:
-        with turned((a + c) / 2, 0), m.at(0, -R + .02, 0): sash(m, -.55, b, .55, d, 2, 2, "paint_white_old", "old_glass", .16, .07, .035); m.box("smooth_white", (0, -.05, b - .06), (1.3, .2, .12), 1)
+        with turned((a + c) / 2, 0), m.at(0, -R + .02, 0): sash(m, -.55, b, .55, d, 2, 2, "paint_white_old", "old_glass", .16, .07, .035); m.box("smooth_white", (0, -.05, b - .057), (1.3, .2, .12), 1)
     for x in X:
         with turned(x, 0), m.at(0, -R + .02, 0): tall(m, 0, F1 + .5, .84, 3.25); tall(m, 0, F1 + F2 + .45, .84, 3.0); m.box("smooth_white", (0, -.03, F1 + F2 + .16), (.9, .1, .5), 1)
     for x in (-2.13, -.71, .71, 2.13):
@@ -73,7 +73,7 @@ def make(m):
         m.lathe("smooth_white", [(r + .22, 0), (r + .22, .5), (r + .05, .56), (r, .6), (r, 3.0), (r + .1, 3.05), (r + .16, 3.2), (r + .5, 3.32), (r + .5, 3.48), (r + .1, 3.6)], 40)
         for k in range(12):
             with m.at(turn=30 * k), m.at(0, -r + .01, 0): m.tube("smooth_white", [(0, -.06, .6), (0, -.06, 3.0)], .13, 10)
-            with m.at(turn=30 * k + 15), m.at(0, -r * .985, 0): m.box("old_glass", (0, -.03, 1.85), (.62, .06, 1.5)); [m.box("paint_white_old", p, q, 1) for p, q in (((0, -.07, 1.85), (.05, .05, 1.5)), ((0, -.07, 2.15), (.6, .045, .05)), ((-.31, -.06, 1.85), (.07, .09, 1.6)), ((.31, -.06, 1.85), (.07, .09, 1.6)), ((0, -.07, 1.08), (.76, .14, .08)))]
+            with m.at(turn=30 * k + 15), m.at(0, -r * .985, 0): m.box("old_glass", (0, -.03, 1.85), (.62, .06, 1.5)); [m.box("paint_white_old", p, q, 1) for p, q in (((0, -.07, 1.85), (.05, .05, 1.506)), ((0, -.07, 2.15), (.6, .045, .05)), ((-.31, -.06, 1.85), (.07, .09, 1.6)), ((.31, -.06, 1.85), (.07, .09, 1.6)), ((0, -.07, 1.08), (.76, .14, .08)))]
         q = r + .02; dome = [(q * math.cos(a), 3.6 + 2.35 * math.sin(a)) for a in np.linspace(0, 1.36, 12)]; m.lathe("dome_tiles", dome, 40)
         for k in range(8): m.tube("dome_tiles", [(x * math.cos(math.pi / 4 * k + .39), x * math.sin(math.pi / 4 * k + .39), z + .02) for x, z in dome], .06, 6, 1)
         m.lathe("lead", [(.62, 5.86), (.66, 5.95), (.5, 6.0), (.46, 6.6), (.6, 6.66), (.62, 6.74), (.42, 6.95), (.16, 7.25), (.09, 7.4), (.14, 7.52), (.02, 7.7)], 16)
