@@ -713,15 +713,15 @@
       "guard_post_lod2.glb": 2318368
     },
     "hero": {
-      "triangles": 53222,
+      "triangles": 53286,
       "release": "hero",
       "files": {
-        "8k": 143189524,
-        "4k": 51015260,
-        "2k": 20653008,
-        "1k": 11918008
+        "8k": 147148416,
+        "4k": 52206920,
+        "2k": 20941196,
+        "1k": 11985116
       },
-      "web": 2873164,
+      "web": 2897840,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/guard_post_hero_{size}.glb"
     }
   },
@@ -1238,12 +1238,12 @@
       "triangles": 209910,
       "release": "hero",
       "files": {
-        "8k": 90619596,
-        "4k": 41787008,
-        "2k": 28059032,
-        "1k": 24059292
+        "8k": 89432868,
+        "4k": 41499104,
+        "2k": 27995500,
+        "1k": 24050144
       },
-      "web": 3797104,
+      "web": 3803512,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pecel_lele_tent_hero_{size}.glb"
     }
   },
@@ -1285,15 +1285,15 @@
       "shophouse_lod2.glb": 1609448
     },
     "hero": {
-      "triangles": 64606,
+      "triangles": 64638,
       "release": "hero",
       "files": {
-        "8k": 185096284,
-        "4k": 66168340,
-        "2k": 25534800,
-        "1k": 13653880
+        "8k": 186192096,
+        "4k": 66498268,
+        "2k": 25587760,
+        "1k": 13635364
       },
-      "web": 3020068,
+      "web": 3030136,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/shophouse_hero_{size}.glb"
     }
   },
@@ -1334,12 +1334,12 @@
       "triangles": 61849,
       "release": "hero",
       "files": {
-        "8k": 143506088,
-        "4k": 53098924,
-        "2k": 22266468,
-        "1k": 13226512
+        "8k": 142215036,
+        "4k": 52806468,
+        "2k": 22223140,
+        "1k": 13253908
       },
-      "web": 2954512,
+      "web": 2968920,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/small_mosque_hero_{size}.glb"
     }
   },
@@ -1558,12 +1558,12 @@
       "triangles": 50650,
       "release": "hero",
       "files": {
-        "8k": 214947784,
-        "4k": 71058164,
-        "2k": 24943728,
-        "1k": 11838000
+        "8k": 213857696,
+        "4k": 70613996,
+        "2k": 24771816,
+        "1k": 11770060
       },
-      "web": 3247672,
+      "web": 3159352,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/warung_hero_{size}.glb"
     }
   },
@@ -3189,12 +3189,12 @@
       "triangles": 52500,
       "release": "hero",
       "files": {
-        "8k": 35443284,
-        "4k": 12670988,
-        "2k": 5427956,
-        "1k": 3094024
+        "8k": 34683276,
+        "4k": 12519060,
+        "2k": 5398340,
+        "1k": 3087280
       },
-      "web": 511040,
+      "web": 512296,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/wooden_chair_hero_{size}.glb"
     }
   },
@@ -3227,12 +3227,12 @@
       "triangles": 75100,
       "release": "hero",
       "files": {
-        "8k": 42299348,
-        "4k": 15371524,
-        "2k": 6523932,
-        "1k": 3810072
+        "8k": 41414800,
+        "4k": 15187816,
+        "2k": 6481760,
+        "1k": 3798132
       },
-      "web": 508776,
+      "web": 509256,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/wooden_table_hero_{size}.glb"
     }
   },
@@ -3309,15 +3309,15 @@
       "ojol_helmet_lod2.glb": 105108
     },
     "hero": {
-      "triangles": 85644,
+      "triangles": 88028,
       "release": "hero",
       "files": {
-        "8k": 40375764,
-        "4k": 14640908,
-        "2k": 6624072,
-        "1k": 4538556
+        "8k": 42867096,
+        "4k": 15666660,
+        "2k": 7103444,
+        "1k": 4896656
       },
-      "web": 812060,
+      "web": 826096,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_{size}.glb"
     }
   },
@@ -4689,12 +4689,12 @@
       "triangles": 222692,
       "release": "hero",
       "files": {
-        "8k": 245229964,
-        "4k": 97137264,
-        "2k": 52601464,
-        "1k": 40599416
+        "8k": 244958444,
+        "4k": 96987668,
+        "2k": 52550624,
+        "1k": 40581452
       },
-      "web": 6243156,
+      "web": 6240908,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/office_room_hero_{size}.glb"
     }
   },
@@ -4771,15 +4771,15 @@
       "water_dispenser_lod2.glb": 82576
     },
     "hero": {
-      "triangles": 27798,
+      "triangles": 17526,
       "release": "hero",
       "files": {
-        "8k": 28292344,
-        "4k": 8204600,
-        "2k": 2822376,
-        "1k": 1547932
+        "8k": 27743788,
+        "4k": 7769016,
+        "2k": 2454312,
+        "1k": 1183336
       },
-      "web": 282632,
+      "web": 218696,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_dispenser_hero_{size}.glb"
     }
   },
@@ -5237,12 +5237,12 @@
       "triangles": 327952,
       "release": "hero",
       "files": {
-        "8k": 352378552,
-        "4k": 156894352,
-        "2k": 89221056,
-        "1k": 68179764
+        "8k": 350741660,
+        "4k": 156519264,
+        "2k": 89156600,
+        "1k": 68199936
       },
-      "web": 13569128,
+      "web": 13583032,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/lawang_sewu_hero_{size}.glb"
     }
   },
@@ -5488,12 +5488,12 @@
       "triangles": 123008,
       "release": "hero",
       "files": {
-        "8k": 61671724,
-        "4k": 26302544,
-        "2k": 13305164,
-        "1k": 8914328
+        "8k": 61359128,
+        "4k": 26248936,
+        "2k": 13291172,
+        "1k": 8908664
       },
-      "web": 1617972,
+      "web": 1621504,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/wooden_crate_hero_{size}.glb"
     }
   },
@@ -8192,12 +8192,12 @@
       "triangles": 117874,
       "release": "hero",
       "files": {
-        "8k": 40472252,
-        "4k": 16645788,
-        "2k": 9064068,
-        "1k": 6621740
+        "8k": 41186080,
+        "4k": 16785496,
+        "2k": 9062432,
+        "1k": 6609796
       },
-      "web": 912588,
+      "web": 910668,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/store_shelf_hero_{size}.glb"
     }
   },
@@ -8295,12 +8295,12 @@
       "triangles": 35894,
       "release": "hero",
       "files": {
-        "8k": 12372472,
-        "4k": 4318948,
-        "2k": 2128708,
-        "1k": 1521164
+        "8k": 13571644,
+        "4k": 5000576,
+        "2k": 2425144,
+        "1k": 1638196
       },
-      "web": 173116,
+      "web": 210616,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_gallon_hero_{size}.glb"
     }
   },
@@ -9740,15 +9740,15 @@
       "downhill_bike_lod2.glb": 1770756
     },
     "hero": {
-      "triangles": 1167770,
+      "triangles": 1194556,
       "release": "hero",
       "files": {
-        "8k": 131056452,
-        "4k": 89088096,
-        "2k": 73214232,
-        "1k": 67174732
+        "8k": 131508184,
+        "4k": 90489124,
+        "2k": 74923916,
+        "1k": 68934816
       },
-      "web": 5994136,
+      "web": 5953492,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/downhill_bike_hero_{size}.glb"
     }
   },
