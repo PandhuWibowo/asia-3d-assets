@@ -157,14 +157,14 @@ def dragon(o, high=1.7, seed=1, stems=3):
     return bag(*out).move(*o)
 def fern(o, n=16, L=.55, seed=1, mat="leaf_fern"):
     """Fronds in a funnel; the leaflets are cut out one by one only in the full version."""
-    r = np.random.default_rng(seed); n = pick(n, n, n * 2 // 3, 6); m = pick(18, 11, 5, 0); a = np.arange(n) * 2.4 + r.uniform(-.2, .2, n); e = np.radians(r.uniform(38, 74, n)); D = np.c_[np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)]; L = L * r.uniform(.7, 1.1, n)
+    r = np.random.default_rng(seed); n = pick(n, n, n * 2 // 3, 6); m = pick(24, 11, 5, 0); a = np.arange(n) * 2.4 + r.uniform(-.2, .2, n); e = np.radians(r.uniform(38, 74, n)); D = np.c_[np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)]; L = L * r.uniform(.7, 1.1, n)
     if not m: return leaves(np.zeros((n, 3)), D, L, .07, mat, .62, seed=seed).move(*o)
     out = []; t = (np.arange(m) + .8) / m; B, W, S = [], [], []
     for d, l in zip(D, L):
         c = d * (l * t)[:, None]; c[:, 2] -= .62 * l * t ** 2; g = unit(np.gradient(c, axis=0)); x = unit(np.cross(g, (0, 0, 1.)))
         for k in (1, -1): B.append(c); W.append(unit(x * k + g * .45)); S.append(l * .30 * np.sin(np.pi * np.clip(t * .92 + .10, 0, 1)) ** .8 + .012)
         out.append(sweep(np.vstack([(0, 0, 0), c]), .0025, "bark_green", n=4)) if LEVEL[0] < 2 else None
-    S = np.concatenate(S); out.append(leaves(np.concatenate(B), np.concatenate(W), S, S * .16 * pick(1, 1, 1.6), mat, .12, .10, m=pick(3, 1, 1), across=pick(3, 2, 2), seed=seed, shape=lambda t: np.interp(t, (0, .3, 1), (.8, 1, .15)))); return bag(*out).move(*o)
+    S = np.concatenate(S); out.append(leaves(np.concatenate(B), np.concatenate(W), S, S * .16 * pick(.36, 1, 1.6), mat, .12, .10, m=pick(4, 1, 1), across=pick(3, 2, 2), seed=seed, shape=lambda t: np.interp(t, (0, .3, 1), (.8, 1, .15)))); return bag(*out).move(*o)
 def hedge(o, size, n=420, leaf=.045, seed=1, mat="leaf_hedge"):
     """A clipped little shrub: leaves on the outside of a round body, dark twigs inside."""
     r = np.random.default_rng(seed); n = int(n * pick(1.4, 1., .4, .10)); q = unit(r.normal(size=(n, 3))); q[:, 2] = np.abs(q[:, 2]); h = np.asarray(size, float) / 2 * (1, 1, 2); lump = 1 + .13 * np.sin(q @ np.array((5., 3, 4)) + seed) + .10 * np.sin(q @ np.array((-4., 7, 2)) + 2 * seed); P = q * h * (lump * r.uniform(.80, 1., n))[:, None]; D = unit(q + r.normal(0, .55, (n, 3)) + (0, 0, .35)); k = leaf * pick(1, 1, 1.6, 3.2)
