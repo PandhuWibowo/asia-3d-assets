@@ -171,7 +171,7 @@ def braided(g, t, b, many=12.):
     m = t.masks(g); u, v, _ = g.sep(g.uv()); r = (g.attr("part", "Fac") + u.floor() * .377).frac(); u = u.frac(); wave = g.noise(1., 2, .6, at=g.vec(v * 620., r * 83., 1.), gain=1.6) - .5; x = u * many + wave * .9; i = x.floor(); f = (x.frac() - .5) * 2.; bow = (1. - f * f).max(0.).pow(.5)
     tone = g.noise(1., 1, .5, at=g.vec(i * 3.71 + r * 57., v * 210., 4.), gain=1.9); fray = g.noise(1., 2, .6, at=g.vec(u * 26. + v * 500., v * 2600., r * 29.), gain=1.7); rim = g.ss((u - .5).abs(), .38, .50)
     c = g.mix(((tone - .5) * 1.3).clamp() * .40, b["color"], g.mix(.20, b["color"], "#ccd2da")); c = g.mix(((.5 - tone) * 1.3).clamp() * .4, c, g.mix(.6, b["color"], "#050506")); c = g.mix((1. - bow) * .55, c, g.mix(.85, b["color"], "#020203")); c = g.mix((rim * .55 + m["cav"] * .40).clamp(), c, g.mix(.8, b["color"], "#030304"))
-    return soiled(g, m, dict(color=c, rough=(b["rough"] * .62 + (1. - bow) * .22 + (tone - .5) * .12 + rim * .14).max(.34), metal=0., height=(bow * .20 / many + (tone - .5) * .10 / many + (fray - .5) * .03 / many) * .001), t, .22, .25, .2)
+    return soiled(g, m, dict(color=c, rough=(b["rough"] * .62 + (1. - bow) * .22 + (tone - .5) * .12 + rim * .14).max(.34), metal=0., height=(bow * .09 / many + (tone - .5) * .08 / many + (fray - .5) * .02 / many) * .001), t, .22, .25, .2)
 def webbing(g, t, b): return braided(g, t, b, 6.)
 def leather(g, t, b):
     m = t.masks(g); w = t.wear; cell, _ = g.dots(420 * g.k, feature="DISTANCE_TO_EDGE"); fold = g.fine(24, 5, .55, stretch=(1, 2.2, 1), warp=1.2, gain=1.6); crack = g.ss((g.fine(60, 4, .6, seed=2) - .5).abs(), .012, .002) * g.ss(m["mid"], .72 - .2 * w, .90 - .2 * w); rub = (m["edge"] * .5 + g.ss(m["big"], .45, .8) * .4 * m["up"]).clamp() * w
