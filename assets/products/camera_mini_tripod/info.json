@@ -1,0 +1,28 @@
+{
+  "name": "camera_mini_tripod",
+  "title": "Mini tripod for a pocket camera",
+  "category": "products",
+  "style": "three folding legs that close to a round grip, woven panels, steel pins",
+  "brand": "Rekala",
+  "size_m": {
+    "length": 0.1402,
+    "width": 0.1594,
+    "height": 0.0607
+  },
+  "triangles": 29996,
+  "parts": [
+    "hub",
+    "leg_1",
+    "leg_2",
+    "leg_3"
+  ],
+  "material": [
+    "anodized_graphite",
+    "grip_rubber",
+    "print_white",
+    "ring_teal",
+    "steel_bright"
+  ],
+  "triangles_lod1": 5696,
+  "triangles_lod2": 1664
+}
