@@ -3673,6 +3673,18 @@
       "suitcase_lurik.glb": 4330260,
       "suitcase_lurik_lod1.glb": 1119560,
       "suitcase_lurik_lod2.glb": 198812
+    },
+    "hero": {
+      "triangles": 725839,
+      "release": "hero",
+      "files": {
+        "8k": 129274364,
+        "4k": 56604856,
+        "2k": 37709460,
+        "1k": 34158068
+      },
+      "web": 2778780,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_lurik_hero_{size}.glb"
     }
   },
   {
