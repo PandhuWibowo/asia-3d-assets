@@ -52,16 +52,18 @@ def wrap():
     G = rect(35, 24, 10); p = loft(G, [(0, -36), (0, 38), (1, 40)], BELT, smooth=60).to(mm(0, 0, 395), (1, 0, 0), (0, 1, 0), (0, 0, 1)); q = loft(G, [(0, 0), (0, 1), (1, 3)], BELT).to(mm(0, -36, 395), (-1, 0, 0), (0, -1, 0), (0, 0, 1)); return bag(p, q, *([stud(5.).to(mm(17.4, 0, 395), (0, 1, 0), (1, 0, 0), (0, 0, 1))] if LEVEL[0] < 2 else []))
 PW, PH, PD = 142., 118., 20.                             # the pocket: width, height, depth
 def pocket_():
-    """The pocket in front: a cushion of leather that follows the bag."""
-    n, m = pick((44, 38), (18, 16), (6, 6), (2, 2)); e = lambda k, w: np.unique(np.round(np.r_[-w / 2, np.linspace(-w / 2 + 1.2, w / 2 - 1.2, k), w / 2], 3)); x, b = e(n, PW), e(m, PH); X, Z = np.meshgrid(x, b, indexing="ij"); r = 22.; d = -(np.hypot(np.maximum(np.abs(X) - PW / 2 + r, 0), np.maximum(np.abs(Z) - PH / 2 + r, 0)) - r); h = PD * np.sqrt(1 - (1 - (d / 20).clip(0, 1)) ** 2) - 2.5 * (d < .2) + .8 * np.sin(X / 17. + Z / 29.) * (d / 20).clip(0, 1); a = UP(100); return faces(lay(X, a + Z, h) * .001, SKIN, (60, 0, 100), 65)
+    """The pocket in front: a cushion of leather that follows the bag, drawn in rings from its rim to its middle, so that its corners are round."""
+    G = rect(PW, PH, 22., n=pick(18, 14, 10, 4)); G = divided(G if area(G) > 0 else G[::-1], pick(.004, .011, .04, .2)); a = UP(100); g = []
+    for d in pick((0, .12, .5, 1.2, 2.2, 3.6, 5.4, 7.8, 11, 15, 20, 27, 35, 43, 51, 58.8), (0, .5, 2.2, 5.4, 11, 20, 35, 58.8), (0, 2.2, 11, 58.8), (0, 11, 58.8)): q = smaller(G, d * .001) * 1000; q = np.vstack([q, q[:1]]); k = min(d / 20, 1); g.append(lay(q[:, 0], a + q[:, 1], PD * math.sqrt(1 - (1 - k) ** 2) - 2.5 * (d == 0) + .8 * np.sin(q[:, 0] / 17. + q[:, 1] / 29.) * k))
+    return faces(np.array(g) * .001, SKIN, (60, 0, 100), 65)
 def gunungan():
     """Outline of the flap: a gunungan that stands on its head, with its waist and its tip."""
     h = [(0, -61), (3.5, -52), (13, -41), (32, -28), (49, -12), (56, 4), (52, 15), (41, 20.5), (42, 28), (52, 33), (55, 40)]; q = curve_part(np.array(h + [(-x, z) for x, z in h[:0:-1]], float), False, pick(8, 5, 3, 1)); return simpler(q * .001, solid.LOOSE[LEVEL[0]])
 def flap():
-    """The flap with the pressed sign, its seam, and the lock. Zero = its fold."""
+    """The flap with the pressed sign, its seam, and the lock, under which the seam starts and ends. Zero = its fold."""
     G = gunungan(); up = [plate(G, 0, .0034, BELT, .0009)]
     if LEVEL[0] < 2:
-        line = shrink(G, .0042) if area(G) > 0 else shrink(G[::-1], .0042); up += [stitched(np.insert(line, 1, .0034, axis=1), np.tile((0., 1., 0.), (len(line), 1)), "thread_cream", 4.4, 3.2, .42, closed=True), on_flat(mark(34., "gold_foil", .25), 0, 3.35, 4), on_flat(loft(rect(17, 21, 4), [(0, -1), (0, 2.4), (.6, 3.4), (2, 4)], "brass_bright"), 0, 2.4, -39), on_flat(stud(4., 3.4), 0, 6.2, -39)]
+        line = shrink(G if area(G) > 0 else G[::-1], .0042); line = np.roll(line, -line[:, 1].argmin(), 0); line = line[line[:, 1] > -.045]; up += [stitched(np.insert(line, 1, .0034, axis=1), np.tile((0., 1., 0.), (len(line), 1)), "thread_cream", 4.4, 3.2, .42), on_flat(mark(34., "gold_foil", .25), 0, 3.35, 4), on_flat(loft(rect(17, 21, 4), [(0, -1), (0, 2.4), (.6, 3.4), (2, 4)], "brass_bright"), 0, 2.4, -39), on_flat(stud(4., 3.4), 0, 6.2, -39)]
     return bag(*up).move(*mm(0, 0, -40))
 def build():
     zip_ = [on(closure(372), TOP, 0, 0, 275.2)] + ([band([(0, -LONG + e, 276.5), (0, -LONG + e + 34, 277)], (1, 0, 0), 25, 2.4, BELT, 1) for e in (6, 2 * LONG - 40)] if LEVEL[0] < 3 else []); ends = []

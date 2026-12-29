@@ -9,7 +9,7 @@
     "width": 0.6055,
     "height": 0.4093
   },
-  "triangles": 36752,
+  "triangles": 36758,
   "parts": [
     "body",
     "handle_front",
@@ -28,6 +28,6 @@
     "thread_cream",
     "zip_teeth"
   ],
-  "triangles_lod1": 6842,
-  "triangles_lod2": 2974
+  "triangles_lod1": 6880,
+  "triangles_lod2": 2984
 }
