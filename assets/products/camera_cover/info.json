@@ -1,0 +1,27 @@
+{
+  "name": "camera_cover",
+  "title": "Cover for a pocket camera",
+  "category": "products",
+  "style": "open shell with a felt lining, rails, and places for two filters",
+  "brand": "Rekala",
+  "size_m": {
+    "length": 0.0417,
+    "width": 0.0481,
+    "height": 0.1465
+  },
+  "triangles": 22114,
+  "parts": [
+    "cover"
+  ],
+  "material": [
+    "felt_black",
+    "grip_rubber",
+    "plastic_black",
+    "print_white",
+    "ring_teal",
+    "shell_graphite",
+    "steel_bright"
+  ],
+  "triangles_lod1": 4359,
+  "triangles_lod2": 1184
+}
