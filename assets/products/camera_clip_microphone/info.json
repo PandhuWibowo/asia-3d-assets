@@ -1,0 +1,44 @@
+{
+  "name": "camera_clip_microphone",
+  "title": "Clip microphone with wind muff",
+  "category": "products",
+  "style": "smoked window over the board, woven steel grille, spring clip, fur",
+  "brand": "Rekala",
+  "size_m": {
+    "length": 0.0313,
+    "width": 0.0614,
+    "height": 0.0432
+  },
+  "triangles": 39072,
+  "parts": [
+    "microphone",
+    "clip",
+    "muff"
+  ],
+  "material": [
+    "anodized_graphite",
+    "board_teal",
+    "button_dark",
+    "chip_black",
+    "fur_0",
+    "fur_1",
+    "fur_2",
+    "fur_3",
+    "fur_4",
+    "gold_contact",
+    "grip_rubber",
+    "led_teal",
+    "part_tan",
+    "plastic_black",
+    "pouch_silver",
+    "print_white",
+    "ring_teal",
+    "smoke_clear",
+    "steel_bright",
+    "tape_amber",
+    "trace_teal",
+    "wire_steel"
+  ],
+  "triangles_lod1": 3444,
+  "triangles_lod2": 954
+}
