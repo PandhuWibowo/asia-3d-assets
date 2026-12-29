@@ -7546,6 +7546,88 @@
     }
   },
   {
+    "name": "camera_pouch",
+    "title": "Pouch for a pocket camera",
+    "category": "products",
+    "style": "soft pouch with eight-sided ends, woven strips, a zip, and a loop",
+    "brand": "Rekala",
+    "size_m": {
+      "length": 0.0905,
+      "width": 0.2467,
+      "height": 0.105
+    },
+    "triangles": 33109,
+    "parts": [
+      "pouch",
+      "slider",
+      "puller"
+    ],
+    "material": [
+      "cord_black",
+      "cord_piping",
+      "grip_rubber",
+      "pouch_cloth",
+      "print_white",
+      "ring_teal",
+      "steel_bright",
+      "tape_cloth",
+      "thread_cord_grey",
+      "thread_cord_teal",
+      "zip_teeth"
+    ],
+    "triangles_lod1": 5653,
+    "triangles_lod2": 2301,
+    "folder": "assets/products/camera_pouch",
+    "files": {
+      "camera_pouch.glb": 1226448,
+      "camera_pouch_lod1.glb": 208376,
+      "camera_pouch_lod2.glb": 114228
+    }
+  },
+  {
+    "name": "camera_strap_mount",
+    "title": "Backpack strap mount for a pocket camera",
+    "category": "products",
+    "style": "sewn sleeve, tilting arm with a knurled wheel, cradle with a gate",
+    "brand": "Rekala",
+    "size_m": {
+      "length": 0.1134,
+      "width": 0.0838,
+      "height": 0.1492
+    },
+    "triangles": 51696,
+    "parts": [
+      "mount",
+      "arm",
+      "wheel",
+      "cradle",
+      "gate"
+    ],
+    "material": [
+      "anodized_black",
+      "anodized_graphite",
+      "felt_black",
+      "grip_rubber",
+      "plate_rubber",
+      "print_white",
+      "ring_teal",
+      "shell_graphite",
+      "steel_bright",
+      "tape_cloth",
+      "thread_cord_grey",
+      "thread_cord_teal",
+      "wrap_cloth"
+    ],
+    "triangles_lod1": 8003,
+    "triangles_lod2": 2391,
+    "folder": "assets/products/camera_strap_mount",
+    "files": {
+      "camera_strap_mount.glb": 1954904,
+      "camera_strap_mount_lod1.glb": 337608,
+      "camera_strap_mount_lod2.glb": 132332
+    }
+  },
+  {
     "name": "camera_wrist_strap",
     "title": "Wrist strap for a pocket camera",
     "category": "products",
