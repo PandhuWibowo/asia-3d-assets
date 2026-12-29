@@ -20,4 +20,4 @@ def body_main(name, slices, bump=None, mat="paint", nd=30, ns=70, nb=20, fine=4)
     bm.faces.new(R[0]); bm.faces.new(R[-1]); return obj_part(name, bm, mat, 40)
 def skin(o, thickness=.03):
     """Turn the bodywork into a hollow shell so the cabin shows through the windows."""
-    origin(o); k = o["origin"]; m = o.modifiers.new("t", "SOLIDIFY"); m.thickness = thickness; m.offset = -1; m.use_even_offset = False; apply_all(o); o["origin"] = k; return o
+    origin(o); k = o["origin"]; m = o.modifiers.new("t", "SOLIDIFY"); m.thickness = thickness; m.offset = -1; m.use_even_offset = False; apply_all(o); o["origin"] = k; o["thickness"] = thickness; return o

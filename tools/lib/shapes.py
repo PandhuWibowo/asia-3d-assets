@@ -194,8 +194,9 @@ def restore(o):
     if not s: return
     sm = s.data; V = [v.co.copy() for v in sm.vertices]; T = [tuple(p.vertices) for p in sm.polygons]; bv = BVHTree.FromPolygons(V, T); cn = [c.vector.copy() for c in sm.corner_normals]; ls = [p.loop_start for p in sm.polygons]; out = [None] * len(me.loops)
     from mathutils.interpolate import poly_3d_calc
+    deep = o.get("thickness", 0)  # the inner side of a hollow body is smooth too: it mirrors behind every pane
     for p in me.polygons:
-        _, nr, i, d = bv.find_nearest(p.center); smooth_fn = i is not None and d < .0025 and abs(nr.dot(p.normal)) > .9; sign_of = 1 if smooth_fn and nr.dot(p.normal) > 0 else -1
+        _, nr, i, d = bv.find_nearest(p.center); smooth_fn = i is not None and min(d, abs(d - deep)) < .0025 and abs(nr.dot(p.normal)) > .9; sign_of = 1 if smooth_fn and nr.dot(p.normal) > 0 else -1
         for l in p.loop_indices:
             n = p.normal
             if smooth_fn:
@@ -203,7 +204,7 @@ def restore(o):
                 for k, a in enumerate(w): m += cn[ls[j] + k] * a
                 if m.length > .1 and m.normalized().dot(p.normal * sign_of) > .7: n = m.normalized() * sign_of
             out[l] = n
-    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.normals_split_custom_set(out); del o["origin"]
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); me.normals_split_custom_set(out); del o["origin"]; o.pop("thickness", None)
 def merge_parts(name, obs):
     obs = [o for o in obs if o]
     for o in obs: restore(o)

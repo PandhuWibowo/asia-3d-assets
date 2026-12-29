@@ -9823,7 +9823,7 @@
       "width": 2.239,
       "height": 1.969
     },
-    "triangles": 199882,
+    "triangles": 202558,
     "parts": [
       "bodywork",
       "cabin",
@@ -9854,13 +9854,13 @@
       "steel",
       "steel_dark"
     ],
-    "triangles_lod1": 69565,
-    "triangles_lod2": 23840,
+    "triangles_lod1": 70498,
+    "triangles_lod2": 24158,
     "folder": "assets/vehicles/luxury_mpv",
     "files": {
-      "luxury_mpv.glb": 6877932,
-      "luxury_mpv_lod1.glb": 2364912,
-      "luxury_mpv_lod2.glb": 1004604
+      "luxury_mpv.glb": 6248764,
+      "luxury_mpv_lod1.glb": 2396652,
+      "luxury_mpv_lod2.glb": 1015484
     }
   },
   {
