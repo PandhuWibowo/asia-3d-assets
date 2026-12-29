@@ -40,6 +40,7 @@ def twine_picture(w):
     n = w.noise; a = np.sin(TAU * (w.X / w.plan.wide * 34 + w.Y / w.plan.long * 18 + .5 * n(.004, 1, 3))); f = n(.0011, 2, 3, .7, 6.); b = shaded(hexa("#b8945c"), 1 + .10 * a + .16 * f + .10 * n(.02, 3)); b = mix(b, hexa("#6b4d2a"), ss(f + .5 * n(.008, 4), .9, 1.8) * .5); return b, .00012 * a + .00007 * f, .82 + .18 * ss(a, -1, .4), .92
 def kernel(w): n = w.noise; r = np.floor((w.Y / w.plan.long + .5) * 8); k = .93 + .05 * np.sin(r * 2.6); u = np.abs(w.X / w.plan.wide) * 2; b = shaded(hexa("#efe8d8"), k + .03 * n(.0010, 1, 3, .6)); b = mix(b, hexa("#fdfbf4"), ss(np.sin(r * 4.1), .3, .9) * ss(u, .8, .1) * .6); b = mix(b, hexa("#cdb68a"), ss(u, .80, 1.) * .35); return b, .00002 * n(.0008, 2, 2), 1., .42
 def paint():
+    MATERIALS["jute_fibre"] = ("#cfae7c", 0, .75, {}); material("jute_fibre").use_backface_culling = False
     s = sacks(); burlap("burlap_open", s["open"], 1, .44, True); burlap("burlap_tied", s["tied"], 2, .47); bed = Plan(.62, .52); finish("rice_bed", bed, SIZE / 2 / .62, grain_bed, .5); T_ = Plan(.06, .06); T_.tile = True; finish("twine", T_, min(2048, SIZE / 4) / .06, twine_picture, .92); K = Plan(.0136, .0136); K.tile = True; finish("rice_grain", K, 512 / .0136, kernel, .42)
 
 # ---------------------------------------------------------------- shape
@@ -81,6 +82,6 @@ def rope(c, r=.0043):
     return out
 def build():
     s = sacks(); a, b = s["open"], s["tied"]; R = np.random.default_rng(9); k = pick(1.25, 1.); spilled = np.c_[R.normal(-.02, .10, 26), -.262 - np.abs(R.normal(0, .018, 26)), np.full(26, .0002)]
-    left = bag(surface(a, "burlap_open", k, inside=.60), *rice(a), *(repeated(p, .06) for p in overcast(a) + fringe(a, [(R.random(), a.H) for _ in range(30)] + [(q + R.uniform(-.03, .03), 0.) for q in (0, .5) for _ in range(6)], 1)), grains(spilled, np.tile((0, 0, 1.), (26, 1)), "rice_grain", seed=8, sink=.0, tilt=.05))
-    right = bag(surface(b, "burlap_tied", k, inside=1.0), *(repeated(p, .06) for p in rope(b) + overcast(b) + fringe(b, [(R.random(), b.H) for _ in range(24)] + [(q + R.uniform(-.03, .03), 0.) for q in (0, .5) for _ in range(6)], 2))).turn(20, (0, 0, 1)); return bag(left.move(-.05, -.36, 0), right.move(-.02, .36, 0))
+    left = bag(surface(a, "burlap_open", k, inside=.60), *fuzz(a, 9000, "jute_fibre", 11, (0, a.H - .17)), *fuzz(a, 5500, "jute_fibre", 12, (.62, None), -1), *rice(a), *(repeated(p, .06) for p in overcast(a) + fringe(a, [(R.random(), a.H) for _ in range(30)] + [(q + R.uniform(-.03, .03), 0.) for q in (0, .5) for _ in range(6)], 1)), grains(spilled, np.tile((0, 0, 1.), (26, 1)), "rice_grain", seed=8, sink=.0, tilt=.05))
+    right = bag(surface(b, "burlap_tied", k, inside=1.0), *fuzz(b, 13500, "jute_fibre", 13), *fuzz(b, 1500, "jute_fibre", 14, (1.06, None), -1), *(repeated(p, .06) for p in rope(b) + overcast(b) + fringe(b, [(R.random(), b.H) for _ in range(24)] + [(q + R.uniform(-.03, .03), 0.) for q in (0, .5) for _ in range(6)], 2))).turn(20, (0, 0, 1)); return bag(left.move(-.05, -.36, 0), right.move(-.02, .36, 0))
 release("goods_sack", "market", "Burlap sacks", paint, build, ((32, 14), (205, 12)))

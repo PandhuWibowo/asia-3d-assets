@@ -69,6 +69,16 @@ def surface(c, mat, k=1.6, t=.0012, inside=None, off=(0., 0.)):
 def upright(p):
     """Triangles whose corners run the wrong way round for their normals are turned."""
     bad = (np.cross(p.P[:, 1] - p.P[:, 0], p.P[:, 2] - p.P[:, 0]) * p.N.sum(1)).sum(1) < 0; p.P[bad], p.N[bad], p.U[bad] = p.P[bad][:, ::-1], p.N[bad][:, ::-1], p.U[bad][:, ::-1]; return p
+def fuzz(c, many, mat, seed=0, part=(0., None), side=1, long=(.004, .020), wide=.00015, t=.0012, parts=4):
+    """Fibres that stand out of coarse cloth, for the hero: most rise in a bow and lie down again, some end in the air. Each is a narrow ribbon that ends in a point, turned any way round, so its material has to show both sides. part = between which heights along the cloth, side = -1 for its inside."""
+    if LEVEL[0]: return []
+    R = np.random.default_rng(seed); P = c.finer(4)[:, :-1]; N = c.normals(P) * side; nv, nu = P.shape[:2]; low, high = part[0], c.H if part[1] is None else part[1]; a, b = R.random(many) * nu, (low + (high - low) * R.random(many)) / c.H * (nv - 1.001); i, j = a.astype(int), b.astype(int); f, g = (a - i)[:, None], (b - j)[:, None]
+    on = lambda A: (A[j, i] * (1 - f) + A[j, (i + 1) % nu] * f) * (1 - g) + (A[j + 1, i] * (1 - f) + A[j + 1, (i + 1) % nu] * f) * g
+    p, n = on(P), unit(on(N)); free = (n[:, 2] > -.35) | (p[:, 2] > .05); p, n = p[free], n[free]; k = len(p); d = R.normal(size=(k, 3)); d = unit(d - n * (d * n).sum(1)[:, None]); x = np.cross(n, d); few = lambda lo, hi: R.uniform(lo, hi, (k, 1, 1)); L = few(0, 1) ** 2 * (long[1] - long[0]) + long[0]
+    w = np.linspace(0, 1, parts)[None, :, None]; bow = np.sin(np.pi * w * few(.35, 1.02)) * few(.15, .60); curl = np.sin(TAU * (w * few(.3, .9) + few(0, 1))); at = p[:, None] + n[:, None] * (t / 2 - .0002) + (d[:, None] * w + n[:, None] * bow + x[:, None] * (curl - curl[:, :1]) * few(.03, .18)) * L; at[..., 2] = np.maximum(at[..., 2], .0004)
+    way = unit(np.gradient(at, axis=1)); up = unit(n[:, None] - way * (way * n[:, None]).sum(-1, keepdims=True) + 1e-9); q = few(0, math.pi); by = np.cross(way, up); out = by * np.cos(q) + up * np.sin(q); face = np.cross(out, way); half = wide / 2 * few(.6, 1.5) * (1 - w ** 3); A, B = at + out * half, at - out * half
+    tri = [(X[:, :-1], Y[:, u:parts - 1 + u], Z[:, 1:]) for X, Y, Z, u in ((B, A, A, 0), (B, A, B, 1))]; T = np.concatenate([np.stack([a_[:, :parts - 1 - e], b_[:, :parts - 1 - e], c_[:, :parts - 1 - e]], 2).reshape(-1, 3, 3) for e, (a_, b_, c_) in enumerate(tri)]); M = np.concatenate([np.stack([face[:, :parts - 1 - e], face[:, e:parts - 1], face[:, 1:parts - e]], 2).reshape(-1, 3, 3) for e in (0, 1)])
+    return [upright(Piece(turn_back(T), mat, turn_back(M), np.zeros((len(T), 3, 2))))]
 def grains(places, normals, mat, size=(.0068, .0022), seed=0, sink=.35, sides=6, tilt=.35):
     """Grains of rice or the like, lying as they fell. places in Blender coordinates."""
     R = np.random.default_rng(seed); n = len(places); L, W = size; x = np.array((-.5, -.34, 0., .34, .5)) * L; r = np.array((.0, .72, 1., .80, .0)) * W / 2; a = np.arange(sides) * TAU / sides; ring_ = np.stack([np.stack([np.full(sides, p), q * np.cos(a), q * np.sin(a) * .86], 1) for p, q in zip(x, r)]); T = []
