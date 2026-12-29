@@ -1,0 +1,33 @@
+{
+  "name": "camera_pouch",
+  "title": "Pouch for a pocket camera",
+  "category": "products",
+  "style": "soft pouch with eight-sided ends, woven strips, a zip, and a loop",
+  "brand": "Rekala",
+  "size_m": {
+    "length": 0.0905,
+    "width": 0.2467,
+    "height": 0.105
+  },
+  "triangles": 33109,
+  "parts": [
+    "pouch",
+    "slider",
+    "puller"
+  ],
+  "material": [
+    "cord_black",
+    "cord_piping",
+    "grip_rubber",
+    "pouch_cloth",
+    "print_white",
+    "ring_teal",
+    "steel_bright",
+    "tape_cloth",
+    "thread_cord_grey",
+    "thread_cord_teal",
+    "zip_teeth"
+  ],
+  "triangles_lod1": 5653,
+  "triangles_lod2": 2301
+}
