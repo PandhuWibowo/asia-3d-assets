@@ -10,6 +10,7 @@ Groceries, drinks, phones, and a pocket camera with everything that goes with it
 - `camera_wrist_strap` lies on the ground as somebody put it down. Its thin loop is made for the eye of the camera.
 - `camera_cover` guards the screen and the head in a bag. Put the camera at the same place, 2.7 mm higher, with its screen upright.
 - `camera_clip_microphone` shows its board and its battery behind a smoked window. The `clip` opens around its pin, and the `muff` of fur against the wind lies next to it.
+- `usb_c_cable` is a coil in one piece, held together by a woven tie.
 
 ## Invented brands
 
@@ -31,7 +32,7 @@ The shops and groceries use brands invented for this project. They look at home 
 | Lembaya | condensed milk | `condensed_milk` |
 | Tirtala | bottled water | `water_gallon` |
 | Velara | smartphone | `smartphone` |
-| Rekala | pocket camera and its accessories | `pocket_gimbal_camera`, `camera_battery_handle`, `camera_mini_tripod`, `camera_wrist_strap`, `camera_cover`, `camera_clip_microphone` |
+| Rekala | pocket camera and its accessories | `pocket_gimbal_camera`, `camera_battery_handle`, `camera_mini_tripod`, `camera_wrist_strap`, `camera_cover`, `camera_clip_microphone`, `usb_c_cable` |
 | Kelanara | intercity coaches | `intercity_bus` |
 | Lintaraya | city buses | `city_bus` |
 | Bentala | electric cars | `electric_suv` |

@@ -1,0 +1,28 @@
+{
+  "name": "usb_c_cable",
+  "title": "USB-C cable",
+  "category": "products",
+  "style": "braided cable in a coil, woven tie, plugs with eight sides",
+  "brand": "Rekala",
+  "size_m": {
+    "length": 0.0882,
+    "width": 0.14,
+    "height": 0.0066
+  },
+  "triangles": 35342,
+  "parts": [
+    "cable"
+  ],
+  "material": [
+    "anodized_graphite",
+    "cord_black",
+    "gold_contact",
+    "grip_rubber",
+    "plastic_black",
+    "print_white",
+    "steel_bright",
+    "tie_teal"
+  ],
+  "triangles_lod1": 7194,
+  "triangles_lod2": 3472
+}
