@@ -152,13 +152,17 @@ def pack_server(out):
     with tarfile.open(out / "mcp.tgz", "w:gz") as t:
         for name, path in (("package.json", "tools/mcp/package.json"), ("server.mjs", "tools/mcp/server.mjs"), ("LICENSE", "tools/LICENSE")): t.add(ROOT / path, f"package/{name}", filter=plain)
 def made(out, items):
-    """made.html: what other people built and wrote, from site/made.json. A picture of a game or a video belongs to its maker, so the page shows the models that are in it. A name that is not in the pack stops the build."""
-    d = json.loads((ROOT / "site/made.json").read_text()); title = {a["name"]: a["title"].split(",")[0] for a in items}; page = (ROOT / "site/made.html").read_text(); wrong = {n for e in d["games"] + d["videos"] for n in e["uses"]} - set(title)
-    if wrong: sys.exit(f"site/made.json names models that are not in the pack: {', '.join(sorted(wrong))}")
+    """made.html: what other people built and wrote, from site/made.json. A picture of a game belongs to its maker: "shots" are pictures in site/made that the licence of the game or a yes from its maker lets us show, and "licence" is that licence. Every other game shows only its models. A name that is not in the pack, or a picture that is not there, stops the build."""
+    d = json.loads((ROOT / "site/made.json").read_text()); title = {a["name"]: a["title"].split(",")[0] for a in items}; page = (ROOT / "site/made.html").read_text(); wrong = {n for e in d["games"] + d["videos"] for n in e["uses"]} - set(title) | {f for g in d["games"] for f in g.get("shots", {}) if not (ROOT / "site/made" / f).is_file()}
+    if wrong: sys.exit(f"site/made.json names models that are not in the pack, or pictures that are not in site/made: {', '.join(sorted(wrong))}")
     def cast(names, most):
         shown = "".join(f'<li><a href="./#{n}"><img src="thumbs/{n}.webp" alt="" loading="lazy" width="540" height="360">{escape(title[n])}</a></li>' for n in names[:most]); rest = [f'<a href="./#{n}">{escape(title[n])}</a>' for n in names[most:]]
-        return (f'<ul class="cast">{shown}</ul>' if names else "") + (f'<details class="rest"><summary>and {len(rest)} more of the models</summary><p>{", ".join(rest)}</p></details>' if rest else "")
-    def game(g): return f'<article class="game"><div><h3>{escape(g["name"])}</h3><p class="by">by <a href="{escape(g["home"])}">{escape(g["by"])}</a></p><p>{escape(g["about"])}</p><a class="go" href="{escape(g["link"])}">Play {escape(g["name"])}</a></div><div>{cast(g["uses"], 6)}</div></article>'
+        return (f'<ul class="cast">{shown}</ul>' if names else "") + (f'<details class="rest"><summary>and {len(rest)} more</summary><p>{", ".join(rest)}</p></details>' if rest else "")
+    def reel(g):
+        if not g.get("shots"): return ""
+        pictures = "".join(f'<figure><img src="made/{escape(f)}" alt="" loading="lazy" width="1200" height="800"><figcaption>{escape(say)}</figcaption></figure>' for f, say in g["shots"].items())
+        return f'<div class="shots"><div class="reel" role="group" aria-label="Pictures from {escape(g["name"])}" tabindex="0">{pictures}</div>' + (f'<p class="rights">Pictures from the game by {escape(g["by"])}, <a href="{escape(g["licence"][1])}">{escape(g["licence"][0])}</a>.</p>' if g.get("licence") else "") + "</div>"
+    def game(g): return f'<article class="game"><div><h3>{escape(g["name"])}</h3><p class="by">by <a href="{escape(g["home"])}">{escape(g["by"])}</a></p><p>{escape(g["about"])}</p><a class="go" href="{escape(g["link"])}">Play {escape(g["name"])}</a></div><div>{reel(g)}<p class="uses">Uses {len(g["uses"])} of the models</p>{cast(g["uses"], 6)}</div></article>'
     def film(v):
         also = " ".join(f'<a href="{escape(to)}">{escape(where)}</a>' for where, to in v.get("also", {}).items())
         return f'<article class="film"><a class="poster" href="https://www.youtube.com/shorts/{v["youtube"]}" data-video="{v["youtube"]}"><span>{escape(v["maker"])}</span><h3 lang="{v["lang"]}">{escape(v["title"])}</h3><span class="press">Play</span></a><p>{escape(v["about"])}</p>{cast(v["uses"], 4)}' + (f'<p class="also">{also}</p>' if also else "") + "</article>"
@@ -169,6 +173,7 @@ def build_gallery(out, items, cats):
     for d in ("thumbs", "models"): (out / d).mkdir(parents=True, exist_ok=True)
     for f in (ROOT / "site").iterdir():
         if f.is_file(): shutil.copy(f, out / f.name)
+    shutil.copytree(ROOT / "site/made", out / "made", dirs_exist_ok=True)
     made(out, items); play.build(out / "play"); pack_server(out)
     for f in ("street.webp", "street.json", "street-wiki.webp", "social.png"):
         if (ROOT / "docs" / f).exists(): shutil.copy(ROOT / "docs" / f, out / f)
