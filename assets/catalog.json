@@ -8032,6 +8032,18 @@
       "camera_pouch.glb": 1226324,
       "camera_pouch_lod1.glb": 208024,
       "camera_pouch_lod2.glb": 113844
+    },
+    "hero": {
+      "triangles": 221964,
+      "release": "hero",
+      "files": {
+        "8k": 74770468,
+        "4k": 33138252,
+        "2k": 17343456,
+        "1k": 12261608
+      },
+      "web": 2147428,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/camera_pouch_hero_{size}.glb"
     }
   },
   {
