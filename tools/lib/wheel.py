@@ -55,7 +55,7 @@ def disc_holes(c, x):
 def put(o, s, x, z): o.location = P(s, x, z); return o
 def spring(name, a, b, r=.026, wire=.0045, lilit=8, mat="steel_dark", mirror=False):
     A, B = np.array(a, float), np.array(b, float); d = B - A; L = np.linalg.norm(d); d /= L; u = np.cross(d, (0, 1, 0)); u /= np.linalg.norm(u); w = np.cross(d, u); t = np.linspace(.16, .80, lilit * 12)
-    q = [tuple(A + d * L * k + (u * math.cos(i / 12 * 2 * math.pi) + w * math.sin(i / 12 * 2 * math.pi)) * r) for i, k in enumerate(t)]; o = [tube("thread", q, wire, mat, 6, fine=False, mirror=mirror), tube("rod", [a, tuple(A + d * L * .6)], r * .62, "steel_dark", 14, mirror=mirror), tube("as", [a, b], r * .34, "chrome", 10, mirror=mirror), tube("cover_lid", [tuple(A + d * L * .80), tuple(A + d * L * .97)], r * 1.1, "plastic", 14, mirror=mirror)]
+    q = [tuple(A + d * L * k + (u * math.cos(i / 12 * 2 * math.pi) + w * math.sin(i / 12 * 2 * math.pi)) * r) for i, k in enumerate(t)]; o = [tube("thread", q, wire, mat, 6, fine=False, mirror=mirror), tube("rod", [tuple(A + d * .004), tuple(A + d * L * .6)], r * .62, "steel_dark", 14, mirror=mirror), tube("as", [a, b], r * .34, "chrome", 10, mirror=mirror), tube("cover_lid", [tuple(A + d * L * .80), tuple(A + d * L * .97)], r * 1.1, "plastic", 14, mirror=mirror)]
     return merge_parts(name, o)
 def plate(name, s, z, slant=20, w=.275, h=.11, text="AB 1234 XY", front=False):
     """White number plate with a made-up number (AB 1234 XY)."""
