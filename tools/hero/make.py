@@ -64,6 +64,7 @@ def stuff(group, finish, title):
     if finish and max(finish[0]) > 0: top = max(max(finish[0]), 1.); b.inputs["Emission Color"].default_value = (*(v / top for v in finish[0]), 1); b.inputs["Emission Strength"].default_value = top
     if finish and finish[2]: L(T[0].outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = max(finish[0])  # a screen glows with its own picture
     if finish and finish[1] > 0: b.inputs["Coat Weight"].default_value = finish[1]; b.inputs["Coat Roughness"].default_value = .06
+    if finish and len(finish) > 3: b.inputs["Sheen Weight"].default_value, b.inputs["Sheen Roughness"].default_value, b.inputs["Sheen Tint"].default_value = 1., .45, (*finish[3], 1)  # the soft light on cloth, from the finest hairs
     return m
 final, slot = [], {}; green.redraw(A)
 if BIG:

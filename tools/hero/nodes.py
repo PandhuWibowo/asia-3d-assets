@@ -89,5 +89,6 @@ class Live(G):
         for k, v in (("Base Color", q["color"]), ("Roughness", q["rough"]), ("Metallic", q["metal"]), ("Alpha", q.get("alpha", 1.)), ("Normal", X(s, b.outputs[0]))): s.put(p.inputs[k], v)
         glow, screen = getattr(s, "shine", ((0, 0, 0), False)); top = max(glow)
         if top > 0: p.inputs["Emission Strength"].default_value = top; s.put(p.inputs["Emission Color"], q["color"] if screen else (*(v / top for v in glow), 1))
+        if getattr(s, "fuzz", None): p.inputs["Sheen Weight"].default_value, p.inputs["Sheen Roughness"].default_value, p.inputs["Sheen Tint"].default_value = 1., .45, (*s.fuzz, 1)
         s.t.links.new(p.outputs[0], o.inputs[0])
 

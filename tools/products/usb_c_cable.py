@@ -23,14 +23,14 @@ def way():
     (a, da), (b, db) = ENDS; da, db = unit(np.array(da, float)), unit(np.array(db, float)); up = lambda p, z: (*p, z); low = CORD + .18; coil_ = [up(turn_(d), low + .10 * math.sin(d * .031)) for d in np.arange(FIRST, LAST + 1, 9)]; back = lambda p, d, k: np.array(p) - d * k
     Q = [up(back(a, da, 9), 3.15), up(back(a, da, 14), 2.75), (7.6, 13.5, low), (2.5, 27., low), (-6.5, 33.8, low)] + coil_ + [(35.6, 27, low), (38.0, 40, low), up(back(b, db, 14), 2.75), up(back(b, db, 9), 3.15)]; q = curve_part(np.array(Q, float), False, 10); at = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; t = np.linspace(0, at[-1], int(at[-1] / .35)); return np.stack([np.interp(t, at, q[:, i]) for i in range(3)], 1) * .001
 def tie():
-    """A woven strap once around the three turns, with its tail on the ground."""
+    """A woven strap once around the three turns, with its tail on the ground. The strap of the hero has the threads of a real one, 22 side by side, and threads that run along its rims."""
     s0, s1 = turn_(270)[0] - CORD - .75, turn_(990)[0] + CORD + .75; top, low = 2 * CORD + 1.15, .55; e = 1.7; Q = [(s1 - 3.5, low + .95), (s0 + e, low + .95), (s0 - .1, low + .95 + e * .7), (s0 - .1, top - e), (s0 + e, top + .1), (s1 - e, top + .1), (s1 + .3, top - e * .8), (s1 + .9, low + 1.2), (s1 + 3.4, low + .1), (s1 + 9, low), (s1 + 17, low)]
-    q = curve_part(np.array(Q, float), False, 6); section = [(-.42, -5.2), (.42, -5.2), (.42, 5.2), (-.42, 5.2)]; body = hose([mm(s, 0, z) for s, z in q], .001, "tie_teal", section=rounded2(np.array(section), .3, 2), up=(0, 1, 0), exact=True, smooth=40)
-    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; T = unit(np.gradient(q, axis=0)); n = np.c_[-T[:, 1], T[:, 0]]; a = d[np.argmin(np.abs(q[:, 0] - (s0 + 1.2)) + 9 * (q[:, 1] < top - .4))]; N, R = 7, int((d[-1] - .8 - a) / 1.42)
+    q = curve_part(np.array(Q, float), False, 6); section = [(-.42, -5.2), (.42, -5.2), (.42, 5.2), (-.42, 5.2)]; body = hose([mm(s, 0, z) for s, z in q], .001, "tie_teal", section=rounded2(np.array(section), .3, 2), up=(0, 1, 0), exact=True, smooth=40, threads=pick(51, 0))
+    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; T = unit(np.gradient(q, axis=0)); n = np.c_[-T[:, 1], T[:, 0]]; a = d[np.argmin(np.abs(q[:, 0] - (s0 + 1.2)) + 9 * (q[:, 1] < top - .4))]; N = pick(22, 7); R = int((d[-1] - .8 - a) / pick(.44, 1.42))
     if LEVEL[0] > 1: return [body]
-    def put(u, v, h): t = a + v / R * (d[-1] - .8 - a); g = [np.interp(t, d, x) for x in (*q.T, *n.T)]; k = .40 + h * .30; k = np.where(g[3] < 0, -k, k); return np.stack([g[0] + g[2] * k, (u / N - .5) * 9.6, g[1] + g[3] * k], -1) * .001
-    P = bamboo(N, R, put); return [body, Piece(P if np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])[:, 2].sum() > 0 else P[:, ::-1], "tie_teal", smooth=70)]
-def cable(): return bag(braid(way(), CORD, "cord_black", 6, .95, .22), *(plug(*e) for e in ENDS), *tie())
+    def put(u, v, h): t = a + v / R * (d[-1] - .8 - a); g = [np.interp(t, d, x) for x in (*q.T, *n.T)]; k = .40 + h * pick(.13, .30); k = np.where(g[3] < 0, -k, k); return np.stack([g[0] + g[2] * k, (u / N - .5) * 9.6, g[1] + g[3] * k], -1) * .001
+    P, U = bamboo(N, R, put, cell=(.0096 / N, (d[-1] - .8 - a) * .001 / R), lean=True); U = U if LEVEL[0] == 0 else None; up = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])[:, 2].sum() > 0; return [body, Piece(P if up else P[:, ::-1], "tie_teal", None, U if up or U is None else U[:, ::-1], smooth=70)]
+def cable(): return bag(braid(way(), CORD, "cord_black", 6, .95, .22), *strays(way(), CORD + .12, "cord_black", 70), *(plug(*e) for e in ENDS), *tie())
 def build(): return [("cable", None, cable(), (0, 0, 0))]
 VIEWS_ = ((-26, 34), (34, 26), (160, 34), (0, 74))
 if __name__ == "__main__": release(NAME, "USB-C cable", "braided cable in a coil, woven tie, plugs with eight sides", build, VIEWS_)

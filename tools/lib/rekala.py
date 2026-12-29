@@ -19,13 +19,13 @@ def outline(less=0., n=8):
 def mark(size, mat="print_white", thick=.16):
     """The sign of the brand: four strips that go over and under each other around a square eye, as a mat is begun."""
     k = size / 10; return bag(*(plate(rect(6.9 * k, 2.1 * k, .5 * k, (-1.5 * k, 3.6 * k)), 0, thick * .001, mat, 0).turn(90 * i, (0, 1, 0)) for i in range(4)))
-def bamboo(N, R, put, around=False):
+def bamboo(N, R, put, around=False, cell=None, lean=False):
     """The pattern of the grip, N cells along and R cells up: strips of a bamboo mat, over two and under two. Every strip that lies on top is a cushion of its own, and all of them meet at their rims.
-    put(u, v, h) = the places for u cells along, v cells up, and the height h of the cushion there, 0 to 1. around = the mat has no ends, it goes around something."""
-    step = np.array(pick((0, .10, .32, .68, .90, 1.), (0, .22, .78, 1.))); two = pick(np.r_[step[:-1], step + 1], np.array((0, .22, 1, 1.78, 2))); rise = lambda t: (1 - np.abs(2 * t - 1) ** 3.2) ** .5; out = []
+    put(u, v, h) = the places for u cells along, v cells up, and the height h of the cushion there, 0 to 1. around = the mat has no ends, it goes around something. cell = metres of a cell along and up: then the texture coordinates come too, the place across a strip (0 to 1) and along it (metres). lean = few triangles for the hero too, for strips as thin as threads."""
+    lean = lean or LEVEL[0] > 0; step = np.array((0, .22, .78, 1.) if lean else (0, .10, .32, .68, .90, 1.)); two = np.array((0, .22, 1, 1.78, 2)) if lean else np.r_[step[:-1], step + 1]; rise = lambda t: (1 - np.abs(2 * t - 1) ** 3.2) ** .5; out, U = [], []; size = cell or (1., 1.)
     def patch(i, j, a, b, long):
         """Points of a strip: a cells along, b cells upwards."""
-        u, v = np.meshgrid(a, b, indexing="ij"); p, q = u / a[-1], v / b[-1]; h = rise(q) * rise(p) ** .7 if long == 0 else rise(p) * rise(q) ** .7; return quads(put(i + u, j + v, h)[:, ::-1])[0]
+        u, v = np.meshgrid(a, b, indexing="ij"); p, q = u / a[-1], v / b[-1]; h = rise(q) * rise(p) ** .7 if long == 0 else rise(p) * rise(q) ** .7; k = np.stack([q, (i + u) * size[0]] if long == 0 else [p, (j + v) * size[1]], -1); P, K = quads(put(i + u, j + v, h)[:, ::-1], k[:, ::-1]); U.append(K); return P
     for i in range(N):
         for j in range(R):
             k = (i + j) % 4
@@ -33,7 +33,7 @@ def bamboo(N, R, put, around=False):
             elif k == 2: out.append(patch(i, j, step, two if j + 1 < R else step, 1))
             elif k == 3 and j == 0: out.append(patch(i, j, step, step, 1))
             elif k == 1 and i == 0 and not around: out.append(patch(i, j, step, step, 0))
-    return np.concatenate(out)
+    return (np.concatenate(out), np.concatenate(U)) if cell else np.concatenate(out)
 def weave(low, high):
     """The grip around a handle between two heights: rubber in the pattern of a mat."""
     if LEVEL[0] > 1: return on(loft(outline(.12, 5), [(0, low), (0, high)], "grip_rubber", top=False), TOP, 0, 0, 0)
@@ -60,15 +60,25 @@ def bent(p, r):
     """A flat thing wrapped around an upright pillar with the radius r; its middle looks to the front."""
     q = p.copy(); r = r * .001; f = p.P[..., 0] / r; c, t = np.cos(f), np.sin(f); R = r + p.P[..., 1]; q.P = np.stack([R * c, R * t, p.P[..., 2]], -1); n = p.N; q.N = np.stack([n[..., 1] * c - n[..., 0] * t, n[..., 1] * t + n[..., 0] * c, n[..., 2]], -1); return q._flip()
 def braid(points, r, mat, sides=8, pitch=1.0, high=.26):
-    """A cord with a braided sleeve along points (s, x, z) in metres: threads that wind to the left and to the right and go over two and under two. r = radius in millimetres, sides = threads that wind one way, pitch = millimetres along the cord from one crossing to the next."""
-    q = np.asarray(points, float); at = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; L = at[-1]
+    """A cord with a braided sleeve along points (s, x, z) in metres: threads that wind to the left and to the right and go over two and under two. r = radius in millimetres, sides = threads that wind one way, pitch = millimetres along the cord from one crossing to the next.
+    The hero has twice as many threads, half as wide, and its texture coordinates tell the place across a thread (0 to 1) and along it (metres), for the filaments."""
+    q = np.asarray(points, float); at = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; L = at[-1]; sides, pitch, high = (2 * sides, pitch * .52, high * .70) if LEVEL[0] == 0 else (sides, pitch, high)
     if LEVEL[0] > 1: return hose(q[:: pick(1, 1, 4, 8)], (r + high * .5) * .001, mat, 14, exact=True)
-    A, B = frames(q); a = np.array(pick((0, .10, .34, .66, .90, 1.), (0, .5, 1.))); two = np.array(pick((0, .12, .4, .8, 1.2, 1.6, 1.88, 2.), (0, .35, 1.65, 2.))); M = int(L / (pitch * .001)); step = L / M; rise = lambda t: (1 - np.abs(2 * t - 1) ** 2.6) ** .5; out = []
+    A, B = frames(q); a = np.array(pick((0, .13, .5, .87, 1.), (0, .5, 1.))); two = np.array(pick((0, .16, .55, 1.45, 1.84, 2.), (0, .35, 1.65, 2.))); M = int(L / (pitch * .001)); step = L / M; rise = lambda t: (1 - np.abs(2 * t - 1) ** pick(2.1, 2.6)) ** .5; out, U = [], []; far = math.hypot(np.pi / sides * r * .001, step); q_ = np.random.default_rng(3)
     def put(u, v, h): f = (u + v) * np.pi / sides; w = np.clip((u - v) * step, 0, L); R = (r + h * high) * .001; near = lambda X: np.stack([np.interp(w, at, X[:, k]) for k in range(3)], -1); return near(q) + (near(A) * np.cos(f)[..., None] + near(B) * np.sin(f)[..., None]) * R[..., None]
     for w in range(0, 2 * sides, 2):
         for d in range(-2, M + 2, 2):
-            i, j = (w + d) // 2, (w - d) // 2; u, v = np.meshgrid(*((two, a) if w % 4 == 0 else (a, two)), indexing="ij"); out.append(quads(put(i + u, j + v, rise(u / u.max()) ** pick(.6, 1) * rise(v / v.max()) ** pick(.6, 1)))[0])
-    P = np.concatenate(out); c = P.mean(1); k = np.stack([np.interp(near_line(c, q, at), at, q[:, n]) for n in range(3)], 1); P = P if (np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]) * (c - k)).sum() > 0 else P[:, ::-1]; return Piece(P, mat, smooth=60)
+            i, j = (w + d) // 2, (w - d) // 2; u, v = np.meshgrid(*((two, a) if w % 4 == 0 else (a, two)), indexing="ij"); s, c = (u, v) if w % 4 == 0 else (v, u); P, K = quads(put(i + u, j + v, rise(u / u.max()) ** pick(.8, 1) * rise(v / v.max()) ** pick(.8, 1) * (.84 + q_.random() * .32 if LEVEL[0] == 0 else 1)), np.stack([c, s * far + q_.random() * .9], -1)); out.append(P); U.append(K)
+    P, U = np.concatenate(out), np.concatenate(U) if LEVEL[0] == 0 else None; c = P.mean(1); k = np.stack([np.interp(near_line(c, q, at), at, q[:, n]) for n in range(3)], 1); inward = (np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]) * (c - k)).sum() < 0; return Piece(P[:, ::-1], mat, None, U[:, ::-1] if U is not None else None, smooth=60) if inward else Piece(P, mat, None, U, smooth=60)
+def strays(points, r, mat, many, seed=5):
+    """Filaments that came loose from a braided sleeve, for the hero: fine hairs that leave the cord, bend, and end a little further on. points and r as for braid(), many = how many hairs."""
+    if LEVEL[0]: return []
+    q = np.asarray(points, float); at = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; A, B = frames(q); T = unit(np.gradient(q, axis=0)); k = np.linspace(0, 1, 7)[:, None]; g = np.random.default_rng(seed); out = []
+    while len(out) < many:
+        i = int(np.searchsorted(at, g.uniform(.02, .98) * at[-1])); f = g.uniform(0, 2 * np.pi); n = A[i] * np.cos(f) + B[i] * np.sin(f); a = g.uniform(-1.2, 1.2); t = T[i] * np.cos(a) * g.choice((-1, 1)) + np.cross(T[i], n) * np.sin(a)
+        if n[2] < -.1: continue
+        out.append(hose(q[i] + n * r * .001 * .97 + (t * k * g.uniform(.6, 1) + n * np.sin(k * np.pi * g.uniform(.45, 1.05)) * g.uniform(.25, .6)) * g.uniform(.8, 2.6) * .001, .000017, mat, section=[(0, 1), (-.87, -.5), (.87, -.5)], exact=True, smooth=80, threads=1))
+    return out
 def grille(w, holes, d=.8):
     """Holes of a microphone in a small plate, with the dark behind them."""
     if LEVEL[0] > 1: return plate(pill(w, 2.4), -.0001, .00012, "plastic_black", 0)

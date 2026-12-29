@@ -304,19 +304,19 @@ def frames(q, closed=False, up=(0, 0, 1)):
     T = unit(T); a = np.cross(T[0], up); a = unit(a if np.linalg.norm(a) > .1 else np.cross(T[0], (1, 0, 0))); A = [a]
     for t in T[1:]: a = unit(A[-1] - t * (A[-1] @ t)); A.append(a)
     A = np.array(A); return A, np.cross(T, A)
-def hose(points, r, mat, n=12, steps=8, section=None, smooth=50, ends=True, up=(0, 0, 1), exact=False):
-    """Hose, wire, or bar along points (s, x, z); r = radius, one number or one for every point. section = outline to use instead of a circle, scaled by r."""
+def hose(points, r, mat, n=12, steps=8, section=None, smooth=50, ends=True, up=(0, 0, 1), exact=False, threads=0):
+    """Hose, wire, or bar along points (s, x, z); r = radius, one number or one for every point. section = outline to use instead of a circle, scaled by r. threads = how many threads lie side by side around it: then it has texture coordinates, the place across them (0 to threads) and along them (metres)."""
     Q = np.asarray(points, float); R = np.broadcast_to(np.asarray(r, float), (len(Q),)); q = np.c_[Q, R] if exact or len(Q) < 3 else curve_part(np.c_[Q, R], False, max(2, int(round(steps * pick(1, .7, .5, .3))))); A, B = frames(q[:, :3], up=up)
     if section is None: t = np.linspace(0, 2 * np.pi, seg(n, pick(8, 6, 5, 4)), endpoint=False); S = np.c_[np.cos(t), np.sin(t)]
     else: S = np.asarray(section, float); S = S if area(S) > 0 else S[::-1]
-    S1 = np.vstack([S, S[:1]]); g = q[:, None, :3] + (A[:, None] * S1[None, :, :1] + B[:, None] * S1[None, :, 1:]) * q[:, None, 3:]; g[:, -1] = g[:, 0]; P, _ = quads(np.swapaxes(g, 0, 1)); out = [P]
+    S1 = np.vstack([S, S[:1]]); g = q[:, None, :3] + (A[:, None] * S1[None, :, :1] + B[:, None] * S1[None, :, 1:]) * q[:, None, 3:]; g[:, -1] = g[:, 0]; far = lambda X: np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]; P, U = quads(np.swapaxes(g, 0, 1), np.stack(np.meshgrid(far(S1) / far(S1)[-1] * threads, far(q[:, :3]), indexing="ij"), -1) if threads else None); out = [P]
     if ends: _, T = filled([S]); out += [g[0, :-1][T][:, ::-1], g[-1, :-1][T]]
-    P = np.concatenate(out); c = np.cross(P[0, 1] - P[0, 0], P[0, 2] - P[0, 0]); m = q[:2, :3].mean(0); P = P[:, ::-1] if c @ (P[0].mean(0) - m) < 0 else P
+    P = np.concatenate(out); U = np.concatenate([U, np.full((len(P) - len(U), 3, 2), (.5, 0.))]) if threads else None; c = np.cross(P[0, 1] - P[0, 0], P[0, 2] - P[0, 0]); m = q[:2, :3].mean(0); turn = c @ (P[0].mean(0) - m) < 0; P, U = (P[:, ::-1], U[:, ::-1] if threads else None) if turn else (P, U)
     if ends:  # the lids look away from the path
         k = len(out[0]); T0 = q[1, :3] - q[0, :3]; T1 = q[-1, :3] - q[-2, :3]; a = len(out[1])
         for i, j, t in ((k, k + a, -T0), (k + a, len(P), T1)):
             if np.cross(P[i, 1] - P[i, 0], P[i, 2] - P[i, 0]) @ t < 0: P[i:j] = P[i:j, ::-1].copy()
-    return Piece(P, mat, smooth=smooth)
+    return Piece(P, mat, None, U, smooth=smooth)
 def screw(o, axis, d, h, mat="bolt", key=.5, deep=.6, style="cap", n=24):
     """Head of a screw standing on o and looking along axis: d = diameter, h = height, key = size of the hexagon in it."""
     r = d / 2; k = r * key; deep = h * deep; n = seg(n, 12); n = max(12, n // 6 * 6)
