@@ -263,7 +263,7 @@ def patch(w, h, words, mat="leather_tan", size=7.5):
     return bag(*out)
 def pocket(w, h, deep, mat, r=20.):
     """A flat soft pocket, drawn flat around its middle."""
-    k = deep / 20.; return loft(rect(w, h, r), pick([(0, -2), (0, 9 * k), (.7, 12.5 * k), (2.2, 15.6 * k), (4.6, 17.8 * k), (9, 19.2 * k), (22, 20.4 * k), (45, 21 * k), (45.6, 21 * k)], [(0, -2), (0, 10 * k), (1.8, 15.4 * k), (6, 18.4 * k), (22, 20.4 * k)], [(0, -2), (0, 11 * k), (5, 18.5 * k)], [(0, -2), (2, 19 * k)]), mat, smooth=62)
+    k = deep / 20.; return loft(rect(w, h, r), pick([(0, -2), (0, 9 * k), (.7, 12.5 * k), (2.2, 15.6 * k), (4.6, 17.8 * k), (9, 19.2 * k), (22, 20.4 * k), (45, 21 * k)], [(0, -2), (0, 10 * k), (1.8, 15.4 * k), (6, 18.4 * k), (22, 20.4 * k)], [(0, -2), (0, 11 * k), (5, 18.5 * k)], [(0, -2), (2, 19 * k)]), mat, smooth=62)
 MATERIALS.update(leather_tan=("#8a4f2a", 0, .52, {}), leather_brown=("#5b2f1a", 0, .50, {}), thread_cream=("#d9cdae", 0, .8, {}), gold_foil=("#c9a45a", 1, .34, {}), card_print=("#efe9da", 0, .7, {}))
 def band(line, across, w, t, mat, n=8, smooth=55, taper=None):
     """A flat strap along points (s, x, z) in millimetres; across = the way its width lies at every point, w and t = its width and thickness."""

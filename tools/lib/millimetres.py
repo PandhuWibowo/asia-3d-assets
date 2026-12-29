@@ -15,20 +15,26 @@ def pill(w, h, c=(0, 0), n=10): return rect(w, h, min(w, h) / 2 * .999, c, n)
 def box_(w, h, r, c=(0, 0)): w, h = w / 2, h / 2; return poly(mm([(c[0] - w, c[1] - h), (c[0] + w, c[1] - h), (c[0] + w, c[1] + h), (c[0] - w, c[1] + h)]), r * .001)  # rect and pill once more, as fields for solid()
 def slot(w, h, c=(0, 0)): d = abs(w - h) / 2; e = (d, 0) if w > h else (0, d); return bar(mm([(c[0] - e[0], c[1] - e[1]), (c[0] + e[0], c[1] + e[1])]), min(w, h) * .0005)
 def smaller(G, d):
-    """Moves an outline inwards. A round corner that is smaller than d ends in a point, where the two sides next to it meet."""
-    q = shrink(G, d); n = len(G); e = unit(np.roll(G, -1, 0) - G)
-    for _ in range(4):
-        s = np.roll(q, -1, 0) - q; gone = dot(s, e) < -1e-9
-        if not gone.any() or gone.all(): return q
-        for i in np.flatnonzero(gone & ~np.roll(gone, 1)):
+    """Moves an outline inwards. Sides that have no length left disappear, and the sides next to them meet in a point, so a round corner that is smaller than d becomes a sharp one."""
+    q = start = shrink(G, d); n = len(G); e = unit(np.roll(G, -1, 0) - G); there = np.ones(n, bool)
+    while True:
+        new = there & (dot(np.roll(q, -1, 0) - q, e) < -1e-9)
+        if not new.any() or (there & ~new).sum() < 3: return q
+        there &= ~new; q = start.copy()
+        for i in np.flatnonzero(~there & np.roll(there, 1)):
             j = i
-            while gone[j % n]: j += 1
-            a, u, b, w = q[i - 1], e[i - 1], q[j % n], e[j % n]; turn = u[0] * w[1] - u[1] * w[0]
-            if abs(turn) > 1e-6: q[np.arange(i, j + 1) % n] = a + u * (((b - a)[0] * w[1] - (b - a)[1] * w[0]) / turn)
-    return q
+            while not there[j % n]: j += 1
+            a, u, b, w = start[i - 1], e[i - 1], start[j % n], e[j % n]; turn = u[0] * w[1] - u[1] * w[0]; q[np.arange(i, j + 1) % n] = a + u * (((b - a)[0] * w[1] - (b - a)[1] * w[0]) / turn) if abs(turn) > 1e-6 else (a + b) / 2
+def divided(G, step, like=None):
+    """Extra points on the long sides of an outline; like = another outline whose sides tell how many, so that both fit together."""
+    n = [max(1, math.ceil(k / step)) for k in np.linalg.norm(np.diff(G if like is None else like, axis=0, append=(G if like is None else like)[:1]), axis=1)]; return np.concatenate([a + (b - a) * np.arange(k)[:, None] / k for a, b, k in zip(G, np.roll(G, -1, 0), n)])
 def loft(G, line, mat, top=True, low=False, smooth=38, back=None):
     """An outline that shrinks on its way outwards: line = [(how much smaller, height), ...] in millimetres, from the bottom to the top."""
-    G = simpler(np.asarray(G, float), solid.LOOSE[LEVEL[0]]); G = G if area(G) > 0 else G[::-1]; rows = [np.insert(smaller(G, d * .001) if d else G, 1, x * .001, axis=1) for d, x in line][::-1]; out = []
+    G = simpler(np.asarray(G, float), solid.LOOSE[LEVEL[0]]); G = G if area(G) > 0 else G[::-1]; line = [*line]
+    if LEVEL[0] == 0:  # The hero step bends a surface after its shading, and at the rim of a flat end the shading leans. A narrow ring at the same height and short sides keep the end flat, or it would swallow what is printed on it.
+        ring = lambda a, b: [(a[0] + min(.6, (np.ptp(G, 0).min() * 1000 - 2 * a[0]) * .1), a[1])] if a[0] > b[0] and abs(a[1] - b[1]) < (a[0] - b[0]) * math.tan(math.radians(smooth)) else []
+        line = [*(ring(*line[:2]) if low else []), *line, *(ring(line[-1], line[-2]) if top else [])]
+    rows = [smaller(G, d * .001) if d else G for d, _ in line]; rows = [np.insert(divided(q, .012, G) if LEVEL[0] == 0 else q, 1, x * .001, axis=1) for q, (_, x) in zip(rows, line)][::-1]; out = []
     for a, b in zip(rows, rows[1:]): c, d = np.roll(a, -1, 0), np.roll(b, -1, 0); out += [np.stack([a, c, b], 1), np.stack([c, d, b], 1)]
     for r, yes, turn_ in ((rows[0], top, True), (rows[-1], low, False)):
         if yes: r = r[np.linalg.norm(r - np.roll(r, 1, 0), axis=1) > 1e-9]; A, T = filled([r[:, [0, 2]]]); q = np.insert(A, 1, r[0, 1], axis=1)[T]; out.append(q[:, ::-1] if turn_ else q)

@@ -3314,7 +3314,7 @@
     "triangles_lod2": 1936,
     "folder": "assets/gear/golf_bag",
     "files": {
-      "golf_bag.glb": 2880096,
+      "golf_bag.glb": 2878976,
       "golf_bag_lod1.glb": 816460,
       "golf_bag_lod2.glb": 109500
     }
@@ -3622,7 +3622,7 @@
     "triangles_lod2": 5400,
     "folder": "assets/gear/suitcase_lurik",
     "files": {
-      "suitcase_lurik.glb": 4333300,
+      "suitcase_lurik.glb": 4330260,
       "suitcase_lurik_lod1.glb": 1119560,
       "suitcase_lurik_lod2.glb": 198812
     }
