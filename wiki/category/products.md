@@ -7,6 +7,7 @@ Groceries, drinks, phones, and a pocket camera with everything that goes with it
 - `pocket_gimbal_camera` films on a three-axis gimbal. The screen, the dial, and the three axes are separate parts, each with its origin on its own axis. Without touching each other the screen turns from 0 to 90 degrees, `gimbal_pan` to 180, `gimbal_roll` from -45 to 20, and `gimbal_tilt` 90 to both sides.
 - `camera_battery_handle` goes under the camera, so that a whole hand has room. Put the camera 74 mm higher. The `wheel` turns the stud between them and is a part of its own.
 - `camera_mini_tripod` carries the camera or the battery handle 56.3 mm above the ground. Turn `leg_1`, `leg_2`, and `leg_3` 64 degrees around their X axis, and it folds to a round grip.
+- `camera_wrist_strap` lies on the ground as somebody put it down. Its thin loop is made for the eye of the camera.
 
 ## Invented brands
 
@@ -28,7 +29,7 @@ The shops and groceries use brands invented for this project. They look at home 
 | Lembaya | condensed milk | `condensed_milk` |
 | Tirtala | bottled water | `water_gallon` |
 | Velara | smartphone | `smartphone` |
-| Rekala | pocket camera and its accessories | `pocket_gimbal_camera`, `camera_battery_handle`, `camera_mini_tripod` |
+| Rekala | pocket camera and its accessories | `pocket_gimbal_camera`, `camera_battery_handle`, `camera_mini_tripod`, `camera_wrist_strap` |
 | Kelanara | intercity coaches | `intercity_bus` |
 | Lintaraya | city buses | `city_bus` |
 | Bentala | electric cars | `electric_suv` |

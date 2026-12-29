@@ -1,0 +1,26 @@
+{
+  "name": "camera_wrist_strap",
+  "title": "Wrist strap for a pocket camera",
+  "category": "products",
+  "style": "two braided cords, soft tab, steel slide",
+  "brand": "Rekala",
+  "size_m": {
+    "length": 0.2305,
+    "width": 0.0592,
+    "height": 0.0071
+  },
+  "triangles": 19466,
+  "parts": [
+    "strap"
+  ],
+  "material": [
+    "cord_black",
+    "grip_rubber",
+    "plastic_black",
+    "print_white",
+    "ring_teal",
+    "steel_bright"
+  ],
+  "triangles_lod1": 3416,
+  "triangles_lod2": 1412
+}
