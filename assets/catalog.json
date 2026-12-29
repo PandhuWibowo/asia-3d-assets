@@ -7076,15 +7076,15 @@
       "bike_fork_lod2.glb": 291468
     },
     "hero": {
-      "triangles": 472440,
+      "triangles": 466540,
       "release": "hero",
       "files": {
-        "8k": 55591580,
-        "4k": 38211260,
-        "2k": 32991648,
-        "1k": 31370988
+        "8k": 46547796,
+        "4k": 29074592,
+        "2k": 23822856,
+        "1k": 22210208
       },
-      "web": 2064912,
+      "web": 1433180,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_fork_hero_{size}.glb"
     }
   },
@@ -7408,15 +7408,15 @@
       "bike_saddle_lod2.glb": 54976
     },
     "hero": {
-      "triangles": 122702,
+      "triangles": 121020,
       "release": "hero",
       "files": {
-        "8k": 41478976,
-        "4k": 16946992,
-        "2k": 8360900,
-        "1k": 6147116
+        "8k": 40880064,
+        "4k": 16256008,
+        "2k": 7621976,
+        "1k": 5394480
       },
-      "web": 609928,
+      "web": 498908,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_saddle_hero_{size}.glb"
     }
   },
