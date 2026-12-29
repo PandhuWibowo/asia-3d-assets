@@ -1,0 +1,30 @@
+{
+  "name": "camera_battery_handle",
+  "title": "Battery handle for a pocket camera",
+  "category": "products",
+  "style": "stands under the camera, woven grip, a wheel turns the stud",
+  "brand": "Rekala",
+  "size_m": {
+    "length": 0.0332,
+    "width": 0.0404,
+    "height": 0.0781
+  },
+  "triangles": 32916,
+  "parts": [
+    "handle",
+    "wheel"
+  ],
+  "material": [
+    "anodized_graphite",
+    "button_dark",
+    "gold_contact",
+    "grip_rubber",
+    "led_teal",
+    "plastic_black",
+    "print_white",
+    "ring_teal",
+    "steel_bright"
+  ],
+  "triangles_lod1": 4094,
+  "triangles_lod2": 1028
+}
