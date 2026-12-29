@@ -6529,6 +6529,18 @@
       "irrigation_canal.glb": 392764,
       "irrigation_canal_lod1.glb": 392764,
       "irrigation_canal_lod2.glb": 391080
+    },
+    "hero": {
+      "triangles": 82798,
+      "release": "hero",
+      "files": {
+        "8k": 92175160,
+        "4k": 33857456,
+        "2k": 12510540,
+        "1k": 5463800
+      },
+      "web": 1552552,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/irrigation_canal_hero_{size}.glb"
     }
   },
   {
