@@ -93,6 +93,7 @@
 | | Name | Triangles | File |
 |---|---|---|---|
 | <img src="assets/gear/delivery_bag/preview.png" width="220"> | Food delivery bag | 9,500 | [delivery_bag.glb](assets/gear/delivery_bag/delivery_bag.glb) (0.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/delivery_bag_hero_1k.glb) |
+| <img src="assets/gear/golf_bag/preview.png" width="220"> | Golf bag | 62,585 | [golf_bag.glb](assets/gear/golf_bag/golf_bag.glb) (2.9 MB) |
 | <img src="assets/gear/ojol_helmet/preview.png" width="220"> | Ojol helmet | 23,300 | [ojol_helmet.glb](assets/gear/ojol_helmet/ojol_helmet.glb) (1.0 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_1k.glb) |
 
 ## Hair

@@ -1,0 +1,36 @@
+{
+  "name": "golf_bag",
+  "title": "Golf bag",
+  "category": "gear",
+  "style": "white with a kawung print, seven wells, a padded strap, and a lurik towel, invented brand",
+  "brand": "Rantara",
+  "size_m": {
+    "length": 0.4086,
+    "width": 0.3511,
+    "height": 0.8847
+  },
+  "triangles": 62585,
+  "parts": [
+    "body",
+    "strap",
+    "towel"
+  ],
+  "material": [
+    "aluminium_tube",
+    "leather_black",
+    "leather_white",
+    "lurik_cloth_cream",
+    "lurik_cloth_indigo",
+    "lurik_cloth_rust",
+    "print_dark",
+    "print_kawung",
+    "rubber_black",
+    "steel_bright",
+    "tape_cloth",
+    "trim_dark",
+    "velour_cloth",
+    "zip_teeth"
+  ],
+  "triangles_lod1": 15556,
+  "triangles_lod2": 1936
+}

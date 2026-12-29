@@ -211,6 +211,7 @@ SCOOTER = dict(paint="enamel", paint2="enamel", plastic="grained", plastic_smoot
 for n in "elegant", "sport": OWN_SHAPE[f"maxi_scooter_{n}"] = dict(kinds=SCOOTER, tol=.0002, budget=340000, reach=.12, fine=1.6)
 OWN_SHAPE["luxury_mpv"] = dict(kinds=dict(paint="enamel", plastic="grained", plastic_smooth="plastic", screen="plastic", brake_disc="rotor", steel="alloy", plate="plastic", plate_text="plastic", rubber="tyre", fabric="cloth", seat_leather="leather"), tol=.0004, budget=420000)
 OWN_SHAPE["electric_suv"] = dict(kinds=dict(paint="enamel", plastic="grained", trim_dark="grained", plastic_smooth="plastic", screen="plastic", brake_disc="rotor", silver="alloy", fins="paint", plate="plastic", plate_text="plastic", rubber="tyre", seat_leather="leather", piping="leather", seat_belt="cloth", buckle="plastic"), tol=.0004, budget=520000)
+for n in "suitcase_river", "suitcase_horizon", "suitcase_anyaman", "suitcase_terrace", "suitcase_doors", "suitcase_lurik", "leather_weekender", "golf_bag": OWN_SHAPE[n] = dict(kinds=dict(trim_dark="grained", thread_cream="cloth", lurik_cloth_rust="cloth"), budget=420000)
 def settings(name):
     """What OWN_SHAPE says about an asset. The spare parts of the bike take the kinds of the bike."""
     return OWN_SHAPE.get(name) or (dict(kinds=OWN_SHAPE["downhill_bike"]["kinds"], budget=520000) if name.startswith("bike_") else {})
