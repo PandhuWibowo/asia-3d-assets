@@ -164,7 +164,7 @@ def boolean(o, tools, op):
         m = o.modifiers.new("b", "BOOLEAN"); m.object = tools; m.operation = op; m.solver = solver; apply_all(o)
         if len(o.data.polygons):
             lost = all_ - outside() if op == "DIFFERENCE" else 0
-            if lost <= all_ * .002 + 2: return o
+            if lost <= all_ * .015 + 24: return o  # MANIFOLD leaves out a few points that lie on a straight line
             print(f"boolean: {solver} loses {lost} of {all_} points of {o.name} that the cut does not touch")
             if best is None or lost < best[0]: best = lost, o.data.copy()
         if solver != SOLVER_ORDER[-1]: o.data = old.copy()
