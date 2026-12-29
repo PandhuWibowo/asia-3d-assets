@@ -3368,6 +3368,18 @@
       "leather_weekender.glb": 1616636,
       "leather_weekender_lod1.glb": 294936,
       "leather_weekender_lod2.glb": 151776
+    },
+    "hero": {
+      "triangles": 228298,
+      "release": "hero",
+      "files": {
+        "8k": 121100172,
+        "4k": 40018904,
+        "2k": 16921236,
+        "1k": 11939132
+      },
+      "web": 1680748,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/leather_weekender_hero_{size}.glb"
     }
   },
   {
