@@ -5917,15 +5917,15 @@
       "goods_sack_lod2.glb": 247064
     },
     "hero": {
-      "triangles": 267663,
+      "triangles": 395468,
       "release": "hero",
       "files": {
-        "8k": 362098088,
-        "4k": 113721952,
-        "2k": 34435688,
-        "1k": 14753400
+        "8k": 372221364,
+        "4k": 123845224,
+        "2k": 44558960,
+        "1k": 24876688
       },
-      "web": 7109144,
+      "web": 7860060,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/goods_sack_hero_{size}.glb"
     }
   },
