@@ -6964,6 +6964,18 @@
       "water_surface.glb": 173504,
       "water_surface_lod1.glb": 173504,
       "water_surface_lod2.glb": 173508
+    },
+    "hero": {
+      "triangles": 45000,
+      "release": "hero",
+      "files": {
+        "8k": 48810240,
+        "4k": 18734200,
+        "2k": 7117076,
+        "1k": 3203828
+      },
+      "web": 1117800,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_surface_hero_{size}.glb"
     }
   },
   {
