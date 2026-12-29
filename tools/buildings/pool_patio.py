@@ -62,7 +62,7 @@ def wall():
     for s in (-4.62, -2.9, -1.32, 1.30, 2.95, 5.22): p += [tiled(block_((s, -3.20, .87), (.34, .28, 1.80), "wall_sand", .008), 2.), tiled(block_((s, -3.20, 1.80), (.44, .38, .06), "wall_sand", .012), 2.), tiled(block_((s, -3.20, 1.85), (.36, .30, .05), "wall_sand", .012), 2.)]
     return bag(*p)
 def planters(): return bag(*(box_planter((s, x, .05), .58, .74, .38) for s, x in BOXES))
-def plants(): return bag(*(dragon((s, x, .73), 1.75, seed=3 + i) for i, (s, x) in enumerate(BOXES)), *(blades((s, x, -.02), 52, .62 * k, .015, seed=q, trunk=.10) for s, x, k, q in YUCCA), *(blades((s + a, x + b, .72), 16, .26, .008, seed=60 + i, mat="leaf_dragon", droop=.5) for i, ((s, x), (a, b)) in enumerate((q, w) for q in BOXES for w in ((.16, .15), (-.17, .12), (.13, -.16)))))
+def plants(): return bag(*(dragon((s, x, .73), 1.75, seed=3 + i) for i, (s, x) in enumerate(BOXES)), *(blades((s, x, -.02), 52, .62 * k, .015, seed=q, trunk=.10) for s, x, k, q in YUCCA), *(blades((s + a, x + b, .728), 16, .24, .008, seed=60 + i, mat="leaf_dragon", droop=.24, down=40) for i, ((s, x), (a, b)) in enumerate((q, w) for q in BOXES for w in ((.16, .15), (-.17, .12), (.13, -.16)))))
 def build():
     m = lambda *q: tuple(1000 * np.asarray(q, float)); bed, chair_ = sunbed((0, 0, 0)), bistro_chair((0, 0, 0)); u = (-4.33, 1.30, .015)
     return [("ground", None, ground_(), (0, 0, 0)), ("water", "ground", water(POOL, LEVEL_, seed=5, tall=.0035), m(0, 0, LEVEL_)), ("deck", "ground", deck_(), (0, 0, 0)), ("sunbed_left", "deck", bed, m(4.62, -2.15, .24), 74), ("sunbed_right", "deck", bed, m(4.66, -.45, .24), 80),
