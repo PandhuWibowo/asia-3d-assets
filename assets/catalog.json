@@ -10549,6 +10549,18 @@
       "luxury_mpv.glb": 7488124,
       "luxury_mpv_lod1.glb": 2852252,
       "luxury_mpv_lod2.glb": 1201532
+    },
+    "hero": {
+      "triangles": 354991,
+      "release": "hero",
+      "files": {
+        "8k": 71565820,
+        "4k": 40363596,
+        "2k": 31441680,
+        "1k": 28743316
+      },
+      "web": 3274176,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/luxury_mpv_hero_{size}.glb"
     }
   },
   {
