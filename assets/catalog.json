@@ -3317,6 +3317,18 @@
       "golf_bag.glb": 2878976,
       "golf_bag_lod1.glb": 816460,
       "golf_bag_lod2.glb": 109500
+    },
+    "hero": {
+      "triangles": 251293,
+      "release": "hero",
+      "files": {
+        "8k": 105639540,
+        "4k": 37226744,
+        "2k": 18586804,
+        "1k": 14743204
+      },
+      "web": 1724580,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/golf_bag_hero_{size}.glb"
     }
   },
   {
