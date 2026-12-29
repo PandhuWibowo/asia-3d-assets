@@ -6685,6 +6685,18 @@
       "puddle.glb": 1164592,
       "puddle_lod1.glb": 1160316,
       "puddle_lod2.glb": 1157460
+    },
+    "hero": {
+      "triangles": 52549,
+      "release": "hero",
+      "files": {
+        "8k": 82616128,
+        "4k": 30388108,
+        "2k": 11271840,
+        "1k": 4440104
+      },
+      "web": 1624076,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/puddle_hero_{size}.glb"
     }
   },
   {
