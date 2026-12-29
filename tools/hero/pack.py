@@ -11,6 +11,10 @@ def write(path, a, quality=0):
     f = oiio.ImageOutput.create(path)
     if not f.open(path, s) or not f.write_image(q): raise SystemExit(f"{path}: {f.geterror() or oiio.geterror()}")
     f.close(); return path
+FLAT = np.array((128, 128, 252), np.float32) / 255       # the one flat colour that comes out of a JPEG as it went in; with a blue of 255 the green would lose a step
+def calm(n, rough):
+    """Normals without the faint leaning of smooth glass, chrome, and mirrors. Up to two degrees it is noise from rounding the edges, and 8 bits cut it into steps of half a degree: a reflection on a windscreen then has stairs instead of an edge."""
+    s = np.clip((np.linalg.norm(n[..., :2], axis=2, keepdims=True) - .035) / .035, 0, 1); shiny = np.clip((.14 - rough) / .06, 0, 1); return np.dstack([n[..., :2] * (1 - shiny * (1 - s * s * (3 - 2 * s))), n[..., 2:]])
 def textures(name, folder, color, orm, normal, cover, ao, sizes, alpha=False, glow=None, dirt=.30):
     """color is linear, orm = (opacity, roughness, metal), normal = -1..1. Gives {size: {"color": file, "orm": file, "normal": file}}; sizes run from the size of the arrays down in halves."""
     known = cover > .5; c, o = fill(color.astype(np.float32), known), fill(orm.astype(np.float32), known); a = fill(ao.astype(np.float32), known); o_ = o[..., :1].copy(); r = np.random.default_rng(1); out = {}
@@ -19,8 +23,9 @@ def textures(name, folder, color, orm, normal, cover, ao, sizes, alpha=False, gl
     n = normal.astype(np.float32); g = fill(glow.astype(np.float32), known) if glow is not None else None; size = len(c)
     for k in sizes:
         while size > k: c, o, n, g = half(c), half(o), half(n), half(g) if g is not None else None; size //= 2
-        u = n / np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6) * .5 + 128 / 255  # flat is exactly 128. Between 127 and 128 the noise would flip it, and glass and chrome show that as specks along every reflection
+        u = calm(n / np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6), o[..., 1:2]); still = np.abs(u[..., :2]).max(2, keepdims=True) < 1e-4; u = u * .5 + 128 / 255  # flat is exactly 128. Between 127 and 128 the noise would flip it, and glass and chrome show that as specks along every reflection
         u += (r.random(u.shape, np.float32) - r.random(u.shape, np.float32)) * .5 / 255  # noise hides the steps of 8 bits on smooth paint
+        u = np.where(still, FLAT, u)
         base = f"{folder}/{name}_{k}"; f = out[k] = dict(color=write(f"{base}_color", np.dstack([srgb(c[..., :3]), c[..., 3:]]) if alpha else srgb(c), 0 if alpha else 97), orm=write(f"{base}_orm", o, 95), normal=write(f"{base}_normal", u, 97))
         if g is not None: f["glow"] = write(f"{base}_glow", srgb(np.clip(c[..., :3] * g, 0, 1)), 95)
         say(name, k, {s: f"{os.path.getsize(p) / 1e6:.1f} MB" for s, p in f.items()})

@@ -16,14 +16,14 @@ def labels(T, n):
         if (new == lab).all(): return np.unique(lab[T[:, 0]], return_inverse=True)[1].ravel()
         lab = new
 def eased(q, widest=32., least=1.5):
-    """Smooth normals where flat strips stand for a curve, like the eight sides of a small pipe. One fold alone, like a roof, stays sharp: a curve needs a strip that turns the same way on both sides."""
+    """Smooth normals where flat strips stand for a curve, like the eight sides of a small pipe. One fold alone, like a roof, stays sharp: a curve needs a strip that turns the same way on both sides. An edge whose two sides already share their normals, like those of a windscreen, is left as it is."""
     P = q["P"].astype(float); n = len(P); first, v = ids(P); v = v.reshape(n, 3); nv = len(first); c = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); size = np.linalg.norm(c, axis=1); F = c / np.maximum(size, 1e-14)[:, None]; a, b = v, np.roll(v, -1, 1); key = np.minimum(a, b).ravel() * nv + np.maximum(a, b).ravel(); _, e, count = np.unique(key, return_inverse=True, return_counts=True); e = e.ravel(); order = np.argsort(e, kind="stable"); ends = np.cumsum(count); two = count == 2
-    f1, f2 = order[ends[two] - 2] // 3, order[ends[two] - 1] // 3; ang = np.degrees(np.arccos(np.clip(dot(F[f1], F[f2]), -1, 1))); flat = ang < least / 3; facet = np.arange(n)
+    i, j = order[ends[two] - 2], order[ends[two] - 1]; f1, f2 = i // 3, j // 3; Q = q["N"].astype(float).reshape(-1, 3); after = lambda k: k - k % 3 + (k % 3 + 1) % 3; broken = np.minimum(dot(Q[i], Q[after(j)]), dot(Q[after(i)], Q[j])) < math.cos(math.radians(.3)); ang = np.degrees(np.arccos(np.clip(dot(F[f1], F[f2]), -1, 1))); flat = ang < least / 3; facet = np.arange(n)
     while True:  # triangles that lie in one plane belong together
         new = facet.copy(); m = np.minimum(new[f1[flat]], new[f2[flat]]); np.minimum.at(new, f1[flat], m); np.minimum.at(new, f2[flat], m); new = new[new]
         if (new == facet).all(): break
         facet = new
-    bend = (ang > least) & (ang < widest); pairs = np.unique(np.sort(np.stack([facet[f1[bend]], facet[f2[bend]]], 1), 1), axis=0)
+    bend = (ang > least) & (ang < widest) & broken; pairs = np.unique(np.sort(np.stack([facet[f1[bend]], facet[f2[bend]]], 1), 1), axis=0)
     if not len(pairs): return q
     near = np.bincount(pairs.ravel(), minlength=n); curve = near >= 2; ok = curve[pairs].any(1); curve[pairs[ok].ravel()] = True; good = set(map(int, pairs[ok][:, 0] * n + pairs[ok][:, 1])); N = q["N"].astype(float).copy(); plain = dot(N, F[:, None]) > .9995; r = v.ravel(); order = np.argsort(r, kind="stable"); deg = np.bincount(r, minlength=nv); begin = np.r_[0, np.cumsum(deg)[:-1]]; w = np.arccos(np.clip(-dot(unit(np.roll(P, -1, 1) - P), np.roll(unit(np.roll(P, -1, 1) - P), 1, 1)), -1, 1)) * size[:, None]
     table = np.sort(np.fromiter(good, np.int64, len(good))) if good else np.array([-1])
@@ -74,23 +74,34 @@ def split(q, tol):
                 w = np.array(p) - A[i]; s = w @ dh[i]
                 if np.linalg.norm(w - dh[i] * s) < max(1e-5, L[i] * 1e-3): cut[i] = False; break
     # Four-sided faces: a b c is the triangle on one side of the diagonal, b a d the one on the other side
-    lean = np.zeros((n, 3, 3)); slip = np.zeros((n, 3, 2)); f, g, k, l = one // 3, two // 3, one % 3, two % 3; d4 = np.flatnonzero((count == 2) & (kind[f] == k) & (kind[g] == l)); f, g, k, l = f[d4], g[d4], k[d4], l[d4]; way = np.full(len(d4), -1)
-    if len(d4):
-        E = e.reshape(n, 3); sides = np.stack([E[g, (l + 1) % 3], E[g, (l + 2) % 3], E[f, (k + 1) % 3], E[f, (k + 2) % 3]], 1); c4 = cut[sides]; o1, o2 = (k + 2) % 3, (l + 2) % 3; out[d4] = (out * cut[:, None])[sides].sum(1) / 2 + (P[f, o1] + P[g, o2] - A[d4] - B[d4]) / 4; cut[d4] = np.abs(dot(out[d4], unit(F[f] + F[g]))) > tol
-        for t, x, w, m in ((f, k, g, o2), (g, l, f, o1)): slip[t, x] = (U[t, (x + 2) % 3] + U[w, m] - U[t, x] - U[t, (x + 1) % 3]) / 4; lean[t, x] = N[f, o1] + N[g, o2]
-        for r in 0, 1: way[c4[:, r] & c4[:, r + 2] & ~c4[:, 1 - r] & ~c4[:, 3 - r]] = r
-        cut[d4[way >= 0]] = False
-    if not cut.any(): return q, 0
-    mid = (A + B) / 2 + out; s = cut[e].reshape(n, 3); pick = lambda a: np.concatenate([a, a[:, [1, 2, 0]]], 1); PM = mid[e].reshape(n, 3, 3); NM = unit(N + N2 + lean); UM = (U + np.roll(U, -1, 1)) / 2 + slip; C = [np.concatenate(x, 1) for x in ((P, PM), (N, NM), (U, UM))]  # corners 0 1 2, middles 3 (0-1) 4 (1-2) 5 (2-0)
-    code = s @ np.array([1, 2, 4]); code[f[way >= 0]] = code[g[way >= 0]] = -1; tri, src, diag = [], [], []
-    def add(rows, *faces, still=None): [(tri.append(np.tile(x, (len(rows), 1))), src.append(np.repeat(rows[:, None], 3, 1)), diag.append(np.full(len(rows), -1) if still is None else still[i][kind[rows]])) for i, x in enumerate(faces)]
-    from_, corner = np.stack([f, g, f, f, g, g, f, f], 1), np.stack([k, (l + 2) % 3, (k + 1) % 3, (k + 2) % 3, 3 + (l + 1) % 3, 3 + (l + 2) % 3, 3 + (k + 1) % 3, 3 + (k + 2) % 3], 1)  # a d b c and the middles of a-d d-b b-c c-a
-    for r, faces in enumerate((((0, 4, 6), (0, 6, 3), (4, 1, 2), (4, 2, 6)), ((0, 1, 5), (0, 5, 7), (7, 5, 2), (7, 2, 3)))): [(tri.append(corner[way == r][:, x]), src.append(from_[way == r][:, x]), diag.append(np.full((way == r).sum(), 2 - i % 2 * 2))) for i, x in enumerate(faces)]
-    for r in range(3):
-        c0, c1, c2, m0, m1, m2 = r, (r + 1) % 3, (r + 2) % 3, 3 + r, 3 + (r + 1) % 3, 3 + (r + 2) % 3
-        rows = np.flatnonzero(code == 1 << r); add(rows, (c0, m0, c2), (m0, c1, c2)); rows = np.flatnonzero(code == (1 << r | 1 << (r + 1) % 3)); short = np.linalg.norm(C[0][rows, c0] - C[0][rows, m1], axis=1) < np.linalg.norm(C[0][rows, m0] - C[0][rows, c2], axis=1); add(rows, (m0, c1, m1)); add(rows[short], (c0, m0, m1), (c0, m1, c2)); add(rows[~short], (c0, m0, c2), (m0, m1, c2))
-    add(np.flatnonzero(code == 7), (0, 3, 5), (3, 1, 4), (5, 4, 2), (3, 4, 5), still=np.array([[0, 1, 2, -1], [0, 1, 2, -1], [0, 1, 2, -1], [1, 2, 0, -1]])); add(np.flatnonzero(code == 0), (0, 1, 2), still=np.array([[0, 1, 2, -1]])); T, S, D = np.concatenate(tri), np.concatenate(src), np.concatenate(diag); keep = np.argsort(S[:, 0], kind="stable"); T, S, D = T[keep], S[keep], D[keep]
-    return dict(P=C[0][S, T].astype(np.float32), N=unit(C[1][S, T]).astype(np.float32), U=C[2][S, T].astype(np.float32), M=M[S[:, 0]], D=D, **{k: q[k][S].all(1) for k in ("H", "S") if k in q}), int(cut.sum())
+    E = e.reshape(n, 3); f, g, k, l = one // 3, two // 3, one % 3, two % 3; fold = ~lined & (dot(F[f], F[g]) > .70) & (np.abs(dot(out, unit(F[f] + F[g]))) < far * .5); d4 = np.flatnonzero((count == 2) & (kind[f] == k) & (kind[g] == l)); f, g, k, l = f[d4], g[d4], k[d4], l[d4]; mate = np.arange(n); mate[f], mate[g] = g, f
+    def apart(out, cut):
+        """The small triangles, how many edges were cut, and the triangles in which one of the small ones has turned over."""
+        lean = np.zeros((n, 3, 3)); slip = np.zeros((n, 3, 2)); way = np.full(len(d4), -1)
+        if len(d4):
+            sides = np.stack([E[g, (l + 1) % 3], E[g, (l + 2) % 3], E[f, (k + 1) % 3], E[f, (k + 2) % 3]], 1); c4 = cut[sides]; o1, o2 = (k + 2) % 3, (l + 2) % 3; out[d4] = (out * cut[:, None])[sides].sum(1) / 2 + (P[f, o1] + P[g, o2] - A[d4] - B[d4]) / 4; cut[d4] = np.abs(dot(out[d4], unit(F[f] + F[g]))) > tol
+            for t, x, w, m in ((f, k, g, o2), (g, l, f, o1)): slip[t, x] = (U[t, (x + 2) % 3] + U[w, m] - U[t, x] - U[t, (x + 1) % 3]) / 4; lean[t, x] = N[f, o1] + N[g, o2]
+            for r in 0, 1: way[c4[:, r] & c4[:, r + 2] & ~c4[:, 1 - r] & ~c4[:, 3 - r]] = r
+            cut[d4[way >= 0]] = False
+        if not cut.any(): return None
+        mid = (A + B) / 2 + out; s = cut[e].reshape(n, 3); pick = lambda a: np.concatenate([a, a[:, [1, 2, 0]]], 1); PM = mid[e].reshape(n, 3, 3); NM = unit(N + N2 + lean); UM = (U + np.roll(U, -1, 1)) / 2 + slip; C = [np.concatenate(x, 1) for x in ((P, PM), (N, NM), (U, UM))]  # corners 0 1 2, middles 3 (0-1) 4 (1-2) 5 (2-0)
+        code = s @ np.array([1, 2, 4]); code[f[way >= 0]] = code[g[way >= 0]] = -1; tri, src, diag = [], [], []
+        def add(rows, *faces, still=None): [(tri.append(np.tile(x, (len(rows), 1))), src.append(np.repeat(rows[:, None], 3, 1)), diag.append(np.full(len(rows), -1) if still is None else still[i][kind[rows]])) for i, x in enumerate(faces)]
+        from_, corner = np.stack([f, g, f, f, g, g, f, f], 1), np.stack([k, (l + 2) % 3, (k + 1) % 3, (k + 2) % 3, 3 + (l + 1) % 3, 3 + (l + 2) % 3, 3 + (k + 1) % 3, 3 + (k + 2) % 3], 1)  # a d b c and the middles of a-d d-b b-c c-a
+        for r, faces in enumerate((((0, 4, 6), (0, 6, 3), (4, 1, 2), (4, 2, 6)), ((0, 1, 5), (0, 5, 7), (7, 5, 2), (7, 2, 3)))): [(tri.append(corner[way == r][:, x]), src.append(from_[way == r][:, x]), diag.append(np.full((way == r).sum(), 2 - i % 2 * 2))) for i, x in enumerate(faces)]
+        for r in range(3):
+            c0, c1, c2, m0, m1, m2 = r, (r + 1) % 3, (r + 2) % 3, 3 + r, 3 + (r + 1) % 3, 3 + (r + 2) % 3
+            rows = np.flatnonzero(code == 1 << r); add(rows, (c0, m0, c2), (m0, c1, c2)); rows = np.flatnonzero(code == (1 << r | 1 << (r + 1) % 3)); short = np.linalg.norm(C[0][rows, c0] - C[0][rows, m1], axis=1) < np.linalg.norm(C[0][rows, m0] - C[0][rows, c2], axis=1); add(rows, (m0, c1, m1)); add(rows[short], (c0, m0, m1), (c0, m1, c2)); add(rows[~short], (c0, m0, c2), (m0, m1, c2))
+        add(np.flatnonzero(code == 7), (0, 3, 5), (3, 1, 4), (5, 4, 2), (3, 4, 5), still=np.array([[0, 1, 2, -1], [0, 1, 2, -1], [0, 1, 2, -1], [1, 2, 0, -1]])); add(np.flatnonzero(code == 0), (0, 1, 2), still=np.array([[0, 1, 2, -1]])); T, S, D = np.concatenate(tri), np.concatenate(src), np.concatenate(diag); keep = np.argsort(S[:, 0], kind="stable"); T, S, D = T[keep], S[keep], D[keep]
+        small = C[0][S, T]; c = np.cross(small[:, 1] - small[:, 0], small[:, 2] - small[:, 0]); over = np.unique(S[dot(c, F[S[:, 0]]) < np.linalg.norm(c, axis=1) * .1, 0])
+        return dict(P=small.astype(np.float32), N=unit(C[1][S, T]).astype(np.float32), U=C[2][S, T].astype(np.float32), M=M[S[:, 0]], D=D, **{k: q[k][S].all(1) for k in ("H", "S") if k in q}), int(cut.sum()), over
+    # The points of a shape that was cut out of a solid do not form lines. An edge that follows one there swings sideways, over the thin triangles next to it: it stays straight.
+    while True:
+        new = apart(out.copy(), cut.copy())
+        if new is None: return q, 0
+        near = np.zeros(len(count), bool); near[E[new[2]]] = near[E[mate[new[2]]]] = True; near &= fold & cut
+        if not near.any(): return new[:2]
+        cut = cut & ~near
 def rounded(q, tol, budget, rounds=5):
     """Refines until no arc is further than tol metres from its chord. When that takes more triangles than the budget allows, the smallest arcs stay as they are."""
     q = {"S": np.zeros(len(q["P"]), bool), **q, "D": fours(q)}
