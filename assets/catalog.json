@@ -8031,6 +8031,18 @@
       "camera_cover.glb": 902872,
       "camera_cover_lod1.glb": 218220,
       "camera_cover_lod2.glb": 74884
+    },
+    "hero": {
+      "triangles": 200332,
+      "release": "hero",
+      "files": {
+        "8k": 51125788,
+        "4k": 23142904,
+        "2k": 14183848,
+        "1k": 11232884
+      },
+      "web": 1431572,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/camera_cover_hero_{size}.glb"
     }
   },
   {
