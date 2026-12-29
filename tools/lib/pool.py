@@ -101,11 +101,12 @@ def deck(s0, s1, spans, wide=.14, gap=.006, z=0., mat="deck_dark", longest=2.6, 
 def screws(s0, s1, xs, w=.146, z=0.): """The heads of the screws in two lines of every board."""; n = round((s1 - s0) / w); q = (s1 - s0) / n; return bag(*(turned([(.0042, 0), (.0040, .0008), (0, .0009)], "chrome", 8, 0).aim((s0 + q * (i + f), x, z), (0, 0, 1)) for i in range(n) for f in (.25, .75) for x in xs)) if LEVEL[0] < 1 else none()
 
 # ---------------------------------------------------------------- plants
-def leaves(B, D, L, W, mat, droop=.4, fold=.22, m=None, seed=1, shape=None, across=None):
-    """Many leaves at once. B = where they begin, D = the way they start, L and W = length and half the width of each; droop = how far the tip hangs below that way."""
+def leaves(B, D, L, W, mat, droop=.4, fold=.22, m=None, seed=1, shape=None, across=None, roll=None):
+    """Many leaves at once. B = where they begin, D = the way they start, L and W = length and half the width of each; droop = how far the tip hangs below that way; roll = how far each one is turned around its own middle, in degrees."""
     B, D = np.asarray(B, float), unit(np.asarray(D, float)); n = len(B); L, W = np.broadcast_to(np.asarray(L, float), n), np.broadcast_to(np.asarray(W, float), n)
     if not n: return none()
     m = pick(8, 4, 2, 1) if m is None else m; c = (pick(5, 3, 3, 2) if across is None else across); t = np.linspace(0, 1, m + 1); r = np.random.default_rng(seed); q = np.where(np.abs(D[:, 2:]) > .97, unit(r.normal(size=(n, 3)) * (1, 1, 0)), np.cross(D, (0, 0, 1.))); X = unit(q); g = np.broadcast_to(np.asarray(droop, float), n)
+    if roll is not None: k = np.radians(np.broadcast_to(np.asarray(roll, float), n))[:, None]; X = X * np.cos(k) + np.cross(D, X) * np.sin(k)
     C = B[:, None] + D[:, None] * (L[:, None] * t)[..., None]; C[..., 2] -= (g * L)[:, None] * t ** 2; T = unit(np.gradient(C, axis=1)) if m > 1 else np.repeat(D[:, None], 2, 1); Z = np.cross(X[:, None], T); w = (shape or (lambda t: np.maximum(np.sin(np.pi * np.clip(t, 0, 1) ** .72) ** .75, .16 * (1 - t))))(t); a = np.linspace(-1, 1, c)
     off = a[None, None] * (W[:, None] * w)[..., None]; P = C[:, :, None] + X[:, None, None] * off[..., None] + Z[:, :, None] * (np.abs(off) * fold)[..., None]; N = unit(Z[:, :, None] - X[:, None, None] * (np.sign(a) * fold * (np.abs(a) > 0))[None, None, :, None]); N = np.broadcast_to(N, P.shape); k = r.integers(0, 4, n); U = np.stack(np.broadcast_arrays((k[:, None, None] + .5 + a[None, None] * .49) / 4, t[None, :, None]), -1); I = np.arange(P[..., 0].size).reshape(P.shape[:3]); F = np.stack([I[:, :-1, :-1], I[:, :-1, 1:], I[:, 1:, 1:], I[:, 1:, :-1]], -1).reshape(-1, 4); F = np.concatenate([F[:, [0, 1, 2]], F[:, [0, 2, 3]]]); P, N, U = P.reshape(-1, 3)[F], N.reshape(-1, 3)[F], U.reshape(-1, 2)[F]
     bad = dot(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), N.mean(1)) < 0; P[bad], N[bad], U[bad] = P[bad][:, ::-1], N[bad][:, ::-1], U[bad][:, ::-1]; ok = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1) > 1e-11; return Piece(P[ok], mat, N[ok], U[ok])
@@ -156,15 +157,16 @@ def dragon(o, high=1.7, seed=1, stems=3):
         for i in range(2 if LEVEL[0] < 3 else 1): b = a + (1.1 if i else -1.0) + r.uniform(-.3, .3); t = k + (.24 * math.cos(b), .24 * math.sin(b), high * r.uniform(.24, .44)); out += [hose([k - (0, 0, .02), (k + t) / 2 + (.05 * math.cos(b), .05 * math.sin(b), -.02), t], [.014, .012, .012], "bark_grey", n=7, steps=4), blades(t - (0, 0, .08), 38, .34, .010, int(r.integers(1e6)), "leaf_dragon", droop=.30, down=-25, high=.10)]
     return bag(*out).move(*o)
 def fern(o, n=16, L=.55, seed=1, mat="leaf_fern"):
-    """Fronds in a funnel; the leaflets are cut out one by one only in the full version."""
-    r = np.random.default_rng(seed); n = pick(n, n, n * 2 // 3, 6); m = pick(24, 11, 5, 0); a = np.arange(n) * 2.4 + r.uniform(-.2, .2, n); e = np.radians(r.uniform(38, 74, n)); D = np.c_[np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)]; L = L * r.uniform(.7, 1.1, n)
-    if not m: return leaves(np.zeros((n, 3)), D, L, .07, mat, .62, seed=seed).move(*o)
-    out = []; t = (np.arange(m) + .8) / m; B, W, S = [], [], []
+    """Slim arching fronds in a funnel, each a feather of narrow leaflets that are turned a little, so that light and shade fall between them; far away a frond is one leaf."""
+    r = np.random.default_rng(seed); m = pick(20, 14, 5, 0); a = np.arange(n) * 2.4 + r.uniform(-.2, .2, n); e = np.radians(r.uniform(38, 74, n)); D = np.c_[np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)]; L = L * r.uniform(.7, 1.1, n); few = slice(None, None, pick(1, 1, 1, 2)); D, L = D[few], L[few]; n = len(L)  # the same fronds in every version
+    if not m: return leaves(np.zeros((n, 3)), D, L, L * .17, mat, .62, m=2, seed=seed).move(*o)
+    out = []; t = (np.arange(m) + .8) / m; B, W, S, H, turn = [], [], [], [], []
     for d, l in zip(D, L):
-        c = d * (l * t)[:, None]; c[:, 2] -= .62 * l * t ** 2; g = unit(np.gradient(c, axis=0)); x = unit(np.cross(g, (0, 0, 1.)))
-        for k in (1, -1): B.append(c); W.append(unit(x * k + g * .45)); S.append(l * .30 * np.sin(np.pi * np.clip(t * .92 + .10, 0, 1)) ** .8 + .012)
-        out.append(sweep(np.vstack([(0, 0, 0), c]), .0025, "bark_green", n=4)) if LEVEL[0] < 2 else None
-    S = np.concatenate(S); out.append(leaves(np.concatenate(B), np.concatenate(W), S, S * .16 * pick(.36, 1, 1.6), mat, .12, .10, m=pick(4, 1, 1), across=pick(3, 2, 2), seed=seed, shape=lambda t: np.interp(t, (0, .3, 1), (.8, 1, .15)))); return bag(*out).move(*o)
+        c = d * (l * t)[:, None]; c[:, 2] -= .62 * l * t ** 2; g = unit(np.gradient(c, axis=0)); x = unit(np.cross(g, (0, 0, 1.))); up = unit(np.cross(x, g))
+        for k in (1, -1): B.append(c); W.append(unit(x * k + g * .42 + up * .22 + r.normal(0, .05, c.shape))); S.append(l * .17 * np.sin(np.pi * np.clip(t * .92 + .10, 0, 1)) ** .8 + .012); H.append(np.full(m, l / m * pick(.31, .36, .56))); turn.append(k * pick(24, 24, 6) + r.normal(0, 7, m))
+        out.append(sweep(np.vstack([(0, 0, 0), c[pick(0, 1)::pick(1, 2)]]), .0025, "bark_green", n=pick(5, 3))) if LEVEL[0] < 2 else None
+    edge = ((0, .12, .5, .85, 1), (.35, 1, .92, .5, .06)) if LEVEL[0] < 2 else ((0, 1), (1, .4))
+    out.append(leaves(np.concatenate(B), np.concatenate(W), np.concatenate(S), np.concatenate(H), mat, .22, .12, m=pick(4, 2, 1), across=pick(3, 2, 2), seed=seed, roll=np.concatenate(turn), shape=lambda t: np.interp(t, *edge))); return bag(*out).move(*o)
 def hedge(o, size, n=420, leaf=.045, seed=1, mat="leaf_hedge"):
     """A clipped little shrub: leaves on the outside of a round body, dark twigs inside."""
     r = np.random.default_rng(seed); n = int(n * pick(1.4, 1., .4, .10)); q = unit(r.normal(size=(n, 3))); q[:, 2] = np.abs(q[:, 2]); h = np.asarray(size, float) / 2 * (1, 1, 2); lump = 1 + .13 * np.sin(q @ np.array((5., 3, 4)) + seed) + .10 * np.sin(q @ np.array((-4., 7, 2)) + 2 * seed); P = q * h * (lump * r.uniform(.80, 1., n))[:, None]; D = unit(q + r.normal(0, .55, (n, 3)) + (0, 0, .35)); k = leaf * pick(1, 1, 1.6, 3.2)
