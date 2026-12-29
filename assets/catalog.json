@@ -6915,6 +6915,18 @@
       "volcano.glb": 1234280,
       "volcano_lod1.glb": 503308,
       "volcano_lod2.glb": 313628
+    },
+    "hero": {
+      "triangles": 253072,
+      "release": "hero",
+      "files": {
+        "8k": 128246680,
+        "4k": 46711228,
+        "2k": 19845704,
+        "1k": 11960084
+      },
+      "web": 2738876,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/volcano_hero_{size}.glb"
     }
   },
   {
