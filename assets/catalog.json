@@ -10061,15 +10061,15 @@
       "city_bus_lod2.glb": 225968
     },
     "hero": {
-      "triangles": 170072,
+      "triangles": 160978,
       "release": "hero",
       "files": {
-        "8k": 66695680,
-        "4k": 31816204,
-        "2k": 22030128,
-        "1k": 19304776
+        "8k": 65835708,
+        "4k": 31009436,
+        "2k": 21211748,
+        "1k": 18468508
       },
-      "web": 2980832,
+      "web": 2897192,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/city_bus_hero_{size}.glb"
     }
   },
