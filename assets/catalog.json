@@ -10304,15 +10304,15 @@
       "electric_suv_lod2.glb": 1456076
     },
     "hero": {
-      "triangles": 454107,
+      "triangles": 430233,
       "release": "hero",
       "files": {
-        "8k": 90580896,
-        "4k": 52837332,
-        "2k": 42635800,
-        "1k": 39551068
+        "8k": 85630064,
+        "4k": 47092492,
+        "2k": 36741260,
+        "1k": 33613912
       },
-      "web": 4612648,
+      "web": 3919616,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/electric_suv_hero_{size}.glb"
     }
   },
@@ -10607,15 +10607,15 @@
       "pickup_truck_lod2.glb": 498348
     },
     "hero": {
-      "triangles": 117366,
+      "triangles": 107746,
       "release": "hero",
       "files": {
-        "8k": 100417528,
-        "4k": 40438116,
-        "2k": 21957236,
-        "1k": 17001996
+        "8k": 98849036,
+        "4k": 38930224,
+        "2k": 20496680,
+        "1k": 15584140
       },
-      "web": 3220780,
+      "web": 2900308,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/pickup_truck_hero_{size}.glb"
     }
   },
