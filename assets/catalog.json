@@ -7902,6 +7902,18 @@
       "camera_clip_microphone.glb": 3125076,
       "camera_clip_microphone_lod1.glb": 235052,
       "camera_clip_microphone_lod2.glb": 78328
+    },
+    "hero": {
+      "triangles": 259236,
+      "release": "hero",
+      "files": {
+        "8k": 83813604,
+        "4k": 49140628,
+        "2k": 34097324,
+        "1k": 27634224
+      },
+      "web": 5521040,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/camera_clip_microphone_hero_{size}.glb"
     }
   },
   {
