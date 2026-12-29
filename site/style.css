@@ -193,6 +193,8 @@ aside .pick:hover { background: none; color: inherit }
 .reel:has(+ .turn)::-webkit-scrollbar { display: none }
 .reel figure { margin: 0; scroll-snap-align: start }
 .reel img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; background: var(--stage); border-radius: 4px }
+.cover { display: block }
+.cover img { display: block; width: 100%; height: auto; aspect-ratio: 1200/630; object-fit: cover; background: var(--stage); border-radius: 4px }
 .reel figcaption { margin-top: .7rem; font-weight: 500; line-height: 1.4 }
 .reel:has(+ .turn) figcaption { min-height: 44px; padding-right: 11rem }
 .turn { position: absolute; top: 0; right: 0; display: flex; align-items: center; gap: .4rem; margin-top: calc(66.667% + .7rem) }
