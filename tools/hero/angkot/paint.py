@@ -57,11 +57,15 @@ def pane(g, im):
     return dict(color=g.mix(on, g.mix((f * 1.5).clamp(), "#0c1213", "#b5a78f"), s), rough=g.lerp(on, .015 + f * .75, .40), metal=0., height=on * .0002 + g.noise(5, 2) * .0002, alpha=(.36 + f * .62).max(on).clamp())
 def lens(g, color, alpha, deep=None, flutes=(9., 5.), haze=1.):
     m = masks(g, .75); u, v, _ = g.sep(g.uv()); h = ((u * 6.2832 * flutes[0]).sin().abs() * .0007) + ((v * 6.2832 * flutes[1]).sin().abs() * (.0005 if deep else .00008)); f = ((m["film"] * .45 + m["cav"] * .45) * haze + m["spots"] * .6).clamp(); return dict(color=g.mix(f * .8, g.mix(m["fine"], color, deep or color), DUST), rough=(.05 + f * .75 + (m["mid"] - .5) * .05).max(.03), metal=0., height=h, alpha=(alpha + f * .55).clamp())
+def fluted(g):
+    """The glass of a headlight: upright flutes that spread the light, crossed by a few flat prisms, clear between them and milky along every edge."""
+    m = masks(g, .75); u, v, _ = g.sep(g.uv()); x, y = (u * 15.).frac() * 2. - 1., (v * 6.).frac() * 2. - 1.; edge, step = g.ss(x.abs(), .74, .98), g.ss(y.abs(), .90, .99); rim = g.ss((u * 2. - 1.).abs().max((v * 2. - 1.).abs()), .93, .985); f = ((m["film"] * .45 + m["cav"] * .45) * .30 + m["spots"] * .6).clamp()
+    return dict(color=g.mix(f * .8, g.mix(edge.max(step), "#dfe7ea", "#f4f7f8"), DUST), rough=(.05 + f * .75 + (m["mid"] - .5) * .05).max(.03), metal=0., height=(1. - x * x) * .0011 + step * -.0005, alpha=(.07 + edge * .20 + step * .16 + rim * .25 + f * .55).clamp())
 def mirror(g): m = masks(g, .3); f = (m["cav"] * .5 + m["mid"] * .10).clamp(); return dict(color=g.mix(f, "#e4e8ea", DUST), rough=.02 + f * .6, metal=1. - f, height=0.)
 def recipes(im, place):
     return {"bus_livery": lambda g: paint(g, im, None, True), "bus_roof": lambda g: paint(g, im, "#1f7f63", roof=1.), "paint_green": lambda g: paint(g, im, "#1c755b"), "bus_black": trim, "plastic_black": lambda g: trim(g, "#151617", .55, .00012), "powder_black": lambda g: trim(g, "#18191a", .5), "rubber_seal": lambda g: trim(g, "#121212", .72, .00010, "#3b3a37", 1.15), "aluminium": metal, "bus_rim": lambda g: rim(g, place), "steel_rusty": rusty, "lead": lambda g: metal(g, "#85888b", .6), "tyre": lambda g: tyre(g, im, place),
         "bus_plate": lambda g: picture_on(g, im, "hero_bus_plate"), "bus_sign": lambda g: picture_on(g, im, "hero_bus_sign", .45), "lamp_reflector": reflector, "bulb_frost": lambda g: dict(color="#e2ddcf", rough=.25, metal=0., height=0.), "mirror_glass": mirror, "bus_inner": lining, "bus_floor": floor, "bench_vinyl": vinyl, "arch_dark": under,
-        "bus_glass": lambda g: pane(g, im), "lamp_glass": lambda g: lens(g, "#e6ecef", .045, haze=.30), "lens_amber": lambda g: lens(g, "#e06a08", .78, "#b84a04", (12., 10.)), "lens_red": lambda g: lens(g, "#a80d09", .80, "#6f0605", (12., 10.))}
+        "bus_glass": lambda g: pane(g, im), "lamp_glass": fluted, "lens_amber": lambda g: lens(g, "#e06a08", .78, "#b84a04", (12., 10.)), "lens_red": lambda g: lens(g, "#a80d09", .80, "#6f0605", (12., 10.))}
 def dress(folder):
     """Rebuilds every material as a graph for the flat picture. Returns the names."""
     im = {}

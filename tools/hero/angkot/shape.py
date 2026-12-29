@@ -55,6 +55,11 @@ class HeroBus(Bus):
             kind, z0, z1 = self.zone((a + b) / 2)
             if kind != "door" and b - a > .08: out.append((a, b, z0, z1, kind))
         return out
+    def patch(self, m, mat, s0, s1, z0, z1, *a, **k):
+        """The black plate behind the headlights gives way to four strips around them, because the bowls go through the skin there."""
+        lo, hi = sorted((abs(s0 - self.mid), abs(s1 - self.mid))); y = self.sill + .28
+        if mat != "bus_black" or abs(lo - .72) + abs(hi - 1.42) + abs(z0 - y) + abs(z1 - y - .27) > 1e-6: return super().patch(m, mat, s0, s1, z0, z1, *a, **k)
+        for u0, u1, a0, a1 in ((.72, .752, 0, .27), (1.243, 1.42, 0, .27), (.752, 1.243, 0, .027), (.752, 1.243, .253, .27)): super().patch(m, mat, *sorted((self.mid + (u0 if s1 > self.mid else -u0), self.mid + (u1 if s1 > self.mid else -u1))), y + a0, y + a1, .010, .02, (6, 4))
     def loop(self, s0, s1, z0, z1, out, r=.07, n=24):
         """Closed line on the skin around a pane, with round corners."""
         c = []; add = lambda s, z: c.append((s, z)); arc = lambda cx, cz, t0: [add(cx + r * math.cos(t), cz + r * math.sin(t)) for t in np.radians(t0 + np.linspace(0, 90, 10))]
@@ -67,20 +72,21 @@ class HeroBus(Bus):
         S = self.S; H = self.height; P_ = self.posts(); panes = self.panes(); E = [0, S] + list(np.arange(0, S, .05))
         for a, b, _ in P_: E += [a, b]
         for x, w, _ in self.doors: E += [x - w / 2, x + w / 2]
+        HOLE = .757, 1.238, self.sill + .31, self.sill + .53; E += [self.mid + k * u for k in (-1, 1) for u in HOLE[:2]]  # the skin is cut out behind the headlights
         for y in self.axles:
             for c in (self.right(y), self.left(y)): E += list(c - (self.R + .085) * np.cos(np.linspace(0, np.pi, 57)))
-        fixed = {round(v, 4) for a, b, _ in P_ for v in (a, b)} | {0.0, round(S, 4)}; E = np.unique(np.round(E, 4)); keep = [E[0]]
+        fixed = {round(v, 4) for a, b, _ in P_ for v in (a, b)} | {0.0, round(S, 4)} | {round(self.mid + k * u, 4) for k in (-1, 1) for u in HOLE[:2]}; E = np.unique(np.round(E, 4)); keep = [E[0]]
         for e in E[1:]:
             if e - keep[-1] > .012: keep.append(e)
             elif e in fixed: keep[-1] = e
         E = np.array(keep); E[-1] = S; mids = (E[1:] + E[:-1]) / 2; zone = [self.zone(s) for s in np.clip(E, 1e-6, S - 1e-6)]; low = self.low(E)
         # The windscreen is lower than the side windows; both share one line of vertices, so blend the step behind the front post.
         b0 = np.maximum([z[1] if z[0] != "door" else self.belt for z in zone], low + .02); b1 = np.array([z[2] for z in zone]); nb, ng, nt, nr = 18, 8, 3, 12; roof = H - .30 + .30 * np.sin(np.linspace(0, np.pi / 2, nr + 1))
-        R = [low + (b0 - low) * t for t in np.linspace(0, 1, nb + 1)] + [b0 + (b1 - b0) * t for t in np.linspace(0, 1, ng + 1)[1:]] + [b1 + (roof[0] - b1) * t for t in np.linspace(0, 1, nt + 1)[1:]] + [np.full(len(E), z) for z in roof[1:]]; R = np.array(R); Q = self.point(E[None], R); N = self.normal(E[None], R); k = len(E); cells = {}
+        R = [low + (b0 - low) * t for t in np.linspace(0, 1, nb + 1)] + [b0 + (b1 - b0) * t for t in np.linspace(0, 1, ng + 1)[1:]] + [b1 + (roof[0] - b1) * t for t in np.linspace(0, 1, nt + 1)[1:]] + [np.full(len(E), z) for z in roof[1:]]; R = np.array(R); front = np.abs(E - self.mid) < 1.5; i0, i1 = (int(np.abs(R[:nb, front].mean(1) - z).argmin()) for z in HOLE[2:]); R[:nb + 1, front] = np.array([np.interp(np.arange(nb + 1), (0, i0, i1, nb), (r[0], *HOLE[2:], r[nb])) for r in R[:, front].T]).T; Q = self.point(E[None], R); N = self.normal(E[None], R); k = len(E); cells = {}
         for i in range(len(R) - 1):
             for j, s in enumerate(mids):
                 door = any(abs(s - c) < w / 2 for c, w, _ in self.doors); post = next((q[2] for q in P_ if q[0] - 1e-6 < s < q[1] + 1e-6), None)
-                if door and i < nb + ng: continue
+                if door and i < nb + ng or i0 <= i < i1 and HOLE[0] < abs(s - self.mid) < HOLE[1]: continue
                 if i < nb: mat = "bus_livery"
                 elif i < nb + ng: mat = post or "bus_glass"
                 elif i < nb + ng + nt: mat = "bus_black" if abs(s - self.mid) < self.width / 2 - self.corner + .42 else "bus_livery"
@@ -99,20 +105,33 @@ class HeroBus(Bus):
         for line in run:
             if len(line) > 3: s, z = np.array(line).T; m.tube("paint_green", self.point(s, z) + self.normal(s, z) * -.004, .011, 8, uv=.1)
 
-def lamp(m, b, s0, s1, z0, z1, depth=.031, out=.058, glass="lamp_glass", bowl="lamp_reflector", bulb=True):
-    """Lamp behind glass: a frame, a mirrored bowl, a bulb, and the lens. Headlights get flutes every 12 mm and six prisms above each other, which scatter the light as on the real thing.
+def lamp(m, b, s0, s1, z0, z1, depth=.031, out=.058, glass="lens_amber", bowl="lamp_reflector", bulb=True):
+    """Lamp behind coloured glass: a frame, a mirrored bowl, a bulb, and the lens.
     The bus has a black plate 1 cm proud of its skin behind the lamps, so no bowl may reach deeper than that."""
-    e = .012; flutes = round((s1 - s0) * b.scale / .0125) if glass == "lamp_glass" else 0
+    e = .012
     for a in ((s0 - .02, s1 + .02, z0 - .02, z0), (s0 - .02, s1 + .02, z1, z1 + .02), (s0 - .02, s0, z0, z1), (s1, s1 + .02, z0, z1)): b.patch(m, "bus_black", *a, out, out, (6, 2))
-    def f(u, v): s, z = s0 + (s1 - s0) * u, z0 + (z1 - z0) * v; k = (1 - np.abs(2 * u - 1) ** 2.6) * (1 - np.abs(2 * v - 1) ** 2.6); q = np.clip(k * 3, 0, 1); wave = (np.cos(2 * np.pi * flutes * u) * .0007 + np.cos(12 * np.pi * v) * .0010) / b.scale * q * q * (3 - 2 * q) if flutes else 0; return tuple(np.moveaxis(b.point(s, z) + b.normal(s, z) * (out - e - depth * np.sqrt(np.clip(k, 0, 1)) + wave)[..., None], -1, 0))
-    sheet(m, bowl, f, *((flutes * 6, 36) if flutes else (18, 16)), .002); b.patch(m, glass, s0, s1, z0, z1, out - .002, .004, (8, 6))
+    def f(u, v): s, z = s0 + (s1 - s0) * u, z0 + (z1 - z0) * v; k = (1 - np.abs(2 * u - 1) ** 2.6) * (1 - np.abs(2 * v - 1) ** 2.6); return tuple(np.moveaxis(b.point(s, z) + b.normal(s, z) * (out - e - depth * np.sqrt(np.clip(k, 0, 1)))[..., None], -1, 0))
+    sheet(m, bowl, f, 18, 16, .002); b.patch(m, glass, s0, s1, z0, z1, out - .002, .004, (8, 6))
     if bulb: c = b.point((s0 + s1) / 2, (z0 + z1) / 2) + b.normal((s0 + s1) / 2, (z0 + z1) / 2) * (out - e - depth); n = b.normal((s0 + s1) / 2, (z0 + z1) / 2); m.tube("bulb_frost", [c, c + n * .013, c + n * .023, c + n * .027], [.015, .015, .010, .001], 14);
+def headlight(m, b, s0, s1, z0, z1, out=.058, reach=.040):
+    """A square headlight as on old vans: a deep mirrored paraboloid cut off by straight walls, a bulb with a shield on its tip, and the glass in front, whose flutes are painted (paint.py).
+    reach = how far it goes behind the skin; the lining of the cabin lies at .045."""
+    e = .012; hw, hh, cs, cz = (s1 - s0) / 2, (z1 - z0) / 2, (s0 + s1) / 2, (z0 + z1) / 2; deep = out - e + reach
+    for a in ((s0 - .02, s1 + .02, z0 - .02, z0), (s0 - .02, s1 + .02, z1, z1 + .02), (s0 - .02, s0, z0, z1), (s1, s1 + .02, z0, z1)): b.patch(m, "bus_black", *a, out, out, (6, 2))
+    at = lambda s, z, d: b.point(s, z) + b.normal(s, z) * np.asarray(out - e - d)[..., None]; bend_ = lambda s, z: deep * (1 - ((s - cs) ** 2 + (z - cz) ** 2) / (hw * hw * 1.03)) - .004; hollow = lambda s, z: .004 + .5 * (bend_(s, z) + np.sqrt(bend_(s, z) ** 2 + .010 ** 2)); split = lambda p: tuple(np.moveaxis(p, -1, 0))  # the bowl runs out into the flat corners without a sharp line
+    def bowl(u, v): s, z = np.broadcast_arrays(s0 + (s1 - s0) * u, z0 + (z1 - z0) * v); return split(at(s, z, hollow(s, z)))
+    sheet(m, "lamp_reflector", bowl, 56, 50, .0015)
+    for S_, Z in (((s1, s0), (z0, z0)), ((s0, s1), (z1, z1)), ((s0, s0), (z0, z1)), ((s1, s1), (z1, z0))):  # the walls look inwards
+        def wall(u, v, S_=S_, Z=Z): s, z = np.broadcast_arrays(S_[0] + (S_[1] - S_[0]) * u, Z[0] + (Z[1] - Z[0]) * u); return split(at(s, z, hollow(s, z) * (1 - v)))
+        sheet(m, "lamp_reflector", wall, 24, 2, .0010)
+    b.patch(m, "lamp_glass", s0, s1, z0, z1, out - .002, .004, (12, 10)); n = b.normal(cs, cz); c = b.point(cs, cz) + n * (out - e - deep); line = lambda *d: [c + n * x for x in d]
+    m.tube("bus_black", line(0, .004), [.024, .024], 24); m.tube("aluminium", line(.002, .012, .014), [.0165, .0165, .0120], 24); m.tube("bulb_frost", line(.012, .040, .044), [.0088, .0088, .0080], 20); m.tube("aluminium", line(.040, .058, .062, .063), [.0100, .0100, .0072, .001], 20)
 def details(m, b):
     S, M, H, a, w = b.S, b.mid, b.height, b.length / 2, b.width / 2; p = lambda *q, **k: b.patch(m, *q, **k)
     for k in ("lamp_lens", "lamp_chrome", "lamp_amber_bus", "lamp_red_bus"): m.parts.pop(k, None)
     for s in (-1, 1):
         q = lambda u0, u1: tuple(sorted((M + s * u0, M + s * u1))); z = b.sill + .28
-        for u in (.77, 1.01): lamp(m, b, *q(u, u + .215), z + .045, z + .235)
+        for u in (.77, 1.01): headlight(m, b, *q(u, u + .215), z + .045, z + .235)
         lamp(m, b, *q(1.26, 1.40), z + .045, z + .235, .031, glass="lens_amber")
         r = lambda u0, u1: tuple(sorted(((u0, u1) if s > 0 else (S - u1, S - u0)))); zr = b.sill + .55
         for mat, z0 in (("lens_red", 0), ("lens_amber", .25), ("lens_red", .50)): lamp(m, b, *r(1.02, 1.22), zr + z0, zr + z0 + .205, .024, .05, glass=mat)
@@ -142,7 +161,9 @@ def details(m, b):
     p("aluminium", *sorted((b.left(.80), b.left(2.78))), 1.500, 1.512, .030, .030, (20, 1)); p("aluminium", *sorted((b.left(.80), b.left(2.78))), 1.545, 1.557, .030, .030, (20, 1)); p("rubber_seal", *sorted((b.left(.80), b.left(2.78))), 1.512, 1.545, .010, .01, (20, 1))
     for s0, s1, z0, z1, o in ((M - .235, M + .235, b.sill + .015, b.sill + .185, .036), (.015, .485, b.sill + .195, b.sill + .365, .018)): m.tube("aluminium", b.loop(s0, s1, z0, z1, o, .02, 8), .006, 6, uv=.1)
     # roof ribs, exhaust, aerial
-    for x in (-.52, -.26, 0, .26, .52): rbox(m, "bus_roof", (x, .55, H + .002), (.07, 4.1, .030), .013)
+    for x in (-.52, -.26, 0, .26, .52):  # pressed into the sheet metal: round across, and they fade out at both ends
+        def rib(u, v, x=x): u, v = np.broadcast_arrays(u, v); c = np.clip(1 - np.abs(2 * u - 1), 0, 1); w = np.clip(np.minimum(v, 1 - v) * 4.1 / .11, 0, 1); return x + (u - .5) * .085, .55 + (v - .5) * 4.1, H - .001 + .017 * c * c * (3 - 2 * c) * w * w * (3 - 2 * w)
+        sheet(m, "bus_roof", rib, 10, 150, .002)
     e = np.array([(-.55, 2.2, .30), (-.55, 2.9, .30), (-.56, 3.05, .28), (-.58, 3.24, .24)]); m.tube("steel_rusty", e, .032, 18); m.tube("arch_dark", [e[-1] + (0, .001, 0), e[-1] + (0, -.10, .03)], [.027, .026], 18)
     r = b.point(M + 1.30, 2.30) + b.normal(M + 1.30, 2.30) * .03; m.tube("aluminium", [r, r + (.02, .03, .05), r + (.05, .16, .52), r + (.09, .36, 1.05)], [.010, .008, .005, .003], 8); m.tube("bus_black", [r + (0, 0, -.02), r + (.01, .015, .03)], .020, 12)
 
