@@ -121,7 +121,7 @@ def parts_of(q):
 def layout(q, i, look, spec, info):
     """Texture coordinates of the material i for a picture that covers wide x long metres. The layout of the asset stays if it is even; beams get their grain along the beam, round poles are unrolled, roofs get their rows across the slope."""
     on = np.flatnonzero(q["M"] == i); P, F, area = flats({"P": q["P"][on]}); U = q["U"][on].astype(float); kind, wide, long = spec[0].__name__, spec[1], spec[2]
-    if kind in ("panes", "carved"): return  # their pictures have a fixed place on the wall
+    if kind in ("panes", "carved", "teak") or look.color and kind in ("mosaic", "cutstone", "hardwood", "washed"): return  # their pictures have a fixed place on the wall, and planks, slabs, and small tiles are laid by the asset
     d1, d2 = U[:, 1] - U[:, 0], U[:, 2] - U[:, 0]; k = even(U, area, np.abs(d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]) / 2) if look.color else 0.; up = np.array((0, 0, 1.)); t = np.cross(up, F); level = np.linalg.norm(t, axis=1) < (.04 if kind in UPRIGHT else .30); t = np.where(level[:, None], (1., 0, 0), t); t = unit(t - F * dot(t, F)[:, None]); w = np.cross(F, t); box = lambda t, w: np.stack([np.einsum("nki,ni->nk", P, t), np.einsum("nki,ni->nk", P, w)], -1)
     if kind in ALONG or spec[5] in ("boards", "timber_old"):
         part, mid, ways, size, round_ = info; r = part[on]; a = ways[r, 0]; a = a * np.sign(a[np.arange(len(a)), np.abs(a).argmax(1)])[:, None]; cap = np.abs(dot(a, F)) > .85; w1 = unit(np.where(cap[:, None], ways[r, 1], a) - F * dot(np.where(cap[:, None], ways[r, 1], a), F)[:, None]); V = box(np.cross(w1, F), w1); g = grained(look.color) if k else 1; R = np.random.default_rng(7).random((len(mid), 2))
@@ -135,12 +135,12 @@ def layout(q, i, look, spec, info):
     q["U"] = q["U"].copy(); q["U"][on] = V
 def split_wood(A, notes):
     """Wood and bamboo materials are used for walls, single boards, and poles alike, and those of a roof for its slopes and for the caps along its ridge. Every part gets the surface that fits its size."""
-    names = {}; out = {}
+    names = {}; out = {}; set_ = {*A.own.get("surfaces", {}), *A.own.get("keep", ())}
     for me, q in A.parts.items():
         M = q["M"].copy(); info = parts_of(q); part, _, _, size, round_ = info; s = np.sort(size, 1)[:, ::-1]
         for i, l in enumerate(list(A.looks[:A.count])):
             spec = surfaces.choose(l.name, l.kind, bool(l.color)) if l.group == "main" else None; roof = spec and CAPS.get(spec[0].__name__)
-            if not spec or l.name in notes and not roof or l.kind != "wood" and not roof: continue
+            if not spec or l.name in set_ or l.name in notes and not roof or l.kind != "wood" and not roof: continue
             v = spec[5]; old = "old" in v; one = "timber_old" if old else "timber"; wide = s[:, 1] > WIDEST; pick = np.where(round_, "cane", np.where(s[:, 1] > .16, "bamboo", "cane")) if v == "bamboo" else np.where(wide, v if v.startswith("planks") else "boards" if not old else v, one); pick = np.where(round_ & (v != "bamboo"), one, pick) if not roof else np.where(s[:, 1] < .46, roof, v); on = M == i
             for x in np.unique(pick[part[on]]) if on.any() else ():
                 key = l.name, str(x)
@@ -153,7 +153,7 @@ def prepare(A, own):
     for me, q in A.parts.items(): share += np.bincount(q["M"], flats(q)[2] * ~q["H"], len(A.looks)) * times[me]
     main = np.array([l.group == "main" for l in A.looks]); total = share[main].sum(); big = {}; tiled = own.get("tiled", total > AREA)
     for i, l in enumerate(A.looks):
-        if l.group != "main" or l.screen or l.glow.max() > 0 or l.kind in ("print", "paper", "lamp") or not share[i]: continue
+        if l.group != "main" or l.screen or l.glow.max() > 0 or l.kind in ("print", "paper", "lamp") or l.name in own.get("keep", ()) or not share[i]: continue
         v = own.get("surfaces", {}).get(l.name) or getattr(l, "wood", None); old = l.name in notes and v in (None, "roof_clay"); spec = aged.spec(l.name, notes[l.name]) if old else surfaces.spec(v) if v else aged.brick(l.name, hexed(tint(l))) if l.name.startswith("brick") else surfaces.choose(l.name, l.kind, bool(l.color), float(np.mean(tint(l))))
         if spec and not A.thing.outside and spec[5] in ("plaster", "concrete_pale"): spec = surfaces.spec("plaster_clean")  # no rain has run down a wall inside a house
         if spec and tiled and A.size > 50 and spec[0] in (surfaces.plaster, surfaces.concrete, surfaces.coated): spec = (spec[0], 12., 12., *spec[3:5], spec[5] + "_wide")  # a tower is seen from far away, where a pattern of four metres would show

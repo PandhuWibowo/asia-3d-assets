@@ -1,4 +1,4 @@
-Motorbikes, carts, a van, an electric SUV, an angkot, and buses.
+Motorbikes, carts, a van, an electric SUV, an angkot, buses, and a motor yacht.
 
 Wheels are separate parts with the origin on the axle, so you can spin them, and the motorbikes have separate steering. On the two large buses each rear pair is one part.
 
@@ -10,6 +10,13 @@ Wheels are separate parts with the origin on the axle, so you can spin them, and
 - `angkot` is the shared minivan taxi of Indonesian towns. Its side door stands open and two benches face each other inside. `pickup_truck` is a small cab-over truck with an empty wooden bed. `becak` is the Javanese cycle rickshaw, with passengers in front of the driver.
 - `delman` is the Javanese horse cart, with a pony in full harness. The pony, its harness, and the reins are one part named `horse`; hide it to use the cart alone. The pony has no rig. The folder also has a `.blend` file with separately named objects.
 - `electric_suv` is a five-seat electric car of an invented make. The four doors, the tailgate, and the steering wheel are separate parts that turn around their own hinge or axle.
+
+## Motor yacht
+
+- `motor_yacht` is the 37 m yacht Segara from Benoa, an invented design with three teak decks, a jacuzzi, and a bridge on the sundeck.
+- Its keel stands on the ground and the water reaches 2.00 m above it. In the sea, lower the model by two metres.
+- The radar turns around its upright axis. The propellers, the rudders, both steering wheels, the four sliding doors, the anchors, and the flag are separate parts.
+- The rooms behind the dark glass are simple: the saloon, the lounge, and the bridge have furniture, the cabins in the hull have only curtains.
 
 ## Bakso carts
 
