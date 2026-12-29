@@ -156,11 +156,19 @@ def origin(o):
     return o["origin"]
 SOLVER_ORDER = ["EXACT", "MANIFOLD"]
 def boolean(o, tools, op):
-    old = o.data.copy()
-    for solver in SOLVER_ORDER:  # EXACT sometimes empties hollow shells; MANIFOLD is the fallback
+    """EXACT sometimes empties hollow shells, or throws a whole piece away, like a door between its seams; MANIFOLD is the fallback. A cut leaves everything alone that lies outside the box around its tool."""
+    old = o.data.copy(); box_ = np.array([tools.matrix_world @ Vector(c) for c in tools.bound_box]); lo, hi = box_.min(0) - 1e-5, box_.max(0) + 1e-5; best = None
+    def outside(): q = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get("co", q); W = np.array(o.matrix_world); q = q.reshape(-1, 3) @ W[:3, :3].T + W[:3, 3]; return int(((q < lo) | (q > hi)).any(1).sum())
+    all_ = outside() if op == "DIFFERENCE" else 0
+    for solver in SOLVER_ORDER:
         m = o.modifiers.new("b", "BOOLEAN"); m.object = tools; m.operation = op; m.solver = solver; apply_all(o)
-        if len(o.data.polygons) or solver == SOLVER_ORDER[-1]: break
-        o.data = old.copy()
+        if len(o.data.polygons):
+            lost = all_ - outside() if op == "DIFFERENCE" else 0
+            if lost <= all_ * .002 + 2: return o
+            print(f"boolean: {solver} loses {lost} of {all_} points of {o.name} that the cut does not touch")
+            if best is None or lost < best[0]: best = lost, o.data.copy()
+        if solver != SOLVER_ORDER[-1]: o.data = old.copy()
+    if best: o.data = best[1]
     return o
 def punch(o, *tools):
     origin(o)
@@ -200,7 +208,9 @@ def restore(o):
         for l in p.loop_indices:
             n = p.normal
             if smooth_fn:
-                q, _, j, _ = bv.find_nearest(me.vertices[me.loops[l].vertex_index].co); w = poly_3d_calc([V[k] for k in T[j]], q); m = Vector((0, 0, 0))
+                co = me.vertices[me.loops[l].vertex_index].co; q, turn, j, far = bv.find_nearest(co)
+                if turn.dot(nr) < .95: q, _, j, _ = max(bv.find_nearest_range(co, far + 1e-4), key=lambda x: x[1].dot(nr), default=(q, turn, j, far))  # on the rim of an earlier cut the side of the cut is just as near, and its normal would tear the reflections
+                w = poly_3d_calc([V[k] for k in T[j]], q); m = Vector((0, 0, 0))
                 for k, a in enumerate(w): m += cn[ls[j] + k] * a
                 if m.length > .1 and m.normalized().dot(p.normal * sign_of) > .7: n = m.normalized() * sign_of
             out[l] = n

@@ -10511,7 +10511,7 @@
       "width": 2.239,
       "height": 1.969
     },
-    "triangles": 202558,
+    "triangles": 249088,
     "parts": [
       "bodywork",
       "cabin",
@@ -10542,13 +10542,13 @@
       "steel",
       "steel_dark"
     ],
-    "triangles_lod1": 70498,
-    "triangles_lod2": 24158,
+    "triangles_lod1": 86542,
+    "triangles_lod2": 29659,
     "folder": "assets/vehicles/luxury_mpv",
     "files": {
-      "luxury_mpv.glb": 6248764,
-      "luxury_mpv_lod1.glb": 2396652,
-      "luxury_mpv_lod2.glb": 1015484
+      "luxury_mpv.glb": 7488124,
+      "luxury_mpv_lod1.glb": 2852252,
+      "luxury_mpv_lod2.glb": 1201532
     }
   },
   {
@@ -10659,7 +10659,7 @@
     "triangles_lod2": 11704,
     "folder": "assets/vehicles/maxi_scooter_sport",
     "files": {
-      "maxi_scooter_sport.glb": 3233816,
+      "maxi_scooter_sport.glb": 3228632,
       "maxi_scooter_sport_lod1.glb": 1261232,
       "maxi_scooter_sport_lod2.glb": 509040
     },

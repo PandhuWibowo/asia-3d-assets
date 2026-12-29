@@ -8,14 +8,17 @@ def bump(s, z):
     for c in (SF, SR): r = math.hypot(s - c, z - R); d += .020 * G(r, .435, .055)
     return d
 I = [(.19, 2.30, -2.38, .82, .60, 2.6, .30, 3.2), (.23, 2.41, -2.44, .875, .62, 2.6, .32, 3.4), (.34, 2.455, -2.465, .898, .64, 2.7, .33, 3.6), (.55, 2.47, -2.475, .908, .66, 2.8, .33, 3.8), (.78, 2.462, -2.475, .912, .68, 2.8, .32, 4), (.93, 2.425, -2.465, .910, .70, 2.7, .31, 4), (1.01, 2.34, -2.460, .905, .74, 2.6, .30, 4), (1.055, 2.18, -2.457, .900, .74, 2.6, .30, 4), (1.09, 1.99, -2.453, .895, .66, 2.7, .30, 4), (1.13, 1.83, -2.45, .888, .60, 2.8, .30, 4), (1.22, 1.68, -2.44, .872, .60, 2.8, .30, 4), (1.40, 1.44, -2.42, .838, .62, 2.8, .30, 3.8), (1.60, 1.17, -2.385, .794, .64, 2.7, .30, 3.6), (1.73, .96, -2.35, .758, .64, 2.6, .32, 3.3), (1.81, .74, -2.30, .720, .64, 2.5, .36, 3), (1.865, .42, -2.20, .655, .60, 2.4, .42, 2.8), (1.90, .02, -2.03, .54, .55, 2.3, .5, 2.6), (1.918, -.35, -1.80, .36, .5, 2.2, .5, 2.4), (1.924, -.70, -1.5, .15, .35, 2, .35, 2)]
-b = skin(body_main("bodywork", I, bump), .028); O = []; K = []
-# --- Wheel arches ---
+I = [q for i, q in enumerate(curve_part(I, False, 8)) if i % 2 == 0 or q[0] < .84]  # finer where the wheel arches flare out
+b = skin(body_main("bodywork", I, bump, fine=1, more=((0, .30), (.66, 1))), .028); O = []; K = []
+# --- Wheel arches: the lining ends 14 mm inside the bodywork, wherever that is, and leaves an even lip of paint ---
+smooth = bpy.data.objects[b["origin"]].data; smooth = BVHTree.FromPolygons([v.co for v in smooth.vertices], [tuple(p.vertices) for p in smooth.polygons])
+def lining(s, z, m): hit = smooth.ray_cast(P(s, m * 1.5, z), Vector((-m, 0, 0)))[0]; return min(abs(hit.x) if hit else .9, .93) - .014
 for c in (SF, SR):
     for m in (1, -1): punch(b, prism([(c + math.cos(t) * .412, max(R + math.sin(t) * .412, -.1)) for t in np.linspace(0, 2 * math.pi, 64, endpoint=False)], "x", *((.50, 1.2) if m > 0 else (-1.2, -.50))))
     bm = bmesh.new()
     for m in (1, -1):
-        q = [[bm.verts.new(P(c + math.cos(t) * .414, m * x, R + math.sin(t) * .414)) for t in np.linspace(-.42, math.pi + .42, 40)] for x in (.55, .885)]
-        for j in range(39): bm.faces.new((q[0][j], q[0][j + 1], q[1][j + 1], q[1][j]))
+        q = [[bm.verts.new(P(c + math.cos(t) * .4105, m * (x or lining(c + math.cos(t) * .4105, R + math.sin(t) * .4105, m)), R + math.sin(t) * .4105)) for t in np.linspace(-.42, math.pi + .42, 64)] for x in (.55, None)]
+        for j in range(63): bm.faces.new((q[0][j], q[0][j + 1], q[1][j + 1], q[1][j]))
         bm.faces.new(q[0])
     O.append(obj_part("wheel_well", bm, "plastic"))
 # --- Windows ---
@@ -43,7 +46,7 @@ brake = extract(b, "taillight", [(.0, 1.115), (.55, 1.125), (.70, 1.17), (.74, 1
 O += [extract(b, "trim_rear", [(-.50, 1.042), (.50, 1.042), (.50, 1.012), (-.50, 1.012)], "s", -2.9, -2.1, "chrome", .001, rough=True), extract(b, "bumper_lower", [(-1, .40), (1, .40), (1, .1), (-1, .1)], "s", -2.9, -2.06, "plastic", .002, rough=True), box("reflector_plate", (-2.452, .66, .47), (.02, .20, .03), "red", .005, mirror=True)]
 groove(b, [(-.76, 1.80), (-.80, 1.45), (-.70, .97), (-.72, .60), (-.60, .52), (.60, .52), (.72, .60), (.70, .97), (.80, 1.45), (.76, 1.80)], "s", .006, .03, -2.9, -2.1)
 # --- Door and bonnet seams ---
-groove(b, [(1.42, 1.14), (1.20, 1.00), (1.13, .80), (1.10, .33), (1.02, .275), (-.08, .275), (-.10, .40), (-.10, 1.17)], "x", .006, .03, .5, 1.2, mirror=True); groove(b, [(-.10, .275), (-.95, .275), (-1.03, .45), (-1.12, .76), (-1.33, .92), (-1.34, 1.19)], "x", .006, .03, .5, 1.2, mirror=True); groove(b, [(-1.34, 1.055), (-2.10, 1.068)], "x", .010, .03, .5, 1.2, mirror=True)
+groove(b, [(1.42, 1.14), (1.20, 1.00), (1.12, .80), (1.075, .45), (1.055, .33), (.975, .275), (-.08, .275), (-.10, .40), (-.10, 1.17)], "x", .006, .03, .5, 1.2, mirror=True); groove(b, [(-.10, .275), (-.95, .275), (-1.03, .45), (-1.12, .76), (-1.33, .92), (-1.34, 1.19)], "x", .006, .03, .5, 1.2, mirror=True); groove(b, [(-1.34, 1.055), (-2.10, 1.068)], "x", .010, .03, .5, 1.2, mirror=True)
 groove(b, [(1.70, .82), (1.95, .79), (2.10, .655), (2.42, .62)], "z", .006, .03, .955, 1.3); groove(b, [(1.70, -.82), (1.95, -.79), (2.10, -.655), (2.42, -.62)], "z", .006, .03, .955, 1.3)
 O.append(extract(b, "fuel_cap", [(-1.70, .98), (-1.86, .985), (-1.87, .85), (-1.71, .845)], "x", .5, 1.2, "paint", .004, mirror=False))
 O.append(extract(b, "trim_lower", [(1.06, .262), (-1.02, .262), (-1.02, .236), (1.06, .236)], "x", .3, 1.2, "chrome", .001, mirror=True, rough=True)); O.append(extract(b, "threshold", [(1.10, .234), (-1.05, .234), (-1.05, .10), (1.10, .10)], "x", .3, 1.2, "plastic", .001, mirror=True, rough=True))
@@ -59,11 +62,16 @@ O += [plate("plate_front", 2.497, .46, 0, .40, .125, front=True), plate("plate_r
 K += [box("floor", (-.45, 0, .40), (3.6, 1.62, .06), "fabric", .02), panel("dashboard", [(1.62, 1.09, .76), (1.25, 1.12, .76), (1.02, 1.05, .74), (1.00, .85, .70), (1.12, .62, .66), (1.55, .60, .60), (1.66, .85, .70)], "plastic", border=.92, r=.05, res=.03), box("center_screen", (1.035, 0, 1.06), (.02, .30, .17), "screen", .01, (0, 14, 0)), panel("console", [(1.10, .82, .11), (.70, .74, .12), (.30, .72, .12), (.28, .45, .12), (1.10, .45, .12)], "plastic_smooth", border=.85, r=.03, res=.03)]
 for s, w in ((.42, .27), (-.62, .30), (-1.52, .27)): K += [panel("mount", [(s + .30, .80, w), (s + .27, .87, w), (s, .84, w), (s - .18, .85, w), (s - .20, .62, w), (s + .22, .60, w)], "seat_leather", cx=.42, mirror=True, border=.7, r=.06, res=.03), panel("backrest", [(s - .08, .82, w), (s - .16, 1.12, w * .98), (s - .26, 1.40, w * .8), (s - .34, 1.42, w * .78), (s - .33, 1.12, w * .95), (s - .24, .78, w)], "seat_leather", cx=.42, mirror=True, border=.65, r=.06, res=.03), panel("headrest", [(s - .24, 1.44, .14), (s - .26, 1.60, .13), (s - .34, 1.61, .13), (s - .35, 1.44, .14)], "seat_leather", cx=.42, mirror=True, border=.6, r=.04, res=.025)]
 K += [revolve("steering_wheel", [(.185 + .014 * math.cos(t), .014 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 10, endpoint=False)], (.86, -.42, 1.06), (-1, 0, .42), "plastic_smooth", 40, cover_lid=True), tube("steering_column", [(1.10, -.42, .95), (.87, -.42, 1.055)], .035, "plastic", 12), tube("steering_spoke", [(.86, -.60, 1.06), (.875, -.42, 1.05), (.86, -.24, 1.06)], .02, "plastic_smooth", 8)]
+# The floor and the seats of the last row make room for the wheel wells.
+for o in K:
+    q = np.array([o.matrix_world @ v.co for v in o.data.vertices]); lo, hi = q.min(0), q.max(0)
+    for c in (SF, SR):
+        for m in (1, -1):
+            if max(m * lo[0], m * hi[0]) > .545 and lo[1] < -c + .413 and hi[1] > -c - .413 and lo[2] < R + .413: punch(o, prism([(c + math.cos(t) * .4125, R + math.sin(t) * .4125) for t in np.linspace(0, 2 * math.pi, 64, endpoint=False)], "x", *((.547, 1.2) if m > 0 else (-1.2, -.547))))
 O.append(box("underbody", (0, 0, .235), (4.3, 1.30, .07), "plastic", .02))
 rod = [put(wheel(n, R, .235, .258, n=10, mat="steel", brake_disc=.18, seg=96), s, 0, R) for n, s in (("wheel_left_front", SF), ("wheel_left_rear", SR))]
 for o in list(rod):
     x = o.copy(); x.data = o.data.copy(); x.name = x.data.name = o.name.replace("left", "right"); bpy.context.scene.collection.objects.link(x); x.location.x = -.775; rod.append(x)
-    # The left side is mirrored so the brake discs face inwards.
-    o.data.transform(Matrix.Rotation(math.pi, 4, "Z")); o.location.x = .775
-for o in rod[2:]: pass
+    # The outside of a wheel looks to the left. On the right it is turned round, so that the brake discs are behind the spokes on both sides.
+    x.data.transform(Matrix.Rotation(math.pi, 4, "Z")); o.location.x = .775
 bodywork = merge_parts("bodywork", [b] + O); export_asset(f"{OUT}/vehicles/luxury_mpv", "luxury_mpv", [bodywork, merge_parts("cabin", K)] + rod, dict(title="Luxury MPV", category="vehicles", style="premium passenger van, unbranded"), color={"paint": "#e9e7e2"}, photo_=((36, 10), (90, 4), (0, 6), (212, 12)))

@@ -1,13 +1,14 @@
 """Car bodywork from horizontal slices: each row = the outline of the car at one height."""
 from wheel import *
-def body_main(name, slices, bump=None, mat="paint", nd=30, ns=70, nb=20, fine=4):
-    """slices: [(z, s_front, s_rear, half_width, front_corner_length, front_power, rear_corner_length, rear_power)] from bottom to top."""
+def body_main(name, slices, bump=None, mat="paint", nd=30, ns=70, nb=20, fine=4, more=()):
+    """slices: [(z, s_front, s_rear, half_width, front_corner_length, front_power, rear_corner_length, rear_power)] from bottom to top. more = parts of the straight side, as (start, end) from 0 at the front to 1, whose mesh is twice as fine."""
+    side = [i / ns for i in range(1, ns)]; side = sorted(side + [t + .5 / ns for t in side if any(a <= t < b for a, b in more)])
     L = curve_part([(q[0], q[1], q[2], *q[3:]) for q in slices], False, fine); bm = bmesh.new(); R = []
     for z, sf, sr, W, Lf, pf, Lb, pb in L:
         side_of = []
         for i in range(nd + 1): t = math.pi / 2 * i / nd; side_of.append((sf - Lf + Lf * math.cos(t) ** (2 / pf), W * math.sin(t) ** (2 / pf)))
         a, b = sf - Lf, sr + Lb
-        for i in range(1, ns): side_of.append((a + (b - a) * i / ns, W))
+        side_of += [(a + (b - a) * t, W) for t in side]
         for i in range(nb + 1): t = math.pi / 2 * i / nb; side_of.append((sr + Lb - Lb * math.sin(t) ** (2 / pb), W * math.cos(t) ** (2 / pb)))
         q = []
         for s, x in side_of:
