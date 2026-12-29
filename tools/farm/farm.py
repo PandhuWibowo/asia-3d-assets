@@ -143,7 +143,9 @@ def run(a):
         with tarfile.open(f"{t}/in.tar", "w") as f: f.add(folder, "job")
         send([pod], f"{t}/in.tar", "in.tar")
         go([pod], [f"tar xf in.tar && rm in.tar && cd job && touch ../began && sleep 1 && {shlex.join(command)} || exit; find . -type f -newer ../began -print0 | tar cf ../out.tar --null -T -"])
-        for _ in follow("run", {a.node: pod}): print(kube(f"logs {pod} --tail=15"), end="")
+        try:
+            for _ in follow("run", {a.node: pod}): print(kube(f"logs {pod} --tail=15"), end="")
+        except SystemExit: end("run", [a.node]); raise  # the command failed: nothing stays behind on the server
         fetch(pod, "out.tar", f"{t}/out.tar")
         with tarfile.open(f"{t}/out.tar") as f: names = f.getnames(); f.extractall(folder, filter="data")
     end("run", [a.node]); print(f"{len(names)} files came back:", *names[:20])
