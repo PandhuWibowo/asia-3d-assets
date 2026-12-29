@@ -5,10 +5,10 @@
   "style": "green Sukabumi stone, sandstone rim, white pebbles, grass, planted beds, three bowls that pour water, basin 1.35 m deep",
   "size_m": {
     "length": 15.6249,
-    "width": 6.5221,
+    "width": 6.5281,
     "height": 4.3689
   },
-  "triangles": 284202,
+  "triangles": 291052,
   "parts": [
     "ground",
     "water",
@@ -34,7 +34,7 @@
     "lamp_pool",
     "leaf_agave",
     "leaf_broad",
-    "leaf_dark",
+    "leaf_core",
     "leaf_fern",
     "leaf_frangipani",
     "leaf_grass_short",
@@ -59,7 +59,7 @@
     "wall_white",
     "water_fall"
   ],
-  "triangles_lod1": 77408,
-  "triangles_lod2": 12693,
+  "triangles_lod1": 72670,
+  "triangles_lod2": 10909,
   "origin": "the ground around the pool lies at the height 0, the basin goes 1.55 m down"
 }
