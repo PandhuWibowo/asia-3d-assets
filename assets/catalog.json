@@ -3727,6 +3727,18 @@
       "suitcase_river.glb": 4580900,
       "suitcase_river_lod1.glb": 628344,
       "suitcase_river_lod2.glb": 197852
+    },
+    "hero": {
+      "triangles": 870195,
+      "release": "hero",
+      "files": {
+        "8k": 106400460,
+        "4k": 54937740,
+        "2k": 41444200,
+        "1k": 38636344
+      },
+      "web": 2572828,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_river_hero_{size}.glb"
     }
   },
   {
