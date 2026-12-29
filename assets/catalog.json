@@ -6282,12 +6282,12 @@
       "triangles": 950825,
       "release": "hero",
       "files": {
-        "8k": 199020900,
-        "4k": 101315956,
-        "2k": 65167732,
-        "1k": 53614260
+        "8k": 199021140,
+        "4k": 101316192,
+        "2k": 65167968,
+        "1k": 53614500
       },
-      "web": 3270980,
+      "web": 3271200,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/paddy_field_hero_{size}.glb"
     }
   },
@@ -6411,12 +6411,12 @@
       "triangles": 132712,
       "release": "hero",
       "files": {
-        "8k": 29078236,
-        "4k": 14159280,
-        "2k": 8924784,
-        "1k": 7221452
+        "8k": 29078472,
+        "4k": 14159516,
+        "2k": 8925020,
+        "1k": 7221688
       },
-      "web": 715084,
+      "web": 715300,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/rice_growing_hero_{size}.glb"
     }
   },
@@ -6565,12 +6565,12 @@
       "triangles": 1542484,
       "release": "hero",
       "files": {
-        "8k": 321440720,
-        "4k": 171048736,
-        "2k": 125593688,
-        "1k": 112622092
+        "8k": 321440956,
+        "4k": 171048972,
+        "2k": 125593924,
+        "1k": 112622332
       },
-      "web": 4463068,
+      "web": 4463284,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/rice_terrace_hero_{size}.glb"
     }
   },
