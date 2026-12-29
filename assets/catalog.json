@@ -8323,15 +8323,15 @@
       "feature_phone_lod2.glb": 38140
     },
     "hero": {
-      "triangles": 25178,
+      "triangles": 23186,
       "release": "hero",
       "files": {
-        "8k": 26921664,
-        "4k": 8251772,
-        "2k": 2900496,
-        "1k": 1548936
+        "8k": 27269252,
+        "4k": 8234348,
+        "2k": 2782836,
+        "1k": 1417516
       },
-      "web": 246940,
+      "web": 235732,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/feature_phone_hero_{size}.glb"
     }
   },
@@ -10894,10 +10894,10 @@
       "triangles": 183652,
       "release": "hero",
       "files": {
-        "8k": 13480996,
-        "4k": 8748292,
-        "2k": 7393892,
-        "1k": 6990520
+        "8k": 13480904,
+        "4k": 8748304,
+        "2k": 7393964,
+        "1k": 6990568
       },
       "web": 187652,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/water_rebound_hero_{size}.glb"
