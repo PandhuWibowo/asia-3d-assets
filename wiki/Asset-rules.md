@@ -26,7 +26,7 @@ These rules make sure that a bakso cart from one person fits next to a bus from 
 
 **Parts that move are separate.** Wheels, steering, and doors are objects of their own, with the origin on their axis.
 
-**One surface in one place.** Where two surfaces lie on the same spot, a game flickers and a render shows black patches. `python3 tools/site/doubled.py your_asset` lists such spots (it needs NumPy). Whatever is hidden inside the model may stay.
+**One surface in one place.** Where two surfaces lie on the same spot, a game flickers and a render shows black patches. `pipx run tools/site/doubled.py your_asset` lists such spots, and the check of a pull request points out the ones that can be seen. Whatever is hidden inside the model may stay.
 
 **Your own work, or free to share.** Assets are published under CC BY 4.0 and scripts under MIT, so everything inside has to allow that. CC0 textures from [Poly Haven](https://polyhaven.com) are fine. Name any source in the pull request.
 

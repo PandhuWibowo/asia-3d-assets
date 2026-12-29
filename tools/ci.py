@@ -16,6 +16,15 @@ def pipx(package, *a):
     code, text = run("pipx", "run", "--spec", package, package.split("==")[0].removesuffix("-py"), *a)
     return (None, "it could not be loaded") if code and any(s in text for s in ("No matching distribution", "ConnectionError", "Failed to establish", "No route to host", "nodename nor servname")) else (code, text)
 def assets(since): return run(sys.executable, "tools/site/check.py", *(["--since", since] if since else []))
+def surfaces(since):
+    """Hints and never an error: where a new model has two surfaces on one spot."""
+    if not shutil.which("pipx"): return None, "pipx is missing"
+    new = {pathlib.PurePath(f) for f in git("diff", "--name-only", "-z", "--diff-filter=d", f"{since}...HEAD", "--", "assets").split("\0") if f} if since else set(map(pathlib.PurePath, files("assets/*.glb"))); names = sorted(f.stem for f in new if f.name == f"{f.parent.name}.glb")
+    if not names: return 0, ""
+    code, text = run("pipx", "run", "tools/site/doubled.py", "--hints", *names)
+    if code: return None, "it could not be loaded"
+    if text and os.environ.get("GITHUB_STEP_SUMMARY"): open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(f"\n### Surfaces on the same spot\n\n{text}\n")
+    return 0, text
 def python(since): return pipx(RUFF, "check", "--quiet", "--output-format", "concise", *files("*.py"))
 def javascript(since):
     if not shutil.which("node"): return None, "Node.js is missing"
@@ -34,9 +43,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("--since", default="origin/main"); p.add_argument("--all", action="store_true"); a = p.parse_args(); since = None if a.all else a.since; start = time.time(); bad = 0
     def timed(f): t = time.time(); return *f(since), time.time() - t
     with ThreadPoolExecutor(4) as pool:
-        jobs = [(f.__name__, pool.submit(timed, f)) for f in (assets, python, javascript, mcp, workflows)]
+        jobs = [(f.__name__, pool.submit(timed, f)) for f in (assets, surfaces, python, javascript, mcp, workflows)]
         for name, j in jobs:
             code, text, took = j.result(); wrong = code or (code is None and STRICT); bad += bool(wrong); print(f"{'ERROR' if wrong else 'left out' if code is None else 'ok':9}{name}  {took:.1f} s" + (f"  ({text})" if code is None else ""), flush=True)
-            if code and name != "assets" or name == "assets" and text: print("\n".join("    " + l for l in text.splitlines()))
+            if text and (code or name in ("assets", "surfaces")): print("\n".join("    " + l for l in text.splitlines()))
     print(f"{'Fix the errors first' if bad else 'All good'}, {time.time() - start:.0f} s"); return 1 if bad else 0
 if __name__ == "__main__": sys.exit(main())

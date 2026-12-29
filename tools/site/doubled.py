@@ -1,7 +1,12 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["numpy>=2"]
+# ///
 """Finds surfaces that lie on the same spot and look the same way. In a game they flicker, in a render they turn black.
     python3 tools/site/doubled.py bamboo_bench     the ones listed, by name or as a .glb file
     python3 tools/site/doubled.py                  everything that is present
-For every pair of parts and materials there is the area in square millimetres and one place to look at: x to the right, y up, z to the front, in millimetres from the origin of the model. "in sight" means that at least one of a few straight lines from there leaves the model or runs a quarter of its size without meeting anything; from below the ground nobody looks. What is not in sight may stay. Needs NumPy."""
+    python3 tools/site/doubled.py --hints NAME     only what a player would notice: in sight, two materials, and not tiny for the size of the model
+For every pair of parts and materials there is the area in square millimetres and one place to look at: x to the right, y up, z to the front, in millimetres from the origin of the model. "in sight" means that at least one of a few straight lines from there leaves the model or runs a quarter of its size without meeting anything; from below the ground nobody looks. What is not in sight may stay. Needs NumPy; `pipx run tools/site/doubled.py bamboo_bench` brings its own."""
 import json, os, pathlib, struct, sys; from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent; NEAR, CELL = .012, 4.  # millimetres: how close two surfaces are the same one, and the smallest cells of the search
@@ -55,15 +60,21 @@ def in_sight(T, places, ways, free):
             h = np.cross(d, f); k = (e * h).sum(1); k = np.where(np.abs(k) < 1e-9, np.inf, k); u, v, w = (s * h).sum(1) / k, (q * d).sum(1) / k, (f * q).sum(1) / k
             if not ((u >= 0) & (v >= 0) & (u + v <= 1) & (w > .05) & (w < far)).any(): return True
     return False
-def report(path, least=1.):
-    T, M, names = load(path); a, b, S, area = doubled(T); lines = []; free = float(np.linalg.norm(np.ptp(T.reshape(-1, 3), 0))) / 4
+def report(path, hints=False):
+    T, M, names = load(path); a, b, S, area = doubled(T); lines = []; free = float(np.linalg.norm(np.ptp(T.reshape(-1, 3), 0))) / 4; least = free ** 2 / 1250 if hints else 1.; mat = [n.split("/")[-1] for n in names]
     if len(a):
         pairs, row = np.unique(np.sort(np.stack([M[a], M[b]], 1), 1), axis=0, return_inverse=True); row = row.ravel(); sums = np.bincount(row, area) / 2
         for k in np.argsort(-sums):
             if sums[k] < least: break
-            one = np.flatnonzero(row == k); one = one[np.argsort(-area[one], kind="stable")][:: max(1, len(one) // 6)][:6]; n = np.cross(T[a[one], 1] - T[a[one], 0], T[a[one], 2] - T[a[one], 0]); n /= np.linalg.norm(n, axis=1, keepdims=True); lines.append(f"    {sums[k]:10,.0f} mm2  {'in sight  ' if in_sight(T, S[one], n, free) else 'hidden    '}{names[pairs[k][0]]} + {names[pairs[k][1]]}  at {', '.join(f'{v:.0f}' for v in S[one[0]])}")
+            x, y = pairs[k]
+            if hints and mat[x] == mat[y]: continue
+            one = np.flatnonzero(row == k); one = one[np.argsort(-area[one], kind="stable")][:: max(1, len(one) // 6)][:6]; n = np.cross(T[a[one], 1] - T[a[one], 0], T[a[one], 2] - T[a[one], 0]); n /= np.linalg.norm(n, axis=1, keepdims=True); seen = in_sight(T, S[one], n, free); at = ", ".join(f"{v:.0f}" for v in S[one[0]])
+            if not hints: lines.append(f"    {sums[k]:10,.0f} mm2  {'in sight  ' if seen else 'hidden    '}{names[x]} + {names[y]}  at {at}")
+            elif seen: lines.append(f"hint  {pathlib.Path(path).stem}: {mat[x]} and {mat[y]} lie on the same spot, {sums[k]:,.0f} mm2 at {at}. It flickers in a game")
+    if hints: return "\n".join(lines)
     return "\n".join([f"{pathlib.Path(path).stem}: {'nothing doubled' if not lines else ''}".rstrip(), *lines])
 if __name__ == "__main__":
-    found = [k if k.endswith(".glb") else next(iter(sorted(ROOT.glob(f"assets/*/{k}/{k}.glb"))), None) or sys.exit(f"There is no asset with the name {k}") for k in sys.argv[1:]] or sorted(p / f"{p.name}.glb" for p in ROOT.glob("assets/*/*") if (p / f"{p.name}.glb").exists())
+    args = [k for k in sys.argv[1:] if k != "--hints"]; found = [k if k.endswith(".glb") else next(iter(sorted(ROOT.glob(f"assets/*/{k}/{k}.glb"))), None) or sys.exit(f"There is no asset with the name {k}") for k in args] or sorted(p / f"{p.name}.glb" for p in ROOT.glob("assets/*/*") if (p / f"{p.name}.glb").exists())
     with ProcessPoolExecutor(max(1, min(4, (os.cpu_count() or 2) // 2))) as pool:
-        for text in pool.map(report, found): print(text, flush=True)
+        for text in pool.map(report, found, [len(args) < len(sys.argv) - 1] * len(found)):
+            if text: print(text, flush=True)
