@@ -1,6 +1,6 @@
 # Catalog
 
-287 models in 17 categories, all of them GLB files at real size. 230 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+288 models in 17 categories, all of them GLB files at real size. 230 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 48 | 25 |
+| [Parts](#parts) | 49 | 25 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **287** | **230** |
+| **Total** | **288** | **230** |
 
 ## Buildings
 
@@ -309,6 +309,7 @@
 | <img src="assets/parts/motorcycle_wheel_front/preview.png" width="220"> | Motorcycle front wheel | 41,270 | [motorcycle_wheel_front.glb](assets/parts/motorcycle_wheel_front/motorcycle_wheel_front.glb) (1.7 MB) |
 | <img src="assets/parts/motorcycle_wheel_rear/preview.png" width="220"> | Motorcycle rear wheel | 38,062 | [motorcycle_wheel_rear.glb](assets/parts/motorcycle_wheel_rear/motorcycle_wheel_rear.glb) (1.7 MB) |
 | <img src="assets/parts/suv_body/preview.png" width="220"> | SUV body | 225,318 | [suv_body.glb](assets/parts/suv_body/suv_body.glb) (7.6 MB) |
+| <img src="assets/parts/suv_door_front/preview.png" width="220"> | SUV front door | 136,167 | [suv_door_front.glb](assets/parts/suv_door_front/suv_door_front.glb) (4.2 MB) |
 
 ## Products
 

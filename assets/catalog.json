@@ -10992,6 +10992,89 @@
     }
   },
   {
+    "name": "suv_door_front",
+    "title": "SUV front door",
+    "category": "parts",
+    "style": "Left front door with window, trim, lock, hinges, and mirror; mirror it for the right side",
+    "size_m": {
+      "length": 0.506,
+      "width": 1.072,
+      "height": 1.228
+    },
+    "triangles": 136167,
+    "parts": [
+      "door",
+      "glass",
+      "trim",
+      "mirror"
+    ],
+    "material": [
+      "bolt",
+      "door_glass",
+      "door_paint",
+      "frame_black",
+      "grille_black",
+      "hinge_steel",
+      "latch_dark",
+      "mirror",
+      "orange",
+      "reflector_red",
+      "seal_rubber",
+      "switch_black",
+      "switch_mark",
+      "trim_dark",
+      "trim_leather",
+      "trim_line",
+      "trim_silver",
+      "trim_soft"
+    ],
+    "mounts": [
+      {
+        "on": "electric_suv",
+        "spot": "left_front",
+        "position": [
+          0.85788,
+          0.33596,
+          0.33979
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "electric_suv",
+        "spot": "right_front",
+        "position": [
+          -0.85788,
+          0.33596,
+          0.33979
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 35320,
+    "triangles_lod2": 17835,
+    "folder": "assets/parts/suv_door_front",
+    "files": {
+      "suv_door_front.glb": 4192996,
+      "suv_door_front_lod1.glb": 1265388,
+      "suv_door_front_lod2.glb": 695888
+    }
+  },
+  {
     "name": "camera_battery_handle",
     "title": "Battery handle for a pocket camera",
     "category": "products",
