@@ -7787,6 +7787,18 @@
       "angkot_tyre.glb": 1556384,
       "angkot_tyre_lod1.glb": 727300,
       "angkot_tyre_lod2.glb": 187284
+    },
+    "hero": {
+      "triangles": 238064,
+      "release": "hero-2",
+      "files": {
+        "8k": 49125796,
+        "4k": 24505288,
+        "2k": 16822000,
+        "1k": 14112372
+      },
+      "web": 1641208,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_{size}.glb"
     }
   },
   {
