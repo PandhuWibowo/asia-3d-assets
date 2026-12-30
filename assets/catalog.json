@@ -4644,6 +4644,18 @@
     "files": {
       "head_woman_01.glb": 7389700,
       "head_woman_01_lod1.glb": 2230340
+    },
+    "hero": {
+      "triangles": 232307,
+      "release": "hero",
+      "files": {
+        "8k": 148297052,
+        "4k": 68800924,
+        "2k": 42468904,
+        "1k": 35457412
+      },
+      "web": 9812568,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_01_hero_{size}.glb"
     }
   },
   {
