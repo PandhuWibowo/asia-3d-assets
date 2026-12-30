@@ -4336,6 +4336,33 @@
     }
   },
   {
+    "name": "paper_scroll_tied",
+    "title": "Paper scroll tied with a cord",
+    "category": "gear",
+    "style": "jute cord with a knot and a loose end",
+    "size_m": {
+      "length": 0.139,
+      "width": 0.291,
+      "height": 0.059
+    },
+    "triangles": 15528,
+    "triangles_lod1": 3460,
+    "triangles_lod2": 929,
+    "parts": [
+      "paper_scroll_tied"
+    ],
+    "material": [
+      "paper",
+      "jute"
+    ],
+    "folder": "assets/gear/paper_scroll_tied",
+    "files": {
+      "paper_scroll_tied.glb": 2337368,
+      "paper_scroll_tied_lod1.glb": 496364,
+      "paper_scroll_tied_lod2.glb": 272300
+    }
+  },
+  {
     "name": "suitcase_anyaman",
     "title": "Large suitcase, woven relief",
     "category": "gear",

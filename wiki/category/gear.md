@@ -1,6 +1,13 @@
-What a rider carries, and suitcases and bags for a journey.
+What a rider carries, suitcases and bags for a journey, and old paper and scrolls.
 
 <!-- below the models -->
+
+## Paper and scrolls
+
+- `paper_sheet`, `paper_scroll_rod`, and `paper_scroll_open` are blank, so your own map, letter, or quest text fits on them. Put it on a flat plane just above the sheet, or paint it into the colour texture of the material.
+- Paper, cord, and rods are separate objects with a material each. Hide the cord of `paper_scroll_tied` and it lies there untied.
+- The paper has a front and a back, so it can be seen from below as well.
+- The four smaller ones are the size of real sheets and fit into the hand of a character. `paper_scroll_pile` holds seven tied scrolls.
 
 ## Notes
 
