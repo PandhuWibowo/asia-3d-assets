@@ -9839,6 +9839,52 @@
     }
   },
   {
+    "name": "motorcycle_brake_disc",
+    "title": "Motorcycle brake disc",
+    "category": "parts",
+    "style": "220 mm, with ventilation holes",
+    "size_m": {
+      "length": 0.22,
+      "width": 0.22,
+      "height": 0.004
+    },
+    "triangles": 5720,
+    "parts": [
+      "disc"
+    ],
+    "material": [
+      "disc"
+    ],
+    "mounts": [
+      {
+        "on": "underbone_motorcycle",
+        "spot": "front",
+        "position": [
+          -0.048,
+          0.283,
+          0.62
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          -0.707107,
+          0.707107
+        ]
+      }
+    ],
+    "inside": [
+      "motorcycle_wheel_front"
+    ],
+    "triangles_lod1": 2344,
+    "triangles_lod2": 436,
+    "folder": "assets/parts/motorcycle_brake_disc",
+    "files": {
+      "motorcycle_brake_disc.glb": 238012,
+      "motorcycle_brake_disc_lod1.glb": 109404,
+      "motorcycle_brake_disc_lod2.glb": 19672
+    }
+  },
+  {
     "name": "motorcycle_engine",
     "title": "Motorcycle engine",
     "category": "parts",
