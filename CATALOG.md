@@ -1,12 +1,12 @@
 # Catalog
 
-251 models in 17 categories, all of them GLB files at real size. 209 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+252 models in 17 categories, all of them GLB files at real size. 209 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
 | [Buildings](#buildings) | 34 | 34 |
 | [Characters](#characters) | 23 | 2 |
-| [Clothing](#clothing) | 16 | 2 |
+| [Clothing](#clothing) | 17 | 2 |
 | [Furniture](#furniture) | 9 | 9 |
 | [Gear](#gear) | 10 | 10 |
 | [Hair](#hair) | 11 | 11 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **251** | **209** |
+| **Total** | **252** | **209** |
 
 ## Buildings
 
@@ -110,6 +110,7 @@
 | <img src="assets/clothing/peaked_cap/preview.png" width="220"> | Peaked cap | 8,168 | [peaked_cap.glb](assets/clothing/peaked_cap/peaked_cap.glb) (1.9 MB) |
 | <img src="assets/clothing/songkok/preview.png" width="220"> | Songkok | 6,080 | [songkok.glb](assets/clothing/songkok/songkok.glb) (3.0 MB) |
 | <img src="assets/clothing/staff_card_blue/preview.png" width="220"> | Staff card on a blue ribbon | 2,564 | [staff_card_blue.glb](assets/clothing/staff_card_blue/staff_card_blue.glb) (0.3 MB) |
+| <img src="assets/clothing/staff_card_yellow/preview.png" width="220"> | Staff card on a yellow ribbon | 2,564 | [staff_card_yellow.glb](assets/clothing/staff_card_yellow/staff_card_yellow.glb) (0.3 MB) |
 
 ## Furniture
 

@@ -1,0 +1,22 @@
+{
+  "name": "staff_card_yellow",
+  "title": "Staff card on a yellow ribbon",
+  "category": "clothing",
+  "style": "card, hook, and woven ribbon, the name is invented",
+  "size_m": {
+    "length": 0.453,
+    "width": 0.172,
+    "height": 0.016
+  },
+  "triangles": 2564,
+  "triangles_lod1": 1076,
+  "triangles_lod2": 357,
+  "parts": [
+    "staff_card"
+  ],
+  "material": [
+    "card",
+    "hook",
+    "ribbon"
+  ]
+}
