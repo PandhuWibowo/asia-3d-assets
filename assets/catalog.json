@@ -4279,6 +4279,18 @@
     "files": {
       "hair_long_bangs.glb": 2272272,
       "hair_long_bangs_lod1.glb": 1546508
+    },
+    "hero": {
+      "triangles": 381612,
+      "release": "hero-2",
+      "files": {
+        "8k": 61034836,
+        "4k": 37790576,
+        "2k": 30497548,
+        "1k": 28145564
+      },
+      "web": 9124664,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/hair_long_bangs_hero_{size}.glb"
     }
   },
   {
