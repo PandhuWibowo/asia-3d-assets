@@ -1,6 +1,6 @@
 # Catalog
 
-291 models in 17 categories, all of them GLB files at real size. 230 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+291 models in 17 categories, all of them GLB files at real size. 235 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 52 | 25 |
+| [Parts](#parts) | 52 | 30 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **291** | **230** |
+| **Total** | **291** | **235** |
 
 ## Buildings
 
@@ -286,12 +286,12 @@
 | <img src="assets/parts/bus_tyre/preview.png" width="220"> | Bus tyre | 50,984 | [bus_tyre.glb](assets/parts/bus_tyre/bus_tyre.glb) (2.0 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_1k.glb) |
 | <img src="assets/parts/bus_wheel_front/preview.png" width="220"> | Bus front wheel | 75,742 | [bus_wheel_front.glb](assets/parts/bus_wheel_front/bus_wheel_front.glb) (2.8 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_front_hero_1k.glb) |
 | <img src="assets/parts/bus_wheel_rear/preview.png" width="220"> | Bus rear wheels | 147,208 | [bus_wheel_rear.glb](assets/parts/bus_wheel_rear/bus_wheel_rear.glb) (5.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_1k.glb) |
-| <img src="assets/parts/motorcycle_brake_caliper/preview.png" width="220"> | Motorcycle brake caliper | 4,948 | [motorcycle_brake_caliper.glb](assets/parts/motorcycle_brake_caliper/motorcycle_brake_caliper.glb) (0.2 MB) |
-| <img src="assets/parts/motorcycle_brake_disc/preview.png" width="220"> | Motorcycle brake disc | 5,720 | [motorcycle_brake_disc.glb](assets/parts/motorcycle_brake_disc/motorcycle_brake_disc.glb) (0.2 MB) |
-| <img src="assets/parts/motorcycle_carburettor/preview.png" width="220"> | Carburettor | 3,812 | [motorcycle_carburettor.glb](assets/parts/motorcycle_carburettor/motorcycle_carburettor.glb) (0.2 MB) |
+| <img src="assets/parts/motorcycle_brake_caliper/preview.png" width="220"> | Motorcycle brake caliper | 4,948 | [motorcycle_brake_caliper.glb](assets/parts/motorcycle_brake_caliper/motorcycle_brake_caliper.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_1k.glb) |
+| <img src="assets/parts/motorcycle_brake_disc/preview.png" width="220"> | Motorcycle brake disc | 5,720 | [motorcycle_brake_disc.glb](assets/parts/motorcycle_brake_disc/motorcycle_brake_disc.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_1k.glb) |
+| <img src="assets/parts/motorcycle_carburettor/preview.png" width="220"> | Carburettor | 3,812 | [motorcycle_carburettor.glb](assets/parts/motorcycle_carburettor/motorcycle_carburettor.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_1k.glb) |
 | <img src="assets/parts/motorcycle_engine/preview.png" width="220"> | Motorcycle engine | 36,050 | [motorcycle_engine.glb](assets/parts/motorcycle_engine/motorcycle_engine.glb) (1.5 MB) |
 | <img src="assets/parts/motorcycle_exhaust/preview.png" width="220"> | Motorcycle exhaust | 19,361 | [motorcycle_exhaust.glb](assets/parts/motorcycle_exhaust/motorcycle_exhaust.glb) (0.6 MB) |
-| <img src="assets/parts/motorcycle_fairing/preview.png" width="220"> | Motorcycle fairing | 51,162 | [motorcycle_fairing.glb](assets/parts/motorcycle_fairing/motorcycle_fairing.glb) (1.7 MB) |
+| <img src="assets/parts/motorcycle_fairing/preview.png" width="220"> | Motorcycle fairing | 51,162 | [motorcycle_fairing.glb](assets/parts/motorcycle_fairing/motorcycle_fairing.glb) (1.7 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_fairing_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_fairing_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_fairing_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_fairing_hero_1k.glb) |
 | <img src="assets/parts/motorcycle_footrests/preview.png" width="220"> | Motorcycle footrests | 15,568 | [motorcycle_footrests.glb](assets/parts/motorcycle_footrests/motorcycle_footrests.glb) (0.7 MB) |
 | <img src="assets/parts/motorcycle_fork/preview.png" width="220"> | Motorcycle fork | 17,224 | [motorcycle_fork.glb](assets/parts/motorcycle_fork/motorcycle_fork.glb) (0.7 MB) |
 | <img src="assets/parts/motorcycle_frame/preview.png" width="220"> | Motorcycle frame | 20,094 | [motorcycle_frame.glb](assets/parts/motorcycle_frame/motorcycle_frame.glb) (0.9 MB) |
@@ -299,7 +299,7 @@
 | <img src="assets/parts/motorcycle_headlight/preview.png" width="220"> | Motorcycle headlight and dial | 35,534 | [motorcycle_headlight.glb](assets/parts/motorcycle_headlight/motorcycle_headlight.glb) (1.2 MB) |
 | <img src="assets/parts/motorcycle_mirrors/preview.png" width="220"> | Motorcycle mirrors | 6,320 | [motorcycle_mirrors.glb](assets/parts/motorcycle_mirrors/motorcycle_mirrors.glb) (0.2 MB) |
 | <img src="assets/parts/motorcycle_mudguard_front/preview.png" width="220"> | Motorcycle front mudguard | 9,430 | [motorcycle_mudguard_front.glb](assets/parts/motorcycle_mudguard_front/motorcycle_mudguard_front.glb) (0.3 MB) |
-| <img src="assets/parts/motorcycle_mudguard_rear/preview.png" width="220"> | Motorcycle rear mudguard | 7,576 | [motorcycle_mudguard_rear.glb](assets/parts/motorcycle_mudguard_rear/motorcycle_mudguard_rear.glb) (0.3 MB) |
+| <img src="assets/parts/motorcycle_mudguard_rear/preview.png" width="220"> | Motorcycle rear mudguard | 7,576 | [motorcycle_mudguard_rear.glb](assets/parts/motorcycle_mudguard_rear/motorcycle_mudguard_rear.glb) (0.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_mudguard_rear_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_mudguard_rear_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_mudguard_rear_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_mudguard_rear_hero_1k.glb) |
 | <img src="assets/parts/motorcycle_seat/preview.png" width="220"> | Motorcycle seat | 11,668 | [motorcycle_seat.glb](assets/parts/motorcycle_seat/motorcycle_seat.glb) (0.4 MB) |
 | <img src="assets/parts/motorcycle_shock/preview.png" width="220"> | Motorcycle shock absorber | 5,756 | [motorcycle_shock.glb](assets/parts/motorcycle_shock/motorcycle_shock.glb) (0.2 MB) |
 | <img src="assets/parts/motorcycle_side_covers/preview.png" width="220"> | Motorcycle side covers | 45,519 | [motorcycle_side_covers.glb](assets/parts/motorcycle_side_covers/motorcycle_side_covers.glb) (1.2 MB) |

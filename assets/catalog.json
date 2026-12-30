@@ -9883,6 +9883,18 @@
       "motorcycle_brake_caliper.glb": 195428,
       "motorcycle_brake_caliper_lod1.glb": 116752,
       "motorcycle_brake_caliper_lod2.glb": 56952
+    },
+    "hero": {
+      "triangles": 126579,
+      "release": "hero-2",
+      "files": {
+        "8k": 27262248,
+        "4k": 11722624,
+        "2k": 7059304,
+        "1k": 5768256
+      },
+      "web": 469880,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_{size}.glb"
     }
   },
   {
@@ -9929,6 +9941,18 @@
       "motorcycle_brake_disc.glb": 238012,
       "motorcycle_brake_disc_lod1.glb": 109404,
       "motorcycle_brake_disc_lod2.glb": 19672
+    },
+    "hero": {
+      "triangles": 47142,
+      "release": "hero-2",
+      "files": {
+        "8k": 19777088,
+        "4k": 7329048,
+        "2k": 3689128,
+        "1k": 2615996
+      },
+      "web": 370696,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_{size}.glb"
     }
   },
   {
@@ -9979,6 +10003,18 @@
       "motorcycle_carburettor.glb": 164764,
       "motorcycle_carburettor_lod1.glb": 83440,
       "motorcycle_carburettor_lod2.glb": 40820
+    },
+    "hero": {
+      "triangles": 65564,
+      "release": "hero-2",
+      "files": {
+        "8k": 26638164,
+        "4k": 9327796,
+        "2k": 4299916,
+        "1k": 2977936
+      },
+      "web": 376620,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_{size}.glb"
     }
   },
   {
@@ -10135,6 +10171,18 @@
       "motorcycle_fairing.glb": 1697064,
       "motorcycle_fairing_lod1.glb": 499568,
       "motorcycle_fairing_lod2.glb": 248428
+    },
+    "hero": {
+      "triangles": 249226,
+      "release": "hero-2",
+      "files": {
+        "8k": 34703040,
+        "4k": 16977344,
+        "2k": 11853284,
+        "1k": 10333508
+      },
+      "web": 929680,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_fairing_hero_{size}.glb"
     }
   },
   {
@@ -10521,6 +10569,18 @@
       "motorcycle_mudguard_rear.glb": 314220,
       "motorcycle_mudguard_rear_lod1.glb": 194196,
       "motorcycle_mudguard_rear_lod2.glb": 75272
+    },
+    "hero": {
+      "triangles": 58780,
+      "release": "hero-2",
+      "files": {
+        "8k": 30176632,
+        "4k": 9621152,
+        "2k": 4218952,
+        "1k": 2844356
+      },
+      "web": 392780,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_mudguard_rear_hero_{size}.glb"
     }
   },
   {
