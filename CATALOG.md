@@ -1,6 +1,6 @@
 # Catalog
 
-257 models in 17 categories, all of them GLB files at real size. 216 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+257 models in 17 categories, all of them GLB files at real size. 217 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 25 | 22 |
+| [Parts](#parts) | 25 | 23 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **257** | **216** |
+| **Total** | **257** | **217** |
 
 ## Buildings
 
@@ -255,7 +255,7 @@
 | | Name | Triangles | File |
 |---|---|---|---|
 | <img src="assets/parts/angkot_tyre/preview.png" width="220"> | Angkot tyre | 39,504 | [angkot_tyre.glb](assets/parts/angkot_tyre/angkot_tyre.glb) (1.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_1k.glb) |
-| <img src="assets/parts/angkot_wheel/preview.png" width="220"> | Angkot wheel | 62,942 | [angkot_wheel.glb](assets/parts/angkot_wheel/angkot_wheel.glb) (2.2 MB) |
+| <img src="assets/parts/angkot_wheel/preview.png" width="220"> | Angkot wheel | 62,942 | [angkot_wheel.glb](assets/parts/angkot_wheel/angkot_wheel.glb) (2.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_1k.glb) |
 | <img src="assets/parts/bike_brake_disc/preview.png" width="220"> | Brake disc | 3,658 | [bike_brake_disc.glb](assets/parts/bike_brake_disc/bike_brake_disc.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_1k.glb) |
 | <img src="assets/parts/bike_brake_front/preview.png" width="220"> | Front disc brake | 22,107 | [bike_brake_front.glb](assets/parts/bike_brake_front/bike_brake_front.glb) (0.9 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_1k.glb) |
 | <img src="assets/parts/bike_brake_rear/preview.png" width="220"> | Rear disc brake | 27,947 | [bike_brake_rear.glb](assets/parts/bike_brake_rear/bike_brake_rear.glb) (1.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_rear_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_rear_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_rear_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_rear_hero_1k.glb) |

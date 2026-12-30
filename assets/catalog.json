@@ -7895,6 +7895,18 @@
       "angkot_wheel.glb": 2213496,
       "angkot_wheel_lod1.glb": 879068,
       "angkot_wheel_lod2.glb": 282104
+    },
+    "hero": {
+      "triangles": 296792,
+      "release": "hero-2",
+      "files": {
+        "8k": 47906100,
+        "4k": 24903608,
+        "2k": 18015656,
+        "1k": 15619256
+      },
+      "web": 1638940,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_{size}.glb"
     }
   },
   {
