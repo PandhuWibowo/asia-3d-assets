@@ -19,6 +19,6 @@ def build():
     for k, ((l, w), (s, z), d) in enumerate(zip(ALL, spots(), LOW + TOP)):
         knot, bow, x, yaw, move = d[5:]; side = 1 if k % 2 else -1; ends, other = (((4, 6, -2), (10, 15, -9), (12, 26, -17), (9, 36, -22)), ((-4, -7, -2), (-9, -15, -7), (-9, -25, -12))) if bow else (((3, 5, 0), (5, 10, -2), (6, 15, -5)), ((-3, -5, 0), (-5, -10, -2), (-6, -16, -4)))
         if knot == 150: ends, other = ((-4, 6, -3), (-6, 14, -12), (-6, 20, -24)), ((-3, -6, 2), (-7, -12, -2), (-9, -20, -10))
-        line = smooth(bound(w, x, R, 2, knot, ends, other, bow, seed=k + 1), .7); p = bag(leaf(l, w, BOOK), cord(line, R, fluff=.55, frayed=(4, 5), seed=k)); p = p.turn(yaw, (0, 0, 1)); out.append(p.move(s * .001, move * .001, z * .001))
+        line = smooth(bound(w, x, R, 2, knot, ends, other, bow, seed=k + 1), .7); p = bag(leaf(l, w, BOOK), cord(line, R, fluff=.8, frayed=(4, 5), seed=k)); p = p.turn(yaw, (0, 0, 1)); out.append(p.move(s * .001, move * .001, z * .001))
     return grounded(bag(*out).turn(90, (0, 0, 1)))
 release("paper_scroll_pile", "gear", "Pile of old scrolls", lambda: (BOOK.paint(), jute("jute", "#a97a4c", "#7d5230", "#38210f")), build, ((-24, 34, 0, 0, .045, .62), (24, 18, 0, 0, .05, .58), (-14, 24, 0, -.14, .05, .30), (160, 30, 0, 0, .045, .60)), style="seven scrolls, each tied with twine")

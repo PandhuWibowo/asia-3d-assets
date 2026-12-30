@@ -165,9 +165,21 @@ def jute(name="jute", light="#cfae7c", base="#a07c4c", dark="#4a331b"):
 def smooth(points, step=.8):
     """A soft line through points in millimetres, with even steps."""
     q = path3(np.asarray(points, float), 14); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; n = max(4, int(d[-1] / step)); return np.stack([np.interp(np.linspace(0, d[-1], n + 1), d, q[:, i]) for i in range(3)], 1)
+def even(p, step):
+    """The same line with even steps."""
+    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; return np.stack([np.interp(np.linspace(0, d[-1], max(8, int(d[-1] / step)) + 1), d, p[:, i]) for i in range(3)], 1)
+def eased(points, r, tight=2.):
+    """The same line, nowhere bent into a circle smaller than `tight` times the thickness r of the cord: a real cord cannot fold like paper."""
+    h = r * .12; w = np.exp(-.5 * (np.arange(-12, 13) / 4.) ** 2); w /= w.sum(); p = even(np.asarray(points, float), h); soft = lambda a: np.stack([np.convolve(np.pad(a[:, i], 12, mode="reflect", reflect_type="odd"), w, "valid") for i in range(a.shape[1])], 1)
+    p = soft(p)
+    for _ in range(80):
+        bend = np.r_[0, np.linalg.norm(p[2:] - 2 * p[1:-1] + p[:-2], axis=1) / h ** 2, 0]; bad = (soft(bend[:, None])[:, 0] > 1 / (tight * r)).astype(float)
+        if not bad.any(): break
+        k = np.minimum(1, np.convolve(np.pad(bad, 16, mode="edge"), np.hanning(35)[1:-1], "valid"))[:, None]; p = even(p + (soft(p) - p) * k, h)
+    return p
 def cord(points, r, mat="jute", fluff=1., frayed=(0, 0), seed=1):
     """Cord along a line in millimetres, with loose fibres. frayed = how long the fibres at its two ends are."""
-    lay = r * 6.4; p = strand(points * .001, r * .001, mat, 3, lay * .001, step=lay * .001 / pick(12, 6, 3, 1.5), around_=pick(20, 10, 6, 4)); low = points[:, 2].min() - r; p.U = np.where(np.isnan(p.U), 0, p.U) / (TAU * r * .001, lay * LAY * .001); n = int(len(points) * pick(1.5, .30, 0, 0) * fluff); q = np.random.default_rng(seed); out = [p]; t = unit(np.gradient(points, axis=0))
+    points = eased(points, r); lay = r * 6.4; p = strand(points * .001, r * .001, mat, 3, lay * .001, step=lay * .001 / pick(26, 9, 3, 1.5), around_=pick(30, 12, 6, 4)); low = points[:, 2].min() - r; p.U = np.where(np.isnan(p.U), 0, p.U) / (TAU * r * .001, lay * LAY * .001); n = int(len(points) * r * .12 * pick(1.5, .30, 0, 0) * fluff); q = np.random.default_rng(seed); out = [p]; t = unit(np.gradient(points, axis=0))
     def hairs(base, way, long, wide, segs):
         """Thin fibres that bend: base and way = n x 3."""
         k = np.linspace(0, 1, segs + 1)[None, :, None]; side = unit(np.cross(way, q.normal(size=way.shape))); bow = side * q.uniform(-.7, .7, (len(way), 1)) - np.array((0, 0, .25)); line = base[:, None] + way[:, None] * long[:, None, None] * k + bow[:, None] * long[:, None, None] * k * k * .6; e = unit(np.cross(way, side))[:, None] * wide * (1 - k * .75); a, b = line - e, line + e; a[..., 2], b[..., 2] = np.maximum(a[..., 2], low), np.maximum(b[..., 2], low); Q = np.concatenate([np.stack([a[:, :-1], b[:, :-1], b[:, 1:]], 2), np.stack([a[:, :-1], b[:, 1:], a[:, 1:]], 2)], 1).reshape(-1, 3, 3); u = np.full((len(Q), 3, 2), .21) + q.uniform(0, .02, (len(Q), 3, 2)); h = Piece(Q * .001, mat, U=u, smooth=80); return [h, h.over()]
