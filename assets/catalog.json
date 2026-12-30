@@ -4373,6 +4373,18 @@
       "paper_scroll_open.glb": 3309948,
       "paper_scroll_open_lod1.glb": 556756,
       "paper_scroll_open_lod2.glb": 156840
+    },
+    "hero": {
+      "triangles": 108091,
+      "release": "hero-2",
+      "files": {
+        "8k": 80424656,
+        "4k": 29499452,
+        "2k": 11504940,
+        "1k": 5863204
+      },
+      "web": 1449076,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/paper_scroll_open_hero_{size}.glb"
     }
   },
   {
