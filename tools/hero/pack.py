@@ -3,7 +3,7 @@ import json, os, struct, numpy as np, OpenImageIO as oiio
 import thin
 from bake import fill, say
 def srgb(c): return np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055)
-def half(a): h, w = a.shape[:2]; return ((a[::2, ::2].astype(np.float32) + a[1::2, ::2] + a[::2, 1::2] + a[1::2, 1::2]) / 4) if h > 1 and w > 1 else a
+def half(a): h, w = a.shape[:2]; a = a[:h - h % 2 or 1, :w - w % 2 or 1]; return ((a[::2, ::2].astype(np.float32) + a[1::2, ::2] + a[::2, 1::2] + a[1::2, 1::2]) / 4) if h > 1 and w > 1 else a
 def write(path, a, quality=0):
     """8 bit picture; quality = JPEG without colour subsampling, 0 = PNG. The arrays start at the bottom, like texture coordinates in Blender."""
     q = (np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)[::-1].copy(); path += ".jpg" if quality else ".png"; s = oiio.ImageSpec(q.shape[1], q.shape[0], q.shape[2], "uint8")
