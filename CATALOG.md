@@ -1,6 +1,6 @@
 # Catalog
 
-240 models in 17 categories, all of them GLB files at real size. 203 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+240 models in 17 categories, all of them GLB files at real size. 205 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -10,7 +10,7 @@
 | [Furniture](#furniture) | 9 | 9 |
 | [Gear](#gear) | 10 | 10 |
 | [Hair](#hair) | 11 | 11 |
-| [Heads](#heads) | 10 | 7 |
+| [Heads](#heads) | 10 | 9 |
 | [Instruments](#instruments) | 8 | 8 |
 | [Interiors](#interiors) | 12 | 11 |
 | [Landmarks](#landmarks) | 12 | 7 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **240** | **203** |
+| **Total** | **240** | **205** |
 
 ## Buildings
 
@@ -152,13 +152,13 @@
 | <img src="assets/heads/head_man_01/preview.png" width="220"> | Man, Southeast Asian, 20s | 18,080 | [head_man_01.glb](assets/heads/head_man_01/head_man_01.glb) (6.5 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_01_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_01_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_01_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_01_hero_1k.glb) |
 | <img src="assets/heads/head_man_02/preview.png" width="220"> | Man, East Asian, 20s | 18,080 | [head_man_02.glb](assets/heads/head_man_02/head_man_02.glb) (6.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_02_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_02_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_02_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_02_hero_1k.glb) |
 | <img src="assets/heads/head_man_03/preview.png" width="220"> | Man, South Asian, 30s, bearded | 18,080 | [head_man_03.glb](assets/heads/head_man_03/head_man_03.glb) (6.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_03_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_03_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_03_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_03_hero_1k.glb) |
-| <img src="assets/heads/head_man_04/preview.png" width="220"> | Man, Southeast Asian, 60s | 18,080 | [head_man_04.glb](assets/heads/head_man_04/head_man_04.glb) (6.8 MB) |
+| <img src="assets/heads/head_man_04/preview.png" width="220"> | Man, Southeast Asian, 60s | 18,080 | [head_man_04.glb](assets/heads/head_man_04/head_man_04.glb) (6.8 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/head_man_04_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/head_man_04_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/head_man_04_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/head_man_04_hero_1k.glb) |
 | <img src="assets/heads/head_man_05/preview.png" width="220"> | Old man, South Asian, 70s, with hair and beard | 59,578 | [head_man_05.glb](assets/heads/head_man_05/head_man_05.glb) (15.0 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_05_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_05_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_05_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_05_hero_1k.glb) |
 | <img src="assets/heads/head_man_05_parts/preview.png" width="220"> | Old man's head in 22 parts | 77,140 | [head_man_05_parts.glb](assets/heads/head_man_05_parts/head_man_05_parts.glb) (5.8 MB) |
 | <img src="assets/heads/head_woman_01/preview.png" width="220"> | Woman, Southeast Asian, 20s | 19,004 | [head_woman_01.glb](assets/heads/head_woman_01/head_woman_01.glb) (7.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_01_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_01_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_01_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_01_hero_1k.glb) |
 | <img src="assets/heads/head_woman_02/preview.png" width="220"> | Woman, East Asian, 20s | 19,004 | [head_woman_02.glb](assets/heads/head_woman_02/head_woman_02.glb) (7.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_02_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_02_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_02_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_02_hero_1k.glb) |
 | <img src="assets/heads/head_woman_03/preview.png" width="220"> | Woman, South Asian, 30s | 19,004 | [head_woman_03.glb](assets/heads/head_woman_03/head_woman_03.glb) (7.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_03_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_03_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_03_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_03_hero_1k.glb) |
-| <img src="assets/heads/head_woman_04/preview.png" width="220"> | Woman, Southeast Asian, 60s | 19,004 | [head_woman_04.glb](assets/heads/head_woman_04/head_woman_04.glb) (7.6 MB) |
+| <img src="assets/heads/head_woman_04/preview.png" width="220"> | Woman, Southeast Asian, 60s | 19,004 | [head_woman_04.glb](assets/heads/head_woman_04/head_woman_04.glb) (7.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/head_woman_04_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/head_woman_04_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/head_woman_04_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/head_woman_04_hero_1k.glb) |
 
 ## Instruments
 
