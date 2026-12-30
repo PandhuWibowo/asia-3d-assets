@@ -119,7 +119,7 @@ def build(out):
         return name, dict(file=name, triangles=triangles(unpack(source)[0]), looks=[m["name"] for m in unpack(source)[0]["materials"]], bytes=len(made[0][0]) + made[0][1], small=len(made[1][0]) + made[1][1], v=mark(made[0][0]))
     close = {n: n.removesuffix("_light") if how.get("light") else n for n, how in wanted.items() if "clips" not in how}  # everything but people
     with ThreadPoolExecutor() as pool: sizes, heroes = dict(pool.map(one, wanted.items())), dict(pool.map(hero, sorted(set(close.values()))))
-    shutil.copy(ROOT / "LICENSE-Rocketbox.txt", out / "models")  # the people come from there
+    [shutil.copy(ROOT / f"LICENSE-{x}.txt", out / "models") for x in ("Rocketbox", "ICT-FaceKit")]  # the people come from there
     for name, file in GROUND.items(): (out / f"{name}.webp").write_bytes(webp((ROOT / f"tools/textures/{file}_color.jpg").read_bytes(), 512))
     (out / "models.json").write_text(json.dumps({n: dict(how, bytes=sizes[n], v=marks[n], **({"hero": heroes[close[n]]} if heroes.get(close.get(n)) else {})) for n, how in wanted.items()}, separators=(",", ":"))); stamp(out); return sizes, {n: h for n, h in heroes.items() if h}
 if __name__ == "__main__":

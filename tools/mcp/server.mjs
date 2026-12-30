@@ -79,7 +79,10 @@ function credit(a) {
   const line = [`"${a.title}" from Asia 3D Assets by PandhuWibowo${a.author ? ` and ${a.author}` : ''}, ${HUB}, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).`]
   if (a.location) line.push('Outlines and position from OpenStreetMap contributors, ODbL.')
   if (a.based_on?.includes('Rocketbox')) line.push('Contains parts of Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt).')
-  return { line: line.join(' '), ...(line.length > 1 && line.at(-1).includes('Rocketbox') && { include_this_notice: `${RAW}/LICENSE-Rocketbox.txt` }) }
+  const face = a.hero && ['heads', 'characters'].includes(a.category)
+  if (face) line.push('The hero version contains the face shape of ICT-FaceKit, MIT (see LICENSE-ICT-FaceKit.txt).')
+  const notices = [a.based_on?.includes('Rocketbox') && 'LICENSE-Rocketbox.txt', face && 'LICENSE-ICT-FaceKit.txt'].filter(Boolean).map(f => `${RAW}/${f}`)
+  return { line: line.join(' '), ...(notices.length === 1 && { include_this_notice: notices[0] }), ...(notices.length > 1 && { include_these_notices: notices }) }
 }
 const brief = a => ({ name: a.name, title: a.title, category: a.category, size_m: size(a), triangles: a.triangles, hero: Boolean(a.hero), animated: Boolean(a.motion) })
 

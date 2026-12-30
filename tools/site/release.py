@@ -13,6 +13,7 @@ def licence(assets):
 def pack(job):
     name, assets = job; path = OUT / f"{name}.zip"; members = [("LICENCE.txt", licence(assets).encode())]
     if any("Rocketbox" in a["also"] for a in assets): members.append(("LICENSE-Rocketbox.txt", (ROOT / "LICENSE-Rocketbox.txt").read_bytes()))
+    if any("ICT-FaceKit" in a["also"] for a in assets): members.append(("LICENSE-ICT-FaceKit.txt", (ROOT / "LICENSE-ICT-FaceKit.txt").read_bytes()))
     with zipfile.ZipFile(path, "w") as z:
         def add(n, data): z.writestr(zipfile.ZipInfo(n, (2020, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED, 6)
         for n, data in members: add(n, data)

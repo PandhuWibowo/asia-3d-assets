@@ -7,6 +7,7 @@
 | Build scripts (`tools`) | made in this project | [MIT](tools/LICENSE) |
 | Outlines, positions, and some heights of the landmarks | [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | ODbL |
 | Character bodies, faces, base clothing, and expressions; body pattern of the ojol jackets; face shapes and skin photos blended into the standalone heads | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), modified | MIT, see `LICENSE-Rocketbox.txt` |
+| Hero versions of the heads and characters: shape of the face, eyes, teeth, and lashes, and how the expressions move them | [ICT-FaceKit](https://github.com/USC-ICT/ICT-FaceKit), USC Institute for Creative Technologies, fitted to the faces of this project; skin, eyes, and hair are made here | MIT, see `LICENSE-ICT-FaceKit.txt` |
 | Character motion | mocap.cs.cmu.edu, created with funding from NSF EIA-0196217; BVH conversion by Bruce Hahne (cgspeed) | free for research and commercial use according to mocap.cs.cmu.edu; the converter adds no restrictions ([source](https://github.com/una-dinosauria/cmu-mocap)) |
 
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.

@@ -871,7 +871,7 @@ Use, change, and sell the assets under [CC BY 4.0](LICENSE). Put this line in yo
 "Asia 3D Assets" by PandhuWibowo, https://github.com/PandhuWibowo/asia-3d-assets, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 ```
 
-- Characters, heads, and jackets also need the notice in [LICENSE-Rocketbox.txt](LICENSE-Rocketbox.txt).
+- Characters, heads, and jackets also need the notice in [LICENSE-Rocketbox.txt](LICENSE-Rocketbox.txt). The hero versions of heads and characters need the one in [LICENSE-ICT-FaceKit.txt](LICENSE-ICT-FaceKit.txt) as well.
 - Landmarks also need "OpenStreetMap contributors".
 - The scripts in `tools/` are [MIT](tools/LICENSE), and [CREDITS.md](CREDITS.md) lists every source.
 - All brands are invented. The landmarks are real, and [Building rights](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Building-rights) says for each one why it can be in the pack, and which buildings are not.

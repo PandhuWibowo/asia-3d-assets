@@ -3,6 +3,7 @@ Programs that do not know it show the leaf as before. Blender is one of them, so
     python3 tools/hero/thin.py rice_growing_hero_4k.glb ...      notes it in finished files"""
 import json, os, re, struct, sys
 NAME = "KHR_materials_diffuse_transmission"
+SOFT = "subsurface_mm"
 KINDS = (r"^dry_leaf", .25, (1., .86, .55)), (r"^(leaf_|green_leaf|weed_leaf|hedge_leaf|grass_blade|panicle|rice_(blade|green|ripe|growing|seedling))", .4, (1., 1., .42))  # name of the material, share of the light that goes through, and what the leaf takes out of it on the way
 def share(material):
     """(share, colour) for a leaf that has a picture and one face for both sides, None for everything else. The leaves of the trees have two faces that are lit alike: they look right without this, and wrong with it."""
@@ -26,8 +27,8 @@ def through(path):
         os.replace(new, path)
     return names
 def glow(path, materials):
-    """Lets the leaves of a file that Blender has just opened do what the file says. materials = those that came with it."""
-    asked = {m["name"]: m["extensions"][NAME] for m in read(path).get("materials", []) if NAME in m.get("extensions", {})}
+    """Lets the leaves and the skin of a file that Blender has just opened do what the file says. materials = those that came with it."""
+    soft(path, materials); asked = {m["name"]: m["extensions"][NAME] for m in read(path).get("materials", []) if NAME in m.get("extensions", {})}
     for m in materials:
         x = asked.get(re.sub(r"\.\d{3}$", "", m.name))
         if not x: continue
@@ -37,5 +38,11 @@ def glow(path, materials):
         behind = back.outputs[0]
         if b.inputs["Alpha"].links: link(b.inputs["Alpha"].links[0].from_socket, cut.inputs[0]); link(hole.outputs[0], cut.inputs[1]); link(behind, cut.inputs[2]); behind = cut.outputs[0]
         mix.inputs[0].default_value = x["diffuseTransmissionFactor"]; link(b.outputs[0], mix.inputs[1]); link(behind, mix.inputs[2]); link(mix.outputs[0], o.inputs[0])
+def soft(path, materials):
+    """Skin lets light in and gives it back a few millimetres further on. There is no standard note for it in GLB files, so tools/lib/person.py writes the distances for red, green, and blue into the extras of the material."""
+    asked = {m["name"]: m["extras"][SOFT] for m in read(path).get("materials", []) if SOFT in (m.get("extras") or {})}
+    for m in materials:
+        x = asked.get(re.sub(r"\.\d{3}$", "", m.name))
+        if x: b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Subsurface Weight"].default_value, b.inputs["Subsurface Radius"].default_value, b.inputs["Subsurface Scale"].default_value = 1., [v / max(x) for v in x], max(x) / 1000
 if __name__ == "__main__":
     for p in sys.argv[1:]: print(p, *through(p) or ["has no leaves"])

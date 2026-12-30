@@ -4,7 +4,7 @@
     python3 tools/hero/hero.py becak --photos --out dist/hero         takes the pictures of a finished model again, whose GLB files lie in that folder
     python3 tools/hero/hero.py becak --web --out dist/hero            makes only the light copy for the gallery and the game again, from becak_hero_2k.glb in that folder
     python3 tools/hero/hero.py --check angkot becak                   only looks whether the names are right (for the workflow)
-The angkot has a shape of its own (MADE), and what is computed paints itself: the broken roads (tools/lib/broken_road.py), the water (tools/lib/water.py), and the plants that are grown again leaf by leaf (tools/hero/shapes with tools/lib/plants.py). Everything else is built again by its own script with sharper labels, and make.py rounds and paints it.
+The angkot has a shape of its own (MADE), and what is computed paints itself: the broken roads (tools/lib/broken_road.py), the water (tools/lib/water.py), the plants that are grown again leaf by leaf (tools/hero/shapes with tools/lib/plants.py), and the people (tools/lib/person.py). Everything else is built again by its own script with sharper labels, and make.py rounds and paints it.
 BLENDER names the program if it is not on the path, THREADS limits the processor."""
 import argparse, json, os, pathlib, re, shutil, struct, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent.parent; MADE = {"angkot": HERE / "angkot.sh"}  # assets with a shape of their own
@@ -25,11 +25,12 @@ def make(name, work, out, size):
 def twin(name, work, out, glb, info):
     """The light copy of a model with very many triangles: its shape without those that nobody misses, painted again."""
     to = work / "twin"; (to / "made").mkdir(parents=True, exist_ok=True); lean = to / f"{name}.glb"; blender("lighter.py", glb, lean, 220000, 12000, 3); blender("make.py", name, lean, info, to, to / "made", 4096, env={"TWIN": "1"}); blender("web.py", to / "made" / f"{name}_hero_2k.glb", out / f"{name}_hero_web.glb")
-def paints_itself(name): return name not in MADE and re.search(r"^from (broken_road|water|plants|rice|floors|sewn|paved|film) import", script(name).read_text(), re.M)
+def paints_itself(name): return name not in MADE and re.search(r"^from (broken_road|water|plants|rice|floors|sewn|paved|film|person) import", script(name).read_text(), re.M)
+def lives(name): return name not in MADE and re.search(r"^from person import", script(name).read_text(), re.M)  # people have bones, expressions, and clips
 def grows(name): return paints_itself(name) and re.search(r"^from (plants|rice|paved) import", script(name).read_text(), re.M)
 def lean(name, work, out):
-    """The light copy of a plant with very many triangles: grown again with fewer leaves and simpler grains."""
-    to = work / "lean"; to.mkdir(parents=True, exist_ok=True); paint(name, work / "lean_work", to, 2048, "1"); blender("web.py", to / f"{name}_hero_2k.glb", out / f"{name}_hero_web.glb")
+    """The light copy of a plant with very many triangles, or of a person: grown again with fewer leaves and simpler grains, or with fewer hairs."""
+    to = work / "lean"; to.mkdir(parents=True, exist_ok=True); paint(name, work / "lean_work", to, 2048, "1"); blender("alive.py" if lives(name) else "web.py", to / f"{name}_hero_2k.glb", out / f"{name}_hero_web.glb")
 def paint(name, work, out, size, detail="0"):
     """Roads, water, and plants paint their large pictures themselves, straight from the simulated ground, the waves, and the drawn leaves."""
     r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", script(name), "--", work], env={**ENV, "HERO": str(out), "SHARP": str(size // 1024), "FAST": "1", "CPU": "1", "DETAIL": detail}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); print("\n".join(l for l in r.stdout.splitlines() if l.startswith(("HERO", "PARTS"))), flush=True)
@@ -50,7 +51,7 @@ def look(name, out, photos=True):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("names", nargs="+"); p.add_argument("--size", type=int, default=8192); p.add_argument("--out", default="dist/hero"); p.add_argument("--work", help="keep the steps in between in this folder"); p.add_argument("--look", action="store_true"); p.add_argument("--photos", action="store_true"); p.add_argument("--web", action="store_true"); p.add_argument("--check", action="store_true"); a = p.parse_args()
     wrong = [n for n in a.names if n not in MADE and not script(n)]
-    if wrong: sys.exit(f"No hero version for: {', '.join(wrong)}. Characters, heads, hair, and clothes are not supported yet.")
+    if wrong: sys.exit(f"No hero version for: {', '.join(wrong)}. Of characters, heads, hair, and clothes only those in tools/hero/shapes are supported.")
     if a.check: return print("names=" + json.dumps(list(dict.fromkeys(a.names))))
     out = pathlib.Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     for n in a.names:
@@ -59,13 +60,14 @@ def main():
             if a.photos: look(n, out); continue
             if a.web:
                 (out / f"{n}_hero_web.glb").unlink(missing_ok=True)
-                if n not in MADE and heavy(out / f"{n}_hero_2k.glb") and (grows(n) or not paints_itself(n)): lean(n, work, out) if grows(n) else twin(n, work, out, *source(n, work))
+                if lives(n): lean(n, work, out)
+                elif n not in MADE and heavy(out / f"{n}_hero_2k.glb") and (grows(n) or not paints_itself(n)): lean(n, work, out) if grows(n) else twin(n, work, out, *source(n, work))
                 look(n, out, False); continue
             if a.look: print(f"{n} has no recipes to look at") if paints_itself(n) else try_(n, work, out); continue
             if n in MADE: subprocess.run(["bash", MADE[n], work, out, str(a.size)], check=True, env=ENV)
             elif paints_itself(n):
                 paint(n, work, out, a.size)
-                if grows(n) and heavy(out / f"{n}_hero_1k.glb"): lean(n, work, out)
+                if lives(n) or grows(n) and heavy(out / f"{n}_hero_1k.glb"): lean(n, work, out)
             else: make(n, work, out, a.size)
         look(n, out)
 if __name__ == "__main__": main()
