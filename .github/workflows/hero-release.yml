@@ -1,5 +1,6 @@
-# Puts hero models that a run of "Make hero models" made on the release "hero", from machine to machine.
+# Puts hero models that a run of "Make hero models" made on a release, from machine to machine.
 #   gh workflow run hero-release.yml -f run=1234567890 -f assets="angkot becak"
+# GitHub keeps at most 1000 files on a release, enough for 200 models. When "hero" is full, new models go to "hero-2", and so on. The hero.json of a model says where it is.
 name: Publish hero models
 run-name: "Publish hero: ${{ inputs.assets }}"
 on:
@@ -25,8 +26,25 @@ jobs:
           ASSETS: ${{ inputs.assets }}
           RUN: ${{ inputs.run }}
         run: |
-          gh release view hero > /dev/null 2>&1 || gh release create hero --title "Hero models, 8K to 1K" --notes "Close-up versions of the assets, with rounder shapes and textures in 8K, 4K, 2K, and 1K. Pick a size in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/) or on the [wiki](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models). License: CC BY 4.0." --latest=false || gh release view hero > /dev/null
+          mkdir files  # what every release holds, one list for each
+          for tag in $(gh release list --limit 100 --json tagName --jq '.[].tagName | select(test("^hero(-[0-9]+)?$"))'); do
+            gh release view "$tag" --json assets --jq '.assets[].name' > "files/$tag"
+          done
           for name in $ASSETS; do
-            gh run download "$RUN" --name "hero-$name" --dir "out/$name"
-            ls -lh "out/$name"; gh release upload hero "out/$name"/*.glb --clobber; rm -r "out/$name"
+            gh run download "$RUN" --name "hero-$name" --dir "out/$name"; ls -lh "out/$name"
+            home=$(cd files && grep -ls -- "^${name}_hero_" * | head -n 1) || true  # a model stays where it is
+            n=1
+            while [ -z "$home" ]; do  # a new one goes to the first release with room for it
+              tag=hero; title="Hero models, 8K to 1K"
+              if [ "$n" -gt 1 ]; then tag="hero-$n"; title="$title, part $n"; fi
+              if [ ! -e "files/$tag" ]; then
+                gh release create "$tag" --title "$title" --notes "Close-up versions of the assets, with rounder shapes and textures in 8K, 4K, 2K, and 1K. Pick a size in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/) or on the [wiki](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models). License: CC BY 4.0." --latest=false
+                touch "files/$tag"
+              fi
+              if [ "$(wc -l < "files/$tag")" -le 990 ]; then home=$tag; fi
+              n=$((n + 1))
+            done
+            gh release upload "$home" "out/$name"/*.glb --clobber
+            ls "out/$name" >> "files/$home"; sort -u -o "files/$home" "files/$home"
+            rm -r "out/$name"; echo "$name is on $home"
           done

@@ -101,7 +101,7 @@ The [scene mixer]({{gallery}}/mix.html) puts several models into one file. Open 
 
 ## For close-ups
 
-Some assets also have a [hero version](Hero-models): the same thing with rounder shapes and its own textures in 8K, 4K, 2K, or 1K. The files are on the [release]({{hub}}/releases/tag/hero), not in the folders, because they are large.
+Some assets also have a [hero version](Hero-models): the same thing with rounder shapes and its own textures in 8K, 4K, 2K, or 1K. The files are on two releases, [hero]({{hub}}/releases/tag/hero) and [hero-2]({{hub}}/releases/tag/hero-2), not in the folders, because they are large. The `hero.json` in the folder of an asset names its release.
 
 ## In black and white
 

@@ -95,7 +95,7 @@ jobs:
           LD_LIBRARY_PATH: /tmp/tools/lib
         run: |
           mkdir -p out
-          if [ "$FROM" = release ]; then gh release download hero --repo "$GITHUB_REPOSITORY" --pattern "${NAME}_hero_*.glb" --dir out
+          if [ "$FROM" = release ]; then gh release download "$(jq -r .release assets/*/"$NAME"/hero.json)" --repo "$GITHUB_REPOSITORY" --pattern "${NAME}_hero_*.glb" --dir out
           else gh run download "$FROM" --repo "$GITHUB_REPOSITORY" --name "hero-$NAME" --dir out; fi
           set -o pipefail; python3 tools/hero/thin.py out/*.glb | tee noted.txt
           if grep -qv "has no leaves" noted.txt; then echo "noted=yes" >> "$GITHUB_OUTPUT"; fi
@@ -109,7 +109,7 @@ jobs:
           LD_LIBRARY_PATH: /tmp/tools/lib
         run: |
           mkdir -p out
-          gh release download hero --repo "$GITHUB_REPOSITORY" --pattern "${NAME}_hero_2k.glb" --dir out
+          gh release download "$(jq -r .release assets/*/"$NAME"/hero.json)" --repo "$GITHUB_REPOSITORY" --pattern "${NAME}_hero_2k.glb" --dir out
           python3 tools/hero/hero.py "$NAME" --web --out out
           rm "out/${NAME}_hero_2k.glb"
       - uses: actions/upload-artifact@v7
