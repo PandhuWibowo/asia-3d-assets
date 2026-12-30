@@ -4336,6 +4336,33 @@
     }
   },
   {
+    "name": "paper_scroll_rod",
+    "title": "Scroll on a wooden rod",
+    "category": "gear",
+    "style": "blank, half open, turned rod with brass rings",
+    "size_m": {
+      "length": 0.27,
+      "width": 0.443,
+      "height": 0.032
+    },
+    "triangles": 14162,
+    "triangles_lod1": 3518,
+    "triangles_lod2": 1034,
+    "parts": [
+      "paper_scroll_rod"
+    ],
+    "material": [
+      "paper",
+      "rod_wood"
+    ],
+    "folder": "assets/gear/paper_scroll_rod",
+    "files": {
+      "paper_scroll_rod.glb": 2175152,
+      "paper_scroll_rod_lod1.glb": 376728,
+      "paper_scroll_rod_lod2.glb": 112936
+    }
+  },
+  {
     "name": "paper_scroll_tied",
     "title": "Paper scroll tied with a cord",
     "category": "gear",
