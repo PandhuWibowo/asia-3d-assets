@@ -1,6 +1,6 @@
 # Catalog
 
-264 models in 17 categories, all of them GLB files at real size. 230 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+265 models in 17 categories, all of them GLB files at real size. 230 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 25 | 25 |
+| [Parts](#parts) | 26 | 25 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **264** | **230** |
+| **Total** | **265** | **230** |
 
 ## Buildings
 
@@ -286,6 +286,7 @@
 | <img src="assets/parts/bus_tyre/preview.png" width="220"> | Bus tyre | 50,984 | [bus_tyre.glb](assets/parts/bus_tyre/bus_tyre.glb) (2.0 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_1k.glb) |
 | <img src="assets/parts/bus_wheel_front/preview.png" width="220"> | Bus front wheel | 75,742 | [bus_wheel_front.glb](assets/parts/bus_wheel_front/bus_wheel_front.glb) (2.8 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_front_hero_1k.glb) |
 | <img src="assets/parts/bus_wheel_rear/preview.png" width="220"> | Bus rear wheels | 147,208 | [bus_wheel_rear.glb](assets/parts/bus_wheel_rear/bus_wheel_rear.glb) (5.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_1k.glb) |
+| <img src="assets/parts/motorcycle_frame/preview.png" width="220"> | Motorcycle frame | 20,094 | [motorcycle_frame.glb](assets/parts/motorcycle_frame/motorcycle_frame.glb) (0.9 MB) |
 
 ## Products
 

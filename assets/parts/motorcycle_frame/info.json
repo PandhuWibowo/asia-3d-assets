@@ -1,0 +1,42 @@
+{
+  "name": "motorcycle_frame",
+  "title": "Motorcycle frame",
+  "category": "parts",
+  "style": "Head tube, backbone, rear tubes, grab rail, folding steps, and centre stand",
+  "size_m": {
+    "length": 1.309,
+    "width": 0.428,
+    "height": 0.7
+  },
+  "triangles": 20094,
+  "parts": [
+    "frame",
+    "steps_and_stand",
+    "grab_rail"
+  ],
+  "material": [
+    "bolt",
+    "cast_silver",
+    "rubber",
+    "steel_black",
+    "zinc"
+  ],
+  "mounts": [
+    {
+      "on": "underbone_motorcycle",
+      "position": [
+        -0.0,
+        0.17429,
+        -0.24356
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 7698,
+  "triangles_lod2": 2936
+}

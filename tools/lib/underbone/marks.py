@@ -27,7 +27,7 @@ def lettering(words, at, high, along=(1, 0), axes=(0, 2), wide=1., slant=SLANT, 
             near = (u > x0 - .3) & (u < x0 + w * wide + .3) & (v > -.35) & (v < 1.35)
             if near.any(): out[near] = np.minimum(out[near], g((u[near] - x0) / wide, v[near]) * high * min(wide, 1))
         return out
-    f.long = x * high; return f
+    f.long = x * high; f.fine = high * .06; return f  # letters need finer triangles than the panel around them
 def _in(p, g): h = np.roll(g, -1, 0); a, b = g[:, 1] > p[1], h[:, 1] > p[1]; dz = np.where(h[:, 1] == g[:, 1], 1e-15, h[:, 1] - g[:, 1]); return ((a != b) & (p[0] < (h[:, 0] - g[:, 0]) * (p[1] - g[:, 1]) / dz + g[:, 0])).sum() % 2 == 1
 def raised(words, high, thick, mat, edge=None, fine=2):
     """Letters as flat plates, from 0 to `thick` in the direction x; s runs along the line, z upwards."""

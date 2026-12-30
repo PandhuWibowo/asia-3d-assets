@@ -31,7 +31,7 @@ class Patch:
         return p.raw(uv), unit(np.cross(*d)) * p.flip
     def find(p, Q, axes=(0, 2)):
         """Where on the surface a point with these two coordinates lies: axes (0, 2) = seen from the side, (1, 2) = from the front, (0, 1) = from above."""
-        Q = np.asarray(Q, float).reshape(-1, 2); g = np.stack(np.meshgrid(np.linspace(0, p.tu[-1], 40), np.linspace(0, p.tv[-1], 40)), -1).reshape(-1, 2); G = p.plain(g)[0][:, axes]; uv = g[((Q[:, None] - G[None]) ** 2).sum(-1).argmin(1)].copy()
+        Q = np.asarray(Q, float).reshape(-1, 2); g = np.stack(np.meshgrid(np.linspace(0, p.tu[-1], 40), np.linspace(0, p.tv[-1], 40)), -1).reshape(-1, 2); G = p.plain(g)[0][:, axes]; uv = g[np.concatenate([((q[:, None] - G[None]) ** 2).sum(-1).argmin(1) for q in np.array_split(Q, len(Q) // 4000 + 1)])].copy()
         for _ in range(12):
             P, _, a, b = p.plain(uv); r = Q - P[:, axes]; J = np.stack([a[:, axes], b[:, axes]], -1); d = J[:, 0, 0] * J[:, 1, 1] - J[:, 0, 1] * J[:, 1, 0]; d = np.where(np.abs(d) < 1e-4, 1e-4, d); step = np.stack([(J[:, 1, 1] * r[:, 0] - J[:, 0, 1] * r[:, 1]) / d, (J[:, 0, 0] * r[:, 1] - J[:, 1, 0] * r[:, 0]) / d], 1); uv = np.clip(uv + np.clip(step, -.03, .03), 0, (p.tu[-1], p.tv[-1]))
         return uv
@@ -99,9 +99,10 @@ def panel(patch, mat, keep=None, holes=(), marks=(), thick=.0024, turn=(0., 0.),
     turn = (radius, depth) of the rim that is turned back, inside = material of the rear side, back = False leaves the rear side out. h = edge of the triangles (one number, or one along u and one along v), fine = the same next to a cut."""
     k = pick(1, 1.9, 3.4, 6); h = tuple(np.broadcast_to(np.asarray(h, float) * k, 2)); fine = fine * k; uv, T = patch.grid(h)
     for f, want in [(keep, True)] * (keep is not None) + [(q, False) for q in holes]: uv, T = finer(patch, uv, T, f, fine) if LEVEL[0] < 2 else (uv, T); uv, T, inn = split(patch, uv, T, f); T = T[inn == want]
+    if not len(T): return bag()  # smaller than the triangles of this level of detail
     M = np.full(len(T), number(mat))
     for f, other in marks if LEVEL[0] < 3 else ():
-        was = uv, T; uv, new = finer(patch, uv, T, f, fine) if LEVEL[0] < 2 else (uv, T); uv, new, inn = split(patch, uv, new, f); M = _whose(*was, M, uv, new)
+        was = uv, T; uv, new = finer(patch, uv, T, f, min(fine, getattr(f, "fine", fine) * pick(1, 2.2)), 5 if hasattr(f, "fine") else 3) if LEVEL[0] < 2 else (uv, T); uv, new, inn = split(patch, uv, new, f); M = _whose(*was, M, uv, new)
         T = new; M = np.where(inn, number(other), M)
     use, T = np.unique(T, return_inverse=True); uv, T = uv[use], T.reshape(-1, 3); P, N = patch.look(uv); a = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
     if (dot(a, N[T].mean(1)) * 1.).sum() < 0: T = T[:, ::-1]
