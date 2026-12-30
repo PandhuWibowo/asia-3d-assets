@@ -10187,6 +10187,62 @@
     }
   },
   {
+    "name": "motorcycle_headlight",
+    "title": "Motorcycle headlight and dial",
+    "category": "parts",
+    "style": "Headlight, turn signals, speedometer, and warning lamps in one cowl",
+    "size_m": {
+      "length": 0.243,
+      "width": 0.331,
+      "height": 0.171
+    },
+    "triangles": 35534,
+    "parts": [
+      "cowl",
+      "dial"
+    ],
+    "material": [
+      "chrome",
+      "glass_lamp",
+      "glass_meter",
+      "lamp_blue",
+      "lamp_chrome",
+      "lamp_green",
+      "meter_black",
+      "meter_white",
+      "orange",
+      "paint",
+      "plastic_grain",
+      "plate_white",
+      "red",
+      "rubber"
+    ],
+    "mounts": [
+      {
+        "on": "underbone_motorcycle",
+        "position": [
+          0.0,
+          0.92597,
+          0.36656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 7649,
+    "triangles_lod2": 4082,
+    "folder": "assets/parts/motorcycle_headlight",
+    "files": {
+      "motorcycle_headlight.glb": 1170432,
+      "motorcycle_headlight_lod1.glb": 371544,
+      "motorcycle_headlight_lod2.glb": 226136
+    }
+  },
+  {
     "name": "motorcycle_side_covers",
     "title": "Motorcycle side covers",
     "category": "parts",
