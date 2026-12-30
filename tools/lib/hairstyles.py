@@ -14,3 +14,8 @@ STYLES = {
     "hair_ponytail": ("f", Style(comb="tie", tie=(0, .178, .028), cut=None, length=.30, lift=.10, volume=.005, gravity=.0, clump=.25, edge=420, tail=(1500, .30), wisps=2600, loose=4200), "Ponytail"),
     "hair_wavy_long": ("f", Style(comb="part", part=-.022, cut=[(0, -.24), (180, -.28)], length=.50, lift=.44, volume=.022, gravity=.42, clump=.6, lock=.35, messy=.08, jitter=.025, layered=.05, curl=(.0075, 6.), edge=260, rows=34, wide=.0056, wisps=2400, loose=2600), "Long loose waves, side part"),
 }
+# Cuts that only the characters wear so far.
+NEAT = dict(cut=None, gravity=.10, blend=2.4, rows=10, steps=22, jitter=.0, tip=.4)
+STYLES_OF_PEOPLE = {
+    "side_part": ("m", Style(comb="neat", part=-.034, top=[(0, 0), (55, 1), (80, 7), (180, 9)], length=.062, lift=.58, volume=.015, clump=.46, lock=.34, messy=.10, grade=.11, ramp=(1, 80), short=.017, wide=.0030, wisps=7000, loose=24000, **NEAT), "Short side parting with tapered sides"),
+}
