@@ -1,6 +1,6 @@
 # Catalog
 
-291 models in 17 categories, all of them GLB files at real size. 248 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+291 models in 17 categories, all of them GLB files at real size. 249 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 52 | 40 |
+| [Parts](#parts) | 52 | 41 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **291** | **248** |
+| **Total** | **291** | **249** |
 
 ## Buildings
 
@@ -308,7 +308,7 @@
 | <img src="assets/parts/motorcycle_tyre/preview.png" width="220"> | Motorcycle tyre | 17,550 | [motorcycle_tyre.glb](assets/parts/motorcycle_tyre/motorcycle_tyre.glb) (0.7 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_tyre_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_tyre_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_tyre_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_tyre_hero_1k.glb) |
 | <img src="assets/parts/motorcycle_wheel_front/preview.png" width="220"> | Motorcycle front wheel | 47,770 | [motorcycle_wheel_front.glb](assets/parts/motorcycle_wheel_front/motorcycle_wheel_front.glb) (1.9 MB) |
 | <img src="assets/parts/motorcycle_wheel_rear/preview.png" width="220"> | Motorcycle rear wheel | 46,642 | [motorcycle_wheel_rear.glb](assets/parts/motorcycle_wheel_rear/motorcycle_wheel_rear.glb) (1.8 MB) |
-| <img src="assets/parts/mpv_wheel/preview.png" width="220"> | MPV wheel | 66,172 | [mpv_wheel.glb](assets/parts/mpv_wheel/mpv_wheel.glb) (2.3 MB) |
+| <img src="assets/parts/mpv_wheel/preview.png" width="220"> | MPV wheel | 66,172 | [mpv_wheel.glb](assets/parts/mpv_wheel/mpv_wheel.glb) (2.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_1k.glb) |
 | <img src="assets/parts/suv_body/preview.png" width="220"> | SUV body | 225,318 | [suv_body.glb](assets/parts/suv_body/suv_body.glb) (7.6 MB) |
 | <img src="assets/parts/suv_door_front/preview.png" width="220"> | SUV front door | 136,167 | [suv_door_front.glb](assets/parts/suv_door_front/suv_door_front.glb) (4.2 MB) |
 | <img src="assets/parts/suv_door_rear/preview.png" width="220"> | SUV rear door | 108,845 | [suv_door_rear.glb](assets/parts/suv_door_rear/suv_door_rear.glb) (3.3 MB) |

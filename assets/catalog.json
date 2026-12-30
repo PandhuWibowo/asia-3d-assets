@@ -11215,6 +11215,18 @@
       "mpv_wheel.glb": 2349172,
       "mpv_wheel_lod1.glb": 1023752,
       "mpv_wheel_lod2.glb": 329772
+    },
+    "hero": {
+      "triangles": 484772,
+      "release": "hero-2",
+      "files": {
+        "8k": 58889428,
+        "4k": 35631664,
+        "2k": 28188848,
+        "1k": 25368896
+      },
+      "web": 2151268,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_{size}.glb"
     }
   },
   {
