@@ -1,0 +1,38 @@
+{
+  "name": "motorcycle_seat",
+  "title": "Motorcycle seat",
+  "category": "parts",
+  "style": "For two, with seams and a strap",
+  "size_m": {
+    "length": 0.814,
+    "width": 0.27,
+    "height": 0.064
+  },
+  "triangles": 11668,
+  "parts": [
+    "seat"
+  ],
+  "material": [
+    "plastic_grain",
+    "vinyl_seam",
+    "vinyl_seat"
+  ],
+  "mounts": [
+    {
+      "on": "underbone_motorcycle",
+      "position": [
+        8e-05,
+        0.71346,
+        -0.3917
+      ],
+      "rotation": [
+        0.07194,
+        4.2e-05,
+        0.000583,
+        0.997409
+      ]
+    }
+  ],
+  "triangles_lod1": 4520,
+  "triangles_lod2": 2680
+}
