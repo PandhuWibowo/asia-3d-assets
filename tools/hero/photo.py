@@ -1,8 +1,8 @@
 """Pictures of a hero model in a dark studio, and the same close-up of the normal model and the hero side by side.
     blender -b --factory-startup -P tools/hero/photo.py -- angkot normal.glb hero.glb folder
-Writes hero.webp and hero_closeup.webp. SAMPLES and WIDTH change the quality. A script with VIEWS and STAGE (and CLOSE for the comparison), like those of the water and the plants, is photographed in its own surroundings."""
+Writes hero.webp and hero_closeup.webp. SAMPLES and WIDTH change the quality. A script with VIEWS and STAGE (and CLOSE for the comparison), like those of the water and the plants, is photographed in its own surroundings. BOTH = True: the first picture shows the front and, beside it, the back, for people."""
 import bpy, importlib.util, math, os, pathlib, sys, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from stage import Stage
 import large, recipes, thin, views
 name, normal, hero, out = sys.argv[sys.argv.index("--") + 1:][:4]; WIDTH, SAMPLES = int(os.environ.get("WIDTH", 1800)), int(os.environ.get("SAMPLES", 160)); os.makedirs(out, exist_ok=True)
@@ -19,7 +19,7 @@ def triangles(objects):
 P, M, names = triangles(sets[0]); lo, hi = P.reshape(-1, 3).min(0), P.reshape(-1, 3).max(0); kinds = [recipes.sort(n.split(".")[0], 0, 1, 0, False) for n in names]; bonus = np.array([.5 if k == "print" else 0. for k in kinds])
 class Own:
     """The place and the views that an asset brings along."""
-    def __init__(s, path, size): sys.path.append(os.path.join(HERE, "..", "lib")); q = importlib.util.spec_from_file_location("own", path); m = importlib.util.module_from_spec(q); os.environ["CPU"] = "1"; q.loader.exec_module(m); s.views, s.size = [*m.VIEWS, *([m.CLOSE] if hasattr(m, "CLOSE") else [])], size; s.near = hasattr(m, "CLOSE"); s.cam = m.STAGE(size, (WIDTH, WIDTH * 2 // 3)); r = bpy.context.scene.render; c = bpy.context.scene.cycles; c.samples = SAMPLES * 2; c.adaptive_threshold = .008; r.threads_mode, r.threads, r.image_settings.file_format = "FIXED", int(os.environ.get("THREADS", os.cpu_count())), "PNG"; s.W, s.H = WIDTH, WIDTH * 2 // 3
+    def __init__(s, path, size): sys.path.append(os.path.join(HERE, "..", "lib")); q = importlib.util.spec_from_file_location("own", path); m = importlib.util.module_from_spec(q); os.environ["CPU"] = "1"; q.loader.exec_module(m); s.views, s.size = [*m.VIEWS, *([m.CLOSE] if hasattr(m, "CLOSE") else [])], size; s.near, s.both = hasattr(m, "CLOSE"), getattr(m, "BOTH", False); s.cam = m.STAGE(size, (WIDTH, WIDTH * 2 // 3)); r = bpy.context.scene.render; c = bpy.context.scene.cycles; c.samples = SAMPLES * 2; c.adaptive_threshold = .008; r.threads_mode, r.threads, r.image_settings.file_format = "FIXED", int(os.environ.get("THREADS", os.cpu_count())), "PNG"; s.W, s.H = WIDTH, WIDTH * 2 // 3
     def place(s, view, near=1.):
         v = s.views[view]; t = Vector(v[2:5]) if len(v) > 2 else Vector((*((lo + hi) / 2)[:2], (lo + hi)[2] / 4)); a, e = math.radians(v[0]), math.radians(v[1]); out = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); far = v[5] if len(v) > 2 else s.size * 1.25
         if len(v) == 2 and (hi - lo)[2] > .45 * (hi - lo)[:2].max(): t, far = s.fit(np.array(out))
@@ -48,7 +48,12 @@ V = views.view(name); room = "inside" in V
 if own: st = Own(own, float(np.linalg.norm(hi - lo))); st.place(0)
 elif room: st = Room(float(np.linalg.norm(hi - lo)), float(lo[2]), WIDTH, WIDTH * 2 // 3, SAMPLES * 3, light=V["light"]); st.stand(*V["inside"], V["lens"][0])
 else: st = Stage(float(np.linalg.norm(hi - lo)), float(lo[2]), WIDTH, WIDTH * 2 // 3, SAMPLES); st.middle = (lo + hi) / 2; way = views.view(name)["whole"]; st.place(way, *st.fit(P.reshape(-1, 3)[:: max(1, len(P) // 7000)], way))
-write(f"{out}/hero.webp", shot(1, f"{out}/_a.png"))
+def turn():
+    """The models show their back, and with the second call their front again."""
+    for o in [o for s in sets for o in s if o.parent is None]: o.matrix_world = Matrix.Rotation(math.pi, 4, "Z") @ o.matrix_world
+    bpy.context.view_layer.update()
+if own and st.both: half = WIDTH // 2, WIDTH * 2 // 3; front = shot(1, f"{out}/_a.png", *half); turn(); st.place(1); back = shot(1, f"{out}/_a.png", *half); turn(); write(f"{out}/hero.webp", np.concatenate([front, back], 1))
+else: write(f"{out}/hero.webp", shot(1, f"{out}/_a.png"))
 if own: st.place(*(-1,) if st.near else (0, .62))
 elif room: st.stand(*V["near"], V["lens"][1])
 else: st.place(*views.closeup(st, name, lo, hi, P, M, bonus), focus=True)

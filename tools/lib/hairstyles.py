@@ -17,5 +17,5 @@ STYLES = {
 # Cuts that only the characters wear so far.
 NEAT = dict(cut=None, gravity=.10, blend=2.4, rows=10, steps=22, jitter=.0, tip=.4)
 STYLES_OF_PEOPLE = {
-    "side_part": ("m", Style(comb="neat", part=-.034, top=[(0, 0), (55, 1), (80, 7), (180, 9)], length=.062, lift=.58, volume=.015, clump=.46, lock=.34, messy=.10, grade=.11, ramp=(1, 80), short=.017, wide=.0030, wisps=7000, loose=24000, **NEAT), "Short side parting with tapered sides"),
+    "side_part": ("m", Style(comb="neat", part=-.034, top=[(0, 0), (52, 1), (72, 12), (100, 20), (180, 24)], length=.062, lift=.58, volume=.013, clump=.46, lock=.34, messy=.10, grade=.10, ramp=(0, 84), short=.012, wide=.0032, wisps=4600, loose=9000, **{**NEAT, "blend": 7.}), "Short side parting with tapered sides"),
 }
