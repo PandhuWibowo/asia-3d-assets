@@ -11081,13 +11081,13 @@
       "trim_dark",
       "trim_soft"
     ],
-    "triangles_lod1": 78358,
-    "triangles_lod2": 26824,
+    "triangles_lod1": 78355,
+    "triangles_lod2": 26806,
     "folder": "assets/parts/suv_body",
     "files": {
       "suv_body.glb": 7598948,
-      "suv_body_lod1.glb": 2971980,
-      "suv_body_lod2.glb": 1166256
+      "suv_body_lod1.glb": 3007116,
+      "suv_body_lod2.glb": 1194068
     }
   },
   {
@@ -13901,13 +13901,13 @@
       "steel_dark",
       "trim_dark"
     ],
-    "triangles_lod1": 101575,
-    "triangles_lod2": 34777,
+    "triangles_lod1": 101578,
+    "triangles_lod2": 34581,
     "folder": "assets/vehicles/electric_suv",
     "files": {
       "electric_suv.glb": 9088852,
-      "electric_suv_lod1.glb": 3648772,
-      "electric_suv_lod2.glb": 1456076
+      "electric_suv_lod1.glb": 3695496,
+      "electric_suv_lod2.glb": 1485916
     },
     "hero": {
       "triangles": 430233,
@@ -14029,12 +14029,12 @@
       "steel_dark"
     ],
     "triangles_lod1": 86542,
-    "triangles_lod2": 29659,
+    "triangles_lod2": 29637,
     "folder": "assets/vehicles/luxury_mpv",
     "files": {
       "luxury_mpv.glb": 7488124,
-      "luxury_mpv_lod1.glb": 2852252,
-      "luxury_mpv_lod2.glb": 1201532
+      "luxury_mpv_lod1.glb": 2893592,
+      "luxury_mpv_lod2.glb": 1236068
     },
     "hero": {
       "triangles": 354991,
@@ -14089,13 +14089,13 @@
       "steel",
       "steel_dark"
     ],
-    "triangles_lod1": 35915,
-    "triangles_lod2": 12258,
+    "triangles_lod1": 35916,
+    "triangles_lod2": 12251,
     "folder": "assets/vehicles/maxi_scooter_elegant",
     "files": {
       "maxi_scooter_elegant.glb": 3397636,
-      "maxi_scooter_elegant_lod1.glb": 1320568,
-      "maxi_scooter_elegant_lod2.glb": 532632
+      "maxi_scooter_elegant_lod1.glb": 1383424,
+      "maxi_scooter_elegant_lod2.glb": 575560
     },
     "hero": {
       "triangles": 273079,
@@ -14154,12 +14154,12 @@
       "steel_dark"
     ],
     "triangles_lod1": 34282,
-    "triangles_lod2": 11704,
+    "triangles_lod2": 11691,
     "folder": "assets/vehicles/maxi_scooter_sport",
     "files": {
       "maxi_scooter_sport.glb": 3228632,
-      "maxi_scooter_sport_lod1.glb": 1261232,
-      "maxi_scooter_sport_lod2.glb": 509012
+      "maxi_scooter_sport_lod1.glb": 1320916,
+      "maxi_scooter_sport_lod2.glb": 551144
     },
     "hero": {
       "triangles": 274539,
@@ -14367,13 +14367,13 @@
       "steel",
       "steel_dark"
     ],
-    "triangles_lod1": 25042,
-    "triangles_lod2": 8556,
+    "triangles_lod1": 25040,
+    "triangles_lod2": 8546,
     "folder": "assets/vehicles/underbone_motorcycle",
     "files": {
       "underbone_motorcycle.glb": 2507532,
-      "underbone_motorcycle_lod1.glb": 949488,
-      "underbone_motorcycle_lod2.glb": 396872
+      "underbone_motorcycle_lod1.glb": 1045760,
+      "underbone_motorcycle_lod2.glb": 439056
     },
     "hero": {
       "triangles": 912369,
