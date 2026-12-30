@@ -187,6 +187,8 @@ aside .pick:hover { background: none; color: inherit }
 .game .by { color: var(--soft) }
 .go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.25rem; padding: 0 1.25rem; background: var(--text); color: var(--paper); border-radius: var(--round); font-weight: 700; text-decoration: none }
 .go:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em }
+.watch { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.25rem; font-weight: 700; text-underline-offset: .2em }
+.go:has(+ .watch) { margin-right: 1.25rem }
 .shots { position: relative; margin-bottom: 1.75rem }
 .reel { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain }
 .reel:has(+ .turn) { scrollbar-width: none }
