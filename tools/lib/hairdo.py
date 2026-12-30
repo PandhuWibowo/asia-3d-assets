@@ -16,10 +16,10 @@ class Shell(Face):
     def skin(f): pass
 def look_of(name): q = importlib.util.spec_from_file_location(name, os.path.join(SHAPES, f"{name}.py")); m = importlib.util.module_from_spec(q); q.loader.exec_module(m); return m.LOOK
 def under(group):
-    """The skin that the hair grows from: everywhere the outermost of all heads of the group, so that the hair fits every one of them."""
+    """The skin that the hair grows from: the outermost of all heads of the group, so that the hair lies on the forehead and on the skull of every one of them. Below the brows it is one face."""
     names = [f"head_{'man' if group == 'm' else 'woman'}_0{i}" for i in range(1, 6 if group == "m" else 5)]; F = []
     for n in names: L = look_of(n); F.append(Shell(n, group, L.get("sculpt", ()), L.get("ears", .72), None, L.get("rest", {"smile": .1})))
-    Q = DATA["quads"][DATA["part"] <= 1].astype(int); k = Q[:, 3] != 65535; T = np.concatenate([Q[:, :3], Q[k][:, [0, 2, 3]]]); W = np.stack([f.W - f.origin + BONE[group] for f in F]); c = SKULL[group]; i = np.linalg.norm(W - c, axis=2).argmax(0); hull = W[i, np.arange(W.shape[1])]; V = np.where((hull[:, 1] < .02)[:, None], W[1], hull)[: int(T.max()) + 1]; return V, T, point_normals(V, T)
+    Q = DATA["quads"][DATA["part"] <= 1].astype(int); k = Q[:, 3] != 65535; T = np.concatenate([Q[:, :3], Q[k][:, [0, 2, 3]]]); W = np.stack([f.W - f.origin + BONE[group] for f in F]); c = SKULL[group]; i = np.linalg.norm(W - c, axis=2).argmax(0); hull = W[i, np.arange(W.shape[1])]; k = (ss(hull[:, 1], .035, .010) * ss(hull[:, 2], .058, .034))[:, None]; V = (W[1] * k + hull * (1 - k))[: int(T.max()) + 1]; return V, T, point_normals(V, T)
 def field_of(group, V, T, N, long):
     keep = V[T].mean(1)[:, 2] > -.175; Q = T[keep]; tree = BVHTree.FromPolygons(V.tolist(), Q.tolist())
     def nearest(P):
@@ -96,22 +96,39 @@ def worn(face, shirt=True):
         shirt and bust(group, things)
         return cam
     return stage
-COLLAR = lambda y: -.170 + .34 * np.clip(y - .015, 0, .135)  # height of the edge of the shirt, from the front to the nape
+RIM = lambda y: -.170 + .5 * np.clip(y - .045, 0, .095)  # height of the edge of the shirt on the skin, from the front to the nape
+def collar(P, far):
+    """How far places are above the edge of the shirt, negative where the shirt is. The edge runs round the neck on a funnel that opens upwards, so that it cuts the neck as cleanly as the shoulders. far = what neck() gives."""
+    return (P[..., 2] - RIM(P[..., 1]) - .8 * far(P)) / 1.28
+def neck(tree, middle=.092, many=96):
+    """How far the skin of the neck is from its middle, in every direction and at every height around the collar. Where the neck of the head ends it goes on as it was. Gives a function: how far places are from the neck."""
+    a = np.arange(many) / many * 2 * np.pi; zs = np.arange(-.215, -.085, .003); R = np.full((len(zs), many), np.nan)
+    for j, t in enumerate(a):
+        d = (float(np.sin(t)), -float(np.cos(t)), 0.)
+        for i, z in enumerate(zs):
+            if z > RIM(middle + d[1] * .052) + .014: break  # the jaw is not part of the neck
+            p, n, _, far = tree.ray_cast((d[0] * .012, middle + d[1] * .012, float(z)), d, .11)
+            if p is not None and n[0] * d[0] + n[1] * d[1] > .1: R[i, j] = far + .012
+    for j in range(many):
+        ok = np.flatnonzero(~np.isnan(R[:, j]))
+        if len(ok): R[:, j] = np.interp(zs, zs[ok], R[ok, j])
+    ok = ~np.isnan(R[0]); R = np.stack([np.interp(a, a[ok], q[ok], period=2 * np.pi) for q in R])
+    for _ in range(12): R = (np.roll(R, 1, 1) + 2 * R + np.roll(R, -1, 1)) / 4
+    for _ in range(6): R[1:-1] = (R[:-2] + 2 * R[1:-1] + R[2:]) / 4
+    def far(P):
+        x, y = P[..., 0], P[..., 1] - middle; r = np.hypot(x, y); u = (np.arctan2(x, -y) / (2 * np.pi) * many) % many; v = np.clip((P[..., 2] - zs[0]) / .003, 0, len(zs) - 1.001); i, j = v.astype(int), u.astype(int) % many; p, q = v - i, u - np.floor(u); k = (j + 1) % many; return (r - ((R[i, j] * (1 - q) + R[i, k] * q) * (1 - p) + (R[i + 1, j] * (1 - q) + R[i + 1, k] * q) * p)) * .96
+    return far
 def bust(group, things):
-    """Shoulders in a plain dark T-shirt, so that long hair has something to lie on. Its collar follows the neck of the head; a hand's breadth further down it has shoulders of its own."""
+    """Shoulders in a plain dark T-shirt, so that long hair has something to lie on. Its collar follows the neck of the head and runs out into shoulders of its own."""
     import openvdb as vdb
     bone = BONE[group]; P, T = [], []
     for o in things: me = o.data; me.calc_loop_triangles(); v = np.empty(len(me.vertices) * 3, F32); me.vertices.foreach_get("co", v); k = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get("vertices", k); q = np.empty(len(me.loop_triangles), np.int32); me.loop_triangles.foreach_get("material_index", q); skin = [i for i, m in enumerate(me.materials) if m and m.name.startswith("skin")]; T.append(k.reshape(-1, 3)[np.isin(q, skin) if len(me.materials) else slice(None)] + sum(map(len, P))); P.append(v.reshape(-1, 3) + bone)
-    P, T = np.concatenate(P), np.concatenate(T); T = T[P[T][..., 2].max(1) < -.090]; tree = BVHTree.FromPolygons(P.tolist(), T.tolist()); key = np.unique(np.round(P[T].reshape(-1, 3) * 2e4).astype(int), axis=0, return_inverse=True)[1].ravel().reshape(-1, 3); e = np.sort(np.concatenate([key[:, [0, 1]], key[:, [1, 2]], key[:, [2, 0]]]), 1); a, c = np.unique(e, axis=0, return_counts=True); rim = np.zeros((key.max() + 1, 3)); rim[key.ravel()] = P[T].reshape(-1, 3); rim = rim[np.unique(a[c == 1])]; rim = rim[rim[:, 2] < -.125]  # where the neck of the head ends
+    P, T = np.concatenate(P), np.concatenate(T); T = T[P[T][..., 2].max(1) < -.070]; far = neck(BVHTree.FromPolygons(P.tolist(), T.tolist()))
     for o in things:  # what the shirt covers is taken away
-        bm = bmesh.new(); bm.from_mesh(o.data); gone = [v for v in bm.verts if v.co.z + bone[2] < COLLAR(v.co.y + bone[1]) - .012]
+        bm = bmesh.new(); bm.from_mesh(o.data); X = np.array([v.co for v in bm.verts]) + bone; bm.verts.ensure_lookup_table(); gone = [bm.verts[i] for i in np.flatnonzero((X[:, 2] < -.09) & (collar(X, far) < -.009))]
         if gone: bmesh.ops.delete(bm, geom=gone, context="VERTS"); bm.to_mesh(o.data)
         bm.free()
-    h = .0035; lo = np.array((-.30, -.14, -.54)); n = np.ceil((np.array((.30, .26, -.10)) - lo) / h).astype(int); g = np.stack(np.meshgrid(*[lo[i] + h * np.arange(n[i]) for i in range(3)], indexing="ij"), -1); d = strands.shoulders((g - (0, .010, 0)) * (.93, 1, 1) if group == "m" else g).ravel(); edge = g[..., 2] - COLLAR(g[..., 1]); own = ss(-edge, .010, .050).ravel(); near = np.flatnonzero((edge.ravel() < .012) & (own < .999) & (d < .08)); far = np.full(len(near), .06); end = np.zeros(len(near))
-    for i, x in enumerate(g.reshape(-1, 3)[near].tolist()):
-        l, nn, _, r = tree.find_nearest(x, .06)
-        if l is not None: far[i] = r if (x[0] - l[0]) * nn[0] + (x[1] - l[1]) * nn[1] + (x[2] - l[2]) * nn[2] > 0 else -r; end[i] = np.linalg.norm(rim - np.array(l), axis=1).min()
-    d[near] = far + (d[near] - far) * np.maximum(own[near], (1 - ss(end, .003, .027)) * ss(-edge.ravel()[near], .010, .024)); d = d.reshape(n); q = d
-    for _ in range(5):
-        for k in range(3): q = (np.roll(q, 1, k) + 2 * q + np.roll(q, -1, k)) / 4
-    d = d + (q - d) * ss(-edge, .006, .020) - .0035 - .0016 * ss(edge, -.017, -.013); grid = vdb.FloatGrid(background=1.); grid.copyFromArray(np.maximum(d, np.maximum(edge * .9, -(g[..., 2] + .52))).astype(F32)); P, tri, quad = grid.convertToPolygons(0.); P = P * h + lo - bone; me = bpy.data.meshes.new("_shirt"); me.from_pydata(P.tolist(), [], [tuple(map(int, f)) for f in quad] + [tuple(map(int, f)) for f in tri]); me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool)); m = plain("_shirt", (.024, .027, .032), .92); m.use_backface_culling = False; N, link = m.node_tree.nodes, m.node_tree.links.new; x, c, k = N.new("ShaderNodeTexNoise"), N.new("ShaderNodeTexCoord"), N.new("ShaderNodeBump"); x.inputs["Scale"].default_value = 900.; k.inputs["Strength"].default_value, k.inputs["Distance"].default_value = .5, .0004; link(c.outputs["Object"], x.inputs[0]); link(x.outputs[0], k.inputs["Height"]); link(k.outputs[0], N["Principled BSDF"].inputs["Normal"]); N["Principled BSDF"].inputs["Sheen Weight"].default_value = .15; me.materials.append(m); o = bpy.data.objects.new("_shirt", me); bpy.context.scene.collection.objects.link(o); s = o.modifiers.new("s", "SMOOTH"); s.iterations = 6; return o
+    h = .003; lo = np.array((-.30, -.14, -.54)); n = np.ceil((np.array((.30, .26, -.10)) - lo) / h).astype(int); g = np.stack(np.meshgrid(*[lo[i] + h * np.arange(n[i]) for i in range(3)], indexing="ij"), -1).astype(F32); edge = collar(g, far); wide = strands.shoulders((g - np.array((0, .010, 0), F32)) * np.array((.93, 1, 1), F32) if group == "m" else g); wide = wide + .022 * ss(edge, -.045, -.004); a = far(g); d = -np.logaddexp(-110 * np.clip(a, -.3, .3), -110 * np.clip(wide, -.3, .3)) / 110; hem = .0010 * ss(np.abs(-edge - .0145), .0016, .0004)  # the seam of the ribbed collar
+    d = d - .0040 - .0010 * ss(edge, -.0165, -.0135) + hem; grid = vdb.FloatGrid(background=1.); grid.copyFromArray(np.maximum(d, np.maximum(edge, -(g[..., 2] + .52))).astype(F32)); P, tri, quad = grid.convertToPolygons(0.); P = P.astype(float) * h + lo; E = np.concatenate([np.roll(f, -k, 1)[:, :2] for f in (np.asarray(tri, np.int64), np.asarray(quad, np.int64)) if len(f) for k in range(f.shape[1])]); E = np.unique(np.sort(E, 1), axis=0); E = np.concatenate([E, E[:, ::-1]]); near = np.flatnonzero(np.abs(collar(P, far)) < .016); E = E[np.isin(E[:, 0], near)]; many = np.maximum(np.bincount(E[:, 0], minlength=len(P)), 1); soft = .6 * ss(-np.abs(collar(P, far)), -.014, -.004)[:, None]
+    for _ in range(18): P = P + soft * (np.stack([np.bincount(E[:, 0], P[E[:, 1], i], len(P)) for i in range(3)], 1) / many[:, None] - P)  # the edge of the collar is even and round, without the steps of the grid
+    P = P - bone; me = bpy.data.meshes.new("_shirt"); me.from_pydata(P.tolist(), [], [tuple(map(int, f)) for f in quad] + [tuple(map(int, f)) for f in tri]); me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool)); m = plain("_shirt", (.024, .027, .032), .92); m.use_backface_culling = False; N, link = m.node_tree.nodes, m.node_tree.links.new; x, c, k = N.new("ShaderNodeTexNoise"), N.new("ShaderNodeTexCoord"), N.new("ShaderNodeBump"); x.inputs["Scale"].default_value = 900.; k.inputs["Strength"].default_value, k.inputs["Distance"].default_value = .5, .0004; link(c.outputs["Object"], x.inputs[0]); link(x.outputs[0], k.inputs["Height"]); link(k.outputs[0], N["Principled BSDF"].inputs["Normal"]); N["Principled BSDF"].inputs["Sheen Weight"].default_value = .15; me.materials.append(m); o = bpy.data.objects.new("_shirt", me); bpy.context.scene.collection.objects.link(o); s = o.modifiers.new("s", "SMOOTH"); s.iterations = 2; return o

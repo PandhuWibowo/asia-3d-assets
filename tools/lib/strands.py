@@ -60,7 +60,7 @@ def grown(S, P, field, above, a, r, lift=None):
     G = np.stack(path, 1)
     if S.falls: half = P[:, 0] >= S.part; K = np.argsort(np.linalg.norm(P[:, None] - P[None], axis=-1) + (front[:, None] != front[None]) + (half[:, None] != half[None]), 1)[:, 1:10]; usual = np.median(G[K] - G[K][:, :, :1], 1) + G[:, :1]; odd = np.linalg.norm(G - usual, axis=-1).max(1) > .065; G[odd] = usual[odd]  # a hair that went its own way follows its neighbours
     if S.lock:  # locks gather in bigger ones towards the tips
-        big = centres[r.choice(len(centres), max(len(centres) // 4, 1), replace=False)]; own = np.linalg.norm(P[:, None] - big[None], axis=-1).argmin(1); lead = np.array([np.flatnonzero(own == i)[np.linalg.norm(P[own == i] - b, axis=1).argmin()] if (own == i).any() else 0 for i, b in enumerate(big)]); t = np.linspace(0, 1, steps + 1); G = G + (G[lead[own]] + .35 * (P - P[lead[own]])[:, None] - G) * (S.lock * ss(t, .15, .9) * r.uniform(.6, 1., n)[:, None])[..., None]
+        big = centres[r.choice(len(centres), max(len(centres) // 4, 1), replace=False)]; own = (np.linalg.norm(P[:, None] - big[None], axis=-1) + .5 * (beside(S, P)[:, None] != beside(S, big)[None])).argmin(1); lead = np.array([np.flatnonzero(own == i)[np.linalg.norm(P[own == i] - b, axis=1).argmin()] if (own == i).any() else 0 for i, b in enumerate(big)]); t = np.linspace(0, 1, steps + 1); G = G + (G[lead[own]] + .35 * (P - P[lead[own]])[:, None] - G) * (S.lock * ss(t, .15, .9) * r.uniform(.6, 1., n)[:, None])[..., None]
     for _ in range(10): G[:, 1:-1] += .5 * ((G[:, :-2] + G[:, 2:]) / 2 - G[:, 1:-1])
     return G
 def trimmed(S, G, cut, skull, r, rows, jitter=None):
@@ -71,9 +71,12 @@ def trimmed(S, G, cut, skull, r, rows, jitter=None):
         a = np.degrees(np.arctan2(np.abs(G[..., 0] - skull[0]), -(G[..., 1] - skull[1]))); line = table(cut, a) + (r.normal(size=n) * (S.jitter if jitter is None else jitter))[:, None] + (S.layered * r.random(n) ** 2)[:, None]; below = (G[..., 2] < line) & (np.arange(m) > 2); end = np.where(below.any(1), below.argmax(1), m - 1).astype(float)
         i = np.maximum(end.astype(int), 1); j = np.arange(n); z0, z1 = G[j, i - 1, 2] - line[j, i - 1], G[j, i, 2] - line[j, i]; end = np.where(below.any(1), i - 1 + np.clip(z0 / np.maximum(z0 - z1, 1e-9), 0, 1), end)
     x = t[None] * end[:, None]; i = np.minimum(x.astype(int), m - 2); w = (x - i)[..., None]; j = np.arange(n)[:, None]; return G[j, i] * (1 - w) + G[j, i + 1] * w
+def beside(S, X):
+    """Which side of the parting places are on, in front of the crown: hair does not mix across it."""
+    return np.where(X[:, 0] >= S.part, 1., -1.) * (X[:, 1] < .095) if S.comb in ("part", "swept") else np.zeros(len(X))
 def followed(S, G, R, P, r, field=None, gather=None, near=3):
     """Hairs from the places P that follow the guides G (with the roots R): shaped like their nearest guides and drawn together in locks towards the tips."""
-    side = lambda X: np.where(X[:, 0] >= S.part, 1., -1.) * (X[:, 1] < .095) if S.comb in ("part", "swept") else np.zeros(len(X)); D = np.concatenate([np.linalg.norm(P[i:i + 1500, None] - R[None], axis=2) + .25 * np.abs(side(P[i:i + 1500])[:, None] - side(R)[None]) for i in range(0, len(P), 1500)])
+    D = np.concatenate([np.linalg.norm(P[i:i + 1500, None] - R[None], axis=2) + .25 * np.abs(beside(S, P[i:i + 1500])[:, None] - beside(S, R)[None]) for i in range(0, len(P), 1500)])
     if S.falls: fork = np.where(G[:, -1, 1] < .09, 1., -1.); first = D.argmin(1); D = D + .5 * (fork[first][:, None] != fork[None])  # nothing hangs between the hair in front of a shoulder and the hair behind it
     k = np.argpartition(D, near, axis=1)[:, :near]; d = np.take_along_axis(D, k, 1); w = 1 / (d + .0015) ** 2; w /= w.sum(1, keepdims=True); move = G - G[:, :1]; C = (move[k] * w[..., None, None]).sum(1) + P[:, None]; first = k[np.arange(len(P)), d.argmin(1)]; t = np.linspace(0, 1, G.shape[1]); gather = S.clump if gather is None else gather; pull = (gather * r.uniform(.55, 1.05, len(P)))[:, None] * ss(t, .04, .85)[None]; off = unit(r.normal(0, 1, (len(P), 3))) * (.0030 * r.random(len(P)) ** .5)[:, None]; C = C + (G[first] + off[:, None] - C) * pull[..., None]
     if field is not None:  # nothing goes through the skin
@@ -89,6 +92,13 @@ def outward(C, field, skull):
     """The directions the hair is lit by: those of the head where it lies close, those of a smooth body around it further away."""
     far = field.far(C)[..., None]; c = np.array(skull) * (1, 1, 0) + np.stack([0 * C[..., 0], 0 * C[..., 0], np.minimum(C[..., 2], skull[2])], -1); k = np.exp(-(np.clip(far, 0, 1) / .03) ** 2); return unit(field.away(C) * k + unit(C - c) * (1 - k))
 
+def alone(C, cell=.006):
+    """Which locks lie on the forehead all by themselves. In reality only single hairs do."""
+    k = C.shape[1] // 5; P = C[:, k:].reshape(-1, 3); q = np.floor(P / cell).astype(np.int64) + 512; step = np.array((1, 1024, 1048576)); u, inv, c = np.unique(q @ step, return_inverse=True, return_counts=True); inv = inv.ravel(); many = np.zeros(len(u))
+    for a in (-1, 0, 1):
+        for b in (-1, 0, 1):
+            for d in (-1, 0, 1): x = u + np.array((a, b, d)) @ step; i = np.searchsorted(u, x).clip(0, len(u) - 1); many += np.where(u[i] == x, c[i], 0)
+    many = many[inv]; bare = (P[:, 1] < .025) & (P[:, 2] > .012) & (many < .33 * np.median(many)); return bare.reshape(len(C), -1).mean(1) > .25
 def head_of_hair(S, scalp, field, skull, r, amount=1.):
     """All hairs of a style. scalp(n) gives n random places on the hairy skin with the degrees above the hairline and the direction round the head. Gives a list of (hairs x rows x 3, kind): kind 0 = wisps close to the skin, 1 = wisps outside, 2 = single hairs, 3 = the short fine hairs along the hairline."""
     sets = []
@@ -96,7 +106,9 @@ def head_of_hair(S, scalp, field, skull, r, amount=1.):
         P, above, a = scalp(max(S.guides * 14, 12000)); ok = above > table(S.top, a) + np.where(table(S.top, a) > 9, S.blend, 1.2) * r.normal(0, 1, len(P)); ok = ok & only(P, a) if only else ok; P, above, a = P[ok], above[ok], a[ok]
         if len(P) < 12: return
         i = spread(P, S.guides, r); R = P[i]; G = trimmed(S, grown(S, R, field, above[i], a[i], r, lift), cut, skull, r, S.rows, jitter)
-        n = int(S.wisps * size * amount); k = r.choice(len(P), n); C = followed(S, G, R, P[k] + r.normal(0, .0011, (n, 3)), r, field, gather); C = waves(S, C, outward(C, field, skull), r); far = field.far(C[:, C.shape[1] // 3:]).max(1); deep = far.argsort().argsort() / max(n - 1, 1); sets.append((C[deep < .45], 0)); sets.append((C[deep >= .45], 1))
+        n = int(S.wisps * size * amount); k = r.choice(len(P), n); C = followed(S, G, R, P[k] + r.normal(0, .0011, (n, 3)), r, field, gather); C = waves(S, C, outward(C, field, skull), r); lost = alone(C); few = C[lost]; C = C[~lost]; n = len(C)
+        if len(few): few = np.repeat(few, 5, 0); few = few + (unit(r.normal(0, 1, (len(few), 3))) * (.0022 * r.random(len(few)) ** .5)[:, None])[:, None] * np.linspace(.3, 1.6, few.shape[1])[None, :, None]; far = field.far(few); few = few + field.away(few) * (np.clip(.0012 - far, 0, .02) * (np.arange(few.shape[1]) > 0))[..., None]; sets.append((few, 2))
+        far = field.far(C[:, C.shape[1] // 3:]).max(1); deep = far.argsort().argsort() / max(n - 1, 1); sets.append((C[deep < .45], 0)); sets.append((C[deep >= .45], 1))
         n = int(S.loose * size * amount); k = r.choice(len(P), n); C = followed(S, G, R, P[k], r, field, (S.clump if gather is None else gather) * .55); C = waves(S, C, outward(C, field, skull), r, 2.2); t = np.linspace(0, 1, S.rows)[None, :, None]; stray = unit(r.normal(0, 1, (n, 3)) + (0, 0, .25)) * (r.gamma(1.6, .0026, n) * (.4 + S.messy * 6))[:, None]; C = C + stray[:, None] * t ** 1.6
         for _ in range(2): far = field.far(C); C = C + field.away(C) * (np.clip(.0014 - far, 0, .02) * (far > -.03) * (np.arange(C.shape[1]) > 0))[..., None]
         sets.append((C, 2))

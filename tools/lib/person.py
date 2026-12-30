@@ -294,7 +294,7 @@ class Paint:
         """Colour (sRGB), normals, and occlusion, roughness, metal for one of the two pictures of the skin."""
         f, L, age, c = p.f, p.look, p.age, p.f.chart[tile]; n = min(size, 4096) if tile == 0 else min(size, 2048); n = max(1024, n // (2 if size >= 4096 else 1)); p.lines = strokes(age, p.seed, L) if tile == 0 else []; Z = by_rows(n, lambda r0, r1: [np.stack(p.zones(c.rows(n, r0, r1), tile == 0), -1).astype(F32)])[0]
         if tile == 0: low = Z[..., 2].copy(); k = int(1.2 / f.mm * n) + 1; g = bell(np.arange(-3 * k, 3 * k + 1) / (1.41 * k)); g = (g / g.sum()).astype(F32); low = np.apply_along_axis(lambda x: np.convolve(np.pad(x, 3 * k, mode="edge"), g, "valid"), 0, low); low = np.apply_along_axis(lambda x: np.convolve(np.pad(x, 3 * k, mode="edge"), g, "valid"), 1, low).astype(F32); Z[..., 2] -= low; p.low = low
-        fr, po, st, warm = L.get("freckles", .3), L.get("pores", 1.), L.get("shadow", 0.), (1 - .70 * p.dark) * L.get("blush", 1.); light = float(ss(p.hair.mean(), .06, .22)); hairy = mix(p.hair, p.tone * F32(.42) + p.hair * F32(.22), F32(light)); grey = np.array(L.get("shadow_dye", (.26, .21, .13)), F32)
+        fr, po, st, warm = L.get("freckles", .3), L.get("pores", 1.), L.get("shadow", 0.), (1 - .70 * p.dark) * L.get("blush", 1.); light = float(ss(p.hair.mean(), .06, .22)); hairy = mix(p.hair, p.tone * F32(.20) + p.hair * F32(.18), F32(light)); grey = np.array(L.get("shadow_dye", (.26, .21, .13)), F32)
         def rows(r0, r1):
             w = c.rows(size, r0, r1, 1); X = (w["x"], w["y"], w["z"]); m, b, h, lip, pore, oil, hair, stub, brow, lids, cheek, crop = (sampled(Z, size, r0, r1, 1)[..., k] for k in range(Z.shape[-1])); pore = pore * F32(po); lid = w["lid"]; ao = w["ao"]; lips = ss(lip, -.4, .9)
             big, mid, small = noise3(X, 11., p.seed % 97, 2), noise3(X, 3.6, 2, 2), noise3(X, 1.15, 3, 2); m = m + .085 * big + .085 * mid + .075 * small + .05 * p.age * noise3(X, 6., 12, 3); b = b + (.10 * noise3(X, 15., 13, 2) + .09 * noise3(X, 4.6, 14, 2) + .05 * noise3(X, 1.6, 15, 2)) * warm * (1 + .6 * cheek)
@@ -346,8 +346,8 @@ def atlas(size, colour, seed=3, cells=4, many=15, thick=.0125, bend=.10, long=(.
     for j in range(cells):
         for i in range(cells):
             a, c, h = np.zeros((n, n), F32), np.full((n, n), .75, F32), np.zeros((n, n), F32)
-            few = many if j else 4; tufts = np.sort((np.arange(5) + r.uniform(.2, .8, 5)) / 5) * .84 + .08; bent = r.normal(0, bend, 5); tall = r.uniform(.72, 1., 5)
-            for q in range(few): k = int(r.integers(5)); x0 = tufts[k] + r.uniform(-.085, .085); lean, curl, L, tint, w0 = (tufts[k] - x0) * .72 + r.normal(0, .018), bent[k] + r.normal(0, .025), r.uniform(*long) * tall[k], r.uniform(.7, 1.15) * (.18 if r.random() < pepper else 1.), thick * r.uniform(.8, 1.2); t = y / L; mid = x0 + lean * t + curl * t * t; w = w0 * np.clip(1.02 - t ** 2.2, 0, 1) + .25 / n * (t < 1); d = (x[None] - mid[:, None]) / np.maximum(w, 1e-5)[:, None]; on = np.clip((1 - np.abs(d)) * np.maximum(w, 1e-5)[:, None] * n + .5, 0, 1) * (t < 1)[:, None]; over = on > .3; a = np.maximum(a, on); c = np.where(over, tint * (.70 + .30 * np.minimum(t * 2.2, 1))[:, None], c); h = np.where(over, d.clip(-1, 1), h)
+            few = many if j else 4; dark = r.permutation(few) < round(few * pepper); tufts = np.sort((np.arange(5) + r.uniform(.2, .8, 5)) / 5) * .84 + .08; bent = r.normal(0, bend, 5); tall = r.uniform(.72, 1., 5)
+            for q in range(few): k = int(r.integers(5)); x0 = tufts[k] + r.uniform(-.085, .085); lean, curl, L, tint, w0 = (tufts[k] - x0) * .72 + r.normal(0, .018), bent[k] + r.normal(0, .025), r.uniform(*long) * tall[k], r.uniform(.7, 1.15) * (.42 if dark[q] else 1.), thick * r.uniform(.8, 1.2); t = y / L; mid = x0 + lean * t + curl * t * t; w = w0 * np.clip(1.02 - t ** 2.2, 0, 1) + .25 / n * (t < 1); d = (x[None] - mid[:, None]) / np.maximum(w, 1e-5)[:, None]; on = np.clip((1 - np.abs(d)) * np.maximum(w, 1e-5)[:, None] * n + .5, 0, 1) * (t < 1)[:, None]; over = on > .3; a = np.maximum(a, on); c = np.where(over, tint * (.70 + .30 * np.minimum(t * 2.2, 1))[:, None], c); h = np.where(over, d.clip(-1, 1), h)
             s = (slice(j * n, j * n + n), slice(i * n, i * n + n)); A[s], C[s], N[s] = a, c, h
     col = np.clip(np.asarray(colour, F32) * C[..., None], 0, 1); nx = N * .75; return np.dstack([srgb(col), A]).astype(F32), np.dstack([nx, np.zeros_like(nx), np.sqrt(1 - nx * nx)]).astype(F32)
 def cards(P, N, G, wide, long, stand, r, cells=4, few=None):
@@ -356,7 +356,7 @@ def cards(P, N, G, wide, long, stand, r, cells=4, few=None):
     T = (np.array([(0, 1, 2), (0, 2, 3)])[None] + np.arange(n)[:, None, None] * 4).reshape(-1, 3); normal = unit(N * .8 + up * .35); return V, T, uv.reshape(-1, 2)[T], np.repeat(normal, 4, 0)
 def buzz(f, look, r):
     """Hair of a few millimetres: bunches of it on cards, all over the scalp where it is long enough."""
-    A, (_, dense, long) = growth(f, {k: v for k, v in look.items() if k != "under"}); W = A * dense * ss(long, .22, .52); whole = W.sum(); W = W * ~look["under"](f.V[f.T].mean(1)) if "under" in look else W; n = int(look.get("cards", 20000) * (1 if LEVEL[0] == 0 else .7) * W.sum() / whole); P, N, g = rooted(f, W, n, r, .17); _, dense, long = trim(*(P.T * 1000), f.group, look); return cards(P, N, g, .0036, look.get("buzz", 5.5) / 1000 * r.uniform(.8, 1.15, n) * long, np.clip(r.normal(.42, .06, n) + .25 * (1 - long), .25, .85), r, few=dense * long + r.normal(0, .10, n) < .52)
+    A, (_, dense, long) = growth(f, {k: v for k, v in look.items() if k != "under"}); W = A * dense * ss(long, .22, .52); whole = W.sum(); W = W * ~look["under"](f.V[f.T].mean(1)) if "under" in look else W; n = int(look.get("cards", 20000) * (1 if LEVEL[0] == 0 else .7) * W.sum() / whole); P, N, g = rooted(f, W, n, r, .17); _, dense, long = trim(*(P.T * 1000), f.group, look); return cards(P, N, g, look.get("bunch", .0036), look.get("buzz", 5.5) / 1000 * r.uniform(.8, 1.15, n) * long, np.clip(r.normal(.42, .06, n) + .25 * (1 - long), .25, .85), r, few=dense * long + r.normal(0, .10, n) < .52)
 
 # ---------------------------------------------------------------- putting it together
 SOFT = (3.6, 1.45, .80)  # in pale skin; head() shortens it for darker skin, where melanin swallows most of it. How far red, green, and blue light wander below the skin, in millimetres. GLB files have no standard way to say it, so it is noted in the extras of the materials; tools/hero/thin.py uses it for the photos
@@ -397,7 +397,8 @@ def head(name, group, look, neck=None, face=None):
         for V, T, U, D in beard(f, look, r, f.chart[0]): b.add(V, T, U, "beard", D)
     origin, bones = (neck.eyes * -1, None) if neck else (f.origin, ("neck_01", "head"))
     if neck: neck.skin(b)
-    o = b.object(name, mats, origin, bones); n = max(1024, min(2048, size // 4)); c, w = atlas(n, p.hair, pepper=look.get("pepper", .38 * float(ss(p.hair.mean(), .06, .22)))); mats["scalp_hair"] = skin("scalp_hair", c, w, None, True, True, .6); cut_out(mats["scalp_hair"])
+    o = b.object(name, mats, origin, bones); n = max(1024, min(2048, size // 4)); c, w = atlas(n, p.hair, pepper=look.get("pepper", .50 * float(ss(p.hair.mean(), .06, .22)))); mats["scalp_hair"] = skin("scalp_hair", c, w, None, True, True, .6); cut_out(mats["scalp_hair"])
+    if p.hair.mean() > .10: mats["scalp_hair"].name = "scalp_hair_pale"  # light goes through it (tools/hero/thin.py)
     if HERO:  # thin hairs would vanish in small pictures, so none goes below 1K
         for x in ("scalp_hair_color", "scalp_hair_normal"):
             for k in range(1, len(PICTURES)):

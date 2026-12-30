@@ -1,10 +1,10 @@
-"""Leaves let a part of the light through: seen against the sun they glow yellow and green. A GLB file says so with the extension KHR_materials_diffuse_transmission.
+"""Leaves let a part of the light through: seen against the sun they glow yellow and green. So does cropped grey hair. A GLB file says so with the extension KHR_materials_diffuse_transmission.
 Programs that do not know it show the leaf as before. Blender is one of them, so it loses the note on the way through (web.py writes it again), and photo.py asks this file for a leaf that does the same.
     python3 tools/hero/thin.py rice_growing_hero_4k.glb ...      notes it in finished files"""
 import json, os, re, struct, sys
 NAME = "KHR_materials_diffuse_transmission"
 SOFT = "subsurface_mm"
-KINDS = (r"^dry_leaf", .25, (1., .86, .55)), (r"^(leaf_|green_leaf|weed_leaf|hedge_leaf|grass_blade|panicle|rice_(blade|green|ripe|growing|seedling))", .4, (1., 1., .42))  # name of the material, share of the light that goes through, and what the leaf takes out of it on the way
+KINDS = (r"^scalp_hair_pale", .5, (1., 1., 1.)), (r"^dry_leaf", .25, (1., .86, .55)), (r"^(leaf_|green_leaf|weed_leaf|hedge_leaf|grass_blade|panicle|rice_(blade|green|ripe|growing|seedling))", .4, (1., 1., .42))  # name of the material, share of the light that goes through, and what the leaf takes out of it on the way
 def share(material):
     """(share, colour) for a leaf that has a picture and one face for both sides, None for everything else. The leaves of the trees have two faces that are lit alike: they look right without this, and wrong with it."""
     if material.get("doubleSided") and "baseColorTexture" in material.get("pbrMetallicRoughness", {}): return next(((f, c) for k, f, c in KINDS if re.match(k, material.get("name", ""))), None)
