@@ -10673,6 +10673,54 @@
     }
   },
   {
+    "name": "motorcycle_tail_light",
+    "title": "Motorcycle tail light",
+    "category": "parts",
+    "style": "With the turn signals in one lens",
+    "size_m": {
+      "length": 0.154,
+      "width": 0.146,
+      "height": 0.096
+    },
+    "triangles": 3344,
+    "parts": [
+      "tail_light"
+    ],
+    "material": [
+      "bolt",
+      "orange",
+      "paint",
+      "plastic",
+      "plastic_grain",
+      "red",
+      "rubber"
+    ],
+    "mounts": [
+      {
+        "on": "underbone_motorcycle",
+        "position": [
+          -0.0,
+          0.72288,
+          -0.84649
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 1132,
+    "triangles_lod2": 508,
+    "folder": "assets/parts/motorcycle_tail_light",
+    "files": {
+      "motorcycle_tail_light.glb": 117136,
+      "motorcycle_tail_light_lod1.glb": 52076,
+      "motorcycle_tail_light_lod2.glb": 28400
+    }
+  },
+  {
     "name": "motorcycle_tyre",
     "title": "Motorcycle tyre",
     "category": "parts",
