@@ -8940,6 +8940,18 @@
       "iced_tea_glass.glb": 92232,
       "iced_tea_glass_lod1.glb": 50952,
       "iced_tea_glass_lod2.glb": 10132
+    },
+    "hero": {
+      "triangles": 285374,
+      "release": "hero",
+      "files": {
+        "8k": 33508340,
+        "4k": 20001900,
+        "2k": 14950000,
+        "1k": 13302224
+      },
+      "web": 1095568,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/iced_tea_glass_hero_{size}.glb"
     }
   },
   {
