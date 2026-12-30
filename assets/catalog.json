@@ -9140,6 +9140,101 @@
     }
   },
   {
+    "name": "bus_wheel_front",
+    "title": "Bus front wheel",
+    "category": "parts",
+    "style": "Steel wheel, 22.5 inch, with a tubeless tyre, invented make",
+    "size_m": {
+      "length": 0.329,
+      "width": 1.0,
+      "height": 1.0
+    },
+    "triangles": 75742,
+    "parts": [
+      "wheel",
+      "tyre",
+      "nuts"
+    ],
+    "material": [
+      "hub_black",
+      "nut_steel",
+      "tyre",
+      "valve_cap",
+      "valve_rubber",
+      "wheel_white"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "spot": "left_front",
+        "position": [
+          1.08667,
+          0.0,
+          3.35
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_front",
+        "position": [
+          -1.08667,
+          0.0,
+          3.35
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "left_front",
+        "position": [
+          1.08667,
+          0.0,
+          3.2
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_front",
+        "position": [
+          -1.08667,
+          0.0,
+          3.2
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 30624,
+    "triangles_lod2": 10216,
+    "folder": "assets/parts/bus_wheel_front",
+    "files": {
+      "bus_wheel_front.glb": 2769652,
+      "bus_wheel_front_lod1.glb": 1182988,
+      "bus_wheel_front_lod2.glb": 373328
+    }
+  },
+  {
     "name": "camera_battery_handle",
     "title": "Battery handle for a pocket camera",
     "category": "products",
