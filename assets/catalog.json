@@ -3604,8 +3604,8 @@
     "category": "clothing",
     "style": "pair of sandals with a strap between the toes, worn soles",
     "size_m": {
-      "length": 0.265,
-      "width": 0.213,
+      "length": 0.264,
+      "width": 0.221,
       "height": 0.058
     },
     "triangles": 5168,
@@ -3621,9 +3621,9 @@
     ],
     "folder": "assets/clothing/rubber_sandals",
     "files": {
-      "rubber_sandals.glb": 841136,
-      "rubber_sandals_lod1.glb": 231200,
-      "rubber_sandals_lod2.glb": 117204
+      "rubber_sandals.glb": 841144,
+      "rubber_sandals_lod1.glb": 231308,
+      "rubber_sandals_lod2.glb": 117268
     }
   },
   {
