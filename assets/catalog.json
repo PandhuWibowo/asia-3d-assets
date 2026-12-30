@@ -3323,12 +3323,12 @@
       "triangles": 20328,
       "release": "hero-2",
       "files": {
-        "8k": 59910236,
-        "4k": 19646668,
-        "2k": 5294908,
-        "1k": 1566444
+        "8k": 59910104,
+        "4k": 19646760,
+        "2k": 5294936,
+        "1k": 1566448
       },
-      "web": 935340,
+      "web": 935552,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/beret_hero_{size}.glb"
     }
   },
