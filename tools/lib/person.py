@@ -447,6 +447,7 @@ def slim(file, hairy=("lashes", "brows", "beard", "down", "stubble"), moving=Non
             if "normalTexture" not in k: at.pop("TANGENT", None)
             for n in list(at):
                 if n == "WEIGHTS_0": w = read(at[n]).astype(float); w = np.floor(w / np.maximum(w.sum(1, keepdims=True), 1e-9) * 255 + .5); w[np.arange(len(w)), w.argmax(1)] += 255 - w.sum(1); at[n] = packed(w.astype(np.uint8), 5121, "VEC4")
+                elif n == "COLOR_0" and A[at[n]]["componentType"] == 5123: c = np.round(read(at[n]) / 257.).astype(np.uint8); at[n] = packed(np.column_stack([c[:, :3], c[:, 3] if c.shape[1] > 3 else np.full(len(c), 255, np.uint8)]), 5121, "VEC4")
                 elif n == "TEXCOORD_0" and (u := read(at[n])).min() >= 0 and u.max() <= 1: at[n] = packed(np.round(u * 65535).astype(np.uint16), 5123, "VEC2")
                 else: at[n] = keep(at[n])
             p["indices"] = keep(p["indices"], 34963)
@@ -475,7 +476,7 @@ def slim(file, hairy=("lashes", "brows", "beard", "down", "stubble"), moving=Non
 def save_person(name, rig, things, moving=None):
     """Like save_hero in release.py, with bones, expressions, and movements."""
     sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hero")); from pack import split, swap
-    bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in (rig, *things)]; file = f"{TMP}/plain.glb"; bpy.ops.export_scene.gltf(filepath=file, export_format="GLB", use_selection=True, export_yup=True, export_animations=False, export_skins=True, export_morph=True, export_morph_normal=True, export_tangents=True, export_extras=True, export_copyright="PandhuWibowo, CC BY 4.0. Shape of the face: ICT-FaceKit, MIT, (c) 2020 USC Institute for Creative Technologies" + (". Shape of the body: MakeHuman, CC0. Movements: mocap.cs.cmu.edu" if moving else "")); slim(file, moving=moving); kept = {im["name"] for im in split(file)[0]["images"]}; out = {}; count = sum(len(o.data.polygons) for o in things)
+    bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in (rig, *things)]; file = f"{TMP}/plain.glb"; bpy.ops.export_scene.gltf(filepath=file, export_format="GLB", use_selection=True, export_yup=True, export_animations=False, export_skins=True, export_morph=True, export_morph_normal=True, export_tangents=True, export_extras=True, export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_copyright="PandhuWibowo, CC BY 4.0. Shape of the face: ICT-FaceKit, MIT, (c) 2020 USC Institute for Creative Technologies" + (". Shape of the body: MakeHuman, CC0. Movements: mocap.cs.cmu.edu" if moving else "")); slim(file, moving=moving); kept = {im["name"] for im in split(file)[0]["images"]}; out = {}; count = sum(len(o.data.polygons) for o in things)
     for i, files in enumerate(PICTURES): k = f"{SHARP >> i}k"; out[k] = swap(file, f"{HERO}/{name}_hero_{k}.glb", {n: files[n] for n in kept if n in files})
     json.dump(dict(name=name, triangles=count, bytes=out), open(f"{HERO}/{name}_hero.json", "w"), indent=1); print("HERO GLB", name, count, {k: f"{v / 1e6:.1f} MB" for k, v in out.items()}, flush=True)
 def release_head(name, group, look): bpy.ops.wm.read_factory_settings(use_empty=True); save_person(name, *head(name, group, look))

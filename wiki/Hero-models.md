@@ -25,6 +25,7 @@ The left half of each picture is the normal model, the right half is the hero.
 
 - The files are plain GLB, without compression that Godot cannot open. Colour, normal, and one picture with occlusion, roughness, and metal are inside.
 - The wheels, doors, and other parts have the same names and origins as in the normal model, so scripts work with both.
+- People have the same bones and expressions as the normal characters, so your own movements fit both. They bring seven clips: `idle`, `wait`, `talk`, `talk_2`, `walk`, `stroll`, and `run`.
 - In Godot, keep the import setting for textures on **VRAM Compressed**, above all with 4K and 8K.
 - Show the hero only up close and the normal model with its LODs further away. The code for that is on [Use an asset](Use-an-asset).
 

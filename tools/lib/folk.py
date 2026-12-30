@@ -131,11 +131,18 @@ class Folk:
         if p.shod: keep &= ~np.char.startswith(part.astype(str), "foot")
         return keep
     shod, hair = False, None  # shod: the feet are inside shoes. hair: (hairstyle of hairstyles.py, colour)
+    def under_hair(p):
+        """The look without the short hair that nobody sees below the long hair of a hairstyle."""
+        if not p.hair or "under" in p.look: return p.look
+        import hairdo, strands; S = p.cut(); mid = hairdo.SKULL[p.group]; return {**p.look, "under": lambda P: hairdo.scalp(*(P.T * 1000), p.group) - strands.table(S.top, np.degrees(np.arctan2(np.abs(P[:, 0] - mid[0]), -(P[:, 1] - mid[1])))) > 16}
+    def cut(p):
+        import hairstyles
+        return {**hairstyles.STYLES, **hairstyles.STYLES_OF_PEOPLE}[p.hair[0]][1]
     def finish(p, size=None):
         """Builds the skin that shows, the head, and the meshes of the clothes. Gives the skeleton and all meshes."""
         import cloths
         from wardrobe import four
-        b, r = p.b, p.r; size = size or 1024 * SHARP; keep = p.covered(); neck = Neck(b, p.group, p.seat, keep); p.limbs = l = Limbs(b, p.look, keep, sum(map(ord, p.name))); p.say("skin that shows:", l.names, len(l.T), "triangles"); pic, bag, things = head(p.name, p.group, p.look, neck, p.face); names = b.rig.names; hang(things[0], neck.shares, names); g = things[1].vertex_groups.new(name="head"); g.add(list(range(len(things[1].data.vertices))), 1., "REPLACE")
+        b, r = p.b, p.r; size = size or 1024 * SHARP; keep = p.covered(); neck = Neck(b, p.group, p.seat, keep); p.limbs = l = Limbs(b, p.look, keep, sum(map(ord, p.name))); p.say("skin that shows:", l.names, len(l.T), "triangles"); pic, bag, things = head(p.name, p.group, p.under_hair(), neck, p.face); names = b.rig.names; hang(things[0], neck.shares, names); g = things[1].vertex_groups.new(name="head"); g.add(list(range(len(things[1].data.vertices))), 1., "REPLACE")
         c, n, o = l.paint(size); m = skin("skin_limbs", c, n, o); del c, n, o; m["subsurface_mm"] = [float(x) * p.look.get("soft", .46 - .20 * pic.dark) for x in SOFT]; m.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.4; nail = skin("nail", *l.nail_picture(min(2048, max(512, size // 4)))); nail.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = .35; nail.node_tree.nodes["Principled BSDF"].inputs["Coat Roughness"].default_value = .18; N = l.nails(); at = np.cumsum([0, len(l.V)] + [len(x[0]) for x in N]); V = np.concatenate([l.V] + [x[0] for x in N]); T = np.concatenate([l.T] + [x[1] + a for x, a in zip(N, at[1:])]); U = np.concatenate([l.U] + [x[2] for x in N]); M = np.r_[np.zeros(len(l.T), int), np.ones(sum(len(x[1]) for x in N), int)]; W = np.concatenate([shares(l.bone, l.share, len(names))] + [np.eye(len(names))[[x[3]] * len(x[0])] for x in N]); o = mesh(f"{p.name}_skin", V, T, U, [m, nail], M); hang(o, W, names); things.append(o); h = l.hairs(r)
         if h: q = plain("body_hair", linear(hexa(p.look["hair"])) * 1.5, .45); q.use_backface_culling = False; o = mesh(f"{p.name}_body_hair", *h[:3], q); hang(o, shares(*h[3:], len(names)), names); things.append(o)
         p.say("skin painted"); solids = [(b.there(l.V, l.bone, l.share), l.T)] + [(c["S"], c["T"]) for c in p.cloth]; k = np.cumsum([0] + [len(v) for v, _ in solids]); tree = BVHTree.FromPolygons(np.concatenate([v for v, _ in solids]).tolist(), np.concatenate([t + a for (_, t), a in zip(solids, k)]).tolist())
@@ -159,8 +166,8 @@ class Folk:
                 else: W[a:a + len(x[1]), w] = 1
             o = mesh(f"{p.name}_{title}", V, T, U.clip(0, 1), mats, M); hang(o, W, names); things.append(o)
         if p.hair:
-            import hairdo, hairstyles
-            style, colour, *_ = (*p.hair, None) if len(p.hair) == 1 else p.hair; o = hairdo.hairdo(style, p.group, {**hairstyles.STYLES, **hairstyles.STYLES_OF_PEOPLE}[style][1], colour or "#2a201b"); o.name = o.data.name = f"{p.name}_hair"; o.data.transform(__import__("mathutils").Matrix.Translation(Vector(p.eyes + hairdo.BONE[p.group]))); o.vertex_groups.new(name="head").add(list(range(len(o.data.vertices))), 1., "REPLACE"); things.append(o)
+            import hairdo
+            style, colour, *_ = (*p.hair, None) if len(p.hair) == 1 else p.hair; o = hairdo.hairdo(style, p.group, p.cut(), colour or "#2a201b"); o.name = o.data.name = f"{p.name}_hair"; o.data.transform(__import__("mathutils").Matrix.Translation(Vector(p.eyes + hairdo.BONE[p.group]))); o.vertex_groups.new(name="head").add(list(range(len(o.data.vertices))), 1., "REPLACE"); things.append(o)
         rig = bones(b.rig, b.J, things); p.rig, p.things = rig, things; p.say("triangles:", {o.name: len(o.data.polygons) for o in things}); return rig, things
     def save(p, clips=("idle", "wait", "talk", "talk_2", "walk", "stroll", "run")): rig, things = p.finish(); save_person(p.name, rig, things, (p.b, clips))
 def posed(rig, body):

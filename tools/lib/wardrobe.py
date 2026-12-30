@@ -126,8 +126,9 @@ def around_all(parts, step, box, reach=.035):
         V, Q = solid(V, Q)
         if (V.min(0) < box[1]).all() and (V.max(0) > box[0]).all(): R.also(Room(V, Q, step, reach, box=box))
     return R
-def drape_wrap(f, p, inner=(), steps=(260, 240, 160), size=.020, soft=.022, gap=.0025, belt=None, say=0):
+def drape_wrap(f, p, inner=(), steps=None, size=.020, soft=.022, gap=.0025, belt=None, say=0):
     """Hangs a wound cloth on the standing person. Its upper edge is drawn tight around the waist."""
+    steps = steps or (260, 240, 160)[:3 if LEVEL[0] == 0 else 2]
     return kept(f.b.name + "_" + p.name + tag(p.L, p.H, *steps, soft) + mark(f, inner), lambda: Garment([p], [], size), lambda g: _hang_wrap(f, p, g, inner, steps, soft, gap, say))
 def tag(*v): return "_" + "_".join(f"{float(x):.4g}" for x in v)
 def mark(f, inner=()):
@@ -151,12 +152,14 @@ def _hang_wrap(f, p, g, inner, steps, soft, gap, say):
         g.settle(rooms, n, 2, start=.02 if k == 0 else .002, calm=.975 if k == 0 else .985, pull=.008 if k == 0 else .004, soft=soft, aim=(up, goal, .25), after=layers, say=say, high=p.H)
         print("FOLK wrap", g.n, "points, threads longer by", [round(100 * q, 2) for q in g.strain()], "%", flush=True)
     return g
-def drape_shirt(f, pieces, seams, inner=(), size=.018, fine=2, soft=.018, gap=.002, stiff=4.5, low=None, say=0):
+def drape_shirt(f, pieces, seams, inner=(), size=.018, fine=None, soft=.018, gap=.002, stiff=4.5, low=None, say=0):
     """Sews a shirt around the person in the rest pose, lets the arms sink, and lets the cloth fall."""
     for p in pieces: p.how.setdefault("stiff", stiff if p.name.startswith(("collar", "cuff", "fall")) else 1.)
+    fine = (2 if LEVEL[0] == 0 else 1) if fine is None else fine
     return kept(f.b.name + "_shirt" + tag(*(length(np.vstack(p.edges))[-1] for p in pieces), fine, soft) + mark(f, inner), lambda: Garment(pieces, seams, size), lambda g: _drop_shirt(f, g, inner, fine, soft, gap, low, say))
-def drape_trousers(f, pieces, seams, inner=(), size=.018, fine=2, soft=.020, gap=.002, say=0):
+def drape_trousers(f, pieces, seams, inner=(), size=.018, fine=None, soft=.020, gap=.002, say=0):
     """Sews trousers around the standing person and lets them fall from the waistband."""
+    fine = (2 if LEVEL[0] == 0 else 1) if fine is None else fine
     return kept(f.b.name + "_trousers" + tag(*(length(np.vstack(p.edges))[-1] for p in pieces), fine, soft, *([pieces[0].gather] if pieces[0].gather else [])) + mark(f, inner), lambda: Garment(pieces, seams, size), lambda g: _drop_trousers(f, g, inner, fine, soft, gap, say))
 def _drop_trousers(f, g, inner, fine, soft, gap, say):
     b, S, p0 = f.b, f.b.S, g.pieces[0]; body = [(S, b.Q[f.arm[b.Q].mean(1) < .4]), *inner]; k = f.arm < .3; box = (np.r_[S[k][:, :2].min(0) - .09, -.02], np.r_[S[k][:, :2].max(0) + .09, p0.Z1 + .08]); w = hull(S[k & (np.abs(S[:, 2] - p0.Z1) < .02)][:, :2])

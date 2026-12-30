@@ -70,6 +70,7 @@ def band(tie, r):
 def hairdo(name, group, S, colour="#2a201b"):
     """Grows the hairstyle S and gives it as one object."""
     seed = sum(map(ord, name)); r = np.random.default_rng(seed); lean = LEVEL[0] > 0; long = S.length > .25; V, T, N = under(group); field = field_of(group, V, T, N, long); skull = SKULL[group]; say = lambda *a: print("HAIR", *a, flush=True); say(name, "field", field.d.shape); sets = strands.head_of_hair(S, scalp_of(group, V, T, N, r), field, skull, r, .40 if lean else 1.); b, normals, tones = Bag(), [], []
+    if lean and not S.curl: sets = [(C[:, np.unique(np.r_[np.arange(0, C.shape[1], 2), C.shape[1] - 1])], k) for C, k in sets]  # the light copy bends its hairs in half as many places
     for C, kind in sets:
         n = len(C)
         if not n: continue
