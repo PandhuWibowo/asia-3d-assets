@@ -3525,9 +3525,9 @@
       "width": 0.163,
       "height": 0.107
     },
-    "triangles": 6080,
-    "triangles_lod1": 2553,
-    "triangles_lod2": 850,
+    "triangles": 6400,
+    "triangles_lod1": 2688,
+    "triangles_lod2": 896,
     "parts": [
       "songkok"
     ],
@@ -3537,9 +3537,9 @@
     ],
     "folder": "assets/clothing/songkok",
     "files": {
-      "songkok.glb": 3011736,
-      "songkok_lod1.glb": 353564,
-      "songkok_lod2.glb": 78744
+      "songkok.glb": 1922988,
+      "songkok_lod1.glb": 196284,
+      "songkok_lod2.glb": 62304
     }
   },
   {

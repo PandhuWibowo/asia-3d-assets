@@ -108,7 +108,7 @@
 | <img src="assets/clothing/ojol_jacket_panel/preview.png" width="220"> | Ojol jacket, black with green panels | 38,568 | [ojol_jacket_panel.glb](assets/clothing/ojol_jacket_panel/ojol_jacket_panel.glb) (2.6 MB) |
 | <img src="assets/clothing/ojol_jacket_windbreaker/preview.png" width="220"> | Ojol jacket, windbreaker | 38,568 | [ojol_jacket_windbreaker.glb](assets/clothing/ojol_jacket_windbreaker/ojol_jacket_windbreaker.glb) (2.5 MB) |
 | <img src="assets/clothing/peaked_cap/preview.png" width="220"> | Peaked cap | 8,168 | [peaked_cap.glb](assets/clothing/peaked_cap/peaked_cap.glb) (1.9 MB) |
-| <img src="assets/clothing/songkok/preview.png" width="220"> | Songkok | 6,080 | [songkok.glb](assets/clothing/songkok/songkok.glb) (3.0 MB) |
+| <img src="assets/clothing/songkok/preview.png" width="220"> | Songkok | 6,400 | [songkok.glb](assets/clothing/songkok/songkok.glb) (1.9 MB) |
 | <img src="assets/clothing/staff_card_blue/preview.png" width="220"> | Staff card on a blue ribbon | 2,564 | [staff_card_blue.glb](assets/clothing/staff_card_blue/staff_card_blue.glb) (0.3 MB) |
 | <img src="assets/clothing/staff_card_yellow/preview.png" width="220"> | Staff card on a yellow ribbon | 2,564 | [staff_card_yellow.glb](assets/clothing/staff_card_yellow/staff_card_yellow.glb) (0.3 MB) |
 
