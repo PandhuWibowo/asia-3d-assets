@@ -1,0 +1,85 @@
+{
+  "name": "angkot_tyre",
+  "title": "Angkot tyre",
+  "category": "parts",
+  "style": "Van tyre, 165 R13, invented make",
+  "size_m": {
+    "length": 0.166,
+    "width": 0.564,
+    "height": 0.564
+  },
+  "triangles": 39504,
+  "parts": [
+    "tyre"
+  ],
+  "material": [
+    "tyre"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "spot": "left_front",
+      "position": [
+        0.636,
+        -0.0,
+        1.23
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "angkot",
+      "spot": "right_front",
+      "position": [
+        -0.636,
+        -0.0,
+        1.23
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "angkot",
+      "spot": "left_rear",
+      "position": [
+        0.636,
+        -0.0,
+        -1.17
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "angkot",
+      "spot": "right_rear",
+      "position": [
+        -0.636,
+        -0.0,
+        -1.17
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "inside": [
+    "angkot_wheel"
+  ],
+  "triangles_lod1": 18444,
+  "triangles_lod2": 6032
+}
