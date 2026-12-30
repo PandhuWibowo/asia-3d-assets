@@ -1,0 +1,41 @@
+{
+  "name": "motorcycle_side_covers",
+  "title": "Motorcycle side covers",
+  "category": "parts",
+  "style": "The left and the right one, with stripes and an invented name",
+  "size_m": {
+    "length": 0.277,
+    "width": 0.827,
+    "height": 0.381
+  },
+  "triangles": 45519,
+  "parts": [
+    "cover_left",
+    "cover_right"
+  ],
+  "material": [
+    "bolt",
+    "paint",
+    "paint_black",
+    "paint_silver",
+    "plastic_grain"
+  ],
+  "mounts": [
+    {
+      "on": "underbone_motorcycle",
+      "position": [
+        0.0,
+        0.4271,
+        -0.45081
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 1842,
+  "triangles_lod2": 830
+}
