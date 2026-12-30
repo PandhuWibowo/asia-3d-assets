@@ -3133,6 +3133,35 @@
     }
   },
   {
+    "name": "leather_shoes_black",
+    "title": "Leather shoes, black",
+    "category": "clothing",
+    "style": "pair of derby shoes with laces, lining, and insole",
+    "size_m": {
+      "length": 0.283,
+      "width": 0.254,
+      "height": 0.107
+    },
+    "triangles": 24456,
+    "triangles_lod1": 10270,
+    "triangles_lod2": 3421,
+    "parts": [
+      "left",
+      "right"
+    ],
+    "material": [
+      "eyelet",
+      "lace",
+      "shoe"
+    ],
+    "folder": "assets/clothing/leather_shoes_black",
+    "files": {
+      "leather_shoes_black.glb": 1814124,
+      "leather_shoes_black_lod1.glb": 406924,
+      "leather_shoes_black_lod2.glb": 137392
+    }
+  },
+  {
     "name": "ojol_jacket_bomber",
     "title": "Ojol jacket, green bomber",
     "category": "clothing",

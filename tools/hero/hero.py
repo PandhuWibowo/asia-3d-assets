@@ -4,7 +4,7 @@
     python3 tools/hero/hero.py becak --photos --out dist/hero         takes the pictures of a finished model again, whose GLB files lie in that folder
     python3 tools/hero/hero.py becak --web --out dist/hero            makes only the light copy for the gallery and the game again, from becak_hero_2k.glb in that folder
     python3 tools/hero/hero.py --check angkot becak                   only looks whether the names are right (for the workflow)
-The angkot has a shape of its own (MADE), and what is computed paints itself: the broken roads (tools/lib/broken_road.py), the water (tools/lib/water.py), the plants that are grown again leaf by leaf (tools/hero/shapes with tools/lib/plants.py), and the people with their hair and clothes (tools/lib/person.py, hairdo.py, folk.py). Everything else is built again by its own script with sharper labels, and make.py rounds and paints it.
+The angkot has a shape of its own (MADE), and what is computed paints itself: the broken roads (tools/lib/broken_road.py), the water (tools/lib/water.py), the plants that are grown again leaf by leaf (tools/hero/shapes with tools/lib/plants.py), and the people with their hair and clothes (tools/lib/person.py, hairdo.py, folk.py) and the single things they wear (parted.py). Everything else is built again by its own script with sharper labels, and make.py rounds and paints it.
 BLENDER names the program if it is not on the path, THREADS limits the processor."""
 import argparse, json, os, pathlib, re, shutil, struct, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent.parent; MADE = {"angkot": HERE / "angkot.sh"}  # assets with a shape of their own
@@ -13,7 +13,7 @@ BLENDER = os.environ.get("BLENDER") or shutil.which("blender") or "/Applications
 def blender(script, *args, env={}):
     r = subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", HERE / script, "--", *map(str, args)], env={**ENV, **env}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); print("\n".join(l for l in r.stdout.splitlines() if l.startswith("HERO")), flush=True)
     if r.returncode: sys.exit(r.stdout[-4000:])
-def script(name): return next((p for p in [HERE / "shapes" / f"{name}.py", *sorted(ROOT.glob(f"tools/*/{name}.py"))] if p.exists() and p.parent.name not in ("hero", "lib", "farm", "site", "characters", "heads", "clothing")), None)
+def script(name): return next((p for p in [HERE / "shapes" / f"{name}.py", *sorted(ROOT.glob(f"tools/*/{name}.py"))] if p.exists() and p.parent.name not in ("hero", "lib", "farm", "site", "characters", "heads")), None)
 def source(name, work):
     """The asset, built again with labels four times as sharp."""
     src = work / "src"; r = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", script(name), "--", src], env={**ENV, "SHARP": "4", "FAST": "1", "CPU": "1", "DETAIL": "0"}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); glb = next(src.glob(f"*/{name}/{name}.glb"), None)
@@ -25,7 +25,7 @@ def make(name, work, out, size):
 def twin(name, work, out, glb, info):
     """The light copy of a model with very many triangles: its shape without those that nobody misses, painted again."""
     to = work / "twin"; (to / "made").mkdir(parents=True, exist_ok=True); lean = to / f"{name}.glb"; blender("lighter.py", glb, lean, 220000, 12000, 3); blender("make.py", name, lean, info, to, to / "made", 4096, env={"TWIN": "1"}); blender("web.py", to / "made" / f"{name}_hero_2k.glb", out / f"{name}_hero_web.glb")
-def paints_itself(name): return name not in MADE and re.search(r"^from (broken_road|water|plants|rice|floors|sewn|paved|film|person|hairdo|folk) import", script(name).read_text(), re.M)
+def paints_itself(name): return name not in MADE and re.search(r"^from (broken_road|water|plants|rice|floors|sewn|paved|film|person|hairdo|folk|parted) import", script(name).read_text(), re.M)
 def lives(name): return name not in MADE and re.search(r"^from (person|hairdo|folk) import", script(name).read_text(), re.M)  # people have bones, expressions, and clips; their hair is made of them too
 def grows(name): return paints_itself(name) and re.search(r"^from (plants|rice|paved) import", script(name).read_text(), re.M)
 def lean(name, work, out):
