@@ -1,0 +1,90 @@
+{
+  "name": "angkot_wheel",
+  "title": "Angkot wheel",
+  "category": "parts",
+  "style": "Pressed steel wheel, 13 inch, with a van tyre, invented make",
+  "size_m": {
+    "length": 0.166,
+    "width": 0.564,
+    "height": 0.564
+  },
+  "triangles": 62942,
+  "parts": [
+    "wheel",
+    "tyre",
+    "nuts"
+  ],
+  "material": [
+    "hub_black",
+    "lead",
+    "nut_steel",
+    "tyre",
+    "valve_cap",
+    "valve_rubber",
+    "wheel_steel"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "spot": "left_front",
+      "position": [
+        0.636,
+        -0.0,
+        1.23
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "angkot",
+      "spot": "right_front",
+      "position": [
+        -0.636,
+        -0.0,
+        1.23
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "angkot",
+      "spot": "left_rear",
+      "position": [
+        0.636,
+        -0.0,
+        -1.17
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "angkot",
+      "spot": "right_rear",
+      "position": [
+        -0.636,
+        -0.0,
+        -1.17
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 22056,
+  "triangles_lod2": 7748
+}

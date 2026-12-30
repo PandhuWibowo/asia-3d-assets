@@ -19,6 +19,14 @@ A part lies on the ground the way it would if somebody put it down. `mounts` in 
 
 The gallery does the same for you: open the [scene mixer]({{gallery}}/mix.html), add the bike, and press **Take it apart**.
 
+## Angkot and buses
+
+- `angkot_wheel` has the size of the wheels of the [angkot]({{hub}}/wiki/Vehicles), so it can replace any of them. `bus_wheel_front` and `bus_wheel_rear` do the same for both buses.
+- Tyre, rim, and nuts are separate objects. Take the nuts off, then the tyre with its rim, and you have a flat tyre scene.
+- `angkot_tyre` and `bus_tyre` are the tyres alone, hollow inside. Stack them in front of a tyre repair shop.
+- The outside of a wheel looks to +Z. A mount on the right side of the vehicle turns it around.
+- The tyre makes are invented.
+
 ## Downhill bike
 
 - The bike itself is under [Vehicles]({{hub}}/wiki/Vehicles). Its hero version has the same parts with 8K textures.
