@@ -56,7 +56,7 @@ function build(e, f) {
   const stand = Object.fromEntries(Object.entries(bones).map(([n, b]) => [n, b.quaternion.clone()])); return { id: e.id, f, node, model, bones, stand, code: '' }
 }
 function drop(t) { for (const o of [...live.values()]) if (o !== t && holder(o.node.parent) === t) o.node.removeFromParent(); t.node.removeFromParent(); t.model.traverse(m => { if (m.isMesh) for (const x of [m.material].flat()) x.dispose(); if (m.isSkinnedMesh) m.skeleton.dispose() }); live.delete(t.id) }
-const mount = (a, spot) => { const m = a.mounts.find(m => (m.spot ?? '') === spot) ?? a.mounts[0]; return new THREE.Matrix4().compose(new V3(...m.position), new THREE.Quaternion(...m.rotation), new V3(1, 1, 1)) }
+const mount = (a, spot) => { const m = a.mounts.find(m => (m.spot ?? '') === spot) ?? a.mounts[0]; return new THREE.Matrix4().compose(new V3(...m.position), new THREE.Quaternion(...m.rotation), new V3(...(m.scale ?? [1, 1, 1]))) }
 /** Puts a model where its entry says: on the ground, or into its place on another one. */
 function settle(e) {
   const t = live.get(e.id), n = t.node, on = e.on && live.get(e.on), put = (parent, m) => { parent.add(n); m.decompose(n.position, n.quaternion, n.scale) }; n.scale.setScalar(1); for (const b in t.bones) t.bones[b].quaternion.copy(t.stand[b])

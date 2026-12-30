@@ -1,0 +1,71 @@
+{
+  "name": "suv_body",
+  "title": "SUV body",
+  "category": "parts",
+  "style": "Body with cabin, steering wheel, and tailgate, without doors and wheels, invented make",
+  "mounts": [
+    {
+      "on": "electric_suv",
+      "position": [
+        0,
+        0.18674,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "size_m": {
+    "length": 4.416,
+    "width": 1.85,
+    "height": 1.461
+  },
+  "triangles": 225318,
+  "parts": [
+    "bodywork",
+    "cabin",
+    "steering_wheel",
+    "tailgate"
+  ],
+  "material": [
+    "ambient",
+    "bolt",
+    "brake_light_on",
+    "buckle",
+    "carpet",
+    "chrome",
+    "door_paint",
+    "glass",
+    "glass_dark",
+    "hinge_steel",
+    "led",
+    "lining",
+    "mirror",
+    "paint",
+    "picture",
+    "picture_field",
+    "picture_hill",
+    "picture_light",
+    "piping",
+    "plastic",
+    "plastic_smooth",
+    "plate",
+    "plate_text",
+    "red",
+    "rubber",
+    "screen",
+    "seal_rubber",
+    "seat_belt",
+    "seat_leather",
+    "silver",
+    "steel_dark",
+    "trim_dark",
+    "trim_soft"
+  ],
+  "triangles_lod1": 78358,
+  "triangles_lod2": 26824
+}

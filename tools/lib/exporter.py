@@ -50,7 +50,9 @@ def export_asset(folder, name, obs, info, lod=(.35, .12), photo_=((38, 14), (90,
                 a = o.data.attributes.get("custom_normal")
                 if a: o.data.attributes.remove(a)
                 bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0002); bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=.0002); bm.to_mesh(o.data); bm.free(); smooth_all(o, 35)
+            # A vertex takes its normal from the large faces around it. Otherwise the long, thin triangles that are left over draw dark streaks on flat panels.
             m = o.modifiers.new("lod", "DECIMATE"); m.ratio = r
+            w = o.modifiers.new("shade", "WEIGHTED_NORMAL"); w.mode = "FACE_AREA_WITH_ANGLE"; w.weight = 60; w.keep_sharp = True
         write_action(f"{folder}/{name}_lod{i}.glb"); d = bpy.context.evaluated_depsgraph_get(); t = 0
         for o in obs: e = o.evaluated_get(d).data; e.calc_loop_triangles(); t += len(e.loop_triangles); o.modifiers.clear()
         info[f"triangles_lod{i}"] = t
