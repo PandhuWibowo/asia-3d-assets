@@ -27,7 +27,7 @@ export function place(on, thing, taken = []) {
   const free = (slot, title) => taken.includes(slot) ? { slot, title, full: true } : { slot, title }
   if (thing.cat === 'hair' && on.cat === 'heads' && new RegExp('^' + (thing.fits ?? 'head_*').replaceAll('*', '.*') + '$').test(on.name)) return free('hair', 'Hair')
   if (thing.name === 'ojol_helmet' && (on.cat === 'heads' || BARE.includes(on.name))) return free('helmet', 'Helmet')
-  if (thing.cat === 'clothing' && on.name === 'ojol_rider') return free('jacket', 'Jacket')
+  if (thing.name.startsWith('ojol_jacket') && on.name === 'ojol_rider') return free('jacket', 'Jacket')
   if (thing.name === 'delivery_bag' && BOXES[on.name]) return free('box', 'Box')
   if (thing.cat === 'characters' && SEATS[on.name]) { const list = SEATS[on.name], i = list.findIndex((s, i) => !taken.includes('seat' + i) && !(i && taken.includes('box'))); return i < 0 ? { slot: 'seat0', title: list[0].title, full: true } : { slot: 'seat' + i, title: list[i].title } }
   return null

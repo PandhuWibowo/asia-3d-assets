@@ -65,7 +65,7 @@ const tests = {
     const all = await Promise.all(assets.map(a => read('get_asset', { name: a.name })))
     for (const [i, d] of all.entries()) {
       const a = assets[i]; assert.ok(d.versions.full.bytes > 0 && d.versions.full.url.endsWith(`/${a.name}.glb`), a.name); if (a.hero) assert.ok(d.versions.hero_1k, a.name)
-      assert.ok(d.credit.line.startsWith(`"${a.title}" from Asia 3D Assets by PandhuWibowo`) && d.credit.line.includes('CC BY 4.0')); if (a.author) assert.ok(d.credit.line.includes(` and ${a.author},`)); if (a.location) assert.match(d.credit.line, /OpenStreetMap/); const notices = [d.credit.include_this_notice, ...(d.credit.include_these_notices ?? [])].filter(Boolean); if (['characters', 'heads', 'clothing'].includes(a.category)) assert.ok(notices.length, a.name)
+      assert.ok(d.credit.line.startsWith(`"${a.title}" from Asia 3D Assets by PandhuWibowo`) && d.credit.line.includes('CC BY 4.0')); if (a.author) assert.ok(d.credit.line.includes(` and ${a.author},`)); if (a.location) assert.match(d.credit.line, /OpenStreetMap/); const notices = [d.credit.include_this_notice, ...(d.credit.include_these_notices ?? [])].filter(Boolean); if (['characters', 'heads'].includes(a.category) || a.name.startsWith('ojol_jacket')) assert.ok(notices.length, a.name)
       if (a.category === 'heads' && a.hero) assert.ok(notices.some(n => n.endsWith('LICENSE-ICT-FaceKit.txt')), a.name)
     }
     await refused('get_asset', { name: 'plastic_stol' }, /Did you mean .*plastic_stool/); await refused('get_asset', {}, /"name" is missing/)
