@@ -69,6 +69,12 @@ def hang(o, W, names):
         g = o.vertex_groups.new(name=names[b]); hit = (o4 == b) & (s > 0); i, k = np.nonzero(hit); v = s[i, k]; order = np.argsort(v, kind="stable"); i, v = i[order], v[order]; cut = np.flatnonzero(np.diff(v)) + 1
         for part, val in zip(np.split(i, cut), np.split(v, cut)): g.add(part.tolist(), int(val[0]) / 255, "REPLACE")
 def shares(bone, share, many): W = np.zeros((len(bone), many)); np.add.at(W, (np.repeat(np.arange(len(bone)), bone.shape[1]), bone.ravel()), share.ravel()); return W
+ONE = {"beret_side", "beret_top"},  # parts that are one surface with two pictures: where they meet the light must not break
+def seamless(V, T, M, kinds):
+    """Lets the parts of ONE share the points along their common line. M = the number of the material of every triangle, kinds = their names."""
+    T = np.array(T)
+    for group in ONE: on = np.isin(M, [i for i, k in enumerate(kinds) if k in group]); own = np.unique(T[on]); _, first, same = np.unique(np.round(np.asarray(V)[own] * 1e6).astype(np.int64), axis=0, return_index=True, return_inverse=True); to = np.arange(len(V)); to[own] = own[first][same.ravel()]; T[on] = to[T[on]]
+    return T
 def mesh(name, V, T, U, mats, M=None, N=None):
     """A mesh from arrays. N = directions of the points, where they are not those of the faces."""
     n = len(T); me = bpy.data.meshes.new(name); me.vertices.add(len(V)); me.vertices.foreach_set("co", np.asarray(V, F32).ravel()); me.loops.add(n * 3); me.loops.foreach_set("vertex_index", np.asarray(T, np.int32).ravel()); me.polygons.add(n); me.polygons.foreach_set("loop_start", np.arange(0, n * 3, 3, dtype=np.int32)); [me.materials.append(m) for m in (mats if isinstance(mats, (list, tuple)) else [mats])]
@@ -165,7 +171,7 @@ class Folk:
                 if isinstance(w, tuple): W[a:a + len(x[1]), w[0]] += 1 - w[2]; W[a:a + len(x[1]), w[1]] += w[2]
                 elif isinstance(w, np.ndarray): W[a:a + len(x[1])] = w
                 else: W[a:a + len(x[1]), w] = 1
-            o = mesh(f"{p.name}_{title}", V, T, U.clip(0, 1), mats, M); hang(o, W, names); things.append(o)
+            o = mesh(f"{p.name}_{title}", V, seamless(V, T, M, kinds), U.clip(0, 1), mats, M); hang(o, W, names); things.append(o)
         if p.hair:
             import hairdo
             style, colour, *_ = (*p.hair, None) if len(p.hair) == 1 else p.hair; o = hairdo.hairdo(style, p.group, p.cut(), colour or "#2a201b"); o.name = o.data.name = f"{p.name}_hair"; o.data.transform(__import__("mathutils").Matrix.Translation(Vector(p.eyes + hairdo.BONE[p.group]))); o.vertex_groups.new(name="head").add(list(range(len(o.data.vertices))), 1., "REPLACE"); things.append(o)

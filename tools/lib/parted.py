@@ -15,7 +15,7 @@ def built(name, things, size):
             if k in mats: continue
             q = pictures[k](size); mats[k] = folk.skin(k, *q[:3]) if isinstance(q, tuple) else q
             for a, v in (q[3] if isinstance(q, tuple) and len(q) > 3 else {}).items(): mats[k].node_tree.nodes["Principled BSDF"].inputs[a].default_value = v
-        at = np.cumsum([0] + [len(x[1]) for x in parts]); out.append(folk.mesh(title, np.concatenate([x[1] for x in parts]), np.concatenate([x[2] + a for x, a in zip(parts, at)]), np.concatenate([x[3] for x in parts]).clip(0, 1), [mats[k] for k in kinds], np.concatenate([np.full(len(x[2]), kinds.index(x[0])) for x in parts])))
+        at = np.cumsum([0] + [len(x[1]) for x in parts]); V, M = np.concatenate([x[1] for x in parts]), np.concatenate([np.full(len(x[2]), kinds.index(x[0])) for x in parts]); out.append(folk.mesh(title, V, folk.seamless(V, np.concatenate([x[2] + a for x, a in zip(parts, at)]), M, kinds), np.concatenate([x[3] for x in parts]).clip(0, 1), [mats[k] for k in kinds], M))
     return out
 def write(file, things, **how): bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in things]; bpy.ops.export_scene.gltf(filepath=file, export_format="GLB", use_selection=True, export_yup=True, export_apply=True, export_animations=False, **how)
 def save_hero(name, things):
@@ -58,6 +58,29 @@ def shoes(kind, apart=.012, **how):
         for name, V, T, U in one: X = np.column_stack([(-inner * V[:, 0] - x0 + apart) * side, -(V[:, 1] - y), V[:, 2] - low]); flip = (-inner * side) > 0; parts.append((name, X, T[:, ::-1] if flip else T, U[:, ::-1] if flip else U))
         pair.append((title, parts, pics))
     return pair
+def sandals(sole="#e8e6dd", under="#2f6fa8", strap="#2f6fa8", apart=.014):
+    """A pair of rubber sandals, side by side, the toes to the front."""
+    from trims import Sandals
+    u = dresser(lift=.014); s = Sandals(u.p.b, u.map, sole=sole, under=under, strap=strap); P = [(a, np.asarray(V, float), T, U) for a, V, T, U, _ in s.parts()]; n = len(P) // 2; f = u.map.fy; pics = dict(sandal=lambda size: s.picture(max(1024, size // 2)), sandal_strap=lambda size: s.strap_picture(max(1024, size // 2))); out = []
+    for title, parts, k in (("left", P[:n], 1), ("right", P[n:], -1)): t = math.atan2(f[0] * k, -f[1]); c, q = math.cos(t), math.sin(t); turn = np.array(((c, -q, 0), (q, c, 0), (0, 0, 1))); parts = [(a, V @ turn, T, U) for a, V, T, U in parts]; A = np.vstack([x[1] for x in parts]); lo, hi = A.min(0), A.max(0); o = np.array((-lo[0] + apart / 2 if k > 0 else -hi[0] - apart / 2, -(lo[1] + hi[1]) / 2, -lo[2])); out.append((title, [(a, V + o, T, U) for a, V, T, U in parts], pics))
+    return out
+def badges(name="BAYU P.", ground="#17171a", strap="#2a1f16", bars=2, light="#e2bd5c", dark="#5a1519"):
+    """The small things of a uniform, laid out on a table: name plate, pin, sleeve badge, two shoulder straps with their buttons, and four spare buttons."""
+    from kit import drawn, ranked, rounded, slab
+    from shoes import metal
+    from uniform import crest, name_face
+    fine = LEVEL[0] == 0; ring = lambda w, h, k=1., n=48: (lambda a: np.column_stack([np.sign(np.cos(a)) * np.abs(np.cos(a)) ** k * w, np.sign(np.sin(a)) * np.abs(np.sin(a)) ** k * h]) / 2)(np.arange(n if fine else 24) / (n if fine else 24) * 2 * math.pi); out = []
+    def lay(what, mat, O, thick, bevel, size, at, turn=0., bow=0., rings=()):
+        V, T = slab(O, thick, bevel, back=True, rings=rings); U = (V[:, :2] / size + .5).clip(.002, .998); V = V + np.column_stack([0 * V[:, :2], bow * (1 - (V[:, 1] / size[1] * 2) ** 2)]); q = math.radians(turn); c, s = math.cos(q), math.sin(q); return what, (mat, V @ np.array(((c, s, 0), (-s, c, 0), (0, 0, 1))) + (*at, 0), T, U[T])
+    w, h, long = .074, .018, .125; edge = np.array([(.023, -long / 2), (.0225, long / 2 - .020), (.0050, long / 2), (-.0050, long / 2), (-.0225, long / 2 - .020), (-.023, -long / 2)]); step = .004 if fine else .012; O = np.concatenate([a + (b - a) * np.linspace(0, 1, max(2, int(np.linalg.norm(b - a) / step)), endpoint=False)[:, None] for a, b in zip(edge, np.roll(edge, -1, 0))])
+    out += [lay("name_plate", "name_plate", rounded(w, h, .0012), .0016, .0004, (w, h), (-.066, -.048), 4), lay("pin", "pin", ring(.024, .024), .0018, .0005, (.024, .024), (-.013, -.077), -14), lay("sleeve_badge", "badge", ring(.062, .070, .62), .0018, .0006, (.062, .070), (-.066, .018), 7, .0016, (.92, .8, .64, .48, .32, .16))]
+    knob = np.array([(1., 0.), (1.02, .25), (.94, .55), (.72, .86), (.40, 1.), (.0001, 1.05)]); m = 28 if fine else 12; a = np.arange(m) / m * 2 * math.pi
+    for title, x, turn in (("shoulder_strap_1", .010, -5), ("shoulder_strap_2", .068, 6)):
+        from trims import grid
+        what, body = lay(title, "strap", O, .0020, .0005, (.046, long), (x, .010), turn, .0045, (.9, .75, .55, .35, .18)); q = math.radians(turn); y = long / 2 - .016; c = np.array((x - y * math.sin(q), .010 + y * math.cos(q), .0020 + .0045 * (1 - (y / long * 2) ** 2) - .0003)); V = np.concatenate([c + np.column_stack([np.cos(a) * .0055 * r, np.sin(a) * .0055 * r, np.full(m, z * .0030)]) for r, z in knob]); T = grid(len(knob), m); f = V[T]; T = T if np.cross(f[:, 1] - f[:, 0], f[:, 2] - f[:, 0])[:, 2].sum() > 0 else T[:, ::-1]; out.append((what, body, ("strap_button", V, T, np.full((len(T), 3, 2), .5))))
+    one = [("strap_button", np.concatenate([np.column_stack([x + np.cos(a) * .0055 * r, y + np.sin(a) * .0055 * r, np.full(m, z * .0030)]) for r, z in knob]), T, np.full((len(T), 3, 2), .5)) for x, y in ((.006, -.068), (.022, -.061), (.036, -.070), (.050, -.063))]
+    out.append(("buttons", *one)); pics = dict(name_plate=drawn(name_face(name, ground, "#f2eee2", h), round(w * 4000), round(h * 4000), .30, 0., .12, .5, mm=w * 1000), pin=drawn(lambda c: crest(c, light, dark, light), 200, 200, .28, .9, .35, mm=24.), badge=drawn(lambda c: crest(c, light, dark, dark), 248, 280, .82, 0., .25, 0., mm=62., thread=1), strap=ranked(strap, bars), strap_button=lambda n: metal("strap_button", "#a98a4a", .34))
+    return [(what, parts, pics) for what, *parts in out]
 def settled(parts, soft=()):
     """Tips something forwards or backwards until its foremost and its rearmost low points both touch the ground. soft = materials that bend instead, like a ribbon."""
     P = np.vstack([x[1] for x in parts if x[0] not in soft]); best = None
@@ -82,7 +105,7 @@ def songkok(lining="#1c1a20", **how):
     from trims import Songkok
     s = Songkok(*dresser().p.skull, **how); parts = [(a, np.asarray(V, float), T, U) for a, V, T, U, _ in s.parts(np.zeros(3), 0)]; wall, crown, band = parts; name = wall[0]
     return [("songkok", settled([wall, crown, band] + inside([("wall", *wall[1:]), ("crown", *crown[1:])], {"wall": "satin", "crown": "satin"}, .0016)[2:]), {name: s.picture, "satin": hats.bolt(lining, 600, 600, True, .4, 21, rough=.5, soft=.3)})]
-def belt(colour, high=.036, buckle="frame", metal="#b9b4a8", picture=None, thick=.0034, waist=(.160, .118)):
+def belt(colour, high=.036, buckle="frame", metal="#b9b4a8", picture=None, finish=(.30, 1., .35), thick=.0034, waist=(.160, .118)):
     """A buckled belt that stands on its edge. It is the belt of kit.py, around a plain form (half its width, half its depth) instead of trousers."""
     import kit
     from types import SimpleNamespace
@@ -94,7 +117,7 @@ def belt(colour, high=.036, buckle="frame", metal="#b9b4a8", picture=None, thick
     p = SimpleNamespace(); real = kit.Cloth, kit.rest; kit.Cloth, kit.rest = Form, lambda p, name, V, T, U, W: (name, np.asarray(V, float), T, U)
     try: parts = kit.belt(p, None, high, high, thick) + kit.buckle(p, buckle, picture=picture, size=(.046, high + .012) if buckle == "frame" else (.056, high + .006)) + (kit.keeper(p, .046) if buckle == "frame" else [])
     finally: kit.Cloth, kit.rest = real
-    return [("belt", settled(parts), dict(belt=kit.leather(colour, p.way["C"], high, holes=(4, 29, 54, 79) if buckle == "frame" else ()), buckle=(lambda n: bright("buckle", metal, .26)) if not picture else kit.drawn(picture, 56, 42, .30, 1., .35, mm=56., both=1)))]
+    return [("belt", settled(parts), dict(belt=kit.leather(colour, p.way["C"], high, holes=(4, 29, 54, 79) if buckle == "frame" else ()), buckle=(lambda n: bright("buckle", metal, .26)) if not picture else kit.drawn(picture, 56, round(high * 1000 + 6), *finish, mm=56., both=1)))]
 def spline(K, n):
     """A smooth way through the points K, with n steps of the same length."""
     K = np.asarray(K, float); E = np.vstack([2 * K[0] - K[1], K, 2 * K[-1] - K[-2]]); t = np.linspace(0, len(K) - 1 - 1e-9, n * 8); i = t.astype(int); f = (t - i)[:, None]; a, b, c, d = E[i], E[i + 1], E[i + 2], E[i + 3]; P = .5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f ** 2 + (3 * b - a - 3 * c + d) * f ** 3); far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; q = np.linspace(0, far[-1], n); return np.stack([np.interp(q, far, P[:, k]) for k in range(K.shape[1])], 1), q

@@ -94,6 +94,7 @@ def wrap(f, top, low, over=.30, loose=.02, start=.9, side=1, lean=0., narrow=.93
 def level(S, Q, z, who=None):
     """Where the edges of a body pass the height z. Its rings of points are farther apart than one would think, so counting points near a height finds none now and then."""
     E = np.concatenate([Q[:, [i, (i + 1) % 4]] for i in range(4)]); E = E if who is None else E[who[E].all(1)]; p, q = S[E[:, 0]], S[E[:, 1]]; k = (p[:, 2] - z) * (q[:, 2] - z) < 0; p, q = p[k], q[k]; return p + (q - p) * ((z - p[:, 2]) / (q[:, 2] - p[:, 2]))[:, None]
+UNDER = .032  # a gathered lower edge is folded inwards and ends this far above the band
 def trousers(f, top=.085, hem=.022, ease=.035, knee=.235, foot=.215, low=.016, shoes=0., slope=.022, gather=None, name="trousers"):
     """Trousers of four pieces, a seam on either side of each leg. top = how far the waistband lies above the hip bone, hem = height of the lower edge above the floor, ease = how much wider than the hips, knee, foot = half of the way around the leg there, low = how far the crotch hangs below the body, shoes = how high above the floor the legs are held at the beginning, so that they fall over the shoes, slope = how much higher the lower edge is in front, where it lies on the shoe, gather = height above the floor where a band draws the lower edge in around a boot: what the legs are longer than that hangs over it."""
     b, at = f.b, f.at; S = b.S; hip = float(b.j[at["pelvis"]][2]); mx = float(b.j[at["pelvis"]][0]); Z1 = hip + top; own = {s: f.main[:, [i for n, i in at.items() if n.startswith(("thigh", "calf", "foot", "ball")) and n.endswith("_" + s)]].sum(1) > .5 for s in "lr"}; body = f.arm < .3; k = body & (np.abs(b.V[:, 0] - float(b.J[at["pelvis"]][0])) < .0016) & (S[:, 2] > hip - .20) & (S[:, 2] < hip); zc = float(S[k][:, 2].min()) - low; I, R = zc - hem, Z1 - zc
@@ -105,7 +106,7 @@ def trousers(f, top=.085, hem=.022, ease=.035, knee=.235, foot=.215, low=.016, s
         for s, sg in (("l", 1), ("r", -1)):
             h = sg if front else -sg; names = ["hem", "out", "waist", "crotch", "in"]; edges = [(n, E[n]) for n in names] if h > 0 else [(n, (E[n] * (-1, 1))[::-1]) for n in ("hem", "in", "crotch", "waist", "out")]; inner = np.vstack([E["in"][::-1], E["crotch"][::-1][1:]]); outer = E["out"]
             def place(x, y, h=h, sg=sg, inner=inner, outer=outer, front=front, L=legs[s]):
-                a, c = np.interp(y, inner[:, 1], inner[:, 0]), np.interp(y, outer[:, 1], outer[:, 0]); u = np.clip((x * h - a) / np.maximum(c - a, 1e-6), 0, 1); z = hem + y; d = -1. if front else 1.; cx, cy, ax, ay = [np.interp(z, zl, L[:, i]) for i in range(4)]; g = .016; X = cx - sg * np.cos(np.pi * u) * (ax + g); Y = cy + d * np.sin(np.pi * u) * (ay + g); X = mx + sg * np.maximum(sg * (X - mx), .003); tx, ty, tw, td = [np.interp(z, zt, trunk[:, i]) for i in range(4)]; X2 = tx + sg * np.sin(np.pi / 2 * u) * (tw + g); Y2 = ty + d * np.cos(np.pi / 2 * u) * (td + g); q = ss(y, I - .015, I + .085); z = z + max(shoes - hem, 0) * np.clip(1 - y / (.62 * I), 0, 1); return np.stack([X + (X2 - X) * q, Y + (Y2 - Y) * q, z], 1)
+                a, c = np.interp(y, inner[:, 1], inner[:, 0]), np.interp(y, outer[:, 1], outer[:, 0]); u = np.clip((x * h - a) / np.maximum(c - a, 1e-6), 0, 1); z = hem + y; d = -1. if front else 1.; cx, cy, ax, ay = [np.interp(z, zl, L[:, i]) for i in range(4)]; g = .016 if gather is None else .016 + .012 * np.exp(-((y - .07) / .06) ** 2) - .012 * ss(y, UNDER * 1.1, UNDER * .8); X = cx - sg * np.cos(np.pi * u) * (ax + g); Y = cy + d * np.sin(np.pi * u) * (ay + g); X = mx + sg * np.maximum(sg * (X - mx), .003); tx, ty, tw, td = [np.interp(z, zt, trunk[:, i]) for i in range(4)]; X2 = tx + sg * np.sin(np.pi / 2 * u) * (tw + g); Y2 = ty + d * np.cos(np.pi / 2 * u) * (td + g); q = ss(y, I - .015, I + .085); lifted = lambda y: hem + y + max(shoes - hem, 0) * np.clip(1 - y / (.62 * I), 0, 1); z = lifted(y) if gather is None else np.where(y < UNDER, 2 * lifted(UNDER) - lifted(y), lifted(y)) - UNDER * ss(y, .25, 0); return np.stack([X + (X2 - X) * q, Y + (Y2 - Y) * q, z], 1)
             p = Piece(f"{'front' if front else 'back'}_{s}", edges, place); p.side, p.I, p.R, p.hem, p.Z1, p.mx, p.gather = sg, I, R, hem, Z1, mx, gather; pieces.append(p)
     seams = [((f"front_{s}", n), (f"back_{s}", n)) for s in "lr" for n in ("out", "in")] + [((f"{a}_l", "crotch"), (f"{a}_r", "crotch")) for a in ("front", "back")]; return pieces, seams
 def solid(V, T): T = np.asarray(T); return np.asarray(V, float), np.column_stack([T, T[:, 2]]) if T.shape[1] == 3 else T
@@ -157,10 +158,15 @@ def drape_shirt(f, pieces, seams, inner=(), size=.018, fine=None, soft=.018, gap
     for p in pieces: p.how.setdefault("stiff", stiff if p.name.startswith(("collar", "cuff", "fall")) else 1.)
     fine = (2 if LEVEL[0] == 0 else 1) if fine is None else fine
     return kept(f.b.name + "_shirt" + tag(*(length(np.vstack(p.edges))[-1] for p in pieces), fine, soft) + mark(f, inner), lambda: Garment(pieces, seams, size), lambda g: _drop_shirt(f, g, inner, fine, soft, gap, low, say))
+def folded_in(g):
+    """The points of trousers over boots that are folded inwards, up to the band that holds them."""
+    far = np.full(g.n, 9.)
+    for q, p in enumerate(g.pieces): who = np.flatnonzero(g.piece == q); np.minimum.at(far, g.who[who], away(g.flat[who], p.edges[p.names.index("hem")], False))
+    return np.flatnonzero(far < UNDER - .002) if g.pieces[0].gather else np.empty(0, int)
 def drape_trousers(f, pieces, seams, inner=(), size=.018, fine=None, soft=.020, gap=.002, say=0):
     """Sews trousers around the standing person and lets them fall from the waistband."""
     fine = (2 if LEVEL[0] == 0 else 1) if fine is None else fine
-    return kept(f.b.name + "_trousers" + tag(*(length(np.vstack(p.edges))[-1] for p in pieces), fine, soft, *([pieces[0].gather] if pieces[0].gather else [])) + mark(f, inner), lambda: Garment(pieces, seams, size), lambda g: _drop_trousers(f, g, inner, fine, soft, gap, say))
+    return kept(f.b.name + "_trousers" + tag(*(length(np.vstack(p.edges))[-1] for p in pieces), fine, soft, *([pieces[0].gather, UNDER, 4] if pieces[0].gather else [])) + mark(f, inner), lambda: Garment(pieces, seams, size), lambda g: _drop_trousers(f, g, inner, fine, soft, gap, say))
 def _drop_trousers(f, g, inner, fine, soft, gap, say):
     b, S, p0 = f.b, f.b.S, g.pieces[0]; body = [(S, b.Q[f.arm[b.Q].mean(1) < .4]), *inner]; k = f.arm < .3; box = (np.r_[S[k][:, :2].min(0) - .09, -.02], np.r_[S[k][:, :2].max(0) + .09, p0.Z1 + .08]); w = hull(S[k & (np.abs(S[:, 2] - p0.Z1) < .02)][:, :2])
     if inner: w = hull(np.concatenate([w] + [np.asarray(x[0])[(np.asarray(x[0])[:, 2] < p0.Z1 + .001) & (np.asarray(x[0])[:, 2] > p0.Z1 - .03)][:, :2] for x in inner]))
@@ -187,10 +193,13 @@ def _drop_trousers(f, g, inner, fine, soft, gap, say):
         deep = np.full(g.n, 9.)
         for q, p in enumerate(g.pieces): who = np.flatnonzero(g.piece == q); np.minimum.at(deep, g.who[who], away(g.flat[who], p.edges[p.names.index("waist")], False))
         up = np.flatnonzero(deep < .032); P = g.X[up].astype(float); e = unit(P[:, :2] - mid); r = np.array([((w - mid) @ q).max() for q in e]) + gap + .003; goal = np.column_stack([mid + e * r[:, None], p0.Z1 - deep[up]]).astype(F32)
-        if p0.gather:  # the band inside the lower edge
+        if p0.gather:  # the band that holds the lower edge, which is folded inwards so that the leg hangs over it
             edge = np.full(g.n, 9.)
-            for q, p in enumerate(g.pieces): who = np.flatnonzero(g.piece == q); np.minimum.at(edge, g.who[who], away(g.flat[who], p.edges[p.names.index("hem")], False))
-            for s in (1, -1): on = np.zeros(g.n, bool); on[g.who[side == s]] = True; i_ = np.flatnonzero(on & (edge < .016)); A = np.concatenate([np.asarray(v[0])[:, :3] for v in body]); h = hull(A[(np.abs(A[:, 2] - p0.gather) < .012) & (s * (A[:, 0] - p0.mx) > 0)][:, :2]); c = (h.min(0) + h.max(0)) / 2; e = unit(g.X[i_, :2].astype(float) - c); r = np.array([((h - c) @ q).max() for q in e]) + gap + .0015; up = np.r_[up, i_]; goal = np.vstack([goal, np.column_stack([c + e * r[:, None], p0.gather + edge[i_] * .6])]).astype(F32)
+            turn = np.zeros((g.n, 2))  # where around the boot every point belongs, so that the narrow end does not crumple
+            for q, p in enumerate(g.pieces):
+                who = np.flatnonzero(g.piece == q); far = away(g.flat[who], p.edges[p.names.index("hem")], False); np.minimum.at(edge, g.who[who], far); low = who[far < .06]; front = p.name.startswith("front"); h_ = p.side if front else -p.side; x = g.flat[low, 0] * h_; x = (x - x.min()) / np.ptp(x) * math.pi; turn[g.who[low]] = np.stack([-p.side * np.cos(x), (-1 if front else 1) * np.sin(x)], 1)
+            for s in (1, -1): on = np.zeros(g.n, bool); on[g.who[side == s]] = True; i_ = np.flatnonzero(on & (edge < UNDER - .004)); A = np.concatenate([np.asarray(v[0])[:, :3] for v in body]); h = hull(A[(np.abs(A[:, 2] - p0.gather) < .012) & (s * (A[:, 0] - p0.mx) > 0)][:, :2]); c = (h.min(0) + h.max(0)) / 2; e = unit(turn[i_]); r = np.array([((h - c) @ q).max() for q in e]) - .0050; up = np.r_[up, i_]; goal = np.vstack([goal, np.column_stack([c + e * r[:, None], p0.gather + UNDER - edge[i_]])]).astype(F32)
+            rooms.insert(1, (R, gap + .0065, np.flatnonzero((edge > UNDER + .006) & (edge < .13))))
         run = lambda m, first, rub=.35: g.settle(rooms, m, 2, start=.02 if i == 0 and first else .002, calm=.975 if i == 0 else .985, pull=.008 if i == 0 else .004, soft=soft, aim=(up, goal, .25), say=say, high=.9, rub=rub)
         if i == 0: run(n, True, .02); loosened(40); run(120, False, .05)
         else: loosened(30); run(n * 2 // 3, False, .15); loosened(20); run(n // 3, False)
@@ -198,6 +207,10 @@ def _drop_trousers(f, g, inner, fine, soft, gap, say):
         loosened(20)
         if caught[-1] < 12: break
         run(70, False)
+    if p0.gather:
+        for s in (1, -1):
+            on = np.zeros(g.n, bool); on[g.who[side == s]] = True; A = np.concatenate([np.asarray(v[0])[:, :3] for v in body]); h = hull(A[(np.abs(A[:, 2] - p0.gather) < .012) & (s * (A[:, 0] - p0.mx) > 0)][:, :2]); c = (h.min(0) + h.max(0)) / 2; d = g.X[:, :2].astype(float) - c; r, a = np.hypot(*d.T), np.arctan2(d[:, 1], d[:, 0]); leg = np.flatnonzero(on & (edge > UNDER + .004) & (g.X[:, 2] < p0.gather + UNDER + .02)); fold = np.flatnonzero(on & (edge < UNDER))
+            near = np.abs((a[fold][:, None] - a[leg][None] + math.pi) % (2 * math.pi) - math.pi) * r[leg][None] + .5 * np.abs(g.X[fold, 2][:, None] - g.X[leg, 2][None]); k = np.argpartition(near, 6, axis=1)[:, :6]; most = np.take_along_axis(np.broadcast_to(r[leg], near.shape), k, 1).min(1) - .0014 * ss(edge[fold], UNDER, UNDER - .010); g.X[fold, :2] = (c + d[fold] * np.minimum(1, most / np.maximum(r[fold], 1e-6))[:, None]).astype(g.X.dtype)
     print("FOLK trousers: points that were caught in folds:", caught); print("FOLK trousers", g.n, "points, threads longer by", [round(100 * q, 2) for q in g.strain()], "%", flush=True); return g
 def freed(f, g, rooms, rounds=30):
     """Cloth that got caught: folds that lie upside down on the body are pulled smooth, so that they can fall anew. rooms = (trunk, arms): sleeves are compared with the arms, everything else with the trunk. Gives the number of points that were caught."""

@@ -29,12 +29,12 @@ def ironed(g, f, gap=.0022, turns=6):
         for q in i: x, m, _, _ = tree.find_nearest(Vector(g.X[q].tolist())); x, m = np.array(x), np.array(m); d = float((g.X[q] - x) @ m); g.X[q] += (m * (max(gap - d, 0) - max(d - .012, 0) * .5)).astype(F32)
         g.smooth(3, .5, bad * flat_)
     print("FOLK pleats on the shoulders:", count, flush=True); return g
-def cleared(g, f, parts, gap=.0024, steps=120, top=.34):
-    """The hems of trousers fall once more, over the true shape of the shoes with their laces and heels, so that nothing looks through the cloth. Laces are thinner than the threads of the cloth lie apart, so they count as thicker than they are. parts = [(points, triangles)] of the standing person."""
+def cleared(g, f, parts, gap=.0024, steps=120, top=.34, hold=()):
+    """The hems of trousers fall once more, over the true shape of the shoes with their laces and heels, so that nothing looks through the cloth. Laces are thinner than the threads of the cloth lie apart, so they count as thicker than they are. parts = [(points, triangles)] of the standing person; hold = points that stay where they are, because the leg hides them."""
     stout = .0024 * np.vstack([np.zeros((1, 3)), np.eye(3), -np.eye(3)]); solids = [(f.b.S, f.b.Q)]; side = [float(v[:, 0].mean()) > 0 for v, _ in parts]
     for q in (True, False):
         P = np.concatenate([np.vstack([v, v[t].mean(1)]) if len(v) > 400 else np.concatenate([v + o for o in stout]) for (v, t), s in zip(parts, side) if s == q]); c = f.b.j[f.at["foot_l" if q else "foot_r"]][:2]; solids.append(filled(P, c, 200, .004))
-    X = g.X[g.X[:, 2] < top]; R = around_all(solids, .004, (np.r_[X[:, :2].min(0) - .05, X[:, 2].min() - .05], np.r_[X[:, :2].max(0) + .05, top + .03]), .025); fixed = np.flatnonzero(g.X[:, 2] > top - .02); inside = int((R(g.X[g.X[:, 2] < top - .02])[0] < 0).sum()); pressed(g, fixed, lambda: g.settle([(R, gap, None)], steps, 2, soft=.022, start=.004, calm=.97)); g.V[:] = 0
+    X = g.X[g.X[:, 2] < top]; R = around_all(solids, .004, (np.r_[X[:, :2].min(0) - .05, X[:, 2].min() - .05], np.r_[X[:, :2].max(0) + .05, top + .03]), .025); fixed = np.union1d(np.flatnonzero(g.X[:, 2] > top - .02), np.asarray(hold, int)); inside = int((R(g.X[g.X[:, 2] < top - .02])[0] < 0).sum()); pressed(g, fixed, lambda: g.settle([(R, gap, None)], steps, 2, soft=.022, start=.004, calm=.97)); g.V[:] = 0
     print("FOLK hems in the shoes, before and after:", inside, int((R(g.X[g.X[:, 2] < top - .02])[0] < 0).sum()), flush=True); return g
 def coat(f, ease=.24, long=.80, sleeve=1.03, wide=.29, fit=.35, deep=.30, lap=.018, away=.0, neck=.012, drop=.016, room=.014):
     """The pieces of a coat. deep = from the shoulder down to where the lapels break and the first button sits, lap = how far a front reaches over the middle, away = how far the fronts are cut back at the hem, room = how far from the body it begins to fall."""

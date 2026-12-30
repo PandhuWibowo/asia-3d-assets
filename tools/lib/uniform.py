@@ -9,12 +9,20 @@ from limbs import Map
 from shoes import Shoes
 from solid import LEVEL
 from tailor import cleared, coat, drape_coat, ironed, lapels
-from wardrobe import drape_shirt, drape_trousers, filled, four, hull, shirt, ss, trousers
+from wardrobe import drape_shirt, drape_trousers, filled, folded_in, four, hull, shirt, ss, trousers
 def crest(c, light, dark, ground=None):
     """An invented emblem: a rising sun over three waves, inside a ring."""
     w, h = c.w, c.h; x, y = w / 2, h / 2; r = min(w, h) / 2; ground and c.rect(0, 0, w, h, ground); c.oval(x, y, r * .97, r * .97, light); c.oval(x, y, r * .86, r * .86, dark); c.rays(x, y - r * .05, r * .74, 11, light); c.oval(x, y - r * .05, r * .36, r * .36, dark); c.oval(x, y - r * .05, r * .28, r * .28, light)
     t = np.linspace(-math.pi + math.asin(.30 / .86), -math.asin(.30 / .86), 60); c.fan(np.c_[x + r * .86 * np.cos(t), y + r * .86 * np.sin(t)], dark)  # the sea, in front of the lower rays
     for k in range(3): low = .37 + .145 * k; wide = math.sqrt(.76 ** 2 - low ** 2); c.line([(x + r * a, y - r * low + r * .026 * math.cos(a * 15 + math.pi * k)) for a in np.linspace(-wide, wide, 60)], r * .05, light)
+def pressed(light="#7b7c69", dark="#5c5d4e"):
+    """The face of a plain plate buckle of painted steel: a raised rim, two ribs, and a rivet in every corner."""
+    def draw(c):
+        w, h = c.w, c.h; c.rect(0, 0, w, h, light); c.rect(4, 4, w - 4, h - 4, dark)
+        for y in (.39, .61): c.line([(11, h * y), (w - 11, h * y)], 3.4, light)
+        for x in (8.5, w - 8.5): [c.oval(x, y, 1.9, 1.9, light) for y in (9, h - 9)]
+    return draw
+def name_face(text, ground="#17171a", ink="#f2eee2", h=.018): return lambda c: (c.rect(0, 0, c.w, c.h, ground), c.rect(3, 3, c.w - 3, c.h - 3, ink), c.rect(4, 4, c.w - 4, c.h - 4, ground), c.text(text, c.w / 2, c.h / 2, 40 * h / .018, ink, .02, fit=c.w * .86))
 def staff_face(ribbon, name, role, slot=False):
     """What is printed on a staff card. slot = the hole for the hook."""
     def draw(c): w, h = c.w, c.h; c.rect(0, 0, w, h, "#f6f4ee"); c.rect(0, h * (.79 if slot else .80), w, h, ribbon); c.text("KARTU STAF", w / 2, h * (.862 if slot else .90), h * .062, "#ffffff", .02, fit=w * .8); x0, x1, y0, y1 = w * .29, w * .71, h * .40, h * .75; c.rect(x0, y0, x1, y1, "#c9d6df"); c.oval(w / 2, y0 + (y1 - y0) * .60, (x1 - x0) * .20, (y1 - y0) * .22, "#a87f5f"); c.oval(w / 2, y0 + (y1 - y0) * .72, (x1 - x0) * .22, (y1 - y0) * .13, "#1b1512"); c.fan([(x0 + 4, y0), (x1 - 4, y0), (x1 - 14, y0 + (y1 - y0) * .26), (w / 2, y0 + (y1 - y0) * .36), (x0 + 14, y0 + (y1 - y0) * .26)], "#a08152"); c.text(name, w / 2, h * .315, h * .052, "#1a1a1c", .03, fit=w * .84); c.text(role, w / 2, h * .235, h * .040, "#555555", .0, fit=w * .7); c.bars(w * .24, h * .06, w * .52, h * .09, 5); slot and c.rect(w * .39, h * .926, w * .61, h * .952, "#3b3b3e")
@@ -43,16 +51,16 @@ class Uniform:
         if tuck: X = g.X[(g.X[:, 2] < u.waist + .03) & trunk(g)]; k = (f.arm < .3) & (np.abs(p.b.S[:, 2] - u.waist) < .02); u.under.append(filled(X[np.abs(X[:, 0]) < .30].astype(float), p.b.S[k][:, :2].mean(0)))
         return u
     def trousers(u, colour, pattern=None, twill=True, hem=.050, thread=.50, **how):
-        p, f = u.p, u.f; how.setdefault("shoes", how.get("gather") or (.100 if u.feet else 0.)); P, S = trousers(f, top=HIGH, hem=hem, **how); g = drape_trousers(f, P, S, inner=[*u.under, *u.feet]); u.feet and cleared(g, f, u.seen); lines = []
+        p, f = u.p, u.f; how.setdefault("shoes", how.get("gather") or (.100 if u.feet else 0.)); P, S = trousers(f, top=HIGH, hem=hem, **how); g = drape_trousers(f, P, S, inner=[*u.under, *u.feet]); u.feet and cleared(g, f, u.seen, hold=folded_in(g)); lines = []
         for s, sg in (("l", 1), ("r", -1)): fr = [x for x in P if x.name == f"front_{s}"][0]; w = fr.edges[fr.names.index("waist")]; o = fr.edges[fr.names.index("out")]; o = o if o[0, 1] > o[-1, 1] else o[::-1]; top = o[0]; low = o[np.argmin(np.abs(o[:, 1] - (top[1] - .165)))]; inn = np.sign(w[:, 0].mean() - top[0]) or -sg; lines += [(fr.name, [top + (inn * .030, -.004), low + (inn * .002, 0)]), (fr.name, [top + (inn * .036, -.004), low + (inn * .008, 0)])]
         c = p.wear(g, "trousers", turned=[(x.name, "hem") for x in P], hem=.030); c["paint"] = dict(pattern=pattern or cloths.even_colour(colour), thread=thread, twill=twill, slub=.25, crumple=.14, rough=.88, seed=11, stitches=lines); u.legs = c; return u
-    def belt(u, colour="#15120f", high=.036, buckle="frame", metal="#b9b4a8", picture=None, loops=True, thick=.0034):
+    def belt(u, colour="#15120f", high=.036, buckle="frame", metal="#b9b4a8", picture=None, finish=(.30, 1., .35), loops=True, thick=.0034):
         from kit import belt, buckle as clasp, keeper
         from shoes import metal as bright
-        p = u.p; parts = belt(p, u.legs, u.waist - .004, high, thick); parts += clasp(p, buckle, picture=picture, size=(.046, high + .012) if buckle == "frame" else (.056, high + .006)); parts += keeper(p, .046) if buckle == "frame" else []; loops and kit.loops(p, u.legs); return u.add("belt", parts, dict(belt=leather(colour, p.way["C"], high, holes=(4, 29, 54, 79) if buckle == "frame" else ()), buckle=(lambda n: bright("buckle", metal, .26)) if not picture else drawn(picture, 56, 42, .30, 1., .35, mm=56., both=1)))
+        p = u.p; parts = belt(p, u.legs, u.waist - .004, high, thick); parts += clasp(p, buckle, picture=picture, size=(.046, high + .012) if buckle == "frame" else (.056, high + .006)); parts += keeper(p, .046) if buckle == "frame" else []; loops and kit.loops(p, u.legs); return u.add("belt", parts, dict(belt=leather(colour, p.way["C"], high, holes=(4, 29, 54, 79) if buckle == "frame" else ()), buckle=(lambda n: bright("buckle", metal, .26)) if not picture else drawn(picture, 56, round(high * 1000 + 6), *finish, mm=56., both=1)))
     def straps(u, colour, picture=None, wide=.046): parts = kit.straps(u.p, u.top_, wide); spots = [x[5] for x in parts]; s = [kit.stud(u.p, q, .0055, "strap_button") for q in spots]; return u.add("straps", [x[:5] for x in parts] + s, dict(strap=picture or twilled(colour, wide * 1000), strap_button=lambda n: metal("strap_button", "#a98a4a", .34)))
     def name(u, text, ground="#17171a", ink="#f2eee2", side=-1, w=.074, h=.018):
-        x0, x1, y1, L = u.pocket; a = kit.plate(u.p, Cloth(u.top_), "front", side * (x0 + x1) / 2, y1 + .030 + h / 2, w, h, "name_plate", .0016); draw = lambda c: (c.rect(0, 0, c.w, c.h, ground), c.rect(3, 3, c.w - 3, c.h - 3, ink), c.rect(4, 4, c.w - 4, c.h - 4, ground), c.text(text, c.w / 2, c.h / 2, 40 * h / .018, ink, .02, fit=c.w * .86)); return u.add("name_plate", [a], dict(name_plate=drawn(draw, round(w * 4000), round(h * 4000), .30, 0., .12, .5, mm=w * 1000)))
+        x0, x1, y1, L = u.pocket; a = kit.plate(u.p, Cloth(u.top_), "front", side * (x0 + x1) / 2, y1 + .030 + h / 2, w, h, "name_plate", .0016); draw = name_face(text, ground, ink, h); return u.add("name_plate", [a], dict(name_plate=drawn(draw, round(w * 4000), round(h * 4000), .30, 0., .12, .5, mm=w * 1000)))
     def pin(u, draw, side=1, size=.024): x0, x1, y1, L = u.pocket; t = np.linspace(0, 2 * math.pi, 41)[:-1] if LEVEL[0] == 0 else np.linspace(0, 2 * math.pi, 17)[:-1]; a = kit.plate(u.p, Cloth(u.top_), "front", side * (x0 + x1) / 2, y1 + .030 + size / 2, size, size, "pin", .0018, outline=np.column_stack([np.cos(t), np.sin(t)]) / 2); return u.add("pin", [a], dict(pin=drawn(draw, 200, 200, .28, .9, .35, mm=size * 1000)))
     def badge(u, draw, side="l", size=(.062, .070), down=.085, shape=None):
         """A sewn badge on the upper sleeve."""
