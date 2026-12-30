@@ -4,13 +4,13 @@
   "category": "clothing",
   "style": "buckled, with keeper and a steel frame buckle",
   "size_m": {
-    "length": 0.243,
+    "length": 0.244,
     "width": 0.329,
     "height": 0.052
   },
-  "triangles": 1792,
-  "triangles_lod1": 751,
-  "triangles_lod2": 250,
+  "triangles": 1864,
+  "triangles_lod1": 782,
+  "triangles_lod2": 260,
   "parts": [
     "belt"
   ],

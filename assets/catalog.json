@@ -3177,13 +3177,13 @@
     "category": "clothing",
     "style": "buckled, with keeper and a steel frame buckle",
     "size_m": {
-      "length": 0.243,
+      "length": 0.244,
       "width": 0.329,
       "height": 0.052
     },
-    "triangles": 1792,
-    "triangles_lod1": 751,
-    "triangles_lod2": 250,
+    "triangles": 1864,
+    "triangles_lod1": 782,
+    "triangles_lod2": 260,
     "parts": [
       "belt"
     ],
@@ -3193,9 +3193,9 @@
     ],
     "folder": "assets/clothing/belt_brown",
     "files": {
-      "belt_brown.glb": 1976628,
-      "belt_brown_lod1.glb": 203480,
-      "belt_brown_lod2.glb": 46948
+      "belt_brown.glb": 1982740,
+      "belt_brown_lod1.glb": 205360,
+      "belt_brown_lod2.glb": 47732
     }
   },
   {
