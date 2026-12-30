@@ -4151,6 +4151,18 @@
     "files": {
       "hair_bob.glb": 2258180,
       "hair_bob_lod1.glb": 1538816
+    },
+    "hero": {
+      "triangles": 298638,
+      "release": "hero",
+      "files": {
+        "8k": 55245696,
+        "4k": 32000516,
+        "2k": 24707952,
+        "1k": 22356024
+      },
+      "web": 7327432,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/hair_bob_hero_{size}.glb"
     }
   },
   {
