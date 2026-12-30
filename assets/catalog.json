@@ -11154,6 +11154,106 @@
     }
   },
   {
+    "name": "suv_wheel",
+    "title": "SUV wheel",
+    "category": "parts",
+    "style": "Cast wheel, 18 inch, five pairs of polished blades with dark fins between them, invented make",
+    "size_m": {
+      "length": 0.237,
+      "width": 0.716,
+      "height": 0.716
+    },
+    "triangles": 67204,
+    "parts": [
+      "wheel",
+      "tyre",
+      "nuts",
+      "cap"
+    ],
+    "material": [
+      "alloy_cut",
+      "alloy_dark",
+      "cap_black",
+      "cap_ring",
+      "fin_black",
+      "lead",
+      "nut_steel",
+      "tyre",
+      "valve_cap",
+      "valve_rubber"
+    ],
+    "mounts": [
+      {
+        "on": "electric_suv",
+        "spot": "left_front",
+        "position": [
+          0.782,
+          -0.0,
+          1.35
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "electric_suv",
+        "spot": "right_front",
+        "position": [
+          -0.782,
+          -0.0,
+          1.35
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "electric_suv",
+        "spot": "left_rear",
+        "position": [
+          0.782,
+          -0.0,
+          -1.27
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "electric_suv",
+        "spot": "right_rear",
+        "position": [
+          -0.782,
+          -0.0,
+          -1.27
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 25320,
+    "triangles_lod2": 8954,
+    "folder": "assets/parts/suv_wheel",
+    "files": {
+      "suv_wheel.glb": 2433056,
+      "suv_wheel_lod1.glb": 1025964,
+      "suv_wheel_lod2.glb": 345456
+    }
+  },
+  {
     "name": "camera_battery_handle",
     "title": "Battery handle for a pocket camera",
     "category": "products",
