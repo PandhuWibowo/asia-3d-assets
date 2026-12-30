@@ -1,12 +1,12 @@
 # Catalog
 
-244 models in 17 categories, all of them GLB files at real size. 206 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+245 models in 17 categories, all of them GLB files at real size. 206 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
 | [Buildings](#buildings) | 34 | 34 |
 | [Characters](#characters) | 23 | 1 |
-| [Clothing](#clothing) | 9 | 0 |
+| [Clothing](#clothing) | 10 | 0 |
 | [Furniture](#furniture) | 9 | 9 |
 | [Gear](#gear) | 10 | 10 |
 | [Hair](#hair) | 11 | 11 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **244** | **206** |
+| **Total** | **245** | **206** |
 
 ## Buildings
 
@@ -94,6 +94,7 @@
 
 | | Name | Triangles | File |
 |---|---|---|---|
+| <img src="assets/clothing/beret/preview.png" width="220"> | Beret, green | 5,908 | [beret.glb](assets/clothing/beret/beret.glb) (1.7 MB) |
 | <img src="assets/clothing/combat_boots/preview.png" width="220"> | Combat boots | 36,480 | [combat_boots.glb](assets/clothing/combat_boots/combat_boots.glb) (2.2 MB) |
 | <img src="assets/clothing/leather_shoes_black/preview.png" width="220"> | Leather shoes, black | 24,456 | [leather_shoes_black.glb](assets/clothing/leather_shoes_black/leather_shoes_black.glb) (1.8 MB) |
 | <img src="assets/clothing/leather_shoes_brown/preview.png" width="220"> | Leather shoes, brown | 24,456 | [leather_shoes_brown.glb](assets/clothing/leather_shoes_brown/leather_shoes_brown.glb) (1.8 MB) |

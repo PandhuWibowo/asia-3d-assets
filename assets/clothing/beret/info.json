@@ -1,0 +1,26 @@
+{
+  "name": "beret",
+  "title": "Beret, green",
+  "category": "clothing",
+  "style": "felted wool with a leather edge, the badge is invented",
+  "size_m": {
+    "length": 0.272,
+    "width": 0.227,
+    "height": 0.086
+  },
+  "triangles": 5908,
+  "triangles_lod1": 2480,
+  "triangles_lod2": 826,
+  "parts": [
+    "beret"
+  ],
+  "material": [
+    "beret_badge",
+    "beret_edge",
+    "beret_ribbon",
+    "beret_side",
+    "beret_top",
+    "satin_side",
+    "satin_top"
+  ]
+}
