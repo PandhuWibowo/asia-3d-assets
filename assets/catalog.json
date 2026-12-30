@@ -3620,9 +3620,9 @@
       "width": 0.221,
       "height": 0.058
     },
-    "triangles": 5168,
-    "triangles_lod1": 2168,
-    "triangles_lod2": 720,
+    "triangles": 5312,
+    "triangles_lod1": 2230,
+    "triangles_lod2": 742,
     "parts": [
       "left",
       "right"
@@ -3633,9 +3633,9 @@
     ],
     "folder": "assets/clothing/rubber_sandals",
     "files": {
-      "rubber_sandals.glb": 841144,
-      "rubber_sandals_lod1.glb": 231308,
-      "rubber_sandals_lod2.glb": 117268
+      "rubber_sandals.glb": 840092,
+      "rubber_sandals_lod1.glb": 231848,
+      "rubber_sandals_lod2.glb": 117664
     }
   },
   {
