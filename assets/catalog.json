@@ -3588,6 +3588,18 @@
       "songkok.glb": 1921156,
       "songkok_lod1.glb": 196240,
       "songkok_lod2.glb": 62328
+    },
+    "hero": {
+      "triangles": 10240,
+      "release": "hero-2",
+      "files": {
+        "8k": 95045272,
+        "4k": 25464628,
+        "2k": 5548016,
+        "1k": 1322484
+      },
+      "web": 374696,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/songkok_hero_{size}.glb"
     }
   },
   {
