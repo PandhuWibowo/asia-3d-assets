@@ -1,0 +1,44 @@
+{
+  "name": "motorcycle_carburettor",
+  "title": "Carburettor",
+  "category": "parts",
+  "style": "With its bent pipe, float bowl, and rubber sleeve",
+  "size_m": {
+    "length": 0.06,
+    "width": 0.185,
+    "height": 0.186
+  },
+  "triangles": 3812,
+  "parts": [
+    "carburettor"
+  ],
+  "material": [
+    "bolt",
+    "cable_black",
+    "cast_silver",
+    "plastic",
+    "rubber",
+    "zinc"
+  ],
+  "mounts": [
+    {
+      "on": "underbone_motorcycle",
+      "position": [
+        0.0002,
+        0.39891,
+        0.13094
+      ],
+      "rotation": [
+        -0.028621,
+        0.706723,
+        -0.02328,
+        0.706527
+      ]
+    }
+  ],
+  "inside": [
+    "motorcycle_engine"
+  ],
+  "triangles_lod1": 1660,
+  "triangles_lod2": 586
+}

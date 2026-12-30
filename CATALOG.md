@@ -1,6 +1,6 @@
 # Catalog
 
-285 models in 17 categories, all of them GLB files at real size. 230 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+286 models in 17 categories, all of them GLB files at real size. 230 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 46 | 25 |
+| [Parts](#parts) | 47 | 25 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **285** | **230** |
+| **Total** | **286** | **230** |
 
 ## Buildings
 
@@ -288,6 +288,7 @@
 | <img src="assets/parts/bus_wheel_rear/preview.png" width="220"> | Bus rear wheels | 147,208 | [bus_wheel_rear.glb](assets/parts/bus_wheel_rear/bus_wheel_rear.glb) (5.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_1k.glb) |
 | <img src="assets/parts/motorcycle_brake_caliper/preview.png" width="220"> | Motorcycle brake caliper | 4,948 | [motorcycle_brake_caliper.glb](assets/parts/motorcycle_brake_caliper/motorcycle_brake_caliper.glb) (0.2 MB) |
 | <img src="assets/parts/motorcycle_brake_disc/preview.png" width="220"> | Motorcycle brake disc | 5,720 | [motorcycle_brake_disc.glb](assets/parts/motorcycle_brake_disc/motorcycle_brake_disc.glb) (0.2 MB) |
+| <img src="assets/parts/motorcycle_carburettor/preview.png" width="220"> | Carburettor | 3,812 | [motorcycle_carburettor.glb](assets/parts/motorcycle_carburettor/motorcycle_carburettor.glb) (0.2 MB) |
 | <img src="assets/parts/motorcycle_engine/preview.png" width="220"> | Motorcycle engine | 36,050 | [motorcycle_engine.glb](assets/parts/motorcycle_engine/motorcycle_engine.glb) (1.5 MB) |
 | <img src="assets/parts/motorcycle_exhaust/preview.png" width="220"> | Motorcycle exhaust | 19,361 | [motorcycle_exhaust.glb](assets/parts/motorcycle_exhaust/motorcycle_exhaust.glb) (0.6 MB) |
 | <img src="assets/parts/motorcycle_fairing/preview.png" width="220"> | Motorcycle fairing | 51,162 | [motorcycle_fairing.glb](assets/parts/motorcycle_fairing/motorcycle_fairing.glb) (1.7 MB) |
