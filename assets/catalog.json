@@ -10118,6 +10118,18 @@
       "motorcycle_exhaust.glb": 581984,
       "motorcycle_exhaust_lod1.glb": 108560,
       "motorcycle_exhaust_lod2.glb": 58456
+    },
+    "hero": {
+      "triangles": 78107,
+      "release": "hero-2",
+      "files": {
+        "8k": 25476688,
+        "4k": 9393396,
+        "2k": 4854216,
+        "1k": 3678360
+      },
+      "web": 369348,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_exhaust_hero_{size}.glb"
     }
   },
   {
@@ -10275,6 +10287,18 @@
       "motorcycle_fork.glb": 728584,
       "motorcycle_fork_lod1.glb": 372524,
       "motorcycle_fork_lod2.glb": 176276
+    },
+    "hero": {
+      "triangles": 195052,
+      "release": "hero-2",
+      "files": {
+        "8k": 34604916,
+        "4k": 16551760,
+        "2k": 11102656,
+        "1k": 9532224
+      },
+      "web": 795768,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_fork_hero_{size}.glb"
     }
   },
   {
@@ -10477,6 +10501,18 @@
       "motorcycle_mirrors.glb": 220984,
       "motorcycle_mirrors_lod1.glb": 111948,
       "motorcycle_mirrors_lod2.glb": 43192
+    },
+    "hero": {
+      "triangles": 69152,
+      "release": "hero-2",
+      "files": {
+        "8k": 25341296,
+        "4k": 9757084,
+        "2k": 5238352,
+        "1k": 4035420
+      },
+      "web": 501984,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_mirrors_hero_{size}.glb"
     }
   },
   {
@@ -10852,6 +10888,18 @@
       "motorcycle_tail_light.glb": 117136,
       "motorcycle_tail_light_lod1.glb": 52076,
       "motorcycle_tail_light_lod2.glb": 28400
+    },
+    "hero": {
+      "triangles": 71849,
+      "release": "hero-2",
+      "files": {
+        "8k": 24462780,
+        "4k": 8749828,
+        "2k": 4173052,
+        "1k": 2964496
+      },
+      "web": 369236,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_tail_light_hero_{size}.glb"
     }
   },
   {
