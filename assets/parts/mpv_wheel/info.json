@@ -1,0 +1,93 @@
+{
+  "name": "mpv_wheel",
+  "title": "MPV wheel",
+  "category": "parts",
+  "style": "Cast wheel, 20 inch, ten pairs of polished spokes, invented make",
+  "size_m": {
+    "length": 0.257,
+    "width": 0.74,
+    "height": 0.74
+  },
+  "triangles": 66172,
+  "parts": [
+    "wheel",
+    "tyre",
+    "nuts",
+    "cap"
+  ],
+  "material": [
+    "alloy_cut",
+    "alloy_dark",
+    "cap_black",
+    "cap_ring",
+    "lead",
+    "nut_steel",
+    "tyre",
+    "valve_cap",
+    "valve_rubber"
+  ],
+  "mounts": [
+    {
+      "on": "luxury_mpv",
+      "spot": "left_front",
+      "position": [
+        0.775,
+        0.0,
+        1.53
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "luxury_mpv",
+      "spot": "right_front",
+      "position": [
+        -0.775,
+        0.0,
+        1.53
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "luxury_mpv",
+      "spot": "left_rear",
+      "position": [
+        0.775,
+        0.0,
+        -1.47
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "luxury_mpv",
+      "spot": "right_rear",
+      "position": [
+        -0.775,
+        0.0,
+        -1.47
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 26016,
+  "triangles_lod2": 8940
+}
