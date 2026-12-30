@@ -3208,9 +3208,9 @@
       "width": 0.329,
       "height": 0.052
     },
-    "triangles": 2244,
-    "triangles_lod1": 941,
-    "triangles_lod2": 314,
+    "triangles": 2460,
+    "triangles_lod1": 1032,
+    "triangles_lod2": 344,
     "parts": [
       "belt"
     ],
@@ -3220,9 +3220,9 @@
     ],
     "folder": "assets/clothing/belt_field",
     "files": {
-      "belt_field.glb": 1812980,
-      "belt_field_lod1.glb": 189312,
-      "belt_field_lod2.glb": 46296
+      "belt_field.glb": 1820000,
+      "belt_field_lod1.glb": 193536,
+      "belt_field_lod2.glb": 48216
     }
   },
   {
