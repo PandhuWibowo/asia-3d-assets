@@ -4223,6 +4223,18 @@
     "files": {
       "hair_curly_fringe.glb": 1478860,
       "hair_curly_fringe_lod1.glb": 1215172
+    },
+    "hero": {
+      "triangles": 343600,
+      "release": "hero-2",
+      "files": {
+        "8k": 59680840,
+        "4k": 35582812,
+        "2k": 27811624,
+        "1k": 25300124
+      },
+      "web": 8302616,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/hair_curly_fringe_hero_{size}.glb"
     }
   },
   {
@@ -4367,6 +4379,18 @@
     "files": {
       "hair_textured_fringe.glb": 1330356,
       "hair_textured_fringe_lod1.glb": 1074912
+    },
+    "hero": {
+      "triangles": 300600,
+      "release": "hero-2",
+      "files": {
+        "8k": 55505644,
+        "4k": 32261388,
+        "2k": 24968360,
+        "1k": 22616376
+      },
+      "web": 7413696,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/hair_textured_fringe_hero_{size}.glb"
     }
   },
   {
@@ -4383,6 +4407,18 @@
     "files": {
       "hair_wavy_long.glb": 2395340,
       "hair_wavy_long_lod1.glb": 1673412
+    },
+    "hero": {
+      "triangles": 333120,
+      "release": "hero",
+      "files": {
+        "8k": 58788580,
+        "4k": 34689816,
+        "2k": 26918344,
+        "1k": 24406928
+      },
+      "web": 8056320,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/hair_wavy_long_hero_{size}.glb"
     }
   },
   {
