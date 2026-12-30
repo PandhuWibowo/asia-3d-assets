@@ -3723,6 +3723,41 @@
     }
   },
   {
+    "name": "uniform_badges",
+    "title": "Uniform badges and straps",
+    "category": "clothing",
+    "style": "name plate, pin, sleeve badge, shoulder straps, and buttons, all invented",
+    "size_m": {
+      "length": 0.162,
+      "width": 0.201,
+      "height": 0.007
+    },
+    "triangles": 2608,
+    "triangles_lod1": 1088,
+    "triangles_lod2": 359,
+    "parts": [
+      "name_plate",
+      "pin",
+      "sleeve_badge",
+      "shoulder_strap_1",
+      "shoulder_strap_2",
+      "buttons"
+    ],
+    "material": [
+      "badge",
+      "name_plate",
+      "pin",
+      "strap",
+      "strap_button"
+    ],
+    "folder": "assets/clothing/uniform_badges",
+    "files": {
+      "uniform_badges.glb": 1460684,
+      "uniform_badges_lod1.glb": 290904,
+      "uniform_badges_lod2.glb": 274312
+    }
+  },
+  {
     "name": "filing_cabinet",
     "category": "furniture",
     "title": "Filing cabinet",
