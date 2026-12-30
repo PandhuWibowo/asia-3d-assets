@@ -3531,6 +3531,34 @@
     }
   },
   {
+    "name": "staff_card_blue",
+    "title": "Staff card on a blue ribbon",
+    "category": "clothing",
+    "style": "card, hook, and woven ribbon, the name is invented",
+    "size_m": {
+      "length": 0.453,
+      "width": 0.172,
+      "height": 0.016
+    },
+    "triangles": 2564,
+    "triangles_lod1": 1076,
+    "triangles_lod2": 357,
+    "parts": [
+      "staff_card"
+    ],
+    "material": [
+      "card",
+      "hook",
+      "ribbon"
+    ],
+    "folder": "assets/clothing/staff_card_blue",
+    "files": {
+      "staff_card_blue.glb": 299044,
+      "staff_card_blue_lod1.glb": 165860,
+      "staff_card_blue_lod2.glb": 149888
+    }
+  },
+  {
     "name": "filing_cabinet",
     "category": "furniture",
     "title": "Filing cabinet",
