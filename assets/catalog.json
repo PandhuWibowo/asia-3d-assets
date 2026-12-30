@@ -4418,6 +4418,33 @@
     }
   },
   {
+    "name": "paper_sheet",
+    "title": "Old sheet of paper",
+    "category": "gear",
+    "style": "blank, torn edges, two curled corners",
+    "notes": "The side to write on fills the left half of the picture, so your own map or letter can be painted there.",
+    "size_m": {
+      "length": 0.419,
+      "width": 0.299,
+      "height": 0.044
+    },
+    "triangles": 9112,
+    "triangles_lod1": 1676,
+    "triangles_lod2": 324,
+    "parts": [
+      "paper_sheet"
+    ],
+    "material": [
+      "paper"
+    ],
+    "folder": "assets/gear/paper_sheet",
+    "files": {
+      "paper_sheet.glb": 2076532,
+      "paper_sheet_lod1.glb": 295236,
+      "paper_sheet_lod2.glb": 77972
+    }
+  },
+  {
     "name": "suitcase_anyaman",
     "title": "Large suitcase, woven relief",
     "category": "gear",
