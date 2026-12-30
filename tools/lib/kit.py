@@ -31,9 +31,11 @@ class Cloth:
 def rest(p, name, V, T, U, W):
     """From the standing pose, where it was laid on, to the rest pose."""
     bone, share = four(np.asarray(W, float)); return name, p.b.back(np.asarray(V, float), bone, share), T, U, W
-def slab(O, thick, bevel=.0004, hollow=0.):
-    """A plate with the convex outline O (x, y), lying on z = 0: (points, triangles)."""
-    n = len(O); c = O.mean(0); t = np.roll(O, -1, 0) - np.roll(O, 1, 0); N = unit(np.stack([t[:, 1], -t[:, 0]], 1)); N *= np.sign((N * (O - c)).sum()); rows = [(-bevel * .4, 0.), (0, bevel * .5), (0, thick - bevel), (-bevel * .3, thick - bevel * .3), (-bevel, thick)] + ([(-bevel * 2.2, thick), (-bevel * 3.2, thick - hollow)] if hollow else []); V = np.concatenate([np.column_stack([O + N * d, np.full(n, z)]) for d, z in rows]); T = grid(len(rows), n); V = np.vstack([V, (*c, rows[-1][1])]); e = (len(rows) - 1) * n; i = np.arange(n); T = np.vstack([T, np.stack([e + i, e + (i + 1) % n, np.full(n, len(V) - 1)], 1)]); return V, outwards(V, T, np.tile((*c, thick * .4), (len(V), 1)))
+def slab(O, thick, bevel=.0004, hollow=0., back=False, rings=()):
+    """A plate with the convex outline O (x, y), lying on z = 0: (points, triangles). back = it is closed below as well; rings = more rows of points on its face, so that it can be bent."""
+    n = len(O); c = O.mean(0); t = np.roll(O, -1, 0) - np.roll(O, 1, 0); N = unit(np.stack([t[:, 1], -t[:, 0]], 1)); N *= np.sign((N * (O - c)).sum()); rows = [(-bevel * .4, 0.), (0, bevel * .5), (0, thick - bevel), (-bevel * .3, thick - bevel * .3), (-bevel, thick)] + ([(-bevel * 2.2, thick), (-bevel * 3.2, thick - hollow)] if hollow else []); high = rows[-1][1]; V = np.concatenate([np.column_stack([O + N * d, np.full(n, z)]) for d, z in rows] + [np.column_stack([c + (O + N * rows[-1][0] - c) * q, np.full(n, high)]) for q in rings]); rows = rows + [(0, high)] * len(rings); T = grid(len(rows), n); V = np.vstack([V, (*c, rows[-1][1])]); e = (len(rows) - 1) * n; i = np.arange(n); T = np.vstack([T, np.stack([e + i, e + (i + 1) % n, np.full(n, len(V) - 1)], 1)])
+    if back: V = np.vstack([V, (*c, 0.)]); T = np.vstack([T, np.stack([(i + 1) % n, i, np.full(n, len(V) - 1)], 1)])
+    return V, outwards(V, T, np.tile((*c, thick * .4), (len(V), 1)))
 def rounded(w, h, r, n=None):
     """A rectangle with round corners, against the clock."""
     n = n or fine(8, 3); a = np.linspace(0, math.pi / 2, n); return np.concatenate([np.column_stack([sx * (w / 2 - r) + r * np.cos(a + q), sy * (h / 2 - r) + r * np.sin(a + q)]) for sx, sy, q in ((1, 1, 0), (-1, 1, math.pi / 2), (-1, -1, math.pi), (1, -1, 1.5 * math.pi))])
@@ -56,7 +58,9 @@ def buckle(p, kind="frame", name="buckle", size=(.044, .046), at=0., picture=Non
     w = p.way; c = np.r_[w["on"](np.array([at]))[0], w["m"]]; n = np.r_[w["no"](np.array([at]))[0], 0.]; side = np.cross(UP, n); put = lambda V, l=0.: c + side * V[:, :1] + UP * V[:, 1:2] + n * (V[:, 2:] + l); W = w["cloth"].near(c[None])[2]; out = []; curve = lambda x: -x * x / (2 * .135)
     if kind == "frame":
         O = rounded(size[0], size[1], .007, fine(10, 4)); O = np.vstack([O, O[:1]]); P = np.column_stack([O, 2.35 * w["thick"] + curve(O[:, 0]) + .0008]); V, T = tube(P, .0021, fine(12, 6), .72, UP * 0 + (0, 0, 1.)); out.append((V, T)); q = np.linspace(0, 1, fine(16, 6)); x = -size[0] / 2 + (size[0] + .0015) * q; P = np.column_stack([x, 0 * x, 2.55 * w["thick"] + curve(x) + .0016 * np.sin(np.pi * q) + .0012 * q]); V, T = tube(P, np.linspace(.0018, .0014, len(q)), fine(10, 5), .8, UP * 0 + (0, 0, 1.)); out.append((V, T))
-    else: V, T = slab(rounded(*size, .003), .0022, .0006, .0004 if picture else 0.); V[:, 2] += 2.15 * w["thick"] + curve(V[:, 0]); out.append((V, T))
+    else:
+        O = rounded(*size, .003); O = np.vstack([a + (b - a) * np.linspace(0, 1, max(1, int(np.linalg.norm(b - a) / .004)), endpoint=False)[:, None] for a, b in zip(O, np.roll(O, -1, 0))])
+        V, T = slab(O, .0022, .0006, .0004 if picture else 0., back=True, rings=(.8, .6, .4, .2)); x = np.linspace(-size[0] / 2, size[0] / 2, 57); h = (np.column_stack([w["on"](at + x), 0 * x + w["m"]]) - c) @ n + np.where(x > -.0265, w["thick"] * 1.9 + .0003 + .0012 * bell((x + .004) / .016), w["thick"]); k = np.polyfit(x, h, 2); bent = lambda x_: np.polyval(k, x_); V[:, 2] += bent(V[:, 0]) + float((h - bent(x)).max()) + .0004; out.append((V, T))  # bent like the belt, and nowhere below the end that lies on it
     return [rest(p, name, put(V), T, (np.column_stack([V[:, 0] / size[0] * .96 + .5, V[:, 1] / size[1] * .96 + .5]).clip(.002, .998))[T], np.tile(W, (len(V), 1))) for V, T in out]
 def keeper(p, at, name="belt", wide=.011):
     """The small loop of leather that holds the end of the belt."""
