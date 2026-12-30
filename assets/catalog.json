@@ -9018,6 +9018,18 @@
       "instant_noodle_pack.glb": 105988,
       "instant_noodle_pack_lod1.glb": 92152,
       "instant_noodle_pack_lod2.glb": 88116
+    },
+    "hero": {
+      "triangles": 103976,
+      "release": "hero",
+      "files": {
+        "8k": 16304564,
+        "4k": 7860964,
+        "2k": 4807012,
+        "1k": 3717152
+      },
+      "web": 367464,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/instant_noodle_pack_hero_{size}.glb"
     }
   },
   {
