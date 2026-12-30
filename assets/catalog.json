@@ -3191,6 +3191,18 @@
       "combat_boots.glb": 2240184,
       "combat_boots_lod1.glb": 529700,
       "combat_boots_lod2.glb": 175868
+    },
+    "hero": {
+      "triangles": 77184,
+      "release": "hero-2",
+      "files": {
+        "8k": 75329424,
+        "4k": 24019612,
+        "2k": 7584984,
+        "1k": 3560804
+      },
+      "web": 1027816,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/combat_boots_hero_{size}.glb"
     }
   },
   {
