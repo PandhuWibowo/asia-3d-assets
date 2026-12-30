@@ -1,6 +1,6 @@
 # Catalog
 
-280 models in 17 categories, all of them GLB files at real size. 230 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+281 models in 17 categories, all of them GLB files at real size. 230 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 41 | 25 |
+| [Parts](#parts) | 42 | 25 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **280** | **230** |
+| **Total** | **281** | **230** |
 
 ## Buildings
 
@@ -298,6 +298,7 @@
 | <img src="assets/parts/motorcycle_mudguard_front/preview.png" width="220"> | Motorcycle front mudguard | 9,430 | [motorcycle_mudguard_front.glb](assets/parts/motorcycle_mudguard_front/motorcycle_mudguard_front.glb) (0.3 MB) |
 | <img src="assets/parts/motorcycle_mudguard_rear/preview.png" width="220"> | Motorcycle rear mudguard | 7,576 | [motorcycle_mudguard_rear.glb](assets/parts/motorcycle_mudguard_rear/motorcycle_mudguard_rear.glb) (0.3 MB) |
 | <img src="assets/parts/motorcycle_seat/preview.png" width="220"> | Motorcycle seat | 11,668 | [motorcycle_seat.glb](assets/parts/motorcycle_seat/motorcycle_seat.glb) (0.4 MB) |
+| <img src="assets/parts/motorcycle_shock/preview.png" width="220"> | Motorcycle shock absorber | 5,756 | [motorcycle_shock.glb](assets/parts/motorcycle_shock/motorcycle_shock.glb) (0.2 MB) |
 | <img src="assets/parts/motorcycle_side_covers/preview.png" width="220"> | Motorcycle side covers | 45,519 | [motorcycle_side_covers.glb](assets/parts/motorcycle_side_covers/motorcycle_side_covers.glb) (1.2 MB) |
 | <img src="assets/parts/motorcycle_tyre/preview.png" width="220"> | Motorcycle tyre | 17,550 | [motorcycle_tyre.glb](assets/parts/motorcycle_tyre/motorcycle_tyre.glb) (0.7 MB) |
 | <img src="assets/parts/motorcycle_wheel_front/preview.png" width="220"> | Motorcycle front wheel | 41,270 | [motorcycle_wheel_front.glb](assets/parts/motorcycle_wheel_front/motorcycle_wheel_front.glb) (1.7 MB) |

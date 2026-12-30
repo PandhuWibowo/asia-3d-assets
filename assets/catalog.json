@@ -10425,6 +10425,67 @@
     }
   },
   {
+    "name": "motorcycle_shock",
+    "title": "Motorcycle shock absorber",
+    "category": "parts",
+    "style": "Chrome coil spring, one of two",
+    "size_m": {
+      "length": 0.178,
+      "width": 0.325,
+      "height": 0.051
+    },
+    "triangles": 5756,
+    "parts": [
+      "shock"
+    ],
+    "material": [
+      "chrome",
+      "rubber",
+      "steel_black",
+      "zinc"
+    ],
+    "mounts": [
+      {
+        "on": "underbone_motorcycle",
+        "spot": "left",
+        "position": [
+          0.08352,
+          0.47896,
+          -0.51572
+        ],
+        "rotation": [
+          0.031262,
+          -0.032507,
+          -0.720037,
+          0.692469
+        ]
+      },
+      {
+        "on": "underbone_motorcycle",
+        "spot": "right",
+        "position": [
+          -0.08352,
+          0.47683,
+          -0.51139
+        ],
+        "rotation": [
+          -0.632359,
+          0.635647,
+          0.276483,
+          0.345878
+        ]
+      }
+    ],
+    "triangles_lod1": 3518,
+    "triangles_lod2": 2036,
+    "folder": "assets/parts/motorcycle_shock",
+    "files": {
+      "motorcycle_shock.glb": 220772,
+      "motorcycle_shock_lod1.glb": 144528,
+      "motorcycle_shock_lod2.glb": 96868
+    }
+  },
+  {
     "name": "motorcycle_side_covers",
     "title": "Motorcycle side covers",
     "category": "parts",
