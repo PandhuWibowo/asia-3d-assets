@@ -3568,6 +3568,18 @@
       "staff_card_blue.glb": 299044,
       "staff_card_blue_lod1.glb": 165860,
       "staff_card_blue_lod2.glb": 149888
+    },
+    "hero": {
+      "triangles": 6740,
+      "release": "hero-2",
+      "files": {
+        "8k": 5676992,
+        "4k": 2081088,
+        "2k": 742636,
+        "1k": 339784
+      },
+      "web": 123264,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/staff_card_blue_hero_{size}.glb"
     }
   },
   {
