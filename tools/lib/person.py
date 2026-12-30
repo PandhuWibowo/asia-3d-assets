@@ -72,9 +72,9 @@ LIPS, INNER = curve(MARKS[48:60], 96, True), curve(MARKS[60:68], 72, True)
 UV_OF = np.full((len(DATA["head_man_01"]), 2), np.nan); UV_OF[DATA["quads"][_k].ravel()[DATA["quads"][_k].ravel() != NO]] = DATA["uv"][DATA["corners"][_k].ravel()[DATA["quads"][_k].ravel() != NO]] / 9000.  # the picture of the face for every point of the face
 class Face:
     """One of the nine heads as numbers: skin, eyes, teeth, and what every expression does to them. Metres, seen from between the eyes."""
-    def __init__(f, name, group, sculpt=(), ears=.72):
-        """sculpt: gentle pushes, each (distance from the middle of the picture of the face, height there, how far it reaches in both, (outwards, forwards, upwards) in millimetres). ears: the share of how far the ears stand out that stays."""
-        f.name, f.group = name, group; size = DATA[name + "_size"].astype(float); f.s, f.R, f.origin = size[0], size[1:10].reshape(3, 3), size[10:13]; f.W = DATA[name] * float(DATA["unit"]) + f.origin; f.D = {n: DATA["shape_" + n] * float(DATA[f"shape_{n}_unit"]) @ f.R.T * f.s for n in NAMES}; f.e = f.s / 1.02 / 1000; f.mm = 209. * f.s / 1.02; f.eye = {}
+    def __init__(f, name, group, sculpt=(), ears=.72, neck=None):
+        """sculpt: gentle pushes, each (distance from the middle of the picture of the face, height there, how far it reaches in both, (outwards, forwards, upwards) in millimetres). ears: the share of how far the ears stand out that stays. neck: the body below the head (folk.Neck), if there is one."""
+        f.name, f.group, f.below = name, group, neck; size = DATA[name + "_size"].astype(float); f.s, f.R, f.origin = size[0], size[1:10].reshape(3, 3), size[10:13]; f.W = DATA[name] * float(DATA["unit"]) + f.origin; f.D = {n: DATA["shape_" + n] * float(DATA[f"shape_{n}_unit"]) @ f.R.T * f.s for n in NAMES}; f.e = f.s / 1.02 / 1000; f.mm = 209. * f.s / 1.02; f.eye = {}
         for k, (a, _) in EYES.items(): c, _ = ball(f.W[a:a + 770]); out = math.radians(2.6) * (1 if k == "l" else -1); up = math.radians(-1.); f.eye[k] = c, np.array((math.sin(out) * math.cos(up), -math.cos(out) * math.cos(up), math.sin(up)))
         a, v = np.abs(UV_OF[:, 0] - .5), UV_OF[:, 1]; side = np.nan_to_num(np.tanh((UV_OF[:, 0] - .5) / .02))
         for a0, v0, ra, rv, (out, front, up) in sculpt: k = np.nan_to_num(bell((a - a0) / ra) * bell((v - v0) / rv)) / 1000; f.W += np.column_stack([k * side * out, -k * front, k * up])
@@ -82,6 +82,7 @@ class Face:
             X = f.W[:11248] * (s, 1, 1); near = np.flatnonzero((X[:, 0] > .045 * f.s) & (X[:, 1] > .025) & (X[:, 1] < .125) & (X[:, 2] > -.095) & (X[:, 2] < .04)); P = X[near]; y, z = P[:, 1], P[:, 2]; A = np.column_stack([np.ones(len(P)), y, z, y * y, z * z, y * z]); use = np.ones(len(P), bool)
             for _ in range(12): out = P[:, 0] - A @ np.linalg.lstsq(A[use], P[use, 0], rcond=None)[0]; use = (out < .0025) & (out > -.02)
             ear = ss(y, .050 * f.s, .060 * f.s) * (1 - ss(y, .100 * f.s, .112 * f.s)) * ss(z, -.075 * f.s, -.066 * f.s); f.W[near, 0] -= s * (1 - ears) * ear * np.maximum(out - .002, 0) ** 2 / (np.maximum(out - .002, 0) + .003); f.crisp(near, ear * ss(out, .0015, .005), .85)
+        if neck: f.W[:11248] = neck.pulled(f.W[:11248])
         f.skin()
     def crisp(f, who, mask, much, rounds=4, most=.0011):
         """Makes the relief of a part of the skin clearer: every point moves away from the smoothed shape."""
@@ -98,7 +99,7 @@ class Face:
             if m == 1 and 13294 <= q[0] < 14062 and (p[:, 1] > f.eye["l"][0][1] - .003).all(): continue  # the sockets behind the eyeballs
             x = bm.faces.new([at[i] for i in q[k]]); x.material_index = int(m)
             for l, i in zip(x.loops, c[k]): l[u].uv = UV[i] - (m, 0)
-        axis = .0685 if f.group == "f" else .0658; rim = DATA[f.name + "_rim"][:, 0]; high = {v: v.co.z - float(np.interp(math.degrees(math.atan2(abs(v.co.x), axis - v.co.y)), np.arange(0, 181, 5), rim)) for v in bm.verts}; new = set()  # the neck ends where that of the normal head ends
+        axis = .0685 if f.group == "f" else .0658; rim = f.below.rim if f.below else DATA[f.name + "_rim"][:, 0]; high = {v: v.co.z - float(np.interp(math.degrees(math.atan2(abs(v.co.x), axis - v.co.y)), np.arange(0, 181, 5), rim)) for v in bm.verts}; new = set()  # the neck ends where that of the normal head ends
         for e in list(bm.edges):
             a, b = e.verts
             if (high[a] < 0) != (high[b] < 0): v = bmesh.utils.edge_split(e, a, high[a] / (high[a] - high[b]))[1]; high[v] = 0.; new.add(v)
@@ -108,6 +109,7 @@ class Face:
         bmesh.ops.delete(bm, geom=[x for x in bm.faces if min(high[v] for v in x.verts) < 0], context="FACES"); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS"); bm.verts.index_update(); shapes = [np.array([v.co for v in bm.verts])] + [np.array([v[l] for v in bm.verts]) for l in layers]; faces = [[v.index for v in x.verts] for x in bm.faces]; uv = [np.array([l[u].uv for l in x.loops]) for x in bm.faces]; mats = [x.material_index for x in bm.faces]; w = np.array([v[w] for v in bm.verts]); bm.free()
         (f.V, *moved, extra), f.Q, f.U, f.M = subdivided([*shapes, np.column_stack([w, w, w])], faces, uv, mats) if LEVEL[0] == 0 else f.plain(shapes, w, faces, uv, mats); f.neck = extra[:, 0].clip(0, 1); f.moved = {}
         for n, m in zip(NAMES, moved): d = m - f.V; d[np.linalg.norm(d, axis=1) < 7e-5] = 0; f.moved[n] = d
+        if f.below: f.below.meet(f)
         f.T, f.TU, f.TM = quads(f.Q), np.concatenate([f.U[:, [0, 1, 2]], f.U[:, [0, 2, 3]]]), np.r_[f.M, f.M]; ok = np.linalg.norm(np.cross(f.V[f.T[:, 1]] - f.V[f.T[:, 0]], f.V[f.T[:, 2]] - f.V[f.T[:, 0]]), axis=1) > 1e-13; f.T, f.TU, f.TM = f.T[ok], f.TU[ok], f.TM[ok]; f.N = point_normals(f.V, f.T)
     def plain(f, shapes, w, faces, uv, mats):
         """The light copy is not divided. Faces with other than four corners are cut into such."""
@@ -117,10 +119,11 @@ class Face:
         return [*shapes, np.column_stack([w, w, w])], np.array(Q), np.array(U), np.array(M)
     def charts(f, size):
         """The two pictures of the skin as maps of places: the face, and the back of the head with the inside of the mouth."""
-        solid = [(f.V, f.T)] + [(V, T) for V, T, *_ in (f.eyeball(k) for k in "lr")]; n = np.cumsum([0] + [len(V) for V, _ in solid]); tree = BVHTree.FromPolygons([tuple(v) for V, _ in solid for v in V], [tuple(map(int, t + a)) for (_, T), a in zip(solid, n) for t in T]); f.tree = tree; f.ao = sky(f.V, f.N, tree, 72 if LEVEL[0] == 0 and SHARP > 1 else 24, .07); e = np.unique(np.sort(np.concatenate([f.Q[:, [0, 1]], f.Q[:, [1, 2]], f.Q[:, [2, 3]], f.Q[:, [3, 0]]]), 1), axis=0)
+        solid = [(f.V, f.T)] + [(V, T) for V, T, *_ in (f.eyeball(k) for k in "lr")] + (f.below.solids if f.below else []); n = np.cumsum([0] + [len(V) for V, _ in solid]); tree = BVHTree.FromPolygons([tuple(v) for V, _ in solid for v in V], [tuple(map(int, t + a)) for (_, T), a in zip(solid, n) for t in T]); f.tree = tree; f.ao = sky(f.V, f.N, tree, 72 if LEVEL[0] == 0 and SHARP > 1 else 24, .07); e = np.unique(np.sort(np.concatenate([f.Q[:, [0, 1]], f.Q[:, [1, 2]], f.Q[:, [2, 3]], f.Q[:, [3, 0]]]), 1), axis=0)
         for _ in range(2): t, c = np.zeros(len(f.V)), np.zeros(len(f.V)); [np.add.at(t, e[:, a], f.ao[e[:, 1 - a]]) for a in (0, 1)]; [np.add.at(c, e[:, a], 1) for a in (0, 1)]; f.ao = .5 * f.ao + .5 * t / np.maximum(c, 1)
         c = np.stack([f.eye[k][0] for k in "lr"]); a = np.stack([f.eye[k][1] for k in "lr"]); d = f.V[:, None] - c; r = np.linalg.norm(d, axis=2); lid = (r / f.e - shell(np.degrees(np.arccos(np.clip((d * a).sum(2) / np.maximum(r, 1e-9), -1, 1)))) ).min(1).clip(-3, 30); f.chart = []
         for m in (0, 1): k = f.TM == m; key = np.column_stack([f.T[k].ravel(), np.round(f.TU[k].reshape(-1, 2) * 20000)]).astype(int); q, first, tri = np.unique(key, axis=0, return_index=True, return_inverse=True); own = q[:, 0]; f.chart.append(Chart(tri.reshape(-1, 3), f.TU[k].reshape(-1, 2)[first], f.V[own] * 1000, f.N[own], dict(ao=f.ao[own], lid=lid[own]), size))
+        if f.below: f.chart.append(f.below.chart(f, min(2048, size)))
         k = f.TM == 0; tri = np.flatnonzero(k); m, on = drawn(f.TU[k], np.repeat(np.arange(k.sum(), dtype=np.float32)[:, None, None], 3, 1), 1024); f.which = tri[np.round(filled(m, on)[..., 0]).astype(int).clip(0, k.sum() - 1)]
     def on_skin(f, q):
         """Places in the picture of the face, bound to the skin: the three points of a triangle and their shares."""
@@ -171,7 +174,7 @@ def brow_shape(look):
     """The middle line of a brow and its half width in millimetres."""
     b = look.get("brow", {}); line = BROW.copy(); t = np.linspace(0, 1, 7); line[:, 1] += b.get("up", 0.) + (b.get("arch", 0.) - (.0045 if look.get("man") else 0.)) * bell((t - .62) / .28) - b.get("tail", 0.) * t ** 3; line[:, 0] = .036 + b.get("gap", 0.) + (line[:, 0] - .036) * b.get("long", 1.); return curve(line, 60), np.interp(np.linspace(0, 1, 60), (0, .10, .3, .6, .85, 1), (3.4, 4.8, 4.9, 4.2, 2.7, 1.0)) * b.get("wide", 1.)
 def brows(f, side, look, r):
-    line, half = brow_shape(look); b = look.get("brow", {}); n = int(560 * b.get("many", 1.) * (1 if LEVEL[0] == 0 else .4)); t = r.beta(1.05, 1.15, n) ** .93; w = r.uniform(-1, 1, n) * (1 - .15 * r.random(n)) + (r.random(n) < .05) * r.normal(0, .45, n); i = (t * 58.99).astype(int); g = (t * 58.99 - i)[:, None]; c = line[i] * (1 - g) + line[i + 1] * g; e = unit(line[np.minimum(i + 4, 59)] - line[np.maximum(i - 3, 0)]); up = np.column_stack([-e[:, 1], e[:, 0]]); mm = f.mm; q = c + up * (w * half[i] / mm)[:, None]
+    line, half = brow_shape(look); b = look.get("brow", {}); n = int(560 * b.get("many", 1.) * (1 if LEVEL[0] == 0 else .4)); t = r.beta(1.05, 1.15, n) ** .93; w = r.uniform(-1, 1, n) * (1 - .42 * r.random(n)) + (r.random(n) < .06) * r.normal(0, .5, n); i = (t * 58.99).astype(int); g = (t * 58.99 - i)[:, None]; c = line[i] * (1 - g) + line[i + 1] * g; e = unit(line[np.minimum(i + 4, 59)] - line[np.maximum(i - 3, 0)]); up = np.column_stack([-e[:, 1], e[:, 0]]); mm = f.mm; q = c + up * (w * half[i] / mm)[:, None]
     low = np.interp(t, (0, .10, .3, .6, 1), (78, 60, 36, 24, 12)); high = np.interp(t, (0, .10, .3, .6, 1), (74, 38, 4, -16, -10)); turn = np.radians(low + (high - low) * (w + 1) / 2 + r.normal(0, 11, n)); L = np.interp(t, (0, .15, .5, .8, 1), (5.6, 7.6, 8.4, 7.2, 5.0)) * r.uniform(.6, 1.12, n) * b.get("hair", 1.); k = 5 if LEVEL[0] == 0 else 3; Q = [q]; bend = np.radians(np.interp(t, (0, .2, 1), (-34, -26, -12)) * (.8 + .5 * r.random(n)))
     for j in range(1, k): x = turn + bend * (j - .5) / (k - 1); d = np.cos(x)[:, None] * e + np.sin(x)[:, None] * up; Q.append(Q[-1] + d * (L / (k - 1) / mm)[:, None])
     Q = np.stack(Q, 1); Q[..., 0] = .5 + Q[..., 0] * (1 if side == "l" else -1); held = f.on_skin(Q); s = np.linspace(0, 1, k); lift = (.00004 + .00062 * np.sin(np.pi * s ** .72) * r.uniform(.5, 1.35, n)[:, None] + .00022 * s); P = f.at(f.V, held) + f.at(f.N, held) * lift[..., None]; return [hairs(P, {m: f.at(f.moved[m], held) for m in NAMES}, 5.2e-5 * b.get("thick", 1.) * r.uniform(.75, 1.15, n), taper=(1., 1., .75, .25))]
@@ -262,7 +265,7 @@ class Paint:
                 r = wide * 4.5 / f.mm; d, s = to_line(w["u"], w["v"], q, r); t = d * F32(f.mm / wide)
                 if d.min() < 5: h += F32(deep) * np.where(t < 4.5, (.30 * bell((t - 1.9) / .95) - bell(t)) * np.sin(np.pi * np.clip(s * .94 + .03, 0, 1)) ** .7, 0)
         fold = np.clip(-h / .5, 0, 1); m += .22 * fold; b += .04 * fold * warm
-        stub = beard_map(a, v, L) * ss(lip, -.5, -2.4) if face else np.zeros(a.shape, F32); hl = scalp(*X, p.group, L.get("recede", 0.)) + 3.4 * noise3(X, 9., 31, 2) + 2.2 * noise3(X, 2.6, 32, 2); hair = ss(hl, -4.5, 6.) * (1 - ear) * (ss(lip, -30, -40) if face else 1)
+        stub = beard_map(a, v, L) * ss(lip, -.5, -2.4) if face else np.zeros(a.shape, F32); hl = scalp(*X, p.group, L.get("recede", 0.)) + 2.0 * noise3(X, 11., 31, 2) + .5 * noise3(X, 2.6, 32, 2); hair = ss(hl, -4.0, 9.) * (1 - ear) * (ss(lip, -30, -40) if face else 1)
         brow = np.zeros(a.shape, F32)
         if face: line, half = brow_shape(L); d, s = to_line(a, v, line, .04); hw = np.interp(s, np.linspace(0, 1, 60), half); brow = ss(d * F32(f.mm) / np.maximum(hw, .3), 1.18, .35) * ss(s, 0., .06) * ss(s, 1., .93) * (d < 5) * .8 * min(1.15, L.get("brow", {}).get("many", 1.))
         pore = .34 + .85 * cheek + 1.05 * tip + 1.0 * wing + .85 * G(a, .05, .04) * G(v, .63, .05) + .30 * fore + .42 * chin - .30 * (upper + lower) - .2 * neck; oil = G(a, 0, .055) * G(v, .66, .12) + .7 * fore + .5 * chin + .4 * wing
@@ -271,7 +274,7 @@ class Paint:
         """Colour (sRGB), normals, and occlusion, roughness, metal for one of the two pictures of the skin."""
         f, L, age, c = p.f, p.look, p.age, p.f.chart[tile]; n = min(size, 4096) if tile == 0 else min(size, 2048); n = max(1024, n // (2 if size >= 4096 else 1)); p.lines = strokes(age, p.seed, L) if tile == 0 else []; Z = by_rows(n, lambda r0, r1: [np.stack(p.zones(c.rows(n, r0, r1), tile == 0), -1).astype(F32)])[0]
         if tile == 0: low = Z[..., 2].copy(); k = int(1.2 / f.mm * n) + 1; g = bell(np.arange(-3 * k, 3 * k + 1) / (1.41 * k)); g = (g / g.sum()).astype(F32); low = np.apply_along_axis(lambda x: np.convolve(np.pad(x, 3 * k, mode="edge"), g, "valid"), 0, low); low = np.apply_along_axis(lambda x: np.convolve(np.pad(x, 3 * k, mode="edge"), g, "valid"), 1, low).astype(F32); Z[..., 2] -= low; p.low = low
-        fr, po, st, warm = L.get("freckles", .3), L.get("pores", 1.), L.get("shadow", 0.), (1 - .70 * p.dark) * L.get("blush", 1.); hairy = p.hair * F32(1.0); grey = np.array(L.get("shadow_dye", (.26, .21, .13)), F32)
+        fr, po, st, warm = L.get("freckles", .3), L.get("pores", 1.), L.get("shadow", 0.), (1 - .70 * p.dark) * L.get("blush", 1.); light = float(ss(p.hair.mean(), .06, .22)); hairy = mix(p.hair, p.tone * F32(.42) + p.hair * F32(.22), F32(light)); grey = np.array(L.get("shadow_dye", (.26, .21, .13)), F32)
         def rows(r0, r1):
             w = c.rows(size, r0, r1, 1); X = (w["x"], w["y"], w["z"]); m, b, h, lip, pore, oil, hair, stub, brow, lids, cheek = (sampled(Z, size, r0, r1, 1)[..., k] for k in range(Z.shape[-1])); pore = pore * F32(po); lid = w["lid"]; ao = w["ao"]; lips = ss(lip, -.4, .9)
             big, mid, small = noise3(X, 11., p.seed % 97, 2), noise3(X, 3.6, 2, 2), noise3(X, 1.15, 3, 2); m = m + .085 * big + .085 * mid + .075 * small + .05 * p.age * noise3(X, 6., 12, 3); b = b + (.10 * noise3(X, 15., 13, 2) + .09 * noise3(X, 4.6, 14, 2) + .05 * noise3(X, 1.6, 15, 2)) * warm * (1 + .6 * cheek)
@@ -289,7 +292,7 @@ class Paint:
             root = np.zeros(m.shape, F32)
             if st or hair.max() > .01 or stub.max() > .01: d1, _, r10, r11 = cells3(X, .62, 26, second=False); root = bell(d1 / (.075 + .04 * r11)) * (r10 > .15)
             cave = np.clip(-(rise + h) / .085, 0, 1.6); m = m + .15 * cave * soft + .30 * pit * soft + .05 * net * soft + .10 * ss(rise, .02, .12) * -soft; b = b + (.12 * cave + .12 * pit) * warm; edge = ss(lid, 1.05, .30); mid_ = ss(lid, 2.3, 1.1) - edge; b = b + .42 * edge + .16 * mid_; m = m - .16 * edge * (1 - .5 * p.dark) + .22 * mid_ + 1.05 * L.get("lash_line", 1.) * bell((lid - 1.55) / .62)
-            shut = 1 - ao; b = b + .28 * shut * warm; m = m + .30 * shut; C = dyed(p.tone, m, b); C = C * np.exp(-grey * (stub * st * (.45 + 3.6 * root))[..., None]); streak = noise3((X[0] * F32(.35), X[1] * F32(.35), X[2]), .5, 27, 2); k = np.clip(ss(hair + .55 * hair * (1 - hair) * (streak + .5 * small), .12, .78) * (.97 + .03 * root), 0, .985); C = mix(C, hairy, k.astype(F32)); k = np.clip(brow * (.40 + .30 * streak + .12 * small), 0, .8); C = mix(C, p.brow_colour, k.astype(F32)); C = C * (1 - .55 * ss(shut, .35, 1.)[..., None] * np.array((.55, .9, 1.), F32))
+            shut = 1 - ao; b = b + .28 * shut * warm; m = m + .30 * shut; C = dyed(p.tone, m, b); C = C * np.exp(-grey * (stub * st * (.45 + 3.6 * root))[..., None]); streak = noise3((X[0] * F32(.35), X[1] * F32(.35), X[2]), .5, 27, 2); thick = np.clip(hair + .45 * hair * (1 - hair) * (streak + .5 * small), 0, 1); k = np.clip(ss(thick, .20, .96) ** 1.3 * .96 + .60 * root * ss(thick, .03, .45) * ss(thick, 1., .5), 0, .975); C = mix(C, hairy, k.astype(F32)); k = np.clip(brow * (.40 + .30 * streak + .12 * small), 0, .8); C = mix(C, p.brow_colour, k.astype(F32)); C = C * (1 - .55 * ss(shut, .35, 1.)[..., None] * np.array((.55, .9, 1.), F32))
             rough = L.get("rough", .57) - .135 * np.minimum(oil, 1) - .10 * lips + .05 * mid + .035 * small + .10 * np.minimum(pit, 1) + .03 * net + .30 * hair - .02 * lids; rough = rough - .06 * lips * ss(lip, 1.5, 4.) + L.get("dry", 0.) * (1 - lips); wet = ss(lid, 1.35, .35); rough = mix(rough, F32(.16), wet); N = c.tilt(rise + h, w, size); cut = (slice(1, -1), slice(1, -1)); return srgb(np.clip(C[cut], 0, 1)).astype(F32), N.astype(F32), np.dstack([np.clip(ao[cut].clip(0, 1) ** .9 * (1 - .22 * np.minimum(cave[cut], 1)), 0, 1), np.clip(rough[cut], .08, 1), np.zeros(ao[cut].shape, F32)]).astype(F32)
         p.brow_colour = linear(hexa(L.get("brow", {}).get("color", L["hair"]))).astype(F32); return by_rows(size, rows, 48)
     def eye(p, size):
@@ -317,22 +320,23 @@ class Paint:
         half = size // 2; return [np.concatenate([a[:, :half], b[:, half:]], 1) for a, b in zip(*out)]
 
 # ---------------------------------------------------------------- short hair on cards
-def atlas(size, colour, seed=3, cells=4, many=15, thick=.0125, bend=.10, long=(.62, .98)):
-    """cells x cells bunches of hairs that grow from the lower edge. Gives colour with coverage (sRGB, alpha) and normals."""
+def atlas(size, colour, seed=3, cells=4, many=15, thick=.0125, bend=.10, long=(.62, .98), pepper=0.):
+    """cells x cells bunches of hairs that grow from the lower edge; those in the lowest row have only a few hairs, for the edge of the hair. Gives colour with coverage (sRGB, alpha) and normals."""
     r = np.random.default_rng(seed); n = size // cells; A, C, N = np.zeros((size, size), F32), np.full((size, size), .75, F32), np.zeros((size, size), F32); y = (np.arange(n) + .5) / n; x = (np.arange(n) + .5) / n
     for j in range(cells):
         for i in range(cells):
             a, c, h = np.zeros((n, n), F32), np.full((n, n), .75, F32), np.zeros((n, n), F32)
-            for q in range(many): x0 = (q + r.uniform(.15, .85)) / many * .86 + .07; lean, curl, L, tint, w0 = r.normal(0, .10), r.normal(0, bend), r.uniform(*long), r.uniform(.7, 1.15), thick * r.uniform(.8, 1.2); t = y / L; mid = x0 + lean * t + curl * t * t; w = w0 * np.clip(1.02 - t ** 2.2, 0, 1) + .25 / n * (t < 1); d = (x[None] - mid[:, None]) / np.maximum(w, 1e-5)[:, None]; on = np.clip((1 - np.abs(d)) * np.maximum(w, 1e-5)[:, None] * n + .5, 0, 1) * (t < 1)[:, None]; over = on > .3; a = np.maximum(a, on); c = np.where(over, tint * (.55 + .45 * np.minimum(t * 2.2, 1))[:, None], c); h = np.where(over, d.clip(-1, 1), h)
+            few = many if j else 4
+            for q in range(few): x0 = (q + r.uniform(.15, .85)) / few * .86 + .07; lean, curl, L, tint, w0 = r.normal(0, .10), r.normal(0, bend), r.uniform(*long), r.uniform(.7, 1.15) * (.18 if r.random() < pepper else 1.), thick * r.uniform(.8, 1.2); t = y / L; mid = x0 + lean * t + curl * t * t; w = w0 * np.clip(1.02 - t ** 2.2, 0, 1) + .25 / n * (t < 1); d = (x[None] - mid[:, None]) / np.maximum(w, 1e-5)[:, None]; on = np.clip((1 - np.abs(d)) * np.maximum(w, 1e-5)[:, None] * n + .5, 0, 1) * (t < 1)[:, None]; over = on > .3; a = np.maximum(a, on); c = np.where(over, tint * (.55 + .45 * np.minimum(t * 2.2, 1))[:, None], c); h = np.where(over, d.clip(-1, 1), h)
             s = (slice(j * n, j * n + n), slice(i * n, i * n + n)); A[s], C[s], N[s] = a, c, h
     col = np.clip(np.asarray(colour, F32) * C[..., None], 0, 1); nx = N * .75; return np.dstack([srgb(col), A]).astype(F32), np.dstack([nx, np.zeros_like(nx), np.sqrt(1 - nx * nx)]).astype(F32)
-def cards(P, N, G, wide, long, stand, r, cells=4):
+def cards(P, N, G, wide, long, stand, r, cells=4, few=None):
     """A card for every root: P = places, N = directions away from the skin, G = the way the hair lies. The cards are lit like the head below them."""
-    n = len(P); d = unit(G * np.sqrt(1 - stand[:, None] ** 2) + N * stand[:, None]); s = unit(np.cross(d, N)); w, l = (np.broadcast_to(np.asarray(x, float), n)[:, None] for x in (wide, long)); a = P - N * .0003; q = np.stack([a - s * w / 2, a + s * w / 2, a + s * w / 2 + d * l, a - s * w / 2 + d * l], 1); up = unit(np.cross(s, d)); V = q.reshape(-1, 3); c = r.integers(0, cells * cells, n); u0, v0 = (c % cells) / cells, (c // cells) / cells; k = 1 / cells; e = .004; uv = np.stack([np.column_stack([u0 + e, v0 + e]), np.column_stack([u0 + k - e, v0 + e]), np.column_stack([u0 + k - e, v0 + k - e]), np.column_stack([u0 + e, v0 + k - e])], 1)
+    n = len(P); d = unit(G * np.sqrt(1 - stand[:, None] ** 2) + N * stand[:, None]); s = unit(np.cross(d, N)); w, l = (np.broadcast_to(np.asarray(x, float), n)[:, None] for x in (wide, long)); a = P - N * .0003; q = np.stack([a - s * w / 2, a + s * w / 2, a + s * w / 2 + d * l, a - s * w / 2 + d * l], 1); up = unit(np.cross(s, d)); V = q.reshape(-1, 3); c = r.integers(cells, cells * cells, n) if few is None else np.where(few, r.integers(0, cells, n), r.integers(cells, cells * cells, n)); u0, v0 = (c % cells) / cells, (c // cells) / cells; k = 1 / cells; e = .004; uv = np.stack([np.column_stack([u0 + e, v0 + e]), np.column_stack([u0 + k - e, v0 + e]), np.column_stack([u0 + k - e, v0 + k - e]), np.column_stack([u0 + e, v0 + k - e])], 1)
     T = (np.array([(0, 1, 2), (0, 2, 3)])[None] + np.arange(n)[:, None, None] * 4).reshape(-1, 3); normal = unit(N * .8 + up * .35); return V, T, uv.reshape(-1, 2)[T], np.repeat(normal, 4, 0)
 def buzz(f, look, r):
     """Hair of a few millimetres all over the scalp."""
-    X = f.V[f.T].mean(1); hl = scalp(*(X.T * 1000), f.group, look.get("recede", 0.)); A = np.linalg.norm(np.cross(f.V[f.T[:, 1]] - f.V[f.T[:, 0]], f.V[f.T[:, 2]] - f.V[f.T[:, 0]]), axis=1); ear = (f.TM == 0) & (np.abs(f.TU[..., 0].mean(1) - .5) > .385) & (f.TU[..., 1].mean(1) < .72); W = A * ss(hl, -1.5, 5.) * ~ear * (X[:, 2] > -.10); n = int(look.get("cards", 20000) * (1 if LEVEL[0] == 0 else .4)); t = r.choice(len(W), n, p=W / W.sum()); b = r.dirichlet((1, 1, 1), n)[..., None]; P = (f.V[f.T[t]] * b).sum(1); N = unit((f.N[f.T[t]] * b).sum(1)); c = SKULL[f.group] + np.array((.006, .055, .085)); g = P - c; g = g - N * (g * N).sum(1, keepdims=True); g = unit(g) + .25 * np.cross(N, unit(g)) + r.normal(0, .17, (n, 3)); g = unit(g - N * (g * N).sum(1, keepdims=True)); short = .55 + .45 * ss(scalp(*(P.T * 1000), f.group, look.get("recede", 0.)), 0, 9); L = look.get("buzz", 5.5) / 1000 * r.uniform(.8, 1.15, n) * short; return cards(P, N, g, .0036, L, np.clip(r.normal(.42, .06, n), .25, .65), r)
+    X = f.V[f.T].mean(1); hl = scalp(*(X.T * 1000), f.group, look.get("recede", 0.)); A = np.linalg.norm(np.cross(f.V[f.T[:, 1]] - f.V[f.T[:, 0]], f.V[f.T[:, 2]] - f.V[f.T[:, 0]]), axis=1); ear = (f.TM == 0) & (np.abs(f.TU[..., 0].mean(1) - .5) > .385) & (f.TU[..., 1].mean(1) < .72); W = A * ss(hl, -1.5, 8.5) * ~ear * (X[:, 2] > -.10); whole = W.sum(); W = W * ~look["under"](X) if "under" in look else W; n = int(look.get("cards", 20000) * (1 if LEVEL[0] == 0 else .4) * W.sum() / whole); t = r.choice(len(W), n, p=W / W.sum()); b = r.dirichlet((1, 1, 1), n)[..., None]; P = (f.V[f.T[t]] * b).sum(1); N = unit((f.N[f.T[t]] * b).sum(1)); c = SKULL[f.group] + np.array((.006, .055, .085)); g = P - c; g = g - N * (g * N).sum(1, keepdims=True); g = unit(g) + .25 * np.cross(N, unit(g)) + r.normal(0, .17, (n, 3)); g = unit(g - N * (g * N).sum(1, keepdims=True)); short = .42 + .58 * ss(scalp(*(P.T * 1000), f.group, look.get("recede", 0.)), -1, 13); L = look.get("buzz", 5.5) / 1000 * r.uniform(.8, 1.15, n) * short; edge = scalp(*(P.T * 1000), f.group, look.get("recede", 0.)); return cards(P, N, g, .0036, L, np.clip(r.normal(.42, .06, n), .25, .65), r, few=edge + r.normal(0, 1.4, n) < 5.5)
 
 # ---------------------------------------------------------------- putting it together
 SOFT = (3.6, 1.45, .80)  # in pale skin; head() shortens it for darker skin, where melanin swallows most of it. How far red, green, and blue light wander below the skin, in millimetres. GLB files have no standard way to say it, so it is noted in the extras of the materials; tools/hero/thin.py uses it for the photos
@@ -345,11 +349,12 @@ def cut_out(m):
     b, N, link = m.node_tree.nodes["Principled BSDF"], m.node_tree.nodes, m.node_tree.links.new; l = b.inputs["Alpha"].links[0]; s = l.from_socket; m.node_tree.links.remove(l); q = N.new("ShaderNodeMath"); q.operation = "ROUND"; link(s, q.inputs[0]); link(q.outputs[0], b.inputs["Alpha"]); m.surface_render_method = "DITHERED"
 def plain(name, colour, rough=.5):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (*map(float, colour), 1.), rough; m.use_backface_culling = True; return m
-def head(name, group, look):
-    """Builds and paints one head. Gives the skeleton and its meshes."""
-    size = 1024 * SHARP; look = dict(man=group == "m", **look); f = Face(name, group, look.get("sculpt", ()), look.get("ears", .72)); f.charts(min(2048, size)); p = Paint(f, look); r = np.random.default_rng(p.seed); mats = {}; say = lambda *a: print("HEAD", *a, flush=True)
+def head(name, group, look, neck=None, face=None):
+    """Builds and paints one head. Gives the skeleton and its meshes. With a neck (folk.Neck) the head sits on a body: then the skeleton is left to the body. face = whose face it is, if not that of `name`."""
+    size = 1024 * SHARP; look = {"man": group == "m", **look}; f = Face(face or name, group, look.get("sculpt", ()), look.get("ears", .72), neck); f.charts(min(2048, size)); p = Paint(f, look); r = np.random.default_rng(p.seed); mats = {}; say = lambda *a: print("HEAD", *a, flush=True)
     c, n, o = p.picture(0, size); mats["skin_face"] = skin("skin_face", c, n, o); del c, n, o; c, n, o = p.picture(1, max(512, size // 2)); mats["skin_head"] = skin("skin_head", c, n, o); del c, n, o; say("skin painted")
-    for k in ("skin_face", "skin_head"): mats[k]["subsurface_mm"] = [float(x) * look.get("soft", .46 - .20 * p.dark) for x in SOFT]; mats[k].node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.4
+    if neck: c, n, o = p.picture(2, max(512, size // 2)); mats["skin_bust"] = skin("skin_bust", c, n, o); del c, n, o
+    for k in ("skin_face", "skin_head", "skin_bust")[:3 if neck else 2]: mats[k]["subsurface_mm"] = [float(x) * look.get("soft", .46 - .20 * p.dark) for x in SOFT]; mats[k].node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.4
     c, n, o, w = p.eye(max(512, size // 2)); mats["eye"] = skin("eye", c, n, o); wet(mats["eye"], w); mats["eye"].node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = .12; pieces = f.mouth(); mats["mouth"] = skin("mouth", *p.mouth(max(512, size // 4), pieces)); say("eyes and mouth painted")
     k = p.f.TM == 0; uv = np.zeros((len(f.V), 2)); uv[f.T[k].ravel()] = f.TU[k].reshape(-1, 2); on = np.zeros(len(f.V), bool); on[f.T[k].ravel()] = True; q = (uv * len(p.low)).astype(int).clip(0, len(p.low) - 1); f.V = f.V + f.N * (p.low[q[:, 1], q[:, 0]] * on / 1000)[:, None]; f.N = point_normals(f.V, f.T)  # the wide folds become shape
     b = Bag()
@@ -370,18 +375,20 @@ def head(name, group, look):
     if "beard" in look:
         mats["beard"] = plain("beard", linear(hexa(look["beard"].get("color", look["hair"]))), .5)
         for V, T, U, D in beard(f, look, r, f.chart[0]): b.add(V, T, U, "beard", D)
-    o = b.object(name, mats, f.origin); n = max(1024, min(2048, size // 4)); c, w = atlas(n, p.hair); mats["scalp_hair"] = skin("scalp_hair", c, w, None, True, True, .6); cut_out(mats["scalp_hair"])
+    origin, bones = (neck.eyes * -1, None) if neck else (f.origin, ("neck_01", "head"))
+    if neck: neck.skin(b)
+    o = b.object(name, mats, origin, bones); n = max(1024, min(2048, size // 4)); c, w = atlas(n, p.hair, pepper=look.get("pepper", .38 * float(ss(p.hair.mean(), .06, .22)))); mats["scalp_hair"] = skin("scalp_hair", c, w, None, True, True, .6); cut_out(mats["scalp_hair"])
     if HERO:  # thin hairs would vanish in small pictures, so none goes below 1K
         for x in ("scalp_hair_color", "scalp_hair_normal"):
             for k in range(1, len(PICTURES)):
                 if n >> k < 1024: PICTURES[k][x] = PICTURES[k - 1][x]
-    V, T, U, N = buzz(f, look, r); g = Bag(); g.add(V, T, U, "scalp_hair"); mats["fine_hair"] = plain("fine_hair", p.hair, .5); mats["fine_hair"].use_backface_culling = False; w = wisps(f, look, r); g.add(*w[:3], "fine_hair"); N = np.concatenate([N, point_normals(*w[:2])]); h = g.object(f"{name}_buzz_cut", mats, f.origin); h.data.normals_split_custom_set_from_vertices(N.astype(F32)); rig = skeleton(group, [o, h]); say("built,", {m.name: int((np.array([x.material_index for x in y.data.polygons]) == i).sum()) for y in (o, h) for i, m in enumerate(y.data.materials)}); return rig, [o, h]
+    V, T, U, N = buzz(f, look, r); g = Bag(); g.add(V, T, U, "scalp_hair"); mats["fine_hair"] = plain("fine_hair", p.hair, .5); mats["fine_hair"].use_backface_culling = False; w = wisps(f, look, r); g.add(*w[:3], "fine_hair"); N = np.concatenate([N, point_normals(*w[:2])]); h = g.object(f"{name}_buzz_cut", mats, origin, bones); h.data.normals_split_custom_set_from_vertices(N.astype(F32)); rig = None if neck else skeleton(group, [o, h]); say("built,", {m.name: int((np.array([x.material_index for x in y.data.polygons]) == i).sum()) for y in (o, h) for i, m in enumerate(y.data.materials)}); return (p, b, [o, h]) if neck else (rig, [o, h])
 def skeleton(group, things):
     arm = bpy.data.armatures.new("Armature"); rig = bpy.data.objects.new("Armature", arm); bpy.context.scene.collection.objects.link(rig); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode="EDIT"); n, h = arm.edit_bones.new("neck_01"), arm.edit_bones.new("head"); n.head, n.tail, h.head, h.tail = NECK[group], (0, 0, 0), (0, 0, 0), (0, 0, .2); h.parent = n; bpy.ops.object.mode_set(mode="OBJECT")
     for o in things: o.parent = rig; o.modifiers.new("Armature", "ARMATURE").object = rig
     return rig
-def slim(file, hairy=("lashes", "brows", "beard", "down", "stubble")):
-    """Rewrites the numbers of a GLB without what nobody sees: expressions keep only the points they really move, hairs need no directions of their own for them, and shares and picture places take fewer bytes."""
+def slim(file, hairy=("lashes", "brows", "beard", "down", "stubble"), moving=None):
+    """Rewrites the numbers of a GLB without what nobody sees: expressions keep only the points they really move, hairs need no directions of their own for them, and shares and picture places take fewer bytes. moving = (body, names of clips): the movements that are added."""
     from pack import split
     j, data = split(file); A, B, blob, views, new = j["accessors"], j["bufferViews"], bytearray(), [], []; KIND = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}; WIDE = dict(SCALAR=1, VEC2=2, VEC3=3, VEC4=4, MAT4=16)
     def raw(v, kind, count, at=0): v = B[v]; return np.frombuffer(data, KIND[kind], count, v.get("byteOffset", 0) + at)
@@ -415,13 +422,20 @@ def slim(file, hairy=("lashes", "brows", "beard", "down", "stubble")):
                     else: t["NORMAL"] = moves(t["NORMAL"], .025)
     for s in j.get("skins", []): s["inverseBindMatrices"] = keep(s["inverseBindMatrices"], None)
     for im in j.get("images", []): v = B[im["bufferView"]]; im["bufferView"] = store(data[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]])
-    assert not j.get("animations"), "clips are not rewritten here"
+    if moving:
+        from body import CLIPS
+        body, clips = moving; rig = body.rig; at = {n["name"]: i for i, n in enumerate(j["nodes"])}; j["animations"] = []
+        def plainly(v, kind, w, **more): new.append(dict(bufferView=store(v.tobytes()), componentType=kind, count=len(v), type=w, **more)); return len(new) - 1
+        for c in clips:
+            turn, hips = CLIPS[f"{rig.kind}_{c}_turn"], CLIPS[f"{rig.kind}_{c}_hips"].astype(float) * body.hip; t = np.linspace(0, float(CLIPS[f"{rig.kind}_{c}_long"]), len(turn)).astype(np.float32); time = plainly(t, 5126, "SCALAR", min=[0.], max=[float(t[-1])]); a = dict(name=c, samplers=[], channels=[])
+            for b, n in enumerate(rig.names): a["channels"].append(dict(sampler=len(a["samplers"]), target=dict(node=at[n], path="rotation"))); a["samplers"].append(dict(input=time, output=plainly(turn[:, b].astype(np.int16), 5122, "VEC4", normalized=True), interpolation="LINEAR"))
+            w = np.array(j["nodes"][at["pelvis"]].get("translation", (0, 0, 0))); a["channels"].append(dict(sampler=len(a["samplers"]), target=dict(node=at["pelvis"], path="translation"))); a["samplers"].append(dict(input=time, output=plainly((w + hips).astype(np.float32), 5126, "VEC3"), interpolation="LINEAR")); j["animations"].append(a)
     blob.extend(b"\0" * (-len(blob) % 4)); j["accessors"], j["bufferViews"], j["buffers"] = new, views, [dict(byteLength=len(blob))]; t = json.dumps(j, separators=(",", ":")).encode(); t += b" " * (-len(t) % 4)
     with open(file, "wb") as f: f.write(b"glTF" + np.array([2, 28 + len(t) + len(blob), len(t)], np.uint32).tobytes() + b"JSON" + t + np.array([len(blob)], np.uint32).tobytes() + b"BIN\0" + bytes(blob))
-def save_person(name, rig, things):
-    """Like save_hero in release.py, with bones and expressions."""
+def save_person(name, rig, things, moving=None):
+    """Like save_hero in release.py, with bones, expressions, and movements."""
     sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hero")); from pack import split, swap
-    bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in (rig, *things)]; file = f"{TMP}/plain.glb"; bpy.ops.export_scene.gltf(filepath=file, export_format="GLB", use_selection=True, export_yup=True, export_animations=False, export_skins=True, export_morph=True, export_morph_normal=True, export_tangents=True, export_extras=True, export_copyright="PandhuWibowo, CC BY 4.0. Shape of the face: ICT-FaceKit, MIT, (c) 2020 USC Institute for Creative Technologies"); slim(file); kept = {im["name"] for im in split(file)[0]["images"]}; out = {}; count = sum(len(o.data.polygons) for o in things)
+    bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in (rig, *things)]; file = f"{TMP}/plain.glb"; bpy.ops.export_scene.gltf(filepath=file, export_format="GLB", use_selection=True, export_yup=True, export_animations=False, export_skins=True, export_morph=True, export_morph_normal=True, export_tangents=True, export_extras=True, export_copyright="PandhuWibowo, CC BY 4.0. Shape of the face: ICT-FaceKit, MIT, (c) 2020 USC Institute for Creative Technologies" + (". Shape of the body: MakeHuman, CC0. Movements: mocap.cs.cmu.edu" if moving else "")); slim(file, moving=moving); kept = {im["name"] for im in split(file)[0]["images"]}; out = {}; count = sum(len(o.data.polygons) for o in things)
     for i, files in enumerate(PICTURES): k = f"{SHARP >> i}k"; out[k] = swap(file, f"{HERO}/{name}_hero_{k}.glb", {n: files[n] for n in kept if n in files})
     json.dump(dict(name=name, triangles=count, bytes=out), open(f"{HERO}/{name}_hero.json", "w"), indent=1); print("HERO GLB", name, count, {k: f"{v / 1e6:.1f} MB" for k, v in out.items()}, flush=True)
 def release_head(name, group, look): bpy.ops.wm.read_factory_settings(use_empty=True); save_person(name, *head(name, group, look))
