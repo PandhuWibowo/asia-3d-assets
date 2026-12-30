@@ -3298,6 +3298,18 @@
       "belt_service.glb": 2011636,
       "belt_service_lod1.glb": 238080,
       "belt_service_lod2.glb": 96536
+    },
+    "hero": {
+      "triangles": 6156,
+      "release": "hero-2",
+      "files": {
+        "8k": 82030560,
+        "4k": 24678928,
+        "2k": 5885828,
+        "1k": 1334648
+      },
+      "web": 950260,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/belt_service_hero_{size}.glb"
     }
   },
   {
