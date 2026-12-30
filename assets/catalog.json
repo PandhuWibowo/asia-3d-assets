@@ -10135,6 +10135,58 @@
     }
   },
   {
+    "name": "motorcycle_handlebar",
+    "title": "Motorcycle handlebar",
+    "category": "parts",
+    "style": "With grips, switches, brake pump, and lever",
+    "size_m": {
+      "length": 0.138,
+      "width": 0.771,
+      "height": 0.064
+    },
+    "triangles": 16610,
+    "parts": [
+      "handlebar"
+    ],
+    "material": [
+      "bolt",
+      "button_grey",
+      "button_yellow",
+      "cast_silver",
+      "chrome",
+      "glass_lamp",
+      "paint_silver",
+      "plastic",
+      "rubber_grip",
+      "steel_black",
+      "zinc"
+    ],
+    "mounts": [
+      {
+        "on": "underbone_motorcycle",
+        "position": [
+          -0.00559,
+          1.00919,
+          0.35434
+        ],
+        "rotation": [
+          -0.01907,
+          0.955187,
+          -0.295328,
+          0.005896
+        ]
+      }
+    ],
+    "triangles_lod1": 7910,
+    "triangles_lod2": 3378,
+    "folder": "assets/parts/motorcycle_handlebar",
+    "files": {
+      "motorcycle_handlebar.glb": 647360,
+      "motorcycle_handlebar_lod1.glb": 342528,
+      "motorcycle_handlebar_lod2.glb": 195904
+    }
+  },
+  {
     "name": "motorcycle_side_covers",
     "title": "Motorcycle side covers",
     "category": "parts",
