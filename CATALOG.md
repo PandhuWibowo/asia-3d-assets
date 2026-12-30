@@ -1,6 +1,6 @@
 # Catalog
 
-261 models in 17 categories, all of them GLB files at real size. 226 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+262 models in 17 categories, all of them GLB files at real size. 226 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -8,7 +8,7 @@
 | [Characters](#characters) | 23 | 3 |
 | [Clothing](#clothing) | 19 | 13 |
 | [Furniture](#furniture) | 9 | 9 |
-| [Gear](#gear) | 12 | 10 |
+| [Gear](#gear) | 13 | 10 |
 | [Hair](#hair) | 11 | 11 |
 | [Heads](#heads) | 10 | 9 |
 | [Instruments](#instruments) | 8 | 8 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **261** | **226** |
+| **Total** | **262** | **226** |
 
 ## Buildings
 
@@ -136,6 +136,7 @@
 | <img src="assets/gear/golf_bag/preview.png" width="220"> | Golf bag | 62,585 | [golf_bag.glb](assets/gear/golf_bag/golf_bag.glb) (2.9 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/golf_bag_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/golf_bag_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/golf_bag_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/golf_bag_hero_1k.glb) |
 | <img src="assets/gear/leather_weekender/preview.png" width="220"> | Leather travel bag | 36,758 | [leather_weekender.glb](assets/gear/leather_weekender/leather_weekender.glb) (1.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/leather_weekender_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/leather_weekender_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/leather_weekender_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/leather_weekender_hero_1k.glb) |
 | <img src="assets/gear/ojol_helmet/preview.png" width="220"> | Ojol helmet | 23,300 | [ojol_helmet.glb](assets/gear/ojol_helmet/ojol_helmet.glb) (1.0 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/ojol_helmet_hero_1k.glb) |
+| <img src="assets/gear/paper_scroll_open/preview.png" width="220"> | Open scroll between two rods | 17,712 | [paper_scroll_open.glb](assets/gear/paper_scroll_open/paper_scroll_open.glb) (3.3 MB) |
 | <img src="assets/gear/paper_scroll_rod/preview.png" width="220"> | Scroll on a wooden rod | 14,162 | [paper_scroll_rod.glb](assets/gear/paper_scroll_rod/paper_scroll_rod.glb) (2.2 MB) |
 | <img src="assets/gear/paper_scroll_tied/preview.png" width="220"> | Paper scroll tied with a cord | 15,528 | [paper_scroll_tied.glb](assets/gear/paper_scroll_tied/paper_scroll_tied.glb) (2.3 MB) |
 | <img src="assets/gear/suitcase_anyaman/preview.png" width="220"> | Large suitcase, woven relief | 150,379 | [suitcase_anyaman.glb](assets/gear/suitcase_anyaman/suitcase_anyaman.glb) (4.7 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_anyaman_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_anyaman_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_anyaman_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_anyaman_hero_1k.glb) |

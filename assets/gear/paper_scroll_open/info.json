@@ -1,0 +1,22 @@
+{
+  "name": "paper_scroll_open",
+  "title": "Open scroll between two rods",
+  "category": "gear",
+  "style": "blank, rolled up at both ends",
+  "notes": "The side to write on is the first sheet in the picture, so your own map or letter can be painted there.",
+  "size_m": {
+    "length": 0.319,
+    "width": 0.299,
+    "height": 0.029
+  },
+  "triangles": 17712,
+  "triangles_lod1": 4977,
+  "triangles_lod2": 1256,
+  "parts": [
+    "paper_scroll_open"
+  ],
+  "material": [
+    "paper",
+    "rod_wood"
+  ]
+}
