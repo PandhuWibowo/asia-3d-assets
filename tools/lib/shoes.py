@@ -3,6 +3,7 @@ A last is the foot itself with room for the toes. The upper is stretched over it
 Places are seen from under the ankle: across (towards the big toe), forwards, up, in metres."""
 import math
 import numpy as np
+from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from body import Room, unit
 from complexion import by_rows, cells3, noise3, srgb
@@ -54,10 +55,20 @@ class Shoes:
         # the opening, and the skin between it and the sole. The heel is wider than the ankle, and at the back the edge follows the heel
         zc = s.lift + max(h["side"], .088); leg_ = L[(leg > .5) & (np.abs(L[:, 2] - zc) < .012)]; C = around(leg_ if len(leg_) > 8 else cut(zc), .0050 + wide, .30); f, r = np.clip(D[:, 1], 0, 1), np.clip(-D[:, 1], 0, 1); low_ = cut(s.lift + h["back"] - .004) if h["side"] < .1 else []; C = C if len(low_) < 9 else C + (around(low_, .0046 + wide, .22) - C) * ss(r, .15, .75)[:, None]; high = s.lift + h["side"] + (h["back"] - h["side"]) * r ** 2 + ((h["front"] if h["front"] > 0 else .010) - h["side"]) * f ** (3 if h["front"] > 0 else 1.4)
         if h["front"] < 0: C[:, 1] += f ** 1.4 * (s.ball - .012 - C[:, 1])  # an open shoe: the edge runs in front of the instep
-        rows = s.rows = 40 if fine else 20; k = np.linspace(0, 1, rows)[:, None, None]; A = np.column_stack([O - N * .0022, s.top(O[:, 1])]); B = np.column_stack([C, high]); P = A * (1 - k) + B * k; P[1:-1, :, 2] += (.02 * np.sin(np.pi * k))[1:-1, :, 0]; gap = .0028
+        rows = s.rows = 40 if fine else 20; k = np.linspace(0, 1, rows)[:, None, None]; A = np.column_stack([O - N * .0022, s.top(O[:, 1])]); B = np.column_stack([C, high])
+        for _ in range(12 if s.socks else 0):  # the edge stays clear of the foot at its own height, not only where the ankle was measured
+            d, u = R(B); u = unit(u * (1, 1, 0)); B[:, :2] += u[:, :2] * np.maximum(.0046 + wide - d, 0)[:, None]; B[:, :2] = .5 * B[:, :2] + .25 * (np.roll(B, 1, 0) + np.roll(B, -1, 0))[:, :2]
+        P = A * (1 - k) + B * k; P[1:-1, :, 2] += (.02 * np.sin(np.pi * k))[1:-1, :, 0]; gap = .0028
         for it in range(700 if fine else 300):
             Q = .25 * (np.roll(P, 1, 1) + np.roll(P, -1, 1))[1:-1] + .25 * (P[:-2] + P[2:]); d, u = R(Q.reshape(-1, 3)); P[1:-1] = (Q.reshape(-1, 3) + u * np.maximum(gap - d, 0)[:, None]).reshape(Q.shape)
         if s.socks: zs = np.arange(s.lift + .046, s.lift + .205, .0045 if fine else .012); s.leg = np.stack([np.column_stack([around(cut(z), .0014), np.full(n, z)]) for z in zs]); s.leg[1:-1] = .5 * s.leg[1:-1] + .25 * (s.leg[:-2] + s.leg[2:])
+        if s.socks:  # inside the shoe the sock lies under the leather
+            tree = BVHTree.FromPolygons(P.reshape(-1, 3).tolist(), outwards(P.reshape(-1, 3), grid(rows, n), (P.mean(1, keepdims=True) * np.ones_like(P)).reshape(-1, 3)).tolist()); X = s.leg.reshape(-1, 3); edge = P[-1]
+            for i, q in enumerate(X):
+                if q[2] > edge[np.argmin(((edge[:, :2] - q[:2]) ** 2).sum(1)), 2] + .001: continue
+                x, m, _, _ = tree.find_nearest(Vector(q)); far = (Vector(q) - x).dot(m)
+                if far > -.0012: X[i] = q - np.array(m) * (far + .0012)
+            s.leg = X.reshape(s.leg.shape)
         s.P = P; s.mid = P[:, n // 4]; s.build()
     def world(s, V): return s.F + V[:, :1] * s.fx + V[:, 1:2] * s.fy + V[:, 2:] * (0, 0, 1.)
     def build(s):

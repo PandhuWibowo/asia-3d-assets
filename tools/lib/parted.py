@@ -50,7 +50,7 @@ def dresser(body="man_average", tall=1.70, lift=.024):
 def shoes(kind, apart=.012, **how):
     """A pair, side by side, the toes to the front."""
     from shoes import Shoes
-    u = dresser(lift=.026 if kind == "rubber" else .014 if kind == "flat" else .024); s = Shoes(u.p.b, u.map, kind, **how); pics = s.pictures(); pics["shoe"] = lambda n: s.picture(n); one = s.empty(); A = np.concatenate([V for _, V, _, _ in one]); x0, y = A[:, 0].min(), (A[:, 1].min() + A[:, 1].max()) / 2; low = A[:, 2].min(); pair = []
+    u = dresser(lift=.026 if kind == "rubber" else .014 if kind == "flat" else .024); s = Shoes(u.p.b, u.map, kind, socks=None, **how); pics = s.pictures(); pics["shoe"] = lambda n: s.picture(n); one = s.empty(); A = np.concatenate([V for _, V, _, _ in one]); x0, y = A[:, 0].min(), (A[:, 1].min() + A[:, 1].max()) / 2; low = A[:, 2].min(); pair = []
     # the big toe side of the left shoe looks towards the other one
     inner = -1 if s.F[0] > 0 else 1; x0 = A[:, 0].min() if inner < 0 else -A[:, 0].max()
     for side, title in ((1, "left"), (-1, "right")):
