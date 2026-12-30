@@ -4350,6 +4350,18 @@
     "files": {
       "head_man_01.glb": 6480148,
       "head_man_01_lod1.glb": 1725760
+    },
+    "hero": {
+      "triangles": 265401,
+      "release": "hero",
+      "files": {
+        "8k": 157593556,
+        "4k": 74418816,
+        "2k": 47229316,
+        "1k": 40081084
+      },
+      "web": 10119856,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_01_hero_{size}.glb"
     }
   },
   {
@@ -4389,6 +4401,18 @@
     "files": {
       "head_man_02.glb": 6591676,
       "head_man_02_lod1.glb": 1862664
+    },
+    "hero": {
+      "triangles": 268111,
+      "release": "hero",
+      "files": {
+        "8k": 157438172,
+        "4k": 74136256,
+        "2k": 46967124,
+        "1k": 39843560
+      },
+      "web": 9889616,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_02_hero_{size}.glb"
     }
   },
   {
@@ -4647,6 +4671,18 @@
     "files": {
       "head_woman_02.glb": 7439796,
       "head_woman_02_lod1.glb": 2287044
+    },
+    "hero": {
+      "triangles": 232171,
+      "release": "hero",
+      "files": {
+        "8k": 150255240,
+        "4k": 69465872,
+        "2k": 42809992,
+        "1k": 35705120
+      },
+      "web": 8937972,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_woman_02_hero_{size}.glb"
     }
   },
   {
