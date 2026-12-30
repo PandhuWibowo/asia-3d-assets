@@ -9517,6 +9517,18 @@
       "bus_wheel_rear.glb": 5342720,
       "bus_wheel_rear_lod1.glb": 2053268,
       "bus_wheel_rear_lod2.glb": 626152
+    },
+    "hero": {
+      "triangles": 698740,
+      "release": "hero-2",
+      "files": {
+        "8k": 70982976,
+        "4k": 46835848,
+        "2k": 38741800,
+        "1k": 35596424
+      },
+      "web": 2698332,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_{size}.glb"
     }
   },
   {
