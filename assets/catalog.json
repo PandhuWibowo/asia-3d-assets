@@ -2985,6 +2985,18 @@
     "folder": "assets/characters/soldier",
     "files": {
       "soldier.glb": 5551036
+    },
+    "hero": {
+      "triangles": 650701,
+      "release": "hero-2",
+      "files": {
+        "8k": 515264776,
+        "4k": 171615912,
+        "2k": 76941660,
+        "1k": 55114780
+      },
+      "web": 13300540,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/soldier_hero_{size}.glb"
     }
   },
   {
