@@ -4167,6 +4167,18 @@
     "files": {
       "hair_bowl.glb": 1346816,
       "hair_bowl_lod1.glb": 1083128
+    },
+    "hero": {
+      "triangles": 305040,
+      "release": "hero",
+      "files": {
+        "8k": 55824120,
+        "4k": 32579864,
+        "2k": 25286836,
+        "1k": 22934848
+      },
+      "web": 7551432,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/hair_bowl_hero_{size}.glb"
     }
   },
   {
@@ -4183,6 +4195,18 @@
     "files": {
       "hair_brush_up.glb": 1643468,
       "hair_brush_up_lod1.glb": 1231464
+    },
+    "hero": {
+      "triangles": 295344,
+      "release": "hero",
+      "files": {
+        "8k": 56388736,
+        "4k": 33144476,
+        "2k": 25851448,
+        "1k": 23499464
+      },
+      "web": 7646960,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/hair_brush_up_hero_{size}.glb"
     }
   },
   {
@@ -4215,6 +4239,18 @@
     "files": {
       "hair_curtain.glb": 1374016,
       "hair_curtain_lod1.glb": 1097144
+    },
+    "hero": {
+      "triangles": 306720,
+      "release": "hero",
+      "files": {
+        "8k": 55944636,
+        "4k": 32700380,
+        "2k": 25407352,
+        "1k": 23055364
+      },
+      "web": 7558000,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/hair_curtain_hero_{size}.glb"
     }
   },
   {
@@ -4247,6 +4283,18 @@
     "files": {
       "hair_long_straight.glb": 2258200,
       "hair_long_straight_lod1.glb": 1538836
+    },
+    "hero": {
+      "triangles": 318120,
+      "release": "hero",
+      "files": {
+        "8k": 56444264,
+        "4k": 33199088,
+        "2k": 25906524,
+        "1k": 23554596
+      },
+      "web": 7692548,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/hair_long_straight_hero_{size}.glb"
     }
   },
   {
@@ -4263,6 +4311,18 @@
     "files": {
       "hair_ponytail.glb": 2310888,
       "hair_ponytail_lod1.glb": 1568484
+    },
+    "hero": {
+      "triangles": 303184,
+      "release": "hero",
+      "files": {
+        "8k": 55564556,
+        "4k": 32320300,
+        "2k": 25027272,
+        "1k": 22675288
+      },
+      "web": 7483832,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/hair_ponytail_hero_{size}.glb"
     }
   },
   {
@@ -4279,6 +4339,18 @@
     "files": {
       "hair_side_swept.glb": 1280908,
       "hair_side_swept_lod1.glb": 1050180
+    },
+    "hero": {
+      "triangles": 300720,
+      "release": "hero",
+      "files": {
+        "8k": 55514244,
+        "4k": 32269984,
+        "2k": 24976956,
+        "1k": 22624972
+      },
+      "web": 7407124,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/hair_side_swept_hero_{size}.glb"
     }
   },
   {
