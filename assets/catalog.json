@@ -10533,6 +10533,53 @@
     }
   },
   {
+    "name": "motorcycle_swingarm",
+    "title": "Motorcycle swingarm",
+    "category": "parts",
+    "style": "With the closed chain case, axle, and nuts",
+    "size_m": {
+      "length": 0.213,
+      "width": 0.555,
+      "height": 0.164
+    },
+    "triangles": 10974,
+    "parts": [
+      "swingarm",
+      "chain_case",
+      "sprocket"
+    ],
+    "material": [
+      "bolt",
+      "rubber",
+      "steel_black",
+      "zinc"
+    ],
+    "mounts": [
+      {
+        "on": "underbone_motorcycle",
+        "position": [
+          -0.02255,
+          0.24934,
+          -0.42524
+        ],
+        "rotation": [
+          0.10925,
+          0.687728,
+          -0.164408,
+          0.698616
+        ]
+      }
+    ],
+    "triangles_lod1": 4342,
+    "triangles_lod2": 1596,
+    "folder": "assets/parts/motorcycle_swingarm",
+    "files": {
+      "motorcycle_swingarm.glb": 441184,
+      "motorcycle_swingarm_lod1.glb": 221816,
+      "motorcycle_swingarm_lod2.glb": 100756
+    }
+  },
+  {
     "name": "motorcycle_tyre",
     "title": "Motorcycle tyre",
     "category": "parts",
