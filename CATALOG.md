@@ -1,11 +1,11 @@
 # Catalog
 
-240 models in 17 categories, all of them GLB files at real size. 205 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+240 models in 17 categories, all of them GLB files at real size. 206 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
 | [Buildings](#buildings) | 34 | 34 |
-| [Characters](#characters) | 23 | 0 |
+| [Characters](#characters) | 23 | 1 |
 | [Clothing](#clothing) | 5 | 0 |
 | [Furniture](#furniture) | 9 | 9 |
 | [Gear](#gear) | 10 | 10 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **240** | **205** |
+| **Total** | **240** | **206** |
 
 ## Buildings
 
@@ -70,7 +70,7 @@
 | <img src="assets/characters/balinese_woman/preview.png" width="220"> | Balinese woman, gold flower crown | 45,971 | [balinese_woman.glb](assets/characters/balinese_woman/balinese_woman.glb) (8.7 MB) |
 | <img src="assets/characters/batak_toba_man/preview.png" width="220"> | Batak Toba man, ulos and pointed cap | 35,400 | [batak_toba_man.glb](assets/characters/batak_toba_man/batak_toba_man.glb) (6.5 MB) |
 | <img src="assets/characters/batak_toba_woman/preview.png" width="220"> | Batak Toba woman, ulos and gold headband | 50,134 | [batak_toba_woman.glb](assets/characters/batak_toba_woman/batak_toba_woman.glb) (8.7 MB) |
-| <img src="assets/characters/civil_servant_man/preview.png" width="220"> | Civil servant, khaki office uniform | 28,768 | [civil_servant_man.glb](assets/characters/civil_servant_man/civil_servant_man.glb) (7.1 MB) |
+| <img src="assets/characters/civil_servant_man/preview.png" width="220"> | Civil servant, khaki office uniform | 28,768 | [civil_servant_man.glb](assets/characters/civil_servant_man/civil_servant_man.glb) (7.1 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/civil_servant_man_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/civil_servant_man_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/civil_servant_man_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/civil_servant_man_hero_1k.glb) |
 | <img src="assets/characters/civil_servant_woman/preview.png" width="220"> | Civil servant with hijab, khaki office uniform | 6,992 | [civil_servant_woman.glb](assets/characters/civil_servant_woman/civil_servant_woman.glb) (4.1 MB) |
 | <img src="assets/characters/doctor/preview.png" width="220"> | Doctor, white coat and stethoscope | 44,156 | [doctor.glb](assets/characters/doctor/doctor.glb) (9.2 MB) |
 | <img src="assets/characters/farmer/preview.png" width="220"> | Farmer | 8,686 | [farmer.glb](assets/characters/farmer/farmer.glb) (4.9 MB) |

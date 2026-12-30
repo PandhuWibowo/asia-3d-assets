@@ -2157,6 +2157,18 @@
     "folder": "assets/characters/civil_servant_man",
     "files": {
       "civil_servant_man.glb": 7092888
+    },
+    "hero": {
+      "triangles": 937344,
+      "release": "hero-2",
+      "files": {
+        "8k": 579843612,
+        "4k": 208882948,
+        "2k": 104612936,
+        "1k": 79669188
+      },
+      "web": 17918080,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/civil_servant_man_hero_{size}.glb"
     }
   },
   {
