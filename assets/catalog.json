@@ -3145,6 +3145,33 @@
     }
   },
   {
+    "name": "belt_black",
+    "title": "Leather belt, black",
+    "category": "clothing",
+    "style": "buckled, with keeper and a brass frame buckle",
+    "size_m": {
+      "length": 0.243,
+      "width": 0.329,
+      "height": 0.052
+    },
+    "triangles": 1576,
+    "triangles_lod1": 661,
+    "triangles_lod2": 220,
+    "parts": [
+      "belt"
+    ],
+    "material": [
+      "belt",
+      "buckle"
+    ],
+    "folder": "assets/clothing/belt_black",
+    "files": {
+      "belt_black.glb": 1933632,
+      "belt_black_lod1.glb": 192920,
+      "belt_black_lod2.glb": 43364
+    }
+  },
+  {
     "name": "beret",
     "title": "Beret, green",
     "category": "clothing",
