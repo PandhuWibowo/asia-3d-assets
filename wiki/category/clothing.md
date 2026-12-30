@@ -8,7 +8,7 @@ To print your own logo on one, build it with `LOGO=/path/logo.png tools/build.sh
 
 ## Shoes
 
-Every pair is two objects, `left` and `right`, with a lining and an insole, so they can stand empty in a hallway or a shop. They have no skeleton.
+Every pair is two objects, `left` and `right`, with a lining and an insole, so they can stand empty in a hallway or a shop. `rubber_sandals` are two objects as well, for the step in front of a house. They have no skeleton.
 
 ## Hats
 
@@ -17,3 +17,7 @@ Every pair is two objects, `left` and `right`, with a lining and an insole, so t
 ## Belts and staff cards
 
 The belts are buckled and stand on their edge, 32 cm wide and 24 cm deep. That is the waist of the average man of this pack. The staff cards lie on a table with their ribbon. Every name, office, and badge on them is invented.
+
+## Badges and shoulder straps
+
+`uniform_badges` is a set of what is pinned or sewn on a uniform: a name plate, a pin, a sleeve badge, two shoulder straps with two bars, and four spare buttons. Each is an object of its own. Lay them on a table, or fix single ones to a jacket.

@@ -1,0 +1,22 @@
+{
+  "name": "rubber_sandals",
+  "title": "Rubber sandals, blue",
+  "category": "clothing",
+  "style": "pair of sandals with a strap between the toes, worn soles",
+  "size_m": {
+    "length": 0.265,
+    "width": 0.213,
+    "height": 0.058
+  },
+  "triangles": 5168,
+  "triangles_lod1": 2168,
+  "triangles_lod2": 720,
+  "parts": [
+    "left",
+    "right"
+  ],
+  "material": [
+    "sandal",
+    "sandal_strap"
+  ]
+}
