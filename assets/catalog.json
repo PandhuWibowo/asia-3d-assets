@@ -3026,6 +3026,18 @@
     "folder": "assets/characters/tax_officer",
     "files": {
       "tax_officer.glb": 6755008
+    },
+    "hero": {
+      "triangles": 909962,
+      "release": "hero-2",
+      "files": {
+        "8k": 559138404,
+        "4k": 199659612,
+        "2k": 99593552,
+        "1k": 75883216
+      },
+      "web": 16560176,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/tax_officer_hero_{size}.glb"
     }
   },
   {
