@@ -1,6 +1,6 @@
 # Catalog
 
-291 models in 17 categories, all of them GLB files at real size. 247 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+291 models in 17 categories, all of them GLB files at real size. 248 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 52 | 39 |
+| [Parts](#parts) | 52 | 40 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **291** | **247** |
+| **Total** | **291** | **248** |
 
 ## Buildings
 
@@ -312,7 +312,7 @@
 | <img src="assets/parts/suv_body/preview.png" width="220"> | SUV body | 225,318 | [suv_body.glb](assets/parts/suv_body/suv_body.glb) (7.6 MB) |
 | <img src="assets/parts/suv_door_front/preview.png" width="220"> | SUV front door | 136,167 | [suv_door_front.glb](assets/parts/suv_door_front/suv_door_front.glb) (4.2 MB) |
 | <img src="assets/parts/suv_door_rear/preview.png" width="220"> | SUV rear door | 108,845 | [suv_door_rear.glb](assets/parts/suv_door_rear/suv_door_rear.glb) (3.3 MB) |
-| <img src="assets/parts/suv_wheel/preview.png" width="220"> | SUV wheel | 67,204 | [suv_wheel.glb](assets/parts/suv_wheel/suv_wheel.glb) (2.4 MB) |
+| <img src="assets/parts/suv_wheel/preview.png" width="220"> | SUV wheel | 67,204 | [suv_wheel.glb](assets/parts/suv_wheel/suv_wheel.glb) (2.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_1k.glb) |
 
 ## Products
 

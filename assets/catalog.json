@@ -11554,6 +11554,18 @@
       "suv_wheel.glb": 2433056,
       "suv_wheel_lod1.glb": 1025964,
       "suv_wheel_lod2.glb": 345456
+    },
+    "hero": {
+      "triangles": 487120,
+      "release": "hero-2",
+      "files": {
+        "8k": 59519960,
+        "4k": 35714164,
+        "2k": 28079236,
+        "1k": 25177840
+      },
+      "web": 2135312,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_{size}.glb"
     }
   },
   {
