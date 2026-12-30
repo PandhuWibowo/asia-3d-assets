@@ -3169,6 +3169,18 @@
       "belt_black.glb": 1946424,
       "belt_black_lod1.glb": 198656,
       "belt_black_lod2.glb": 45716
+    },
+    "hero": {
+      "triangles": 7360,
+      "release": "hero-2",
+      "files": {
+        "8k": 81779640,
+        "4k": 24762404,
+        "2k": 6025528,
+        "1k": 1385248
+      },
+      "web": 1024232,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/belt_black_hero_{size}.glb"
     }
   },
   {
