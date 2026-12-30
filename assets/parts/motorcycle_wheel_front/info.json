@@ -1,0 +1,43 @@
+{
+  "name": "motorcycle_wheel_front",
+  "title": "Motorcycle front wheel",
+  "category": "parts",
+  "style": "17 inch, five cast spokes, with a brake disc",
+  "size_m": {
+    "length": 0.119,
+    "width": 0.566,
+    "height": 0.566
+  },
+  "triangles": 41270,
+  "parts": [
+    "wheel",
+    "tyre"
+  ],
+  "material": [
+    "bolt",
+    "cast_silver",
+    "disc",
+    "rubber",
+    "tyre",
+    "wheel_alloy",
+    "zinc"
+  ],
+  "mounts": [
+    {
+      "on": "underbone_motorcycle",
+      "position": [
+        0.0005,
+        0.0001,
+        0.62
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 13596,
+  "triangles_lod2": 4230
+}

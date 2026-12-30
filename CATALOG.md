@@ -1,6 +1,6 @@
 # Catalog
 
-268 models in 17 categories, all of them GLB files at real size. 230 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+269 models in 17 categories, all of them GLB files at real size. 230 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 29 | 25 |
+| [Parts](#parts) | 30 | 25 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **268** | **230** |
+| **Total** | **269** | **230** |
 
 ## Buildings
 
@@ -290,6 +290,7 @@
 | <img src="assets/parts/motorcycle_fairing/preview.png" width="220"> | Motorcycle fairing | 51,162 | [motorcycle_fairing.glb](assets/parts/motorcycle_fairing/motorcycle_fairing.glb) (1.7 MB) |
 | <img src="assets/parts/motorcycle_frame/preview.png" width="220"> | Motorcycle frame | 20,094 | [motorcycle_frame.glb](assets/parts/motorcycle_frame/motorcycle_frame.glb) (0.9 MB) |
 | <img src="assets/parts/motorcycle_side_covers/preview.png" width="220"> | Motorcycle side covers | 45,519 | [motorcycle_side_covers.glb](assets/parts/motorcycle_side_covers/motorcycle_side_covers.glb) (1.2 MB) |
+| <img src="assets/parts/motorcycle_wheel_front/preview.png" width="220"> | Motorcycle front wheel | 41,270 | [motorcycle_wheel_front.glb](assets/parts/motorcycle_wheel_front/motorcycle_wheel_front.glb) (1.7 MB) |
 
 ## Products
 
