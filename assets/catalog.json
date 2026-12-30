@@ -3273,6 +3273,18 @@
       "leather_shoes_brown.glb": 1797236,
       "leather_shoes_brown_lod1.glb": 404200,
       "leather_shoes_brown_lod2.glb": 136364
+    },
+    "hero": {
+      "triangles": 63944,
+      "release": "hero-2",
+      "files": {
+        "8k": 54844568,
+        "4k": 18078004,
+        "2k": 6140284,
+        "1k": 2988456
+      },
+      "web": 730652,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/leather_shoes_brown_hero_{size}.glb"
     }
   },
   {
