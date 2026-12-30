@@ -5,7 +5,7 @@ for (const a of document.querySelectorAll('[data-video]')) a.onclick = e => {
   e.preventDefault(); const title = a.querySelector('h3')
   $('s-title').textContent = title.textContent; $('s-title').lang = title.lang; $('s-link').href = a.href
   $('s-film').replaceChildren(make('iframe', { src: `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0`, title: title.textContent, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', referrerPolicy: 'strict-origin-when-cross-origin' }))
-  $('screen').showModal()
+  $('screen').classList.toggle('wide', 'wide' in a.dataset); $('screen').showModal()
 }
 $('screen').addEventListener('close', () => $('s-film').replaceChildren())
 $('screen').onclick = e => { if (e.target === $('screen')) $('screen').close() } // a press beside the video
