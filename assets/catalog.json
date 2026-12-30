@@ -3133,6 +3133,35 @@
     }
   },
   {
+    "name": "combat_boots",
+    "title": "Combat boots",
+    "category": "clothing",
+    "style": "pair of laced boots with lining and insole, no insignia",
+    "size_m": {
+      "length": 0.283,
+      "width": 0.265,
+      "height": 0.215
+    },
+    "triangles": 36480,
+    "triangles_lod1": 15319,
+    "triangles_lod2": 5104,
+    "parts": [
+      "left",
+      "right"
+    ],
+    "material": [
+      "eyelet",
+      "lace",
+      "shoe"
+    ],
+    "folder": "assets/clothing/combat_boots",
+    "files": {
+      "combat_boots.glb": 2240184,
+      "combat_boots_lod1.glb": 529700,
+      "combat_boots_lod2.glb": 175868
+    }
+  },
+  {
     "name": "leather_shoes_black",
     "title": "Leather shoes, black",
     "category": "clothing",
