@@ -8,7 +8,7 @@
     "width": 0.566,
     "height": 0.566
   },
-  "triangles": 41270,
+  "triangles": 47770,
   "parts": [
     "wheel",
     "tyre"
@@ -38,6 +38,6 @@
       ]
     }
   ],
-  "triangles_lod1": 13596,
-  "triangles_lod2": 4230
+  "triangles_lod1": 15596,
+  "triangles_lod2": 4880
 }

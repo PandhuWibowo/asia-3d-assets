@@ -39,12 +39,14 @@ class Patch:
         def lines(t, sharp, h): k = [0, *sorted(sharp), len(t) - 1]; return np.unique(np.concatenate([np.linspace(t[a], t[b], max(2, int(math.ceil((t[b] - t[a]) / h)) + 1)) for a, b in zip(k, k[1:])]))
         h = np.broadcast_to(np.asarray(h, float), 2); a, b = lines(p.tu, p.su, h[0]), lines(p.tv, p.sv, h[1]); uv = np.stack(np.meshgrid(a, b, indexing="ij"), -1).reshape(-1, 2); i = np.arange(len(a) * len(b)).reshape(len(a), len(b)); q = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4); P = p.raw(uv); short = np.linalg.norm(P[q[:, 0]] - P[q[:, 2]], axis=1) < np.linalg.norm(P[q[:, 1]] - P[q[:, 3]], axis=1)
         return uv, np.concatenate([q[short][:, [0, 1, 2]], q[short][:, [0, 2, 3]], q[~short][:, [0, 1, 3]], q[~short][:, [1, 2, 3]]])
-def split(patch, uv, T, f):
+def split(patch, uv, T, f, paint=False):
     """Cuts the triangles along the line where f(P) = 0. Returns the points, the triangles, and which of them lie inside (f < 0)."""
-    value = lambda q: np.asarray(f(patch.raw(q)), float); d = value(uv); E = np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); E = np.unique(E, axis=0); E = E[(d[E[:, 0]] * d[E[:, 1]]) < 0]
-    if not len(E): return uv, T, d[T].mean(1) < 0
-    lo, hi = np.zeros(len(E)), np.ones(len(E)); a, b = uv[E[:, 0]], uv[E[:, 1]]; s0 = np.sign(d[E[:, 0]]); t = d[E[:, 0]] / (d[E[:, 0]] - d[E[:, 1]])
-    for _ in range(7): v = value(a + (b - a) * t[:, None]) * s0; lo, hi = np.where(v > 0, t, lo), np.where(v > 0, hi, t); t = (lo + hi) / 2 if _ % 2 else np.clip(t + np.where(v > 0, (hi - t), -(t - lo)) * np.abs(v) / (np.abs(v) + np.abs(d[E]).mean(1) + 1e-12), lo, hi)
+    value = lambda q: np.asarray(f(patch.raw(q)), float); d = value(uv); d[np.abs(d) < 1e-8] = 0.; E = np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); E = np.unique(E, axis=0); E = E[(d[E[:, 0]] * d[E[:, 1]]) < 0]
+    def among(T, S): m = S.sum(1) < 0; on = (S == 0).any(1) if paint else ~S.any(1); m[on] = value(uv[T[on]].mean(1)) < 0 if on.any() else m[on]; return m  # its corners lie on the line: its middle decides; for paint one corner on the line is enough
+    if not len(E): return uv, T, among(T, np.sign(d)[T])
+    lo, hi = np.zeros(len(E)), np.ones(len(E)); a, b = uv[E[:, 0]], uv[E[:, 1]]; s0 = np.sign(d[E[:, 0]]); vl, vh = np.abs(d[E[:, 0]]), np.abs(d[E[:, 1]]); t = vl / (vl + vh); last = np.zeros(len(E))
+    for _ in range(7):  # false position; an end that stays twice counts half, so that the other one moves too
+        v = value(a + (b - a) * t[:, None]) * s0; on = v > 0; vl, vh = np.where(on, v, vl * np.where(last < 0, .5, 1)), np.where(on, vh * np.where(last > 0, .5, 1), -v); lo, hi, last = np.where(on, t, lo), np.where(on, hi, t), np.where(on, 1, -1); t = lo + (hi - lo) * vl / np.maximum(vl + vh, 1e-300)
     cross = a + (b - a) * t[:, None]; uv = uv.copy(); d = d.copy(); edge_u, edge_v = patch.tu[-1], patch.tv[-1]; near = np.minimum(t, 1 - t); order = np.argsort(near); moved = set()
     for k in order[near[order] < .22]:  # a point right next to the line moves onto it, or the cut would leave splinters
         i = int(E[k][0] if t[k] < .5 else E[k][1]); q = uv[i]
@@ -53,7 +55,7 @@ def split(patch, uv, T, f):
     on = np.sign(d); new = {}; extra = []
     for k, (i, j) in enumerate(E):
         if on[i] * on[j] < 0: new[(int(i), int(j))] = len(uv) + len(extra); extra.append(cross[k])
-    S = on[T]; mixed = (S.min(1) < 0) & (S.max(1) > 0); out, inside = [T[~mixed]], [S[~mixed].sum(1) < 0]
+    S = on[T]; mixed = (S.min(1) < 0) & (S.max(1) > 0); out, inside = [T[~mixed]], [among(T[~mixed], S[~mixed])]
     for tri in T[mixed]:
         for want in (-1, 1):
             g = []
@@ -97,19 +99,20 @@ def edge_path(thick, r=0., deep=0.):
 def panel(patch, mat, keep=None, holes=(), marks=(), thick=.0024, turn=(0., 0.), inside=None, h=.0100, rims=True, back=True, fine=.0050):
     """A panel on a patch. keep(P) < 0 = what remains, holes = functions that are negative in the holes, marks = [(function, material)] for stripes and lenses that lie in the surface.
     turn = (radius, depth) of the rim that is turned back, inside = material of the rear side, back = False leaves the rear side out. h = edge of the triangles (one number, or one along u and one along v), fine = the same next to a cut."""
-    k = pick(1, 1.9, 3.4, 6); h = tuple(np.broadcast_to(np.asarray(h, float) * k, 2)); fine = fine * k; uv, T = patch.grid(h)
-    for f, want in [(keep, True)] * (keep is not None) + [(q, False) for q in holes]: uv, T = finer(patch, uv, T, f, fine) if LEVEL[0] < 2 else (uv, T); uv, T, inn = split(patch, uv, T, f); T = T[inn == want]
+    k = pick(1, 1.9, 3.4, 6); h = tuple(np.broadcast_to(np.asarray(h, float) * k, 2)); fine = fine * k; near = LEVEL[0] < getattr(patch, "near", 2);  # up to which level of detail the triangles get smaller next to a cut
+    uv, T = patch.grid(h)
+    for f, want in [(keep, True)] * (keep is not None) + [(q, False) for q in holes]: uv, T = finer(patch, uv, T, f, fine) if near else (uv, T); uv, T, inn = split(patch, uv, T, f); T = T[inn == want]
     if not len(T): return bag()  # smaller than the triangles of this level of detail
     M = np.full(len(T), number(mat))
-    for f, other in marks if LEVEL[0] < 3 else ():
-        was = uv, T; uv, new = finer(patch, uv, T, f, min(fine, getattr(f, "fine", fine) * pick(1, 2.2)), 5 if hasattr(f, "fine") else 3) if LEVEL[0] < 2 else (uv, T); uv, new, inn = split(patch, uv, new, f); M = _whose(*was, M, uv, new)
+    for f, other in marks if LEVEL[0] < getattr(patch, "painted", 3) else ():  # painted = 4: the stripes also stay in the lightest version
+        was = uv, T; uv, new = finer(patch, uv, T, f, min(fine, getattr(f, "fine", fine) * pick(1, 2.2)), 5 if hasattr(f, "fine") else 3) if near and getattr(f, "fine", 1) else (uv, T); uv, new, inn = split(patch, uv, new, f, True); M = _whose(*was, M, uv, new)
         T = new; M = np.where(inn, number(other), M)
     use, T = np.unique(T, return_inverse=True); uv, T = uv[use], T.reshape(-1, 3); P, N = patch.look(uv); a = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
     if (dot(a, N[T].mean(1)) * 1.).sum() < 0: T = T[:, ::-1]
     mid = uv[T].mean(1, keepdims=True); corner = (uv[T] + (mid - uv[T]) * .02).reshape(-1, 2); n = patch.look(corner)[1].reshape(-1, 3, 3); out = [Piece(P[T], M, N=n)]; back_mat = inside or mat; own = np.linalg.norm(a, axis=1) > 1e-12
     if back:  # the rear side is seldom looked at closely, so it goes without the fine triangles along the cuts
         a, t = patch.grid(tuple(max(v, .0100 * k) * 1.35 for v in h))
-        for f, want in [(keep, True)] * (keep is not None) + [(q, False) for q in holes]: a, t = finer(patch, a, t, f, .0080 * k) if LEVEL[0] < 2 else (a, t); a, t, inn = split(patch, a, t, f); t = t[inn == want]
+        for f, want in [(keep, True)] * (keep is not None) + [(q, False) for q in holes]: a, t = finer(patch, a, t, f, .0080 * k) if near else (a, t); a, t, inn = split(patch, a, t, f); t = t[inn == want]
         q, m = patch.look(a); c = np.cross(q[t[:, 1]] - q[t[:, 0]], q[t[:, 2]] - q[t[:, 0]]); t = t[:, ::-1] if dot(c, m[t].mean(1)).sum() < 0 else t; mid = a[t].mean(1, keepdims=True); m2 = patch.look((a[t] + (mid - a[t]) * .02).reshape(-1, 2))[1].reshape(-1, 3, 3); q = q - m * thick; out.append(Piece(q[t][:, ::-1], back_mat, N=-m2[:, ::-1]))
     if rims:
         path = edge_path(thick, *turn)

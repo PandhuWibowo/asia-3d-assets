@@ -90,5 +90,16 @@ def seat():
     s = (.012, .004, -.060, -.160, -.280, -.390, -.455, -.530, -.630, -.720, -.778, -.790); top = (.676, .706, .728, .744, .750, .757, .776, .795, .807, .816, .816, .802); low = (.668, .669, .678, .695, .711, .726, .736, .747, .765, .785, .799, .797); wide = (.030, .048, .076, .108, .127, .131, .130, .127, .117, .101, .080, .060); rows = []
     for a, t, l, w in zip(s, top, low, wide): d = t - l; rows.append([(a, 0, t), (a, w * .40, t - d * .015), (a, w * .74, t - d * .10), (a, w * .945, t - d * .34), (a, w, t - d * .66), (a, w * .965, l)])
     seams = (-.150, -.215, -.280, -.345, -.500, -.565, -.630, -.695); groove = lambda P: -.0022 * sum(np.exp(-((P[:, 0] - q + .10 * P[:, 1] ** 2 / .012 * .10) / .0042) ** 2) for q in seams) * np.clip((np.interp(-P[:, 0], -np.array(s), wide) * .80 - np.abs(P[:, 1])) / .010, 0, 1)
-    p = Patch(mirrored(rows), (0, 0, 1), relief=groove); skin_ = panel(p, "vinyl_seat", turn=(.004, .004), h=(.0034, .0110)); edge = p.look(np.c_[np.linspace(.02, p.tu[-1] - .02, 90), np.full(90, p.tv[-1] * .985)]); piping = lambda side: hose(p.look(np.c_[np.linspace(.03, p.tu[-1] - .025, 80), np.full(80, p.tv[-1] * (.5 + side * .335))])[0], .0021, "vinyl_seam", 10, exact=True); pan = [[(a - (.003 if k == 0 else 0), x * w, l + .001 - q) for x, q in ((0, .012), (.5, .012), (.90, .008), (.955, 0))] for k, (a, l, w) in enumerate(zip(s, low, wide))]; base = panel(Patch(mirrored(pan), (0, 0, -1)), "plastic_grain", thick=.003)
-    q = p.look(np.c_[np.full(40, np.interp(.408, -np.array(s), p.tu)), np.linspace(p.tv[-1] * .02, p.tv[-1] * .98, 40)]); strap = hose(q[0] + q[1] * .0022, 1., "vinyl_seam", section=[(-.0016, -.014), (.0016, -.014), (.0016, .014), (-.0016, .014)], up=(1, 0, 0), exact=True); return bag(skin_, piping(1), piping(-1), base, strap)
+    p = Patch(mirrored(rows), (0, 0, 1), relief=groove); skin_ = panel(p, "vinyl_seat", turn=(.004, .004), h=(.0034, .0110));
+    def pan():
+        """The base: it follows the lower edge of the cover and stands up behind its front and rear edge, so that nothing is open."""
+        U, half, f = np.linspace(0, p.tu[-1], 44), p.tv[-1] / 2, np.array((0, .30, .60, .85, 1.)); at = lambda u, v: p.look(np.c_[np.broadcast_to(u, np.shape(v)), v])[0]; E = at(U, np.full(44, 2 * half)); rows = []
+        for k, e in enumerate(E): x = max(abs(e[1]) - .0030, .004) * f; rows.append([(e[0], q, e[2] + .0010 - .011 * (1 - v ** 4) * min(1, .45 + .1 * min(k, 43 - k))) for q, v in zip(x, f)])
+        for k, way in ((0, -1), (-1, 1)):  # the lips at the two ends
+            v = np.linspace(half, 2 * half, 60); c = at(U[k], v); x = np.array([q[1] for q in rows[k]]); lip = [(E[k][0] + way * .0030, q, np.interp(q, np.abs(c[:, 1]), c[:, 2]) - .0010) for q in x]; foot = [(E[k][0] + way * .0034, q[1], q[2]) for q in rows[k]]; rows[k] = foot; rows = [lip] + rows if k == 0 else rows + [lip]
+        return panel(Patch(mirrored(rows), (0, 0, -1)), "plastic_grain", thick=.003)
+    q = p.look(np.c_[np.full(40, np.interp(.408, -np.array(s), p.tu)), np.linspace(p.tv[-1] * .02, p.tv[-1] * .98, 40)])
+    def piping(side):
+        """The cord in the seam; at both ends it runs back into the cover."""
+        q, n = p.look(np.c_[np.linspace(.03, p.tu[-1] - .025, 110), np.full(110, p.tv[-1] * (.5 + side * .335))]); far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; e = np.clip(np.minimum(far, far[-1] - far) / .030, 0, 1); return hose(q - n * (.0040 * (1 - e) ** 2)[:, None], .0021, "vinyl_seam", 10, exact=True)
+    strap = hose(q[0] + q[1] * .0022, 1., "vinyl_seam", section=[(-.0016, -.014), (.0016, -.014), (.0016, .014), (-.0016, .014)], up=(1, 0, 0), exact=True); return bag(skin_, piping(1), piping(-1), pan(), strap)

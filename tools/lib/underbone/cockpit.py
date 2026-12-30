@@ -2,7 +2,7 @@
 from underbone.plan import *
 from underbone.marks import raised
 from panels import *
-BAR = np.array([(.300, 0, .986), (.306, .060, .992), (.328, .110, 1.011), (.343, .170, 1.029), (.338, .235, 1.034), (.322, .300, 1.030), (.302, .372, 1.017)]); _Q = path3(BAR, 24)
+BAR = np.array([(.300, 0, .986), (.306, .060, .992), (.328, .110, 1.011), (.343, .170, 1.029), (.338, .235, 1.034), (.322, .300, 1.030), (.302, .372, 1.017)]); BAR = np.vstack([BAR[:0:-1] * (1, -1, 1), BAR]); _Q = path3(BAR, 24); _Q = _Q[_Q[:, 1] > -1e-9]  # one tube from grip to grip, and its left half
 def bar_at(x):
     """Middle of the handlebar and its direction outwards, at x to the left or right."""
     k = 1 if x >= 0 else -1; f = lambda v: np.array([np.interp(v, _Q[:, 1], _Q[:, i]) for i in range(3)]) * (1, k, 1); return f(abs(x)), unit(f(abs(x) + .004) - f(abs(x) - .004 if abs(x) > .004 else 0))
@@ -12,27 +12,27 @@ def off_bar(r):
 FRONT_ = [[(.436, 0, .926), (.429, .045, .926), (.402, .085, .927), (.355, .112, .931), (.3035, .124, .937)], [(.471, 0, .952), (.465, .050, .953), (.439, .098, .954), (.383, .138, .957), (.3035, .152, .961)], [(.489, 0, .990), (.483, .052, .991), (.456, .104, .992), (.394, .146, .994), (.3035, .158, .996)], [(.484, 0, 1.030), (.477, .050, 1.030), (.450, .098, 1.029), (.390, .136, 1.026), (.3035, .149, 1.020)], [(.455, 0, 1.066), (.448, .046, 1.065), (.423, .088, 1.061), (.370, .122, 1.051), (.3035, .134, 1.037)], [(.408, 0, 1.095), (.402, .042, 1.094), (.381, .080, 1.087), (.344, .107, 1.073), (.3035, .119, 1.051)]]
 LAMP = [(-.060, .948), (.060, .948), (.084, .966), (.0905, .998), (.076, 1.030), (.030, 1.038), (-.030, 1.038), (-.076, 1.030), (-.0905, .998), (-.084, .966)]; SIGNAL = [(.0985, .972), (.142, .976), (.1535, .990), (.148, 1.008), (.102, 1.016), (.0975, .998)]
 def front_patch(relief=None): return Patch(mirrored(FRONT_), (1, 0, 0), relief=relief)
-def lamp_shape(P): return outline(LAMP, .004, 4, axes=(1, 2))(P)
-def signal_shape(P): return poly(SIGNAL, .003, 4)(np.abs(P[:, 1]), P[:, 2])
+def lamp_shape(P): return outline(LAMP, .004, pick(12, 6, 4), axes=(1, 2))(P)
+def signal_shape(P): return poly(SIGNAL, .003, pick(12, 6, 4))(np.abs(P[:, 1]), P[:, 2])
 def _bowl(P):
     """The reflector: deep in the middle, with upright facets that spread the light."""
     a, b = P[:, 1] / .098, (P[:, 2] - .992) / .054; return -(.0050 + .0460 * np.clip(1 - np.abs(a) ** 2.4, 0, 1) * np.clip(1 - np.abs(b) ** 2.2, 0, 1) + .0011 * np.abs(np.sin(P[:, 1] * 260)) * (np.abs(b) < 1))
 def cowl():
     """Painted front half with headlight and turn signals, and the black half that faces the rider."""
-    p = front_patch(); out = [panel(p, "paint", holes=[lamp_shape, signal_shape, off_bar(.0185)], turn=(.0030, .0070), inside="plastic_grain"), panel(front_patch(lambda P: np.full(len(P), -.0016)), "glass_lamp", keep=lambda P: lamp_shape(P) + GAP_, turn=(.0012, .0080), thick=.0022), panel(front_patch(lambda P: np.full(len(P), -.0010)), "orange", keep=lambda P: signal_shape(P) + GAP_, turn=(.0012, .0060), thick=.0020)]
+    p = front_patch(); out = [panel(p, "paint", holes=[lamp_shape, signal_shape, off_bar(.0185)], turn=(.0030, .0070), inside="plastic_grain", fine=EDGE_), panel(front_patch(lambda P: np.full(len(P), -.0016)), "glass_lamp", keep=lambda P: lamp_shape(P) + GAP_, turn=(.0012, .0080), thick=.0022, fine=EDGE_), panel(front_patch(lambda P: np.full(len(P), -.0010)), "orange", keep=lambda P: signal_shape(P) + GAP_, turn=(.0012, .0060), thick=.0020, fine=EDGE_)]
     out += [panel(front_patch(_bowl), "lamp_chrome", keep=lambda P: lamp_shape(P) - .0035, h=(.0060, .0022), thick=.0010, back=False, fine=.02), panel(front_patch(lambda P: np.full(len(P), -.0105) - .0012 * np.abs(np.sin(P[:, 1] * 300))), "lamp_chrome", keep=lambda P: signal_shape(P) - .0030, h=(.0070, .0020), thick=.0010, back=False, fine=.02)]
     c = np.array((.4310, 0, .992)); out += [turned([(0, .0300), (.0050, .0298), (.0082, .0270), (.0086, .0230), (.0086, .0080), (.0100, .0070), (.0100, 0), (.0170, -.002)][::-1], "lamp_chrome", 40, .0006).aim(c, (1, 0, 0)), turned([(.0060, .0070), (.0068, .0220)], "glass_lamp", 32, 0).aim(c, (1, 0, 0))]
     rear = [[(.264, 0, .930), (.264, .050, .930), (.269, .090, .931), (.281, .112, .934), (.3010, .124, .937)], [(.248, 0, .965), (.248, .055, .965), (.254, .105, .966), (.273, .138, .966), (.3010, .152, .964)], [(.246, 0, 1.000), (.247, .055, 1.000), (.254, .106, 1.000), (.273, .143, .999), (.3010, .158, .997)], [(.258, 0, 1.034), (.259, .052, 1.034), (.266, .098, 1.032), (.280, .131, 1.028), (.3010, .149, 1.021)], [(.284, 0, 1.062), (.284, .047, 1.061), (.287, .086, 1.058), (.292, .108, 1.0535), (.3010, .119, 1.0500)]]
     out.append(panel(Patch(mirrored(rear), (-1, 0, 0)), "plastic_grain", holes=[off_bar(.0185)], turn=(.0030, .0060)))
     for k in (1, -1): x = next(v for v in np.linspace(.12, .18, 60) if True and front_edge(v)); q, d = bar_at(k * x); out.append(turned([(.0110, -.010), (.0165, -.009), (.0172, -.004), (.0172, .004), (.0150, .010), (.0111, .012)], "rubber", 48, .0008).aim(q, d))
     low = [[(.330, 0, .936), (.330, .06, .936), (.330, .100, .938)], [(.400, 0, .930), (.396, .05, .930), (.372, .086, .932)], [(.430, 0, .930), (.420, .04, .930), (.396, .074, .932)]]; out.append(panel(Patch(mirrored([[(.270, 0, .936), (.272, .055, .936), (.290, .108, .938)]] + low), (0, 0, -1)), "plastic_grain", thick=.002)); return bag(*out)
-GAP_ = .0011
+GAP_ = .0011; EDGE_ = .0024
 def front_edge(x): q, _ = bar_at(x); return x > .150
 TOP_ = [[(.4060, 0, 1.0965), (.400, .042, 1.0955), (.379, .080, 1.0885), (.343, .106, 1.0745), (.3035, .1185, 1.0525)], [(.366, 0, 1.0905), (.362, .044, 1.0895), (.350, .082, 1.0830), (.327, .1070, 1.0695), (.3025, .1187, 1.0518)], [(.322, 0, 1.0780), (.321, .046, 1.0772), (.317, .085, 1.0722), (.308, .1080, 1.0610), (.3018, .1189, 1.0508)], [(.2855, 0, 1.0632), (.2855, .047, 1.0622), (.288, .086, 1.0590), (.2925, .1080, 1.0545), (.3010, .1190, 1.0502)]]
 FACE = [(.3020, -.064), (.3020, .064), (.3300, .0790), (.3640, .0760), (.3880, .050), (.3900, 0), (.3880, -.050), (.3640, -.0760), (.3300, -.0790)]
 def dial():
     """The top of the cowl: window, speedometer with needle, fuel gauge, and lamps for turning, beam, and neutral."""
-    face = outline(FACE, .004, 4, axes=(0, 1)); out = [panel(Patch(mirrored(TOP_), (0, 0, 1)), "plastic_grain", holes=[face], turn=(.0020, .0060)), panel(Patch(mirrored(TOP_), (0, 0, 1), relief=lambda P: np.full(len(P), .0006)), "glass_meter", keep=lambda P: face(P) + .0009, turn=(.0012, .0040), thick=.0020)]; C = np.array((.3455, 0, 1.0760)); g = unit(np.array((.1205, 0, .0345))); n = unit(np.cross((0, 1, 0), g)) ; n = n * np.sign(n[2]); R = np.array((0, -1., 0)); on = lambda p, r=0., u=0., d=0.: p.to(C + R * r + g * u + n * d, R, n, g)  # r = to the right as the rider sees it, u = away from the rider
+    face = outline(FACE, .004, 4, axes=(0, 1)); out = [panel(Patch(mirrored(TOP_), (0, 0, 1)), "plastic_grain", keep=lambda P: np.abs(P[:, 1]) - .1168, holes=[face], turn=(.0020, .0060)), panel(Patch(mirrored(TOP_), (0, 0, 1), relief=lambda P: np.full(len(P), .0006)), "glass_meter", keep=lambda P: face(P) + .0009, turn=(.0012, .0040), thick=.0020)]; C = np.array((.3455, 0, 1.0760)); g = unit(np.array((.1205, 0, .0345))); n = unit(np.cross((0, 1, 0), g)) ; n = n * np.sign(n[2]); R = np.array((0, -1., 0)); on = lambda p, r=0., u=0., d=0.: p.to(C + R * r + g * u + n * d, R, n, g)  # r = to the right as the rider sees it, u = away from the rider
     base = [(-.080, -.046), (.080, -.046), (.082, .020), (.055, .046), (-.055, .046), (-.082, .020)]; out.append(on(plate([rounded2(base, .010, 5)], -.0022, -.0002, "meter_black", .0002))); r0 = .0400; mid = (-.0150, -.0040); ang = lambda v: math.radians(222 - 264 * v / 140); T = lambda rad, a: (mid[0] + rad * math.cos(a), mid[1] + rad * math.sin(a)); out.append(on(plate([ring2(r0 + .0022, 120), ring2(r0 + .0008, 120)], -.0002, .0020, "chrome", .0003), *mid))
     def tick(v, long, w, mat="meter_white"): a = ang(v); d = np.array((math.cos(a), math.sin(a))); e = np.array((-d[1], d[0])); p, q = np.array(T(r0 - .0012, a)), np.array(T(r0 - .0012 - long, a)); return on(plate([[p - e * w, p + e * w, q + e * w, q - e * w]], -.0002, .0001, mat, 0))
     out += [tick(v, .0052 if v % 20 == 0 else .0036 if v % 10 == 0 else .0022, .00050 if v % 20 == 0 else .00030, "red" if v > 120 else "meter_white") for v in range(0, 141, 5)]; word = lambda s, high, r, u, mat="meter_white": on(raised(s, high, .0002, mat, 0), r, u - high / 2, -.0002); out += [word(str(v), .0046, *T(r0 - .0110, ang(v))) for v in range(0, 141, 20)] + [word("km/h", .0032, mid[0], mid[1] + .0120), word("LINCAH", .0030, mid[0], mid[1] - .0120)]
@@ -41,7 +41,7 @@ def dial():
     out += [on(plate([rounded2([(-.0045, -.0030), (.0045, -.0030), (.0045, .0030), (-.0045, .0030)], .0010)], -.0002, .0004, mat, .0001), r, u) for r, u, mat in ((.0420, -.0290, "lamp_green"), (.0540, -.0290, "lamp_blue"), (.0660, -.0290, "lamp_green"))] + [word("N", .0034, .0420, -.0360), word("TURN", .0024, .0660, -.0360), word("BEAM", .0024, .0540, -.0360)]
     return bag(*out)
 def grips():
-    out = [hose(np.vstack([BAR, BAR[:0]])[::1], .0111, "steel_black", 28).both()]
+    out = [hose(BAR, .0111, "steel_black", 28)]
     for k in (1, -1):
         A = [bar_at(k * x) for x in np.linspace(.2520, .3600, 28)]; o, d = A[0]; e = A[-1][0]; ax = unit(e - o); L = np.linalg.norm(e - o); wave_ = [(.0159 + .00055 * math.sin(t * 2 * math.pi / .0042), t) for t in np.linspace(.008, L - .006, 120 if not LEVEL[0] else 40)]; out += [turned([(.0112, -.004), (.0225, -.0036), (.0230, -.0010), (.0215, .0020), (.0165, .0046)] + wave_ + [(.0160, L - .003), (.0140, L), (.0112, L)], "rubber_grip", 48, 0, 50).aim(o, ax), turned([(.0110, L), (.0150, L + .0006), (.0158, L + .0030), (.0158, L + .0130), (.0140, L + .0160), (.0050, L + .0166), (.0045, L + .0140), (0, L + .0140)], "chrome", 64, .0008).aim(o, ax)]
     return bag(*out)

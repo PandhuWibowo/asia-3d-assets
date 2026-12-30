@@ -3,21 +3,22 @@ from underbone.plan import *
 from underbone.marks import raised
 A1, A2, A3 = np.array((CYL[0], 0, CYL[1])), np.array((0, 1., 0)), np.array((-CYL[1], 0, CYL[0]))  # along the cylinder, across, and up from it
 def on_cyl(d, x=0., w=0.): return flat(CRANK) + A1 * d + A2 * x + A3 * w
-def hull(circles, n=40):
+def hull(circles, n=160):
     """Outline around several circles (s, z, radius), as if a belt ran around them."""
-    P = np.concatenate([np.c_[c[0] + c[2] * np.cos(t), c[1] + c[2] * np.sin(t)] for c in circles for t in [np.linspace(0, 2 * np.pi, n, endpoint=False)]]); P = P[np.lexsort((P[:, 1], P[:, 0]))]; side = lambda pts: [h for h in _chain(pts)]; return np.array(side(P)[:-1] + side(P[::-1])[:-1])
+    n = pick(n, 72, 40, 24); P = np.concatenate([np.c_[c[0] + c[2] * np.cos(t), c[1] + c[2] * np.sin(t)] for c in circles for t in [np.linspace(0, 2 * np.pi, n, endpoint=False)]]); P = P[np.lexsort((P[:, 1], P[:, 0]))]; side = lambda pts: [h for h in _chain(pts)]; return np.array(side(P)[:-1] + side(P[::-1])[:-1])
 def _chain(P):
     out = []
     for p in P:
         while len(out) > 1 and np.cross(np.r_[out[-1] - out[-2], 0], np.r_[p - out[-1], 0])[2] <= 1e-12: out.pop()
         out.append(p)
     return out
+FINE = lambda: pick(16, 8, 5, 4)  # points per step of a cast outline
 CASE = [(.128, .318), (.098, .362), (.040, .388), (-.050, .394), (-.125, .378), (-.172, .330), (-.176, .272), (-.130, .222), (-.060, .200), (.030, .196), (.095, .226), (.128, .268)]
 RIGHT = [(.088, .300), (.070, .352), (.018, .374), (-.050, .378), (-.112, .366), (-.150, .328), (-.152, .270), (-.112, .226), (-.040, .212), (.030, .216), (.074, .250)]
 def bosses(points, at, x0, x1, r=.0072): return [cyl(np.asarray(p) + (np.asarray(p) - at) / np.linalg.norm(np.asarray(p) - at) * .001, r, x0, x1, .001) for p in points]
 def crankcase():
-    body = slab(poly(CASE, 0, 5), -.0615, .0615, .004); ribs = [slab(bar([(a, z), (a - .02, .2)], .0016), -.058, .058, .0006) for a, z in ()]; foot = [block((-.02 + k * .045, x, .1960), (.011, .012, .008), .003) for k in (1, -1) for x in (.034, -.034)]; hang = [block((s, 0, z), (.012, .030, .016), .003) for s, z in ((-.030, .402), (-.150, .374))]
-    web = Field(lambda s, x, z: rim(np.abs((z + s * .35) % .030 - .015) - .0014, np.abs(np.abs(x) - .0300) - .0320, .0005), (-.17, -.062, .19), (.12, .062, .24)); case = join(.004, body, *foot, *hang, within(.001, web, slab(poly(CASE, 0, 5).grow(.0035), -.058, .058, .001))); seam = slab(poly(CASE, 0, 5).grow(.01) - poly(CASE, 0, 5).grow(-.0010), -.0006, .0006)
+    body = slab(poly(CASE, 0, FINE()), -.0615, .0615, .004); ribs = [slab(bar([(a, z), (a - .02, .2)], .0016), -.058, .058, .0006) for a, z in ()]; foot = [block((-.02 + k * .045, x, .1960), (.011, .012, .008), .003) for k in (1, -1) for x in (.034, -.034)]; hang = [block((s, 0, z), (.012, .030, .016), .003) for s, z in ((-.030, .402), (-.150, .374))]
+    web = Field(lambda s, x, z: rim(np.abs((z + s * .35) % .030 - .015) - .0014, np.abs(np.abs(x) - .0300) - .0320, .0005), (-.17, -.062, .19), (.12, .062, .24)); case = join(.004, body, *foot, *hang, within(.001, web, slab(poly(CASE, 0, FINE()).grow(.0035), -.058, .058, .001))); seam = slab(poly(CASE, 0, FINE()).grow(.01) - poly(CASE, 0, FINE()).grow(-.0010), -.0006, .0006)
     out = [solid(cut(.0004, case, seam), .0017, "cast_dark", 26000, 36, crisp=True), turned([(.0095, 0), (.0095, .006), (.0070, .008), (0, .008)], "bolt", 6, .0004).aim((-.06, .02, .200), (0, 0, -1)), turned([(.0125, 0), (.0125, .0022)], "bolt", 40, .0003).aim((-.06, .02, .2), (0, 0, -1))]; return bag(*out)
 def cover_left():
     """Generator cover, and in one piece with it the cover of the front sprocket."""
@@ -28,7 +29,7 @@ def cover_left():
 def poly_loop(F, line, d): return shrink(np.asarray(line, float), -d)
 def cover_right():
     """Clutch cover with the oil filler, the oil window, and the shaft of the kick starter."""
-    F = poly(RIGHT, 0, 5); line = smooth2(RIGHT, 5); mid = np.array((-.035, .295)); ring_ = [line[int(k * len(line) / 9)] for k in range(9)]; clutch = np.array((-.026, .300)); body = join(.004, slab(F, -.0900, -.0625, .0050), join(.006, cyl(clutch, .0600, -.1090, -.0800, .0055), cyl((-.026, .300), .0330, -.1125, -.1, .002)), cyl((-.112, .254), .0150, -.1060, -.080, .002), cyl((-.112, .346), .0170, -.0985, -.080, .0025), *bosses(ring_, mid, -.0880, -.0625)); rib = [slab(bar([clutch + (.062 * math.cos(a), .062 * math.sin(a)), clutch + (.034 * math.cos(a), .034 * math.sin(a))], .0016), -.1108, -.10, .0008) for a in np.radians(np.arange(8) * 45 + 10)]
+    F = poly(RIGHT, 0, FINE()); line = smooth2(RIGHT, FINE()); mid = np.array((-.035, .295)); ring_ = [line[int(k * len(line) / 9)] for k in range(9)]; clutch = np.array((-.026, .300)); body = join(.004, slab(F, -.0900, -.0625, .0050), join(.006, cyl(clutch, .0600, -.1090, -.0800, .0055), cyl((-.026, .300), .0330, -.1125, -.1, .002)), cyl((-.112, .254), .0150, -.1060, -.080, .002), cyl((-.112, .346), .0170, -.0985, -.080, .0025), *bosses(ring_, mid, -.0880, -.0625)); rib = [slab(bar([clutch + (.062 * math.cos(a), .062 * math.sin(a)), clutch + (.034 * math.cos(a), .034 * math.sin(a))], .0016), -.1108, -.10, .0008) for a in np.radians(np.arange(8) * 45 + 10)]
     body = cut(.0008, join(.0015, body, *rib), cyl((-.112, .254), .0095, -.12, -.10), cyl((.046, .2560), .0085, -.12, -.0890)); out = [solid(body, .0013, "cast_silver", 36000, 36, crisp=True), plate([poly_loop(F, line, .0008)], -.0628, -.0612, "rubber", 0)]
     t = np.linspace(0, 2 * np.pi, seg(120, 24), endpoint=False); knob = plate([(.0150 + .0010 * np.sign(np.sin(t * 10)))[:, None] * np.c_[np.cos(t), np.sin(t)]], 0, .0085, "plastic", .0012); grip_ = plate([rounded2([(-.0125, -.0028), (.0125, -.0028), (.0125, .0028), (-.0125, .0028)], .0015)], .0080, .0150, "plastic", .0010); out += [bag(knob, grip_).turn(28).aim((-.112, -.0985, .346), (0, -1, 0)), turned([(0, 0), (.0082, 0)], "glass_lamp", 32, 0).aim((.046, -.0888, .2560), (0, -1, 0)), turned([(0, 0), (.0082, 0)], "steel_black", 32, 0).aim((.046, -.0880, .2560), (0, -1, 0))]
     return bag(*out, *(bolt((p[0], -.0880, p[1]), (0, -1, 0), .0060) for p in ring_))

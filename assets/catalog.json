@@ -9916,7 +9916,7 @@
     "triangles_lod2": 838,
     "folder": "assets/parts/motorcycle_brake_caliper",
     "files": {
-      "motorcycle_brake_caliper.glb": 195428,
+      "motorcycle_brake_caliper.glb": 180456,
       "motorcycle_brake_caliper_lod1.glb": 116752,
       "motorcycle_brake_caliper_lod2.glb": 56952
     },
@@ -10017,7 +10017,7 @@
       {
         "on": "underbone_motorcycle",
         "position": [
-          0.0002,
+          0.00019,
           0.39891,
           0.13094
         ],
@@ -10036,9 +10036,9 @@
     "triangles_lod2": 716,
     "folder": "assets/parts/motorcycle_carburettor",
     "files": {
-      "motorcycle_carburettor.glb": 190836,
-      "motorcycle_carburettor_lod1.glb": 105484,
-      "motorcycle_carburettor_lod2.glb": 49280
+      "motorcycle_carburettor.glb": 186228,
+      "motorcycle_carburettor_lod1.glb": 105680,
+      "motorcycle_carburettor_lod2.glb": 49632
     },
     "hero": {
       "triangles": 71670,
@@ -10063,7 +10063,7 @@
       "width": 0.346,
       "height": 0.403
     },
-    "triangles": 36050,
+    "triangles": 37610,
     "parts": [
       "engine",
       "kick_starter",
@@ -10099,13 +10099,13 @@
         ]
       }
     ],
-    "triangles_lod1": 15156,
-    "triangles_lod2": 5582,
+    "triangles_lod1": 15556,
+    "triangles_lod2": 5664,
     "folder": "assets/parts/motorcycle_engine",
     "files": {
-      "motorcycle_engine.glb": 1535936,
-      "motorcycle_engine_lod1.glb": 798036,
-      "motorcycle_engine_lod2.glb": 330332
+      "motorcycle_engine.glb": 1504068,
+      "motorcycle_engine_lod1.glb": 821104,
+      "motorcycle_engine_lod2.glb": 339240
     }
   },
   {
@@ -10258,8 +10258,8 @@
         "on": "underbone_motorcycle",
         "position": [
           0.0029,
-          0.1697,
-          -0.20341
+          0.16971,
+          -0.20345
         ],
         "rotation": [
           0.00468,
@@ -10273,9 +10273,9 @@
     "triangles_lod2": 4410,
     "folder": "assets/parts/motorcycle_footrests",
     "files": {
-      "motorcycle_footrests.glb": 687580,
-      "motorcycle_footrests_lod1.glb": 352904,
-      "motorcycle_footrests_lod2.glb": 215664
+      "motorcycle_footrests.glb": 646364,
+      "motorcycle_footrests_lod1.glb": 353384,
+      "motorcycle_footrests_lod2.glb": 214320
     },
     "hero": {
       "triangles": 142452,
@@ -10300,7 +10300,7 @@
       "width": 0.583,
       "height": 0.141
     },
-    "triangles": 17224,
+    "triangles": 17240,
     "parts": [
       "fork"
     ],
@@ -10332,9 +10332,9 @@
     "triangles_lod2": 2614,
     "folder": "assets/parts/motorcycle_fork",
     "files": {
-      "motorcycle_fork.glb": 728584,
+      "motorcycle_fork.glb": 681064,
       "motorcycle_fork_lod1.glb": 372524,
-      "motorcycle_fork_lod2.glb": 176276
+      "motorcycle_fork_lod2.glb": 175220
     },
     "hero": {
       "triangles": 195052,
@@ -10355,7 +10355,7 @@
     "category": "parts",
     "style": "Head tube, backbone, rear tubes, grab rail, folding steps, and centre stand",
     "size_m": {
-      "length": 1.309,
+      "length": 1.31,
       "width": 0.428,
       "height": 0.7
     },
@@ -10376,7 +10376,7 @@
       {
         "on": "underbone_motorcycle",
         "position": [
-          -0.0,
+          -1e-05,
           0.17429,
           -0.24356
         ],
@@ -10389,12 +10389,12 @@
       }
     ],
     "triangles_lod1": 7698,
-    "triangles_lod2": 2936,
+    "triangles_lod2": 2938,
     "folder": "assets/parts/motorcycle_frame",
     "files": {
-      "motorcycle_frame.glb": 866108,
-      "motorcycle_frame_lod1.glb": 398392,
-      "motorcycle_frame_lod2.glb": 168392
+      "motorcycle_frame.glb": 773308,
+      "motorcycle_frame_lod1.glb": 398396,
+      "motorcycle_frame_lod2.glb": 170036
     }
   },
   {
@@ -10405,9 +10405,9 @@
     "size_m": {
       "length": 0.138,
       "width": 0.771,
-      "height": 0.064
+      "height": 0.065
     },
-    "triangles": 16610,
+    "triangles": 16590,
     "parts": [
       "handlebar"
     ],
@@ -10428,25 +10428,25 @@
       {
         "on": "underbone_motorcycle",
         "position": [
-          -0.00559,
-          1.00919,
-          0.35434
+          -0.00558,
+          1.00914,
+          0.35436
         ],
         "rotation": [
-          -0.01907,
-          0.955187,
-          -0.295328,
-          0.005896
+          -0.019205,
+          0.954756,
+          -0.29671,
+          0.005968
         ]
       }
     ],
-    "triangles_lod1": 7910,
-    "triangles_lod2": 3378,
+    "triangles_lod1": 7898,
+    "triangles_lod2": 3370,
     "folder": "assets/parts/motorcycle_handlebar",
     "files": {
-      "motorcycle_handlebar.glb": 647360,
-      "motorcycle_handlebar_lod1.glb": 342528,
-      "motorcycle_handlebar_lod2.glb": 195904
+      "motorcycle_handlebar.glb": 639840,
+      "motorcycle_handlebar_lod1.glb": 341456,
+      "motorcycle_handlebar_lod2.glb": 194540
     }
   },
   {
@@ -10459,7 +10459,7 @@
       "width": 0.331,
       "height": 0.171
     },
-    "triangles": 35534,
+    "triangles": 52943,
     "parts": [
       "cowl",
       "dial"
@@ -10496,13 +10496,13 @@
         ]
       }
     ],
-    "triangles_lod1": 7649,
-    "triangles_lod2": 4082,
+    "triangles_lod1": 7683,
+    "triangles_lod2": 4104,
     "folder": "assets/parts/motorcycle_headlight",
     "files": {
-      "motorcycle_headlight.glb": 1170432,
-      "motorcycle_headlight_lod1.glb": 371544,
-      "motorcycle_headlight_lod2.glb": 226136
+      "motorcycle_headlight.glb": 1644856,
+      "motorcycle_headlight_lod1.glb": 371460,
+      "motorcycle_headlight_lod2.glb": 226044
     }
   },
   {
@@ -10546,9 +10546,9 @@
     "triangles_lod2": 832,
     "folder": "assets/parts/motorcycle_mirrors",
     "files": {
-      "motorcycle_mirrors.glb": 220984,
-      "motorcycle_mirrors_lod1.glb": 111948,
-      "motorcycle_mirrors_lod2.glb": 43192
+      "motorcycle_mirrors.glb": 193428,
+      "motorcycle_mirrors_lod1.glb": 111756,
+      "motorcycle_mirrors_lod2.glb": 42328
     },
     "hero": {
       "triangles": 69152,
@@ -10602,9 +10602,9 @@
     "triangles_lod2": 278,
     "folder": "assets/parts/motorcycle_mudguard_front",
     "files": {
-      "motorcycle_mudguard_front.glb": 282692,
+      "motorcycle_mudguard_front.glb": 282340,
       "motorcycle_mudguard_front_lod1.glb": 26476,
-      "motorcycle_mudguard_front_lod2.glb": 15568
+      "motorcycle_mudguard_front_lod2.glb": 15632
     },
     "hero": {
       "triangles": 56294,
@@ -10662,7 +10662,7 @@
     "triangles_lod2": 1382,
     "folder": "assets/parts/motorcycle_mudguard_rear",
     "files": {
-      "motorcycle_mudguard_rear.glb": 314220,
+      "motorcycle_mudguard_rear.glb": 313324,
       "motorcycle_mudguard_rear_lod1.glb": 194196,
       "motorcycle_mudguard_rear_lod2.glb": 75272
     },
@@ -10685,11 +10685,11 @@
     "category": "parts",
     "style": "For two, with seams and a strap",
     "size_m": {
-      "length": 0.814,
+      "length": 0.813,
       "width": 0.27,
-      "height": 0.064
+      "height": 0.062
     },
-    "triangles": 11668,
+    "triangles": 12422,
     "parts": [
       "seat"
     ],
@@ -10702,25 +10702,25 @@
       {
         "on": "underbone_motorcycle",
         "position": [
-          8e-05,
-          0.71346,
-          -0.3917
+          0.00035,
+          0.71585,
+          -0.39181
         ],
         "rotation": [
-          0.07194,
-          4.2e-05,
-          0.000583,
-          0.997409
+          0.073054,
+          0.000488,
+          0.006662,
+          0.997306
         ]
       }
     ],
-    "triangles_lod1": 4520,
-    "triangles_lod2": 2680,
+    "triangles_lod1": 5120,
+    "triangles_lod2": 3176,
     "folder": "assets/parts/motorcycle_seat",
     "files": {
-      "motorcycle_seat.glb": 372752,
-      "motorcycle_seat_lod1.glb": 170008,
-      "motorcycle_seat_lod2.glb": 104300
+      "motorcycle_seat.glb": 396252,
+      "motorcycle_seat_lod1.glb": 191276,
+      "motorcycle_seat_lod2.glb": 122612
     }
   },
   {
@@ -10733,7 +10733,7 @@
       "width": 0.325,
       "height": 0.051
     },
-    "triangles": 5756,
+    "triangles": 10640,
     "parts": [
       "shock"
     ],
@@ -10754,7 +10754,7 @@
         ],
         "rotation": [
           0.031262,
-          -0.032507,
+          -0.032506,
           -0.720037,
           0.692469
         ]
@@ -10770,17 +10770,17 @@
         "rotation": [
           -0.632359,
           0.635647,
-          0.276483,
+          0.276484,
           0.345878
         ]
       }
     ],
-    "triangles_lod1": 3518,
+    "triangles_lod1": 4900,
     "triangles_lod2": 2036,
     "folder": "assets/parts/motorcycle_shock",
     "files": {
-      "motorcycle_shock.glb": 220772,
-      "motorcycle_shock_lod1.glb": 144528,
+      "motorcycle_shock.glb": 340672,
+      "motorcycle_shock_lod1.glb": 198620,
       "motorcycle_shock_lod2.glb": 96868
     },
     "hero": {
@@ -10861,11 +10861,11 @@
     "category": "parts",
     "style": "With the closed chain case, axle, and nuts",
     "size_m": {
-      "length": 0.213,
-      "width": 0.555,
-      "height": 0.164
+      "length": 0.214,
+      "width": 0.557,
+      "height": 0.165
     },
-    "triangles": 10974,
+    "triangles": 12786,
     "parts": [
       "swingarm",
       "chain_case",
@@ -10881,25 +10881,25 @@
       {
         "on": "underbone_motorcycle",
         "position": [
-          -0.02255,
-          0.24934,
-          -0.42524
+          -0.02178,
+          0.24754,
+          -0.42432
         ],
         "rotation": [
-          0.10925,
-          0.687728,
-          -0.164408,
-          0.698616
+          0.103043,
+          0.689184,
+          -0.158195,
+          0.699559
         ]
       }
     ],
-    "triangles_lod1": 4342,
-    "triangles_lod2": 1596,
+    "triangles_lod1": 4742,
+    "triangles_lod2": 1710,
     "folder": "assets/parts/motorcycle_swingarm",
     "files": {
-      "motorcycle_swingarm.glb": 441184,
-      "motorcycle_swingarm_lod1.glb": 221816,
-      "motorcycle_swingarm_lod2.glb": 100756
+      "motorcycle_swingarm.glb": 466180,
+      "motorcycle_swingarm_lod1.glb": 234756,
+      "motorcycle_swingarm_lod2.glb": 105124
     }
   },
   {
@@ -11030,7 +11030,7 @@
       "width": 0.566,
       "height": 0.566
     },
-    "triangles": 41270,
+    "triangles": 47770,
     "parts": [
       "wheel",
       "tyre"
@@ -11060,13 +11060,13 @@
         ]
       }
     ],
-    "triangles_lod1": 13596,
-    "triangles_lod2": 4230,
+    "triangles_lod1": 15596,
+    "triangles_lod2": 4880,
     "folder": "assets/parts/motorcycle_wheel_front",
     "files": {
-      "motorcycle_wheel_front.glb": 1732084,
-      "motorcycle_wheel_front_lod1.glb": 757452,
-      "motorcycle_wheel_front_lod2.glb": 226520
+      "motorcycle_wheel_front.glb": 1875112,
+      "motorcycle_wheel_front_lod1.glb": 859440,
+      "motorcycle_wheel_front_lod2.glb": 258736
     }
   },
   {
@@ -11079,7 +11079,7 @@
       "width": 0.576,
       "height": 0.576
     },
-    "triangles": 38062,
+    "triangles": 46642,
     "parts": [
       "wheel",
       "tyre"
@@ -11109,13 +11109,13 @@
         ]
       }
     ],
-    "triangles_lod1": 12084,
-    "triangles_lod2": 4028,
+    "triangles_lod1": 14724,
+    "triangles_lod2": 4886,
     "folder": "assets/parts/motorcycle_wheel_rear",
     "files": {
-      "motorcycle_wheel_rear.glb": 1660644,
-      "motorcycle_wheel_rear_lod1.glb": 667836,
-      "motorcycle_wheel_rear_lod2.glb": 223092
+      "motorcycle_wheel_rear.glb": 1788384,
+      "motorcycle_wheel_rear_lod1.glb": 827364,
+      "motorcycle_wheel_rear_lod2.glb": 267792
     }
   },
   {

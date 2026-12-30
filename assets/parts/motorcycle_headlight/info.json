@@ -8,7 +8,7 @@
     "width": 0.331,
     "height": 0.171
   },
-  "triangles": 35534,
+  "triangles": 52943,
   "parts": [
     "cowl",
     "dial"
@@ -45,6 +45,6 @@
       ]
     }
   ],
-  "triangles_lod1": 7649,
-  "triangles_lod2": 4082
+  "triangles_lod1": 7683,
+  "triangles_lod2": 4104
 }

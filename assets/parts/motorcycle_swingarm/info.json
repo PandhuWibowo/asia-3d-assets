@@ -4,11 +4,11 @@
   "category": "parts",
   "style": "With the closed chain case, axle, and nuts",
   "size_m": {
-    "length": 0.213,
-    "width": 0.555,
-    "height": 0.164
+    "length": 0.214,
+    "width": 0.557,
+    "height": 0.165
   },
-  "triangles": 10974,
+  "triangles": 12786,
   "parts": [
     "swingarm",
     "chain_case",
@@ -24,18 +24,18 @@
     {
       "on": "underbone_motorcycle",
       "position": [
-        -0.02255,
-        0.24934,
-        -0.42524
+        -0.02178,
+        0.24754,
+        -0.42432
       ],
       "rotation": [
-        0.10925,
-        0.687728,
-        -0.164408,
-        0.698616
+        0.103043,
+        0.689184,
+        -0.158195,
+        0.699559
       ]
     }
   ],
-  "triangles_lod1": 4342,
-  "triangles_lod2": 1596
+  "triangles_lod1": 4742,
+  "triangles_lod2": 1710
 }

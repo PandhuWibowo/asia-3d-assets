@@ -6,9 +6,9 @@
   "size_m": {
     "length": 0.138,
     "width": 0.771,
-    "height": 0.064
+    "height": 0.065
   },
-  "triangles": 16610,
+  "triangles": 16590,
   "parts": [
     "handlebar"
   ],
@@ -29,18 +29,18 @@
     {
       "on": "underbone_motorcycle",
       "position": [
-        -0.00559,
-        1.00919,
-        0.35434
+        -0.00558,
+        1.00914,
+        0.35436
       ],
       "rotation": [
-        -0.01907,
-        0.955187,
-        -0.295328,
-        0.005896
+        -0.019205,
+        0.954756,
+        -0.29671,
+        0.005968
       ]
     }
   ],
-  "triangles_lod1": 7910,
-  "triangles_lod2": 3378
+  "triangles_lod1": 7898,
+  "triangles_lod2": 3370
 }

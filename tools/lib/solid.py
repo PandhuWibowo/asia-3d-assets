@@ -9,6 +9,8 @@ from shapes import curve_part, material
 LEVEL = [int(os.environ.get("DETAIL", 1))]
 ROUND, COUNT, LOOSE = (.62, .30, .20, .14), (.32, .052, .018, .007), (1e-5, 9e-5, 3.5e-4, 1e-3)  # segments, triangles of free forms, and how far an outline may stray
 GRID = [1., 1.25, 1.8, 2.6]  # how wide the grid of a free form is, compared to the number in the code
+STEP = [0.]  # width of that grid while a light version is made; a rim narrower than it cannot be drawn, so it becomes a sharp edge instead of a ragged one
+def fine(r): return 0. if np.isscalar(r) and 0 < r < 1.3 * STEP[0] else r
 def seg(n, least=6): return max(least, int(round(n * ROUND[LEVEL[0]] / 2)) * 2)
 def pick(*a): return a[min(LEVEL[0], len(a) - 1)]
 unit = lambda a: a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-12)
@@ -86,7 +88,7 @@ class Field:
 NEAR = .010
 def _gap(f, s, x, z): return max(max(f.lo[i] - np.max(a), np.min(a) - f.hi[i]) for i, a in enumerate((s, x, z)))
 def fillet(a, b, r): return np.minimum(a, b) if r <= 0 else np.maximum(r, np.minimum(a, b)) - np.hypot(np.maximum(r - a, 0), np.maximum(r - b, 0))
-def rim(a, b, r): return np.maximum(a, b) if r <= 0 else np.minimum(-r, np.maximum(a, b)) + np.hypot(np.maximum(r + a, 0), np.maximum(r + b, 0))
+def rim(a, b, r): r = fine(r); return np.maximum(a, b) if r <= 0 else np.minimum(-r, np.maximum(a, b)) + np.hypot(np.maximum(r + a, 0), np.maximum(r + b, 0))
 def join(r, *fs):
     """One body from several; r = radius of the hollow edge where they meet."""
     def fn(s, x, z):
@@ -119,14 +121,17 @@ def weld(a, b, size, along, pitch=.0052, deep=.85, high=.0011):
         return np.maximum((fillet(p, q, size * .85) - high * (1 - np.minimum(u * u, 4)) * (1 + k)) * .75, np.hypot(p, q) - size * 1.5)
     return Field(fn, np.maximum(a.lo, b.lo) - size * 2, np.minimum(a.hi, b.hi) + size * 2)
 def ball(c, r): c = np.asarray(c, float); return Field(lambda s, x, z: np.sqrt((s - c[0]) ** 2 + (x - c[1]) ** 2 + (z - c[2]) ** 2) - r, c - r, c + r)
-def _flat(p, q, r): p, q = p + r, q + r; return np.hypot(np.maximum(p, 0), np.maximum(q, 0)) + np.minimum(np.maximum(p, q), 0) - r
+def _flat(p, q, r): r = fine(r); p, q = p + r, q + r; return np.hypot(np.maximum(p, 0), np.maximum(q, 0)) + np.minimum(np.maximum(p, q), 0) - r
 def rod(a, b, r, r2=None, edge=0., hollow=0.):
     """Round bar from a to b, radius r at a and r2 at b."""
     a, b = np.asarray(a, float), np.asarray(b, float); d = b - a; L = np.linalg.norm(d); d = d / L; r2 = r if r2 is None else r2; m = max(r, r2); side = m * np.sqrt(np.maximum(1 - d * d, 0)) + 1e-9
     def fn(s, x, z):
         p, q, w = s - a[0], x - a[1], z - a[2]; t = p * d[0] + q * d[1] + w * d[2]; R = np.sqrt(np.maximum(p * p + q * q + w * w - t * t, 0)); wall = r + (r2 - r) * np.clip(t / L, 0, 1); g = _flat(R - wall, np.abs(t - L / 2) - L / 2, edge); return np.maximum(g, hollow - R) if hollow else g
     return Field(fn, np.minimum(a, b) - side, np.maximum(a, b) + side)
-def block(c, half, r=0.): c, h = np.asarray(c, float), np.asarray(half, float); return Field(lambda s, x, z: (lambda p, q, w: np.sqrt(np.maximum(p, 0) ** 2 + np.maximum(q, 0) ** 2 + np.maximum(w, 0) ** 2) + np.minimum(np.maximum(np.maximum(p, q), w), 0) - r)(np.abs(s - c[0]) - h[0] + r, np.abs(x - c[1]) - h[1] + r, np.abs(z - c[2]) - h[2] + r), c - h, c + h)
+def block(c, half, r=0.):
+    c, h = np.asarray(c, float), np.asarray(half, float)
+    def fn(s, x, z): e = fine(r); p, q, w = np.abs(s - c[0]) - h[0] + e, np.abs(x - c[1]) - h[1] + e, np.abs(z - c[2]) - h[2] + e; return np.sqrt(np.maximum(p, 0) ** 2 + np.maximum(q, 0) ** 2 + np.maximum(w, 0) ** 2) + np.minimum(np.maximum(np.maximum(p, q), w), 0) - e
+    return Field(fn, c - h, c + h)
 def half(point, normal, size=2.): p, n = np.asarray(point, float), unit(np.asarray(normal, float)); return Field(lambda s, x, z: (s - p[0]) * n[0] + (x - p[1]) * n[1] + (z - p[2]) * n[2], p - size, p + size)
 # flat shapes: functions of (s, z), with a box
 class Flat:
@@ -183,21 +188,21 @@ def crest(top=.75, bottom=.62, r=.006):
     return f
 POOL = ThreadPoolExecutor(max(2, (os.cpu_count() or 4) - 1))
 def solid(f, h, mat, count=None, smooth=38, true=True, out_of=None, exact=False, crisp=False):
-    """The surface of a field, looked at every h metres; count = triangles of the hero model; out_of = a body in which nothing is needed; exact = normals from the field itself, so that wide smooth surfaces mirror without a ripple; crisp = the points near a sharp edge or in a narrow groove are pulled onto its line."""
-    B = 24; h = h * GRID[LEVEL[0]]; lo, hi = np.floor((f.lo - 2 * h) / (h * B)).astype(int), np.ceil((f.hi + 2 * h) / (h * B)).astype(int); ax = [(np.arange(a, b) + .5) * B * h for a, b in zip(lo, hi)]; c = np.broadcast_to(f(ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :]), [len(a) for a in ax]); near = np.argwhere(np.abs(c) < B * h * 1.05 + 3 * h) + lo; w = 3 * h; G = openvdb.FloatGrid(background=w); G.gridClass = openvdb.GridClass.LEVEL_SET
+    """The surface of a field, looked at every h metres; count = triangles of the hero model; out_of = a body in which nothing is needed; exact = normals from the field itself, so that wide smooth surfaces mirror without a ripple; crisp = the points near a sharp edge or in a narrow groove are pulled onto its line. The normal version always gets that."""
+    B = 24; h = h * GRID[LEVEL[0]]; crisp = LEVEL[0] == 1 or crisp and not LEVEL[0]; STEP[0] = h if LEVEL[0] == 1 else 0.; lo, hi = np.floor((f.lo - 2 * h) / (h * B)).astype(int), np.ceil((f.hi + 2 * h) / (h * B)).astype(int); ax = [(np.arange(a, b) + .5) * B * h for a, b in zip(lo, hi)]; c = np.broadcast_to(f(ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :]), [len(a) for a in ax]); near = np.argwhere(np.abs(c) < B * h * 1.05 + 3 * h) + lo; w = 3 * h; G = openvdb.FloatGrid(background=w); G.gridClass = openvdb.GridClass.LEVEL_SET
     def look(o): a = [(np.arange(o[i] * B, o[i] * B + B)) * h for i in range(3)]; d = f(a[0][:, None, None], a[1][None, :, None], a[2][None, None, :]); return o, np.clip(np.broadcast_to(d, (B, B, B)), -w, w).astype(np.float32)
     for o, d in POOL.map(look, near):
         if d.min() < w and d.max() > -w: G.copyFromArray(np.ascontiguousarray(d), ijk=tuple(int(k) * B for k in o))
     G.signedFloodFill(); p, _, q = G.convertToPolygons(0., 0.); p = p.astype(float) * h; q = q[:, ::-1]; T = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
     if out_of: c = p[T].mean(1); T = T[np.concatenate(list(POOL.map(lambda g: out_of(*g.T), np.array_split(c, len(c) // 3000 + 1)))) > -.0005]; use, T = np.unique(T, return_inverse=True); p, T = p[use], T.reshape(-1, 3)
-    goal = int(count * COUNT[LEVEL[0]]) if count else None; crisp = crisp and LEVEL[0] < 2
+    goal = int(count * COUNT[LEVEL[0]]) if count else None
     if crisp: p = onto_edges(f, p, T, h)
     if goal and goal < len(T): p, T = fewer(p, T, goal)
     if true: p = settle(f, p, h)
     if crisp: p = onto_edges(f, p, T, h, 2)
     q = Piece(p[T], mat, smooth=smooth)
     if exact and not LEVEL[0]: q.N = true_normals(f, p, T, h, q.N, math.cos(math.radians(smooth * .6)))
-    return q
+    STEP[0] = 0.; return q
 def true_normals(f, p, T, h, N, near):
     """Normals from the field itself, where they fit the shading N. A point on a rounded rim leans as the rim does, and a long triangle of the flat side next to it would carry that lean far into the flat side. There the normal does not change evenly between the corner and the middle of the triangle, and the corner gets the normal that the inside of its own triangle leads to."""
     def at(a, e):
@@ -327,4 +332,4 @@ def screw(o, axis, d, h, mat="bolt", key=.5, deep=.6, style="cap", n=24):
     g = np.stack([ang(a, x) for a, x in L] + [ang(hexr * 1.04, top), ang(hexr, top - k * .05), ang(hexr, top - deep), ang(hexr * 0, top - deep - k * .25)]); g[:, -1] = g[:, 0]; return Piece(quads(g)[0], mat, smooth=35).aim(o, axis)
 def coil(a, b, r, wire, turns, mat, n=12, flat=.8):
     """Spring from a to b: r = radius of its middle line; the first and last turn lie flat."""
-    a, b = np.asarray(a, float), np.asarray(b, float); d = b - a; L = np.linalg.norm(d); d = d / L; u = unit(np.cross(d, (0, 1, 0))); w = np.cross(d, u); m = int(turns * seg(40, 12)); t = np.linspace(0, turns, m + 1); e = np.clip(np.minimum(t, turns - t) / flat, 0, 1); rise = np.interp(np.minimum(t, turns - t), (0, flat, turns / 2), (0, wire * 1.05 * flat / 1.0 * .5, L / 2)); y = np.where(t <= turns / 2, rise, L - rise); q = a + d * y[:, None] + (u * np.cos(2 * np.pi * t)[:, None] + w * np.sin(2 * np.pi * t)[:, None]) * r; return hose(q, wire, mat, n, exact=True)
+    a, b = np.asarray(a, float), np.asarray(b, float); d = b - a; L = np.linalg.norm(d); d = d / L; u = unit(np.cross(d, (0, 1, 0))); w = np.cross(d, u); m = int(turns * seg(max(40, 3.4 * n), 12)); t = np.linspace(0, turns, m + 1); e = np.clip(np.minimum(t, turns - t) / flat, 0, 1); rise = np.interp(np.minimum(t, turns - t), (0, flat, turns / 2), (0, wire * 1.05 * flat / 1.0 * .5, L / 2)); y = np.where(t <= turns / 2, rise, L - rise); q = a + d * y[:, None] + (u * np.cos(2 * np.pi * t)[:, None] + w * np.sin(2 * np.pi * t)[:, None]) * r; return hose(q, wire, mat, n, exact=True)

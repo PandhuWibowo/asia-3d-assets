@@ -4,11 +4,11 @@
   "category": "parts",
   "style": "For two, with seams and a strap",
   "size_m": {
-    "length": 0.814,
+    "length": 0.813,
     "width": 0.27,
-    "height": 0.064
+    "height": 0.062
   },
-  "triangles": 11668,
+  "triangles": 12422,
   "parts": [
     "seat"
   ],
@@ -21,18 +21,18 @@
     {
       "on": "underbone_motorcycle",
       "position": [
-        8e-05,
-        0.71346,
-        -0.3917
+        0.00035,
+        0.71585,
+        -0.39181
       ],
       "rotation": [
-        0.07194,
-        4.2e-05,
-        0.000583,
-        0.997409
+        0.073054,
+        0.000488,
+        0.006662,
+        0.997306
       ]
     }
   ],
-  "triangles_lod1": 4520,
-  "triangles_lod2": 2680
+  "triangles_lod1": 5120,
+  "triangles_lod2": 3176
 }
