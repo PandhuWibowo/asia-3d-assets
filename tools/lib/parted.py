@@ -94,7 +94,7 @@ def belt(colour, high=.036, buckle="frame", metal="#b9b4a8", picture=None, thick
     p = SimpleNamespace(); real = kit.Cloth, kit.rest; kit.Cloth, kit.rest = Form, lambda p, name, V, T, U, W: (name, np.asarray(V, float), T, U)
     try: parts = kit.belt(p, None, high, high, thick) + kit.buckle(p, buckle, picture=picture, size=(.046, high + .012) if buckle == "frame" else (.056, high + .006)) + (kit.keeper(p, .046) if buckle == "frame" else [])
     finally: kit.Cloth, kit.rest = real
-    return [("belt", settled(parts), dict(belt=kit.leather(colour, p.way["C"], high), buckle=(lambda n: bright("buckle", metal, .26)) if not picture else kit.drawn(picture, 56, 42, .30, 1., .35, mm=56., both=1)))]
+    return [("belt", settled(parts), dict(belt=kit.leather(colour, p.way["C"], high, holes=(4, 29, 54, 79) if buckle == "frame" else ()), buckle=(lambda n: bright("buckle", metal, .26)) if not picture else kit.drawn(picture, 56, 42, .30, 1., .35, mm=56., both=1)))]
 def spline(K, n):
     """A smooth way through the points K, with n steps of the same length."""
     K = np.asarray(K, float); E = np.vstack([2 * K[0] - K[1], K, 2 * K[-1] - K[-2]]); t = np.linspace(0, len(K) - 1 - 1e-9, n * 8); i = t.astype(int); f = (t - i)[:, None]; a, b, c, d = E[i], E[i + 1], E[i + 2], E[i + 3]; P = .5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f ** 2 + (3 * b - a - 3 * c + d) * f ** 3); far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; q = np.linspace(0, far[-1], n); return np.stack([np.interp(q, far, P[:, k]) for k in range(K.shape[1])], 1), q
