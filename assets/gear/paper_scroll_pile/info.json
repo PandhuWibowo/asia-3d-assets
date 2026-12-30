@@ -1,0 +1,21 @@
+{
+  "name": "paper_scroll_pile",
+  "title": "Pile of old scrolls",
+  "category": "gear",
+  "style": "seven scrolls, each tied with twine",
+  "size_m": {
+    "length": 0.311,
+    "width": 0.204,
+    "height": 0.109
+  },
+  "triangles": 115752,
+  "triangles_lod1": 28278,
+  "triangles_lod2": 7266,
+  "parts": [
+    "paper_scroll_pile"
+  ],
+  "material": [
+    "paper",
+    "jute"
+  ]
+}
