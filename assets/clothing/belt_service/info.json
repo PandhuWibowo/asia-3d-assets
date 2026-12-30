@@ -1,0 +1,21 @@
+{
+  "name": "belt_service",
+  "title": "Service belt with plate buckle",
+  "category": "clothing",
+  "style": "wide black leather, the badge on the buckle is invented",
+  "size_m": {
+    "length": 0.242,
+    "width": 0.329,
+    "height": 0.05
+  },
+  "triangles": 2460,
+  "triangles_lod1": 1032,
+  "triangles_lod2": 343,
+  "parts": [
+    "belt"
+  ],
+  "material": [
+    "belt",
+    "buckle"
+  ]
+}
