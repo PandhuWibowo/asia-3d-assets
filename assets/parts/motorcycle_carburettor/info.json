@@ -8,7 +8,7 @@
     "width": 0.185,
     "height": 0.186
   },
-  "triangles": 3812,
+  "triangles": 5112,
   "parts": [
     "carburettor"
   ],
@@ -39,6 +39,6 @@
   "inside": [
     "motorcycle_engine"
   ],
-  "triangles_lod1": 1660,
-  "triangles_lod2": 586
+  "triangles_lod1": 2060,
+  "triangles_lod2": 716
 }

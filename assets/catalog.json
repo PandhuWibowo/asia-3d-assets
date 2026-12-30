@@ -9965,7 +9965,7 @@
       "width": 0.185,
       "height": 0.186
     },
-    "triangles": 3812,
+    "triangles": 5112,
     "parts": [
       "carburettor"
     ],
@@ -9996,13 +9996,13 @@
     "inside": [
       "motorcycle_engine"
     ],
-    "triangles_lod1": 1660,
-    "triangles_lod2": 586,
+    "triangles_lod1": 2060,
+    "triangles_lod2": 716,
     "folder": "assets/parts/motorcycle_carburettor",
     "files": {
-      "motorcycle_carburettor.glb": 164764,
-      "motorcycle_carburettor_lod1.glb": 83440,
-      "motorcycle_carburettor_lod2.glb": 40820
+      "motorcycle_carburettor.glb": 190836,
+      "motorcycle_carburettor_lod1.glb": 105484,
+      "motorcycle_carburettor_lod2.glb": 49280
     },
     "hero": {
       "triangles": 65564,
