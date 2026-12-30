@@ -1,0 +1,49 @@
+{
+  "name": "motorcycle_engine",
+  "title": "Motorcycle engine",
+  "category": "parts",
+  "style": "125 cc, horizontal cylinder, with carburettor, kick starter, and gear lever",
+  "size_m": {
+    "length": 0.459,
+    "width": 0.346,
+    "height": 0.403
+  },
+  "triangles": 36050,
+  "parts": [
+    "engine",
+    "kick_starter",
+    "gear_lever"
+  ],
+  "material": [
+    "bolt",
+    "cable_black",
+    "cast_dark",
+    "cast_silver",
+    "chrome",
+    "engine_fin",
+    "glass_lamp",
+    "plastic",
+    "rubber",
+    "steel",
+    "steel_black",
+    "zinc"
+  ],
+  "mounts": [
+    {
+      "on": "underbone_motorcycle",
+      "position": [
+        0.00713,
+        0.18789,
+        0.05015
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 15156,
+  "triangles_lod2": 5582
+}
