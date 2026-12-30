@@ -197,7 +197,8 @@ def brow_hairs(look, r, mm, many=1., k=5):
     for j in range(1, k): x = turn + bend * (j - .5) / (k - 1); d = np.cos(x)[:, None] * e + np.sin(x)[:, None] * up; Q.append(Q[-1] + d * (L / (k - 1) / mm)[:, None])
     return np.stack(Q, 1), b.get("thick", 1.) * r.uniform(.75, 1.15, n) * (1 - .30 * ss(t, .6, 1.)) * (.85 + .15 * ss(t, 0, .15))
 def brows(f, side, look, r):
-    k = 5 if LEVEL[0] == 0 else 3; Q, thick = brow_hairs(look, r, f.mm, 1. if LEVEL[0] == 0 else .4, k); n = len(Q); Q[..., 0] = .5 + Q[..., 0] * (1 if side == "l" else -1); held = f.on_skin(Q); s = np.linspace(0, 1, k); lift = (.00004 + .00062 * np.sin(np.pi * s ** .72) * r.uniform(.5, 1.35, n)[:, None] + .00022 * s); P = f.at(f.V, held) + f.at(f.N, held) * lift[..., None]; return [hairs(P, {m: f.at(f.moved[m], held) for m in NAMES}, 5.2e-5 * thick, taper=(1., 1., .75, .25))]
+    """The hairs of one brow on the face; the second piece, if there is one, are those that have turned grey."""
+    k = 5 if LEVEL[0] == 0 else 3; Q, thick = brow_hairs(look, r, f.mm, 1. if LEVEL[0] == 0 else .4, k); n = len(Q); Q[..., 0] = .5 + Q[..., 0] * (1 if side == "l" else -1); held = f.on_skin(Q); s = np.linspace(0, 1, k); lift = (.00004 + .00062 * np.sin(np.pi * s ** .72) * r.uniform(.5, 1.35, n)[:, None] + .00022 * s); P = f.at(f.V, held) + f.at(f.N, held) * lift[..., None]; D = {m: f.at(f.moved[m], held) for m in NAMES}; old = r.random(n) < look.get("brow", {}).get("grey", 0.); return [hairs(P[g], {m: d[g] for m, d in D.items()}, 5.2e-5 * thick[g], taper=(1., 1., .75, .25)) for g in (~old, old) if g.any()]
 def beard_map(a, v, look):
     """Where a beard grows in the picture of the face: a = distance from the middle, v = height. 0..1."""
     top = np.interp(a, (0, .098, .112, .135, .165, .22, .28, .33, .36, .375), (.536, .528, .505, .470, .452, .456, .500, .565, .640, .700)); m = ss(v, top + .010, top - .014) * ss(v, .150, .205) * ss(a, .385, .368); bare = bell(np.maximum(np.abs(a - .062) - .016, 0) / .012) * bell((v - .335) / .022); return m * (1 - .55 * bare) * (1 - .30 * bell(a / .012) * (v > .50))
@@ -270,7 +271,7 @@ def strokes(age, seed, look):
     if fresh * (1 - age) + age > .2:
         for j in range(3): both([(.105 + .01 * j, .660 - .010 * j), (.150, .648 - .011 * j), (.198 - .006 * j, .660 - .010 * j)], .7, k(.055, .20))
         for j in range(5): x = r.uniform(.105, .19); both([(x - .022, .7035 - .0045 * j - r.uniform(0, .003)), (x, .7000 - .0045 * j), (x + .022, .7035 - .0045 * j + r.uniform(0, .003))], .42, k(.050, .13))
-        for a, l in ((-42, .055), (-22, .072), (-4, .080), (15, .070), (36, .055)): a = math.radians(a + r.normal(0, 4)); o = np.array((.214, .717)); q = [o + np.array((math.cos(a), math.sin(a))) * l * t + np.array((0, -.012 * t * t)) for t in (.12, .4, .7, 1.)]; both(q, .9 if age > .3 else .6, k(.055, .42))
+        for a, l in ((-42, .055), (-22, .072), (-4, .080), (15, .070), (36, .055)): a = math.radians(a + r.normal(0, 4)); o = np.array((.214, .717)); q = [o + np.array((math.cos(a), math.sin(a))) * l * t + np.array((0, -.012 * t * t)) for t in (.27, .5, .75, r.uniform(.9, 1.1))]; both(q, 1.0 if age > .3 else .6, k(.055, .34) * r.uniform(.7, 1.1))
     if age > .15:
         for j in range(6): a = r.uniform(.20, .30); b = r.uniform(.50, .62); both([(a, b + .03), (a + .012, b), (a + .008, b - .035)], .7, k(0, .16))
     for j in range(5): v = .850 + .0245 * j + r.normal(0, .003); a, b = r.uniform(.13, .22), r.uniform(.13, .22); w = r.normal(0, .0035, 7); one([(-a + (a + b) * t, v + w[i] + .006 * math.sin(3.1 * t * math.pi)) for i, t in enumerate(np.linspace(0, 1, 7))], 1.5 if age > .3 else 1.0, k(.045, .55) * r.uniform(.6, 1.15))
@@ -297,7 +298,7 @@ class Paint:
         fold = np.clip(-h / .5, 0, 1); m += .22 * fold ** 1.7; b += .04 * fold * warm
         stub = beard_map(a, v, L) * ss(lip, -.5, -2.4) if face else np.zeros(a.shape, F32); _, dense, long = trim(*X, p.group, L); dense = dense * (1 - ear) * (ss(lip, -30, -40) if face else 1); hair, crop = dense * long, dense * (1 - long)
         brow = np.zeros(a.shape, F32)
-        if face: line, half = brow_shape(L); d, s = to_line(a, v, line, .04); hw = np.interp(s, np.linspace(0, 1, 60), half); brow = ss(d * F32(f.mm) / np.maximum(hw, .3), 1.18, .35) * ss(s, 0., .06) * ss(s, 1., .93) * (d < 5) * L.get("brow", {}).get("shade", .8) * min(1.15, L.get("brow", {}).get("many", 1.))
+        if face: line, half = brow_shape(L); d, s = to_line(a, v, line, .04); hw = np.interp(s, np.linspace(0, 1, 60), half); brow = ss(d * F32(f.mm) / np.maximum(hw, .3), 1.18, .35) * ss(s, 0., .10) * (1 - .88 * ss(s, .58, 1.)) * ss(s, 1., .97) * (d < 5) * L.get("brow", {}).get("shade", .8) * min(1.15, L.get("brow", {}).get("many", 1.))
         pore = .34 + .85 * cheek + 1.05 * tip + 1.0 * wing + .85 * G(a, .05, .04) * G(v, .63, .05) + .30 * fore + .42 * chin - .30 * (upper + lower) - .2 * neck; oil = G(a, 0, .055) * G(v, .66, .12) + .7 * fore + .5 * chin + .4 * wing
         return m, b, h, lip.clip(-30, 30), np.clip(pore, 0, 2), np.clip(oil, 0, 1.2), hair.astype(F32), stub.astype(F32), brow.astype(F32), (upper + lower).astype(F32), cheek.astype(F32), crop.astype(F32)
     def picture(p, tile, size):
@@ -394,7 +395,8 @@ def head(name, group, look, neck=None, face=None):
     mats["lashes"], mats["brows"] = plain("lashes", linear(hexa(look.get("lash_color", "#0c0908"))), .45), plain("brows", p.brow_colour * .9, .5)
     for s in "lr":
         for V, T, U, D in lashes(f, s, look, r): b.add(V, T, U, "lashes", D)
-        for V, T, U, D in brows(f, s, look, r): b.add(V, T, U, "brows", D)
+        for q, (V, T, U, D) in zip(("brows", "brows_grey"), brows(f, s, look, r)): b.add(V, T, U, q, D)
+    if "brows_grey" in b.names: mats["brows_grey"] = plain("brows_grey", linear(hexa(look["brow"].get("grey_color", "#b8b3ab"))), .5)
     if LEVEL[0] == 0:
         mats["down"] = plain("down", mix(p.tone, linear(hexa(look.get("down_color", "#7a5a44"))).astype(F32), F32(.6)), .38); mats["down"].use_backface_culling = False
         for V, T, U, D in down(f, look, r, f.chart[0]): b.add(V, T, U, "down", D)
