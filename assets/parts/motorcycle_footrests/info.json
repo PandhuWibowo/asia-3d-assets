@@ -1,0 +1,39 @@
+{
+  "name": "motorcycle_footrests",
+  "title": "Motorcycle footrests",
+  "category": "parts",
+  "style": "One bent tube with the brake pedal, its rod, and the side stand",
+  "size_m": {
+    "length": 0.743,
+    "width": 0.493,
+    "height": 0.103
+  },
+  "triangles": 15568,
+  "parts": [
+    "footrests"
+  ],
+  "material": [
+    "bolt",
+    "rubber",
+    "steel_black",
+    "zinc"
+  ],
+  "mounts": [
+    {
+      "on": "underbone_motorcycle",
+      "position": [
+        0.0029,
+        0.1697,
+        -0.20341
+      ],
+      "rotation": [
+        0.00468,
+        0.000102,
+        0.021871,
+        0.99975
+      ]
+    }
+  ],
+  "triangles_lod1": 7098,
+  "triangles_lod2": 4410
+}
