@@ -1,12 +1,12 @@
 # Catalog
 
-241 models in 17 categories, all of them GLB files at real size. 206 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+242 models in 17 categories, all of them GLB files at real size. 206 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
 | [Buildings](#buildings) | 34 | 34 |
 | [Characters](#characters) | 23 | 1 |
-| [Clothing](#clothing) | 6 | 0 |
+| [Clothing](#clothing) | 7 | 0 |
 | [Furniture](#furniture) | 9 | 9 |
 | [Gear](#gear) | 10 | 10 |
 | [Hair](#hair) | 11 | 11 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **241** | **206** |
+| **Total** | **242** | **206** |
 
 ## Buildings
 
@@ -95,6 +95,7 @@
 | | Name | Triangles | File |
 |---|---|---|---|
 | <img src="assets/clothing/leather_shoes_black/preview.png" width="220"> | Leather shoes, black | 24,456 | [leather_shoes_black.glb](assets/clothing/leather_shoes_black/leather_shoes_black.glb) (1.8 MB) |
+| <img src="assets/clothing/leather_shoes_brown/preview.png" width="220"> | Leather shoes, brown | 24,456 | [leather_shoes_brown.glb](assets/clothing/leather_shoes_brown/leather_shoes_brown.glb) (1.8 MB) |
 | <img src="assets/clothing/ojol_jacket_bomber/preview.png" width="220"> | Ojol jacket, green bomber | 38,568 | [ojol_jacket_bomber.glb](assets/clothing/ojol_jacket_bomber/ojol_jacket_bomber.glb) (2.6 MB) |
 | <img src="assets/clothing/ojol_jacket_chevron/preview.png" width="220"> | Ojol jacket, green chevron | 38,568 | [ojol_jacket_chevron.glb](assets/clothing/ojol_jacket_chevron/ojol_jacket_chevron.glb) (2.6 MB) |
 | <img src="assets/clothing/ojol_jacket_night/preview.png" width="220"> | Ojol jacket, black with white trim | 38,568 | [ojol_jacket_night.glb](assets/clothing/ojol_jacket_night/ojol_jacket_night.glb) (2.6 MB) |
