@@ -10521,6 +10521,18 @@
       "motorcycle_mudguard_front.glb": 282692,
       "motorcycle_mudguard_front_lod1.glb": 26476,
       "motorcycle_mudguard_front_lod2.glb": 15568
+    },
+    "hero": {
+      "triangles": 56294,
+      "release": "hero-2",
+      "files": {
+        "8k": 21983484,
+        "4k": 7536228,
+        "2k": 3449380,
+        "1k": 2398516
+      },
+      "web": 251784,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_mudguard_front_hero_{size}.glb"
     }
   },
   {
@@ -10686,6 +10698,18 @@
       "motorcycle_shock.glb": 220772,
       "motorcycle_shock_lod1.glb": 144528,
       "motorcycle_shock_lod2.glb": 96868
+    },
+    "hero": {
+      "triangles": 91222,
+      "release": "hero-2",
+      "files": {
+        "8k": 25917720,
+        "4k": 10212648,
+        "2k": 5490484,
+        "1k": 4159060
+      },
+      "web": 540956,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_shock_hero_{size}.glb"
     }
   },
   {
