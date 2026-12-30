@@ -3196,6 +3196,18 @@
       "belt_brown.glb": 1982740,
       "belt_brown_lod1.glb": 205360,
       "belt_brown_lod2.glb": 47732
+    },
+    "hero": {
+      "triangles": 7360,
+      "release": "hero-2",
+      "files": {
+        "8k": 83248604,
+        "4k": 25291472,
+        "2k": 6186016,
+        "1k": 1432376
+      },
+      "web": 1037016,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/belt_brown_hero_{size}.glb"
     }
   },
   {
