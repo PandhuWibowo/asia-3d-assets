@@ -1,0 +1,40 @@
+{
+  "name": "motorcycle_mirrors",
+  "title": "Motorcycle mirrors",
+  "category": "parts",
+  "style": "The left and the right one",
+  "size_m": {
+    "length": 0.084,
+    "width": 0.661,
+    "height": 0.226
+  },
+  "triangles": 6320,
+  "parts": [
+    "mirrors"
+  ],
+  "material": [
+    "mirror",
+    "plastic",
+    "rubber",
+    "steel_black",
+    "zinc"
+  ],
+  "mounts": [
+    {
+      "on": "underbone_motorcycle",
+      "position": [
+        0.0,
+        1.04823,
+        0.37837
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 2416,
+  "triangles_lod2": 832
+}
