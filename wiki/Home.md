@@ -1,6 +1,6 @@
 <a href="{{gallery}}"><img src="{{gallery}}/street-wiki.webp" width="100%" alt="A street of models at one scale: a coconut palm, a bakso cart, an ojol rider, a motorbike, a delman, a becak, a pecel lele tent, and an angkot, standing on a black and white kerb"></a>
 
-{{count}} game-ready models of everyday Asia, starting with Indonesia: bakso carts, angkot, a joglo, a gamelan, Borobudur. They are GLB files at real size, and you can use them in commercial games under CC BY 4.0. In the picture, every block of the kerb is one metre.
+{{count}} game-ready models of everyday Asia, starting with Indonesia: bakso carts, angkot, a joglo, a gamelan, Borobudur. They are GLB files at real size, and you can use them in commercial games under CC BY 4.0. {{herocount}} of them also have a [hero version](Hero-models) with textures up to 8K, for a camera that comes close. In the picture, every block of the kerb is one metre.
 
 | [**Open the 3D gallery**]({{gallery}}) | [**Use an asset**](Use-an-asset) | [**Add an asset**](Add-an-asset) |
 |:--|:--|:--|

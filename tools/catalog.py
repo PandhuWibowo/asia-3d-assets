@@ -10,8 +10,10 @@ for f in offered():
     items.append(d)
 (root / "assets/catalog.json").write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
 def hero(d): return "<br>Hero: " + " · ".join(f"[{k.upper()}]({d['hero']['url'].format(size=k)})" for k in SIZES) if "hero" in d else ""
-lines = ["# Catalog\n"]
-for category in dict.fromkeys(d["category"] for d in items):
+kinds = list(dict.fromkeys(d["category"] for d in items)); many = lambda c=None: [f"{sum(ok(d) and c in (None, d['category']) for d in items):,}" for ok in (bool, lambda d: "hero" in d)]
+lines = [f"# Catalog\n\n{many()[0]} models in {len(kinds)} categories, all of them GLB files at real size. {many()[1]} of them also have a [hero version]({HUB}/wiki/Hero-models) with textures up to 8K.\n", "| Category | Models | With a hero version |", "|---|--:|--:|"]
+lines += [f"| [{c.capitalize()}](#{c}) | {' | '.join(many(c))} |" for c in kinds] + [f"| **Total** | **{'** | **'.join(many())}** |"]
+for category in kinds:
     lines += [f"\n## {category.capitalize()}\n", "| | Name | Triangles | File |", "|---|---|---|---|"]
     for d in items:
         if d["category"] == category: path = f"{d['folder']}/{d['name']}.glb"; size = d["files"].get(d["name"] + ".glb", 0); lines.append(f"| <img src=\"{d['folder']}/preview.png\" width=\"220\"> | {d['title']} | {d['triangles']:,} | [{d['name']}.glb]({path}) ({size / 1e6:.1f} MB){hero(d)} |")

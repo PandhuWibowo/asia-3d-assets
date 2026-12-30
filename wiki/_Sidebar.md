@@ -16,5 +16,5 @@
 - [Asset rules]({{hub}}/wiki/Asset-rules)
 - [Build scripts]({{hub}}/wiki/Build-scripts)
 
-**Browse**
+**Browse {{count}} models**
 {{browse}}

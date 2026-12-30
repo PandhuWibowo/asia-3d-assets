@@ -119,5 +119,5 @@ $('find').oninput = draw; $('sort').onchange = draw; addEventListener('hashchang
 addEventListener('keydown', e => { if (e.key === '/' && !$('viewer').open && !/INPUT|SELECT/.test(e.target.tagName)) { e.preventDefault(); $('find').focus() } })
 theme($('theme'))
 street().catch(console.error)
-try { data = await assets(); $('count').textContent = `${count(data.assets.length)} free`; $('only-row').hidden = !data.assets.some(a => a.hero); draw(); route() }
+try { data = await assets(); $('count').textContent = `${count(data.assets.length)} free`; const near = data.assets.filter(a => a.hero).length; if (near) $('heroes').textContent = `${count(near)} of them also come with 8K textures. `; $('only-row').hidden = !near; draw(); route() }
 catch (e) { console.error(e); $('list').replaceChildren(make('p', { className: 'state' }, 'The asset list did not load. Reload the page, or open the ', make('a', { href: 'https://github.com/PandhuWibowo/asia-3d-assets/blob/main/CATALOG.md', textContent: 'catalogue on GitHub' }), '.')) }
