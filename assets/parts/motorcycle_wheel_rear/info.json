@@ -1,0 +1,43 @@
+{
+  "name": "motorcycle_wheel_rear",
+  "title": "Motorcycle rear wheel",
+  "category": "parts",
+  "style": "17 inch, five cast spokes, with a drum brake",
+  "size_m": {
+    "length": 0.123,
+    "width": 0.576,
+    "height": 0.576
+  },
+  "triangles": 38062,
+  "parts": [
+    "wheel",
+    "tyre"
+  ],
+  "material": [
+    "bolt",
+    "cast_silver",
+    "rubber",
+    "steel_black",
+    "tyre",
+    "wheel_alloy",
+    "zinc"
+  ],
+  "mounts": [
+    {
+      "on": "underbone_motorcycle",
+      "position": [
+        -0.0025,
+        0.00011,
+        -0.62
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 12084,
+  "triangles_lod2": 4028
+}
