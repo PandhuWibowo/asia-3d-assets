@@ -1,0 +1,22 @@
+{
+  "name": "songkok",
+  "title": "Songkok",
+  "category": "clothing",
+  "style": "black velvet cap",
+  "region": "Indonesia and Malaysia",
+  "size_m": {
+    "length": 0.209,
+    "width": 0.163,
+    "height": 0.107
+  },
+  "triangles": 6080,
+  "triangles_lod1": 2553,
+  "triangles_lod2": 850,
+  "parts": [
+    "songkok"
+  ],
+  "material": [
+    "satin",
+    "songkok"
+  ]
+}

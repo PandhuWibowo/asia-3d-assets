@@ -3359,6 +3359,34 @@
     }
   },
   {
+    "name": "songkok",
+    "title": "Songkok",
+    "category": "clothing",
+    "style": "black velvet cap",
+    "region": "Indonesia and Malaysia",
+    "size_m": {
+      "length": 0.209,
+      "width": 0.163,
+      "height": 0.107
+    },
+    "triangles": 6080,
+    "triangles_lod1": 2553,
+    "triangles_lod2": 850,
+    "parts": [
+      "songkok"
+    ],
+    "material": [
+      "satin",
+      "songkok"
+    ],
+    "folder": "assets/clothing/songkok",
+    "files": {
+      "songkok.glb": 3011736,
+      "songkok_lod1.glb": 353564,
+      "songkok_lod2.glb": 78744
+    }
+  },
+  {
     "name": "filing_cabinet",
     "category": "furniture",
     "title": "Filing cabinet",
