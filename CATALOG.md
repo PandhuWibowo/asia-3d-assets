@@ -1,6 +1,6 @@
 # Catalog
 
-264 models in 17 categories, all of them GLB files at real size. 227 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+264 models in 17 categories, all of them GLB files at real size. 228 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -8,7 +8,7 @@
 | [Characters](#characters) | 23 | 4 |
 | [Clothing](#clothing) | 19 | 13 |
 | [Furniture](#furniture) | 9 | 9 |
-| [Gear](#gear) | 15 | 10 |
+| [Gear](#gear) | 15 | 11 |
 | [Hair](#hair) | 11 | 11 |
 | [Heads](#heads) | 10 | 9 |
 | [Instruments](#instruments) | 8 | 8 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **264** | **227** |
+| **Total** | **264** | **228** |
 
 ## Buildings
 
@@ -140,7 +140,7 @@
 | <img src="assets/gear/paper_scroll_pile/preview.png" width="220"> | Pile of old scrolls | 115,752 | [paper_scroll_pile.glb](assets/gear/paper_scroll_pile/paper_scroll_pile.glb) (5.8 MB) |
 | <img src="assets/gear/paper_scroll_rod/preview.png" width="220"> | Scroll on a wooden rod | 14,162 | [paper_scroll_rod.glb](assets/gear/paper_scroll_rod/paper_scroll_rod.glb) (2.2 MB) |
 | <img src="assets/gear/paper_scroll_tied/preview.png" width="220"> | Paper scroll tied with a cord | 15,528 | [paper_scroll_tied.glb](assets/gear/paper_scroll_tied/paper_scroll_tied.glb) (2.3 MB) |
-| <img src="assets/gear/paper_sheet/preview.png" width="220"> | Old sheet of paper | 9,112 | [paper_sheet.glb](assets/gear/paper_sheet/paper_sheet.glb) (2.1 MB) |
+| <img src="assets/gear/paper_sheet/preview.png" width="220"> | Old sheet of paper | 9,112 | [paper_sheet.glb](assets/gear/paper_sheet/paper_sheet.glb) (2.1 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/paper_sheet_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/paper_sheet_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/paper_sheet_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/paper_sheet_hero_1k.glb) |
 | <img src="assets/gear/suitcase_anyaman/preview.png" width="220"> | Large suitcase, woven relief | 150,379 | [suitcase_anyaman.glb](assets/gear/suitcase_anyaman/suitcase_anyaman.glb) (4.7 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_anyaman_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_anyaman_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_anyaman_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_anyaman_hero_1k.glb) |
 | <img src="assets/gear/suitcase_doors/preview.png" width="220"> | Large suitcase with a frame | 120,183 | [suitcase_doors.glb](assets/gear/suitcase_doors/suitcase_doors.glb) (3.5 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_doors_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_doors_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_doors_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_doors_hero_1k.glb) |
 | <img src="assets/gear/suitcase_horizon/preview.png" width="220"> | Cabin suitcase | 91,444 | [suitcase_horizon.glb](assets/gear/suitcase_horizon/suitcase_horizon.glb) (3.0 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_horizon_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_horizon_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_horizon_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/suitcase_horizon_hero_1k.glb) |

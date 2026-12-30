@@ -4481,6 +4481,18 @@
       "paper_sheet.glb": 2076532,
       "paper_sheet_lod1.glb": 295236,
       "paper_sheet_lod2.glb": 77972
+    },
+    "hero": {
+      "triangles": 60520,
+      "release": "hero-2",
+      "files": {
+        "8k": 56642372,
+        "4k": 19422848,
+        "2k": 7008328,
+        "1k": 3361940
+      },
+      "web": 852560,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/paper_sheet_hero_{size}.glb"
     }
   },
   {
