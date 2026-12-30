@@ -1,0 +1,123 @@
+"""Coats and jackets: two fronts that hang open or are held by a button, a back, two sleeves, lapels, and a collar that lies folded around the neck.
+A coat is cut like a shirt (wardrobe.py), only wider, and falls over the clothes that are already worn. Lapels and collar are laid on the draped cloth, like the shoulder straps in kit.py."""
+import hashlib, math
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from body import Room, bent, triangles, unit
+from garb import Garment, Piece, bow, line
+from ground import F32, ss
+from kit import Cloth, fine, rest
+from shoes import outwards
+from solid import LEVEL
+from trims import grid
+from wardrobe import around_all, filled, four, freed, kept, mark, pressed, shirt, tag
+UP = np.array((0, 0, 1.))
+def _spread(g, D, rounds, keep=None):
+    """Lets a push fade out over the cloth around the places that were pushed."""
+    I, J = g.edge; c = np.maximum(np.bincount(np.r_[I, J], minlength=g.n), 1)[:, None]
+    for _ in range(rounds): m = np.stack([np.bincount(np.r_[I, J], np.r_[D[J, k], D[I, k]], g.n) for k in range(3)], 1) / c; m = m if keep is None else m * keep[:, None]; D = np.where((np.linalg.norm(m, axis=1) > np.linalg.norm(D, axis=1))[:, None], m, D)
+    return D
+def ironed(g, f, gap=.0022, turns=6):
+    """Small pleats that lie across the shoulders after the fall are ironed out: there the cloth rests on the body and is smooth."""
+    b = f.b; tree = BVHTree.FromPolygons(b.S.tolist(), triangles(b.Q).tolist()); names = [p.name for p in g.pieces]; flat_ = np.zeros(g.n, bool); flat_[g.who[np.isin(g.piece, [k for k, n in enumerate(names) if n.startswith(("front", "back", "sleeve"))])]] = True; flat_[g.who[np.isin(g.piece, [k for k, n in enumerate(names) if n.startswith(("collar", "fall"))])]] = False; j = b.j; high = min(j[f.at["upperarm_l"], 2], j[f.at["upperarm_r"], 2]) - .035; I, J = g.edge; count = []
+    for _ in range(turns):
+        N = g.normals(); i = np.flatnonzero(flat_ & (g.X[:, 2] > high)); near = [tree.find_nearest(Vector(x)) for x in g.X[i].tolist()]; n = np.array([q[1] for q in near]); k = ss(n[:, 2], .35, .6); bad = np.zeros(g.n); bad[i] = ((N[i] * n).sum(1) < .80) * (k > .5); count.append(int(bad.sum()))
+        if not bad.any(): break
+        for _ in range(7): bad = np.maximum(bad, .86 * (np.bincount(np.r_[I, J], np.r_[bad[J], bad[I]], g.n) > 0) * (bad < .1))
+        g.smooth(60, .6, bad * flat_); i = i[bad[i] > 0]
+        for q in i: x, m, _, _ = tree.find_nearest(Vector(g.X[q].tolist())); x, m = np.array(x), np.array(m); d = float((g.X[q] - x) @ m); g.X[q] += (m * (max(gap - d, 0) - max(d - .012, 0) * .5)).astype(F32)
+        g.smooth(3, .5, bad * flat_)
+    print("FOLK pleats on the shoulders:", count, flush=True); return g
+def cleared(g, f, parts, gap=.0024, steps=120, top=.34):
+    """The hems of trousers fall once more, over the true shape of the shoes with their laces and heels, so that nothing looks through the cloth. Laces are thinner than the threads of the cloth lie apart, so they count as thicker than they are. parts = [(points, triangles)] of the standing person."""
+    stout = .0024 * np.vstack([np.zeros((1, 3)), np.eye(3), -np.eye(3)]); solids = [(f.b.S, f.b.Q)]; side = [float(v[:, 0].mean()) > 0 for v, _ in parts]
+    for q in (True, False):
+        P = np.concatenate([np.vstack([v, v[t].mean(1)]) if len(v) > 400 else np.concatenate([v + o for o in stout]) for (v, t), s in zip(parts, side) if s == q]); c = f.b.j[f.at["foot_l" if q else "foot_r"]][:2]; solids.append(filled(P, c, 200, .004))
+    X = g.X[g.X[:, 2] < top]; R = around_all(solids, .004, (np.r_[X[:, :2].min(0) - .05, X[:, 2].min() - .05], np.r_[X[:, :2].max(0) + .05, top + .03]), .025); fixed = np.flatnonzero(g.X[:, 2] > top - .02); inside = int((R(g.X[g.X[:, 2] < top - .02])[0] < 0).sum()); pressed(g, fixed, lambda: g.settle([(R, gap, None)], steps, 2, soft=.022, start=.004, calm=.97)); g.V[:] = 0
+    print("FOLK hems in the shoes, before and after:", inside, int((R(g.X[g.X[:, 2] < top - .02])[0] < 0).sum()), flush=True); return g
+def coat(f, ease=.24, long=.80, sleeve=1.03, wide=.29, fit=.35, deep=.30, lap=.018, away=.0, neck=.012, drop=.016, room=.014):
+    """The pieces of a coat. deep = from the shoulder down to where the lapels break and the first button sits, lap = how far a front reaches over the middle, away = how far the fronts are cut back at the hem, room = how far from the body it begins to fall."""
+    pieces, seams = shirt(f, ease=ease, long=long, sleeve=sleeve, wide=wide, fit=fit, stand=0, neck=neck, drop=drop); front, back = pieces[:2]; E = dict(zip(front.names, front.edges)); L = front.L; N = float(E["shoulder_a"][-1, 0]); W = float(E["hem"][-1, 0]); yb = L - deep; cx, cy = f.J("neck_01")[:2]
+    def further(place, more):
+        def go(x, y): P = place(x, y); d = P[:, :2] - (0, cy); P[:, :2] += unit(np.column_stack([d, np.zeros(len(d))]))[:, :2] * ((room + more) * ss(L - y, .02, .16))[:, None]; return P
+        return go
+    roll = bow((-lap, yb), (-lap + (N + lap) * .40, yb + deep * .46), (N * .80, L - deep * .20), (N, L)); hem = lambda s: line((-lap + away, 0), (W, 0)) if s > 0 else line((-W, 0), (lap - away, 0)); m = np.array((-1, 1))
+    left = Piece("front_l", [("hem", hem(1)), ("side_a", E["side_a"]), ("arm_a", E["arm_a"]), ("shoulder_a", E["shoulder_a"]), ("vee", roll[::-1]), ("open", bow((-lap, yb), (-lap, yb * .55), (-lap + away * .25, yb * .22), (-lap + away, 0)))], further(front.place, .004))
+    right = Piece("front_r", [("hem", hem(-1)), ("open", bow((lap - away, 0), (lap - away * .25, yb * .22), (lap, yb * .55), (lap, yb))), ("vee", roll * m), ("shoulder_b", E["shoulder_b"]), ("arm_b", E["arm_b"]), ("side_b", E["side_b"])], further(front.place, 0.)); back.place = further(back.place, 0.)
+    swap = {("front", "side_a"): "front_l", ("front", "shoulder_a"): "front_l", ("front", "arm_a"): "front_l", ("front", "side_b"): "front_r", ("front", "shoulder_b"): "front_r", ("front", "arm_b"): "front_r"}; seams = [tuple((swap.get(tuple(e), e[0]), e[1]) for e in s[:2]) for s in seams]; pieces = [left, right, *pieces[1:]]
+    for q, sg in ((left, 1), (right, -1)): q.roll = roll if sg > 0 else roll * m; q.side = sg; q.L = L; q.yb = yb; q.lap = lap
+    return pieces, seams
+def drape_coat(f, pieces, seams, worn, size=.020, soft=.026, gap=.0022, closed=(), say=0):
+    """Lets a coat fall over the clothes `worn` (what Folk.wear gives). closed = the heights of the buttons that hold the fronts together."""
+    inner = [(c["g"].X.astype(float), c["g"].who[c["g"].T]) for c in worn]; own = hashlib.md5(open(__file__, "rb").read()).hexdigest()[:6]; cut = [float(np.linalg.norm(np.diff(np.vstack(p.edges), axis=0), axis=1).sum()) for p in pieces]
+    return kept(f.b.name + "_coat" + tag(*cut, soft, *closed) + "_" + own + mark(f, inner), lambda: Garment(pieces, seams, size), lambda g: _drop_coat(f, g, worn, soft, gap, closed, say))
+def _drop_coat(f, g, worn, soft, gap, closed, say):
+    b = f.b; low = float(g.X[:, 2].min()) - .10; below = []
+    for c in worn: bone, share = four(c["W"]); below.append((b.back(c["g"].X.astype(float), bone, share), c["g"].who[c["g"].T], bone, share))
+    def room(t, h):
+        E, j = f.posed(t); V = bent(b.V, b.bone, b.share, E, b.J, j); k = f.head[b.Q].mean(1) < .6; lo, hi = V[f.head < .5].min(0) - .08, V[f.head < .5].max(0) + .08; lo[2] = max(lo[2], low); hi[2] = f.top + .12; return around_all([(V, b.Q[k]), *((bent(X, bone, share, E, b.J, j), T) for X, T, bone, share in below)], h, (lo, hi)), (E, j)
+    names = [p.name for p in g.pieces]; outer = g.points("front_l"); L_ = names.index("front_l"); wide = np.full(g.n, gap, F32)
+    def over(i, state={}):
+        """The left front lies on the right one."""
+        if i % 30 == 10:
+            T = g.who[g.T[g.piece[g.T[:, 0]] == names.index("front_r")]]; X = g.X[T].reshape(-1, 3); k = X[:, 0] > -.10; T = T[k.reshape(-1, 3).all(1)]
+            if len(T): q = g.X[T].reshape(-1, 3); rooms[1:] = [(Room(g.X.astype(float), np.column_stack([T, T[:, 2]]), .008, reach=.03, box=(q.min(0) - .035, q.max(0) + .035)), .0026, near_)]
+    def points():
+        x = np.full(g.n, 9.); k = g.piece == L_; np.minimum.at(x, g.who[k], g.flat[k, 0]); i = np.flatnonzero(x < .06); aim = None
+        if closed:
+            I, P = [], []
+            for y in closed:
+                both = [np.flatnonzero((g.piece == names.index(n)) & (np.hypot(g.flat[:, 0], g.flat[:, 1] - y) < g.step * 1.3)) for n in ("front_r", "front_l")]; mid = np.mean([g.X[g.who[q]].mean(0) for q in both], 0); d, n = rooms[0][0](mid[None].astype(F32)); mid = mid + n[0] * max(0., gap + .003 - float(d[0]))
+                for q, more in zip(both, (0., .0034)): w = g.who[q]; I.append(w); P.append(g.X[w] + (mid + n[0] * more - g.X[w].mean(0)))
+            aim = (np.concatenate(I), np.concatenate(P).astype(F32), .20)
+        return i, aim
+    R, (E0, j0) = room(0., .008); rooms = [(R, wide, None)]; g.settle(rooms, 140, 2, start=.03, calm=.97, pull=.010, soft=soft, say=say); bone, share = four(f.shares(g.X, rounds=14, edges=g.edge))
+    for t in (.3, .6, .85, 1.):
+        R, (E, j) = room(t, .008); at = np.linalg.solve(np.einsum("nk,nkij->nij", share, E0[bone]), (g.X - np.einsum("nk,nki->ni", share, j0[bone] - np.einsum("nkij,nkj->nki", E0[bone], b.J[bone])))[..., None])[..., 0]; g.X = bent(at, bone, share, E, b.J, j).astype(F32); g.V[:] = 0; E0, j0 = E, j; rooms = [(R, gap, None)]
+        for _ in range(1 if t < 1 else 4): near_, aim = points(); g.settle(rooms, 70, 2, start=.01, calm=.98, pull=.008, soft=soft, aim=aim, after=lambda g, i: over(i) if closed else None, say=say)
+    R, _ = room(1., .006); own = f.rooms(1., .006)[0]; caught = []
+    for n in (260, 140)[:2 if LEVEL[0] == 0 else 1]:
+        g.finer(); caught.append(freed(f, g, own)); rooms = [(R, gap, None)]
+        for part in (n // 3, n // 3, n - 2 * (n // 3)): near_, aim = points(); g.settle(rooms, part, 2, soft=soft, aim=aim, after=lambda g, i: over(i) if closed else None, say=say)
+    g.smooth(2, .4); print("FOLK coat", g.n, "points, caught in folds:", caught, "threads longer by", [round(100 * q, 2) for q in g.strain()], "%", flush=True); return g
+# ---------------------------------------------------------------- lapels and collar
+def _on(c, piece, P):
+    """The places on the draped cloth of points of a piece: (points, outwards, shares of the bones)."""
+    g = c["g"]; k = [p.name for p in g.pieces].index(piece); t = g.T[g.piece[g.T[:, 0]] == k]; a, u, v = g.flat[t[:, 0]], g.flat[t[:, 1]] - g.flat[t[:, 0]], g.flat[t[:, 2]] - g.flat[t[:, 0]]; det = u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]; X, N, W = [], [], []
+    for p in P: d = p - a; r = (d[:, 0] * v[:, 1] - d[:, 1] * v[:, 0]) / det; s = (u[:, 0] * d[:, 1] - u[:, 1] * d[:, 0]) / det; i = int(np.argmax(np.minimum(np.minimum(r, s), 1 - r - s))); w = np.clip((1 - r[i] - s[i], r[i], s[i]), 0, 1); w /= w.sum(); q = g.who[t[i]]; X.append(w @ g.X[q]); N.append(w @ c["N"][q]); W.append(w @ c["W"][q])
+    return np.array(X, float), unit(np.array(N)), np.array(W)
+def _calm(H, times, rows=True):
+    """Evens out a net of points (along, across, 3) without moving its edges."""
+    for _ in range(times):
+        H[1:-1] = .5 * H[1:-1] + .25 * (H[:-2] + H[2:])
+        if rows: H[:, 1:-1] = .5 * H[:, 1:-1] + .25 * (H[:, :-2] + H[:, 2:])
+    return H
+def _skin(H, mid):
+    """Triangles of a net of points, all looking away from mid (a function of the points)."""
+    n, m = H.shape[:2]; T = grid(n, m, closed=False); V = H.reshape(-1, 3); q = V[T]; good = (np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]) * mid.reshape(-1, 3)[T[:, 0]]).sum(); return V, T if good > 0 else T[:, ::-1]
+def lapels(p, c, inside, wide=.078, gorge=(.90, .78), stand=.027, fall=.050, notch=35., trim="coat_trim", thick=.0022):
+    """The two lapels and the collar of the coat c. inside = what is worn below it, wide = width of a lapel, gorge = where the seam between lapel and collar begins at the fold and where it ends at the tip (shares of the fold)."""
+    g = c["g"]; out = []; s = Cloth(c); under = Cloth(*inside); nu, nv = fine(52, 16), fine(14, 6); ends = {}
+    for q in g.pieces[:2]:
+        E = q.roll; far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(E, axis=0), axis=1))]; at = lambda x, E=E, far=far: np.stack([np.interp(np.asarray(x) * far[-1], far, E[:, i]) for i in (0, 1)], -1); t = unit(np.r_[E[-1] - E[0], 0.])[:2]; n = np.array((t[1], -t[0])) * (1 if q.side > 0 else -1); u = np.linspace(0, 1, nu) ** .9; v = np.r_[0, np.linspace(.03, 1, nv - 1)]; h = u ** .74 * (1 + .10 * np.sin(np.pi * u)); S = gorge[0] - (gorge[0] - gorge[1]) * v
+        flat = at(u[:, None] * S[None]) + n * (v[None] * wide * h[:, None])[..., None]; X, N, W = (a.reshape(nu, nv, -1) for a in _on(c, q.name, flat.reshape(-1, 2))); d = v[None] * wide * h[:, None]; X = _calm(X, fine(6, 2)); N = unit(_calm(N, fine(10, 4)).reshape(-1, 3)).reshape(nu, nv, 3); lift = thick + (.0024 * np.exp(-(d / .012) ** 2)); lift = lift * ss(u, 0, .05)[:, None]; inn = unit(np.repeat((X[:, 2] - X[:, 0])[:, None], 1, 1).reshape(-1, 3) + 1e-9).reshape(nu, 3); inn = _calm(inn[:, None], 8, False)[:, 0]; k = ss(u, 0, .05)[:, None]; body = X + N * lift[..., None]; X0, N0 = X[:, 0], N[:, 0]
+        H = np.stack([X0 - N0 * .0010, X0 - (inn * .0016 - N0 * .0004) * k, X0 - (inn * .0020 - N0 * .0020) * k, X0 - (inn * .0008 - N0 * .0038) * k, *(body[:, i] for i in range(1, nv)), X[:, -1] + (N[:, -1] * .0004)], 1); Z = np.stack([-N0, -inn, -inn, N0, *(N[:, i] for i in range(1, nv)), unit(X[:, -1] - X[:, -2] + 1e-9)], 1); w = np.stack([W[:, 0]] * 4 + [W[:, i] for i in range(1, nv)] + [W[:, -1]], 1); H = np.concatenate([H, H[-1:] - np.stack([N[-1, 0]] * 4 + [N[-1, i] for i in range(1, nv)] + [N[-1, -1] * .1], 0)[None] * (thick * .9)]); Z = np.concatenate([Z, Z[-1:]]); w = np.concatenate([w, w[-1:]]); V, T = _skin(H, Z); x = np.r_[0, .01, .02, .03, .04 + .92 * v[1:], .98]; y = np.r_[u, 1.01] * .62 + .02; U = np.stack(np.broadcast_arrays(x[None], y[:, None]), -1).reshape(-1, 2); out.append(rest(p, trim, V, T, U[T].clip(.002, .998), w.reshape(len(V), -1))); a = at(np.array([gorge[0]]))[0]; z = at(np.array([gorge[1]]))[0] + n * wide; way = _on(c, q.name, np.stack([a, a + (z - a) * .35]))[0]; ends[q.name] = (_on(c, q.name, at(np.linspace(gorge[0], 1, 9)))[0], unit(way[1] - way[0]))
+    # the way of the collar: up the fold of one front, around the neck, and down the other one
+    back = g.X[g.who[np.concatenate([g.rim[("back", "neck_a")], g.rim[("back", "neck_b")][1:]])]].astype(float); (Pl, Dl), (Pr, Dr) = ends["front_l"], ends["front_r"]; back = back if np.linalg.norm(back[0] - Pl[-1]) < np.linalg.norm(back[-1] - Pl[-1]) else back[::-1]; path = np.vstack([Pl[:-1], back, Pr[::-1][1:]]); far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]; keep = np.r_[True, np.diff(far) > 1e-6]; path, far = path[keep], far[keep]; n = fine(120, 40); s_ = np.linspace(0, far[-1], n); Q = np.stack([np.interp(s_, far, path[:, i]) for i in range(3)], 1); Q = _calm(Q[:, None], fine(16, 4), False)[:, 0]; end = np.minimum(s_, far[-1] - s_); J = p.b.j; axis = unit(unit(J[p.at["head"]] - J[p.at["neck_01"]]) + UP); mid = J[p.at["neck_01"]]; O = Q - mid; O = unit(O - axis * (O @ axis)[:, None]); k = ss(end, .005, .085)[:, None]; D = np.where((np.arange(n) < n / 2)[:, None], Dl, Dr) * (1 - k) + O * k; D = _calm(unit(D)[:, None], 6, False)[:, 0]; up = unit(np.gradient(Q, axis=0)); up *= np.where(np.arange(n) < n / 2, 1, -1)[:, None]
+    m = fine(20, 9); step = fall / m; M, NN, WW = [Q], [], []; X, N, w = s.near(Q); NN.append(N); WW.append(w); turn = math.radians(notch) * ss(end, .040, .0)
+    for i in range(m):
+        D = unit(D - N * (D * N).sum(1, keepdims=True)); a = turn / (m * .5) * ((i + 1) / m > .5); T_ = unit(up - N * (up * N).sum(1, keepdims=True)); D = unit(D * np.cos(a)[:, None] + T_ * np.sin(a)[:, None]); X, N, w = s.near(M[-1] + D * step); X = _calm(X[:, None], 1, False)[:, 0]; N = unit(_calm(N[:, None], 4, False)[:, 0]); D = unit(X - M[-1] + 1e-9); M.append(X); NN.append(N); WW.append(w)
+    M, NN, WW = np.stack(M, 1), np.stack(NN, 1), np.stack(WW, 1); es = np.arange(m + 1) * step; h = stand * ss(end, .012, .095); r = .0024; far_ = np.sqrt(np.maximum(fall ** 2 - h ** 2, 1e-6)) - .002 * (h > .005); rows, looks, share = [], [], []
+    def put(e, z, look):
+        """The place e metres down the cloth from the neck and z metres above it."""
+        i = np.clip(e, 0, es[-1] - 1e-6) / step; j = i.astype(int); q = (i - j)[:, None]; a = np.arange(n); P = M[a, j] * (1 - q) + M[a, j + 1] * q; N = unit(NN[a, j] * (1 - q) + NN[a, j + 1] * q); w = ss(e, .0, .034)[:, None] * (z / np.maximum(h, 1e-4) < .98)[:, None] + (h < .002)[:, None]; w = np.clip(np.maximum(w, 1 - ss(h, 0, .012)[:, None]), 0, 1); A = unit(axis * (1 - w) + N * w); P = P + A * z[:, None] + O * np.minimum(e, 0)[:, None]; rows.append(P); looks.append(look(A, N)); share.append(WW[a, j] * (1 - q) + WW[a, j + 1] * q)
+    o = np.zeros(n)
+    for q in np.linspace(0, 1, fine(6, 3)): put(o - .0012 * q, h * q + .0002, lambda A, N: -O)
+    for a in np.linspace(math.pi, 0, fine(7, 4))[1:]: put(o + r * (1 + math.cos(a)) - .0012 * (a > 3), h + thick * .5 + r * math.sin(a), lambda A, N, a=a: O * math.cos(a) + A * math.sin(a))
+    for q in np.linspace(0, 1, fine(16, 7))[1:]: e = 2 * r + (far_ - 2 * r) * q; put(e, (h + thick * .5 - thick) * (1 - q) ** 1.15 * (1 - .10 * math.sin(math.pi * q)) + thick, lambda A, N: N * .7 + O * .3)
+    put(far_ + .0002, o + .0002, lambda A, N: O); H, Z, w = np.stack(rows, 1), np.stack(looks, 1), np.stack(share, 1); flat_ = H.reshape(-1, 3); X, N, _ = s.near(flat_); d = ((flat_ - X) * N).sum(1); first = fine(6, 3) + fine(6, 3); row = np.tile(np.arange(H.shape[1]), n); push = np.maximum((thick * .8) - d, 0) * ((row >= first) & (row < H.shape[1] - 1) & (np.abs(d) < .015)); flat_ = flat_ + N * push[:, None]; X, N, _ = under.near(flat_); d = ((flat_ - X) * N).sum(1); push = np.maximum(.0014 - d, 0) * (np.abs(d) < .020); H = (flat_ + N * push[:, None]).reshape(H.shape); H[1:-1, 1:-1] = _calm(H.copy(), fine(3, 1))[1:-1, 1:-1]
+    V, T = _skin(H, Z); x = np.r_[0, np.cumsum(np.linalg.norm(np.diff(H[n // 2], axis=0), axis=1))]; U = np.stack(np.broadcast_arrays((x / x[-1] * .96 + .02)[None], (np.linspace(.03, .97, n))[:, None]), -1).reshape(-1, 2); out.append(rest(p, trim, V, T, U[T].clip(.002, .998), w.reshape(len(V), -1)))
+    for j in (0, n - 1):  # the narrow ends of the collar
+        a = H[j]; X, N, _ = s.near(a); b_ = X + N * .0003; V = np.vstack([a, b_]); T = grid(2, len(a), closed=False); T = outwards(V, T, np.tile(H[abs(j - 3)].mean(0), (len(V), 1))); U = np.column_stack([np.tile(x / x[-1] * .96 + .02, 2), np.full(len(V), .03 if j == 0 else .97)]); out.append(rest(p, trim, V, T, U[T].clip(.002, .998), np.tile(w[j], (2, 1))))
+    return out
