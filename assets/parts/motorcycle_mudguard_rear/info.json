@@ -1,0 +1,42 @@
+{
+  "name": "motorcycle_mudguard_rear",
+  "title": "Motorcycle rear mudguard",
+  "category": "parts",
+  "style": "With the number plate, its lamp, and a reflector",
+  "size_m": {
+    "length": 0.653,
+    "width": 0.275,
+    "height": 0.311
+  },
+  "triangles": 7576,
+  "parts": [
+    "mudguard",
+    "number_plate"
+  ],
+  "material": [
+    "plastic",
+    "plastic_grain",
+    "plate_black",
+    "plate_white",
+    "red",
+    "zinc"
+  ],
+  "mounts": [
+    {
+      "on": "underbone_motorcycle",
+      "position": [
+        0.0,
+        0.41359,
+        -0.65687
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 3980,
+  "triangles_lod2": 1382
+}
