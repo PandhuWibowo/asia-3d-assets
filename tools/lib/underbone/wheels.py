@@ -18,7 +18,7 @@ def tyre(R, half, pitches=28, name="80/90-17"):
     return bag(*out)
 def ring_of(p, r0, at, across, side):
     """Bends letters around a ring: their foot stands r0 from the axle, and their backs lie on the side wall across(r)."""
-    q = p.copy(); u, w, t = p.P[..., 0], p.P[..., 2], p.P[..., 1]; r = r0 + w; a = math.radians(at) - side * u / (r0 + w.mean()); q.P = np.stack([r * np.cos(a), side * (across(r) - .0002 + t), r * np.sin(a)], -1); c = np.cross(q.P[:, 1] - q.P[:, 0], q.P[:, 2] - q.P[:, 0]); was = np.cross(p.P[:, 1] - p.P[:, 0], p.P[:, 2] - p.P[:, 0])[:, 1]; q.P = q.P[:, ::-1] if (np.sign(c[:, 1] * side) * np.sign(was)).sum() < 0 else q.P; q.N = shade(q.P, 40); return q
+    q = p.copy(); u, w, t = p.P[..., 0], p.P[..., 2], p.P[..., 1]; r = r0 + w; a = math.radians(at) + side * u / (r0 + w.mean()); q.P = np.stack([r * np.cos(a), side * (across(r) - .0002 + t), r * np.sin(a)], -1); c = np.cross(q.P[:, 1] - q.P[:, 0], q.P[:, 2] - q.P[:, 0]); was = np.cross(p.P[:, 1] - p.P[:, 0], p.P[:, 2] - p.P[:, 0])[:, 1]; q.P = q.P[:, ::-1] if (np.sign(c[:, 1] * side) * np.sign(was)).sum() < 0 else q.P; q.N = shade(q.P, 40); return q
 def cast(wide, hub, deep=.0185, five=5):
     """Rim, spokes, and hub flow into each other as they come out of the mould. wide = half the width between the flanges."""
     w = wide; ring_ = polar([(.2222, w + .0030), (.2230, w + .0040), (.2222, w + .0052), (.2185, w + .0054), (.2140, w + .0040), (.2078, w - .0010), (.2026, w * .62), (.2006, w * .30), (.2000, 0), (.2006, -w * .30), (.2026, -w * .62), (.2078, -w + .0010), (.2140, -w - .0040), (.2185, -w - .0054), (.2222, -w - .0052), (.2230, -w - .0040), (.2222, -w - .0030), (.2168, -w - .0010), (.2159, -w), (.2110, -w * .5), (.2110, w * .5), (.2159, w), (.2168, w + .0010)])
