@@ -11075,6 +11075,85 @@
     }
   },
   {
+    "name": "suv_door_rear",
+    "title": "SUV rear door",
+    "category": "parts",
+    "style": "Left rear door with window, trim, lock, and hinges; mirror it for the right side",
+    "size_m": {
+      "length": 0.32,
+      "width": 0.991,
+      "height": 1.229
+    },
+    "triangles": 108845,
+    "parts": [
+      "door",
+      "glass",
+      "trim"
+    ],
+    "material": [
+      "bolt",
+      "door_glass_dark",
+      "door_paint",
+      "frame_black",
+      "hinge_steel",
+      "latch_dark",
+      "reflector_red",
+      "seal_rubber",
+      "switch_black",
+      "switch_mark",
+      "trim_dark",
+      "trim_leather",
+      "trim_line",
+      "trim_silver",
+      "trim_soft"
+    ],
+    "mounts": [
+      {
+        "on": "electric_suv",
+        "spot": "left_rear",
+        "position": [
+          0.76376,
+          0.33524,
+          -0.61515
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "electric_suv",
+        "spot": "right_rear",
+        "position": [
+          -0.76376,
+          0.33524,
+          -0.61515
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 29180,
+    "triangles_lod2": 14980,
+    "folder": "assets/parts/suv_door_rear",
+    "files": {
+      "suv_door_rear.glb": 3292232,
+      "suv_door_rear_lod1.glb": 1016092,
+      "suv_door_rear_lod2.glb": 568924
+    }
+  },
+  {
     "name": "camera_battery_handle",
     "title": "Battery handle for a pocket camera",
     "category": "products",
