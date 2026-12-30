@@ -9229,6 +9229,18 @@
       "bus_tyre.glb": 1953084,
       "bus_tyre_lod1.glb": 933872,
       "bus_tyre_lod2.glb": 235744
+    },
+    "hero": {
+      "triangles": 263416,
+      "release": "hero-2",
+      "files": {
+        "8k": 49898772,
+        "4k": 25669816,
+        "2k": 18195460,
+        "1k": 15429232
+      },
+      "web": 1735160,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_{size}.glb"
     }
   },
   {
