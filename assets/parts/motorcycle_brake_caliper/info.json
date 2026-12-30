@@ -1,0 +1,41 @@
+{
+  "name": "motorcycle_brake_caliper",
+  "title": "Motorcycle brake caliper",
+  "category": "parts",
+  "style": "One piston, with its pads",
+  "size_m": {
+    "length": 0.082,
+    "width": 0.102,
+    "height": 0.08
+  },
+  "triangles": 4948,
+  "parts": [
+    "caliper"
+  ],
+  "material": [
+    "rubber",
+    "steel_black",
+    "zinc"
+  ],
+  "mounts": [
+    {
+      "on": "underbone_motorcycle",
+      "position": [
+        -0.01408,
+        0.32788,
+        0.53924
+      ],
+      "rotation": [
+        -0.014665,
+        -0.014321,
+        0.698519,
+        0.715298
+      ]
+    }
+  ],
+  "inside": [
+    "motorcycle_fork"
+  ],
+  "triangles_lod1": 2072,
+  "triangles_lod2": 838
+}
