@@ -60,7 +60,8 @@ function search(assets, query) {
     return { a, score, all: hits === words.length }
   })
   const whole = scored.some(s => s.all) // models that fit every word; if there are none, those that fit some of them
-  return scored.filter(s => whole ? s.all : s.score).sort((x, y) => y.score - x.score || x.a.name.localeCompare(y.a.name)).map(s => s.a)
+  const part = s => s.a.category === 'parts' // whole things first: "motor" means the motorcycle before its spare parts
+  return scored.filter(s => whole ? s.all : s.score).sort((x, y) => y.score - x.score || part(x) - part(y) || x.a.name.localeCompare(y.a.name)).map(s => s.a)
 }
 
 const megabytes = n => `${(n / 1e6).toFixed(n < 1e6 ? 2 : 1)} MB`
