@@ -9235,6 +9235,103 @@
     }
   },
   {
+    "name": "bus_wheel_rear",
+    "title": "Bus rear wheels",
+    "category": "parts",
+    "style": "Two steel wheels side by side, 22.5 inch, invented make",
+    "size_m": {
+      "length": 0.608,
+      "width": 1.0,
+      "height": 1.0
+    },
+    "triangles": 147208,
+    "parts": [
+      "wheel",
+      "tyre",
+      "wheel_inner",
+      "tyre_inner",
+      "nuts"
+    ],
+    "material": [
+      "hub_black",
+      "nut_steel",
+      "tyre",
+      "valve_cap",
+      "valve_rubber",
+      "wheel_white"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "spot": "left_rear",
+        "position": [
+          0.895,
+          0.0,
+          -2.75
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_rear",
+        "position": [
+          -0.895,
+          0.0,
+          -2.75
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "left_rear",
+        "position": [
+          0.895,
+          0.0,
+          -2.9
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_rear",
+        "position": [
+          -0.895,
+          0.0,
+          -2.9
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 58172,
+    "triangles_lod2": 19040,
+    "folder": "assets/parts/bus_wheel_rear",
+    "files": {
+      "bus_wheel_rear.glb": 5342720,
+      "bus_wheel_rear_lod1.glb": 2053268,
+      "bus_wheel_rear_lod2.glb": 626152
+    }
+  },
+  {
     "name": "camera_battery_handle",
     "title": "Battery handle for a pocket camera",
     "category": "products",
