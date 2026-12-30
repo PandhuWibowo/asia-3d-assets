@@ -1,0 +1,21 @@
+{
+  "name": "belt_field",
+  "title": "Field belt, green",
+  "category": "clothing",
+  "style": "wide, with a dark plate buckle",
+  "size_m": {
+    "length": 0.242,
+    "width": 0.329,
+    "height": 0.052
+  },
+  "triangles": 2244,
+  "triangles_lod1": 941,
+  "triangles_lod2": 314,
+  "parts": [
+    "belt"
+  ],
+  "material": [
+    "belt",
+    "buckle"
+  ]
+}

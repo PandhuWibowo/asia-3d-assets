@@ -3199,6 +3199,33 @@
     }
   },
   {
+    "name": "belt_field",
+    "title": "Field belt, green",
+    "category": "clothing",
+    "style": "wide, with a dark plate buckle",
+    "size_m": {
+      "length": 0.242,
+      "width": 0.329,
+      "height": 0.052
+    },
+    "triangles": 2244,
+    "triangles_lod1": 941,
+    "triangles_lod2": 314,
+    "parts": [
+      "belt"
+    ],
+    "material": [
+      "belt",
+      "buckle"
+    ],
+    "folder": "assets/clothing/belt_field",
+    "files": {
+      "belt_field.glb": 1812980,
+      "belt_field_lod1.glb": 189312,
+      "belt_field_lod2.glb": 46296
+    }
+  },
+  {
     "name": "belt_service",
     "title": "Service belt with plate buckle",
     "category": "clothing",

@@ -1,12 +1,12 @@
 # Catalog
 
-249 models in 17 categories, all of them GLB files at real size. 209 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+250 models in 17 categories, all of them GLB files at real size. 209 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
 | [Buildings](#buildings) | 34 | 34 |
 | [Characters](#characters) | 23 | 2 |
-| [Clothing](#clothing) | 14 | 2 |
+| [Clothing](#clothing) | 15 | 2 |
 | [Furniture](#furniture) | 9 | 9 |
 | [Gear](#gear) | 10 | 10 |
 | [Hair](#hair) | 11 | 11 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **249** | **209** |
+| **Total** | **250** | **209** |
 
 ## Buildings
 
@@ -96,6 +96,7 @@
 |---|---|---|---|
 | <img src="assets/clothing/belt_black/preview.png" width="220"> | Leather belt, black | 1,576 | [belt_black.glb](assets/clothing/belt_black/belt_black.glb) (1.9 MB) |
 | <img src="assets/clothing/belt_brown/preview.png" width="220"> | Leather belt, brown | 1,576 | [belt_brown.glb](assets/clothing/belt_brown/belt_brown.glb) (2.0 MB) |
+| <img src="assets/clothing/belt_field/preview.png" width="220"> | Field belt, green | 2,244 | [belt_field.glb](assets/clothing/belt_field/belt_field.glb) (1.8 MB) |
 | <img src="assets/clothing/belt_service/preview.png" width="220"> | Service belt with plate buckle | 2,460 | [belt_service.glb](assets/clothing/belt_service/belt_service.glb) (2.0 MB) |
 | <img src="assets/clothing/beret/preview.png" width="220"> | Beret, green | 5,908 | [beret.glb](assets/clothing/beret/beret.glb) (1.7 MB) |
 | <img src="assets/clothing/combat_boots/preview.png" width="220"> | Combat boots | 36,480 | [combat_boots.glb](assets/clothing/combat_boots/combat_boots.glb) (2.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/combat_boots_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/combat_boots_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/combat_boots_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/combat_boots_hero_1k.glb) |
