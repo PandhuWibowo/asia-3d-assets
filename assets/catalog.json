@@ -4518,6 +4518,18 @@
     "files": {
       "head_man_05.glb": 14958584,
       "head_man_05_lod1.glb": 4870720
+    },
+    "hero": {
+      "triangles": 407886,
+      "release": "hero",
+      "files": {
+        "8k": 197028864,
+        "4k": 107710736,
+        "2k": 78115908,
+        "1k": 70288440
+      },
+      "web": 17416084,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/head_man_05_hero_{size}.glb"
     }
   },
   {
