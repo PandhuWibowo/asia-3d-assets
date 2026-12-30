@@ -4436,9 +4436,9 @@
       "width": 0.443,
       "height": 0.032
     },
-    "triangles": 14162,
-    "triangles_lod1": 3518,
-    "triangles_lod2": 1034,
+    "triangles": 15170,
+    "triangles_lod1": 3686,
+    "triangles_lod2": 1130,
     "parts": [
       "paper_scroll_rod"
     ],
@@ -4448,9 +4448,9 @@
     ],
     "folder": "assets/gear/paper_scroll_rod",
     "files": {
-      "paper_scroll_rod.glb": 2175152,
-      "paper_scroll_rod_lod1.glb": 376728,
-      "paper_scroll_rod_lod2.glb": 112936
+      "paper_scroll_rod.glb": 2198664,
+      "paper_scroll_rod_lod1.glb": 373756,
+      "paper_scroll_rod_lod2.glb": 113624
     }
   },
   {
