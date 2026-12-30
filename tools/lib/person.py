@@ -340,14 +340,14 @@ class Paint:
         half = size // 2; return [np.concatenate([a[:, :half], b[:, half:]], 1) for a, b in zip(*out)]
 
 # ---------------------------------------------------------------- short hair on cards
-def atlas(size, colour, seed=3, cells=4, many=15, thick=.0125, bend=.10, long=(.62, .98), pepper=0.):
-    """cells x cells bunches of hairs that grow from the lower edge; those in the lowest row have only a few hairs, for the edge of the hair. Gives colour with coverage (sRGB, alpha) and normals."""
+def atlas(size, colour, seed=3, cells=4, many=15, thick=.0125, bend=.10, long=(.30, .99), pepper=0.):
+    """cells x cells bunches of hairs that grow from the lower edge; those in the lowest row have only a few hairs, for the edge of the hair. The hairs lean together in tufts, so that a bunch still looks like hair and not like a leaf where single hairs are too thin to be seen. Gives colour with coverage (sRGB, alpha) and normals."""
     r = np.random.default_rng(seed); n = size // cells; A, C, N = np.zeros((size, size), F32), np.full((size, size), .75, F32), np.zeros((size, size), F32); y = (np.arange(n) + .5) / n; x = (np.arange(n) + .5) / n
     for j in range(cells):
         for i in range(cells):
             a, c, h = np.zeros((n, n), F32), np.full((n, n), .75, F32), np.zeros((n, n), F32)
-            few = many if j else 4
-            for q in range(few): x0 = (q + r.uniform(.15, .85)) / few * .86 + .07; lean, curl, L, tint, w0 = r.normal(0, .10), r.normal(0, bend), r.uniform(*long), r.uniform(.7, 1.15) * (.18 if r.random() < pepper else 1.), thick * r.uniform(.8, 1.2); t = y / L; mid = x0 + lean * t + curl * t * t; w = w0 * np.clip(1.02 - t ** 2.2, 0, 1) + .25 / n * (t < 1); d = (x[None] - mid[:, None]) / np.maximum(w, 1e-5)[:, None]; on = np.clip((1 - np.abs(d)) * np.maximum(w, 1e-5)[:, None] * n + .5, 0, 1) * (t < 1)[:, None]; over = on > .3; a = np.maximum(a, on); c = np.where(over, tint * (.55 + .45 * np.minimum(t * 2.2, 1))[:, None], c); h = np.where(over, d.clip(-1, 1), h)
+            few = many if j else 4; tufts = np.sort((np.arange(5) + r.uniform(.2, .8, 5)) / 5) * .84 + .08; bent = r.normal(0, bend, 5); tall = r.uniform(.72, 1., 5)
+            for q in range(few): k = int(r.integers(5)); x0 = tufts[k] + r.uniform(-.085, .085); lean, curl, L, tint, w0 = (tufts[k] - x0) * .72 + r.normal(0, .018), bent[k] + r.normal(0, .025), r.uniform(*long) * tall[k], r.uniform(.7, 1.15) * (.18 if r.random() < pepper else 1.), thick * r.uniform(.8, 1.2); t = y / L; mid = x0 + lean * t + curl * t * t; w = w0 * np.clip(1.02 - t ** 2.2, 0, 1) + .25 / n * (t < 1); d = (x[None] - mid[:, None]) / np.maximum(w, 1e-5)[:, None]; on = np.clip((1 - np.abs(d)) * np.maximum(w, 1e-5)[:, None] * n + .5, 0, 1) * (t < 1)[:, None]; over = on > .3; a = np.maximum(a, on); c = np.where(over, tint * (.70 + .30 * np.minimum(t * 2.2, 1))[:, None], c); h = np.where(over, d.clip(-1, 1), h)
             s = (slice(j * n, j * n + n), slice(i * n, i * n + n)); A[s], C[s], N[s] = a, c, h
     col = np.clip(np.asarray(colour, F32) * C[..., None], 0, 1); nx = N * .75; return np.dstack([srgb(col), A]).astype(F32), np.dstack([nx, np.zeros_like(nx), np.sqrt(1 - nx * nx)]).astype(F32)
 def cards(P, N, G, wide, long, stand, r, cells=4, few=None):
@@ -356,7 +356,7 @@ def cards(P, N, G, wide, long, stand, r, cells=4, few=None):
     T = (np.array([(0, 1, 2), (0, 2, 3)])[None] + np.arange(n)[:, None, None] * 4).reshape(-1, 3); normal = unit(N * .8 + up * .35); return V, T, uv.reshape(-1, 2)[T], np.repeat(normal, 4, 0)
 def buzz(f, look, r):
     """Hair of a few millimetres: bunches of it on cards, all over the scalp where it is long enough."""
-    A, (_, dense, long) = growth(f, {k: v for k, v in look.items() if k != "under"}); W = A * dense * ss(long, .22, .52); whole = W.sum(); W = W * ~look["under"](f.V[f.T].mean(1)) if "under" in look else W; n = int(look.get("cards", 20000) * (1 if LEVEL[0] == 0 else .4) * W.sum() / whole); P, N, g = rooted(f, W, n, r, .17); _, dense, long = trim(*(P.T * 1000), f.group, look); return cards(P, N, g, .0036, look.get("buzz", 5.5) / 1000 * r.uniform(.8, 1.15, n) * long, np.clip(r.normal(.42, .06, n) + .25 * (1 - long), .25, .85), r, few=dense * long + r.normal(0, .10, n) < .52)
+    A, (_, dense, long) = growth(f, {k: v for k, v in look.items() if k != "under"}); W = A * dense * ss(long, .22, .52); whole = W.sum(); W = W * ~look["under"](f.V[f.T].mean(1)) if "under" in look else W; n = int(look.get("cards", 20000) * (1 if LEVEL[0] == 0 else .7) * W.sum() / whole); P, N, g = rooted(f, W, n, r, .17); _, dense, long = trim(*(P.T * 1000), f.group, look); return cards(P, N, g, .0036, look.get("buzz", 5.5) / 1000 * r.uniform(.8, 1.15, n) * long, np.clip(r.normal(.42, .06, n) + .25 * (1 - long), .25, .85), r, few=dense * long + r.normal(0, .10, n) < .52)
 
 # ---------------------------------------------------------------- putting it together
 SOFT = (3.6, 1.45, .80)  # in pale skin; head() shortens it for darker skin, where melanin swallows most of it. How far red, green, and blue light wander below the skin, in millimetres. GLB files have no standard way to say it, so it is noted in the extras of the materials; tools/hero/thin.py uses it for the photos
@@ -364,9 +364,9 @@ NECK = {"m": (0, .0203, -.0662), "f": (0, .0156, -.0686)}
 def wet(m, normal, rough=.03):
     """A clear coat with directions of its own: the film of tears."""
     b, N, link = m.node_tree.nodes["Principled BSDF"], m.node_tree.nodes, m.node_tree.links.new; b.inputs["Coat Weight"].default_value, b.inputs["Coat Roughness"].default_value = 1., rough; im = save(f"{m.name}_coat_normal", normal * .5 + .5); im.colorspace_settings.name = "Non-Color"; t, q = N.new("ShaderNodeTexImage"), N.new("ShaderNodeNormalMap"); t.image = im; link(t.outputs[0], q.inputs[1]); link(q.outputs[0], b.inputs["Coat Normal"])
-def cut_out(m):
-    """Hair is either there or not, so nothing has to be sorted."""
-    b, N, link = m.node_tree.nodes["Principled BSDF"], m.node_tree.nodes, m.node_tree.links.new; l = b.inputs["Alpha"].links[0]; s = l.from_socket; m.node_tree.links.remove(l); q = N.new("ShaderNodeMath"); q.operation = "ROUND"; link(s, q.inputs[0]); link(q.outputs[0], b.inputs["Alpha"]); m.surface_render_method = "DITHERED"
+def cut_out(m, limit=.2):
+    """Hair is either there or not, so nothing has to be sorted. The limit is low, because hairs are thinner than a pixel from two steps away: with .5 they would all vanish there."""
+    b, N, link = m.node_tree.nodes["Principled BSDF"], m.node_tree.nodes, m.node_tree.links.new; l = b.inputs["Alpha"].links[0]; s = l.from_socket; m.node_tree.links.remove(l); q = N.new("ShaderNodeMath"); q.operation, q.inputs[1].default_value = "GREATER_THAN", limit; link(s, q.inputs[0]); link(q.outputs[0], b.inputs["Alpha"]); m.surface_render_method = "DITHERED"
 def plain(name, colour, rough=.5):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (*map(float, colour), 1.), rough; m.use_backface_culling = True; return m
 def head(name, group, look, neck=None, face=None):
