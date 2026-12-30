@@ -57,4 +57,4 @@ The game at [{{gallery}}/play/]({{gallery}}/play/) lives in `site/play`. Its mod
 
 The black and white set comes from `tools/monochrome.py`. After a merge that changes a model, GitHub Actions runs it and uploads the new ZIPs to the [release]({{hub}}/releases/tag/monochrome).
 
-`tools/site/build.py` needs `cwebp` (`brew install webp` or `apt install webp`) and lists only the asset folders you have.
+`tools/site/build.py` needs `cwebp` (`brew install webp` or `apt install webp`) and lists only the asset folders you have. The packs of the gallery are in `site/packs.json`, the games under each model come from `site/made.json`, and the order **Newest** takes its days from the Git history, so it needs a full clone.

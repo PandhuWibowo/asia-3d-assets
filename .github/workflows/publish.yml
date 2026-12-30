@@ -16,6 +16,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with: # the whole history without old files, because the gallery shows since when each model is there
+          fetch-depth: 0
+          filter: blob:none
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq webp
       - name: Light copies of the hero models, for the 3D view
         env:

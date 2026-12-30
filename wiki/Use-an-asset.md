@@ -1,6 +1,10 @@
 ## Download only what you need
 
-The repository is over 1 GB. For one model, open it in the [gallery]({{gallery}}) and press **Download GLB**. For whole folders, let Git fetch only those:
+The repository is over 1 GB. For one model, open it in the [gallery]({{gallery}}) and press **Download GLB**.
+
+For several, press **Add** on each one and open the basket. It makes one ZIP file with a folder for each model, the lighter versions, and a `CREDITS.txt` to copy your credit from. The packs at the top of the gallery, such as [Kampung street]({{gallery}}/?pack=kampung-street), fill the list for you. The basket can also copy a link to your list, so that somebody else opens the same models. Hero versions are not in the ZIP, because they are too large for it.
+
+For whole folders, let Git fetch only those:
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse {{hub}}.git
@@ -116,4 +120,4 @@ python3 tools/monochrome.py becak joglo
 
 ## Credit
 
-CC BY 4.0 asks you to name the project. The gallery has a button that copies the line for each asset, and [Licence and credit](Licence-and-credit) covers the exceptions.
+CC BY 4.0 asks you to name the project. The gallery has a button that copies the line for each asset, the ZIP file from the basket brings the line for all its models, and [Licence and credit](Licence-and-credit) covers the exceptions.

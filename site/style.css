@@ -35,6 +35,16 @@ h1 { margin: 0; max-width: 13ch; font-size: clamp(2.5rem, 6.4vw, 5.25rem); font-
 .road a:first-of-type span { left: 0; transform: none }
 .road a:hover span, .road a:focus-visible span { opacity: 1 }
 
+.pack { display: grid; align-content: start; gap: .15rem; padding: 0; background: none; border: 0; border-radius: 4px; text-align: left; cursor: pointer }
+.pack b { justify-self: start; margin-top: .45rem; font-weight: 700 }
+.pack small { color: var(--soft); font-size: .84rem; font-variant-numeric: tabular-nums }
+.pack > span:last-child { line-height: 1.45 }
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; border-radius: 4px; overflow: hidden }
+.four img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; background: var(--stage) }
+.mono .four img { filter: grayscale(1) }
+.packs .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)) }
+.shelf:has(#cats[hidden]) { display: block }
+
 main { padding: 0 clamp(1rem, 4vw, 3.5rem) 4rem }
 .tools { position: sticky; top: 0; z-index: 2; display: flex; gap: .75rem; align-items: center; padding: .9rem 0; background: var(--paper) }
 .find { flex: 1 }
@@ -60,17 +70,27 @@ section > p { margin: .35rem 0 1.25rem; max-width: 62ch; color: var(--soft) }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 212px), 1fr)); gap: 1.75rem 1.25rem }
 .wide .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)) }
 .upright .grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)) }
-.card { display: block; text-decoration: none }
+.card { position: relative }
+.card a { display: block; text-decoration: none }
+.put { position: absolute; top: 0; right: 0; min-width: 44px; min-height: 44px; padding: 0 .8rem; background: var(--paper); border: 0; border-radius: 0 4px; font-size: .88rem; font-weight: 700; cursor: pointer }
+.put:hover, .put.in { background: var(--text); color: var(--paper) }
+@media (hover: hover) { body:not(.carrying) .card:not(:hover, :focus-within) .put { opacity: 0 } } /* with a mouse the button waits until it is wanted, and stays once something is in the basket */
 .card img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; background: var(--stage); border-radius: 4px }
 .upright .card img { aspect-ratio: 4/5 }
 .card b { display: inline; font-weight: 700; line-height: 1.35; box-decoration-break: clone; -webkit-box-decoration-break: clone }
 .card div { margin-top: .6rem }
-.card:hover b, .card:focus-visible b { background: var(--sign); color: var(--ink); box-shadow: 0 0 0 .18em var(--sign) }
+.card:hover b, .card a:focus-visible b, .pack:hover b { background: var(--sign); color: var(--ink); box-shadow: 0 0 0 .18em var(--sign) }
 .card small { display: block; margin-top: .15rem; color: var(--soft); font-size: .84rem; font-variant-numeric: tabular-nums }
 .state { padding: 3rem 0; font-size: 1.1rem; max-width: 48ch }
 .plain { min-height: 44px; padding: 0; background: none; border: 0; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; cursor: pointer }
 footer { padding: 2.25rem clamp(1rem, 4vw, 3.5rem) 3rem; border-top: 16px solid; border-image: repeating-linear-gradient(90deg, #141414 0 64px, #fff 64px 128px) 16; display: flex; flex-wrap: wrap; gap: .25rem 3rem }
 footer p { margin: 0; max-width: 60ch }
+
+.carry { position: fixed; z-index: 3; right: clamp(1rem, 4vw, 3.5rem); bottom: 1rem; display: flex; align-items: center; gap: 1rem; padding: .5rem .5rem .5rem 1rem; background: var(--ink); color: #fff; border: 2px solid var(--text); border-radius: var(--round); --focus: #ffc61a }
+.carry p { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums }
+.carry button { min-height: 44px; padding: 0 1rem; background: var(--sign); color: var(--ink); border: 0; border-radius: 5px; font-weight: 700; cursor: pointer }
+.carry button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em }
+.carrying footer { padding-bottom: 6rem }
 
 dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--text) }
 dialog[open] { display: grid; grid-template-columns: 1fr 22rem }
@@ -133,6 +153,41 @@ aside button:disabled { opacity: .6; cursor: progress }
 .take .main { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; background: var(--sign); color: var(--ink); border: 2px solid var(--sign); border-radius: var(--round); font-weight: 600; text-align: center; text-decoration: none; cursor: pointer }
 .take .main:hover { background: #141414; color: #fff; border-color: var(--text) }
 #v-credit { width: 100% }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 1.1rem }
+.pair button { padding: 0 .4rem }
+.pair .in { background: var(--text); color: var(--paper) }
+.hint { margin: .4rem 0 0; font-size: .88rem; color: var(--soft) }
+.used { margin-top: 1.5rem }
+.used h3 { margin: 0; font-size: 1rem; font-weight: 600 }
+.used ul { margin: 0; padding: 0; list-style: none }
+.used li a { display: flex; align-items: center; min-height: 36px }
+.used .rest { margin: 0 }
+.used .rest summary { min-height: 40px }
+
+/* The basket: a sheet at the side that keeps the shelf in sight */
+#bag { width: min(100vw, 31rem); margin-left: auto; padding: 1rem 1.5rem 0; overflow: auto }
+#bag[open] { display: flex; flex-direction: column }
+#bag::backdrop { background: rgb(0 0 0 / .5) }
+#bag .bar { align-items: center; margin: 0 }
+#bag h2 { flex: 1; margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.12 }
+#bag h2:focus { outline: none }
+#bag button:not(.main) { min-height: 44px; padding: 0 .9rem; background: none; border: 2px solid var(--text); border-radius: var(--round); font-weight: 600; cursor: pointer }
+#bag button:not(.main):hover { background: var(--text); color: var(--paper) }
+#b-about { margin: .75rem 0 0; color: var(--soft) }
+#b-list { margin: 1rem 0 0; padding: 0; list-style: none }
+#b-list li { display: grid; grid-template-columns: 5.25rem 1fr auto; gap: .9rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--line) }
+#b-list img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; background: var(--stage); border-radius: 4px }
+#b-list a { font-weight: 700; line-height: 1.3; text-decoration: none }
+#b-list a:hover { text-decoration: underline }
+#b-list small { display: block; color: var(--soft); font-size: .84rem; font-variant-numeric: tabular-nums }
+#b-list button { font-size: .88rem }
+#b-other { margin: .5rem 0 1.5rem }
+#bag .take { bottom: 0; margin: auto -1.5rem 0 }
+#bag .take .grey { min-height: 40px }
+#bag .take .hint { margin: 0 0 .75rem }
+#b-making { margin: 0 0 .5rem; font-size: .92rem; font-weight: 600; overflow-wrap: anywhere }
+#b-making:empty { display: none }
+#bag .main:disabled { cursor: progress }
 #v-note { margin: 1rem 0 0; font-size: .88rem; color: var(--soft) }
 [hidden] { display: none !important }
 
@@ -253,6 +308,7 @@ aside .pick:hover { background: none; color: inherit }
   .top .name { width: 100%; font-size: 1rem }
   .tools { flex-wrap: wrap; top: -56px; row-gap: .5rem } /* the switch scrolls away, search and order stay */
   .grey { order: -1; flex: 1 1 40% }
+  .find { flex: 1 1 50% }
   .shelf { display: block; padding-top: 0 }
   #cats { position: static; display: flex; gap: 1.1rem; overflow-x: auto; max-height: none; margin: 0 -1rem 1.5rem; padding: 0 1rem; scrollbar-width: none }
   #cats a { flex: none; gap: .35rem; min-height: 44px }
@@ -263,6 +319,10 @@ aside .pick:hover { background: none; color: inherit }
   .sort select { max-width: 9.5rem }
   dialog[open] { grid-template-columns: 1fr; grid-template-rows: 52dvh 1fr }
   aside { padding: .75rem 1rem 2rem }
+  #bag { padding: .75rem 1rem 0 }
+  #bag .take { margin-inline: -1rem }
+  .carry { left: 1rem; right: 1rem; justify-content: space-between }
+  .packs .grid { grid-template-columns: 1fr 1fr }
   .take { margin-inline: -1rem; padding-inline: 1rem }
   .bar { margin-bottom: 1rem }
 }

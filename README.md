@@ -87,6 +87,10 @@ Save this as an `.html` file and open it. The becak loads straight from this rep
   camera-controls auto-rotate style="width: 100%; height: 90vh"></model-viewer>
 ```
 
+## Take several at once
+
+Press **Add** on the models you want in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/), or start with a pack such as [Kampung street](https://pandhuwibowo.github.io/asia-3d-assets/?pack=kampung-street), [Street food at night](https://pandhuwibowo.github.io/asia-3d-assets/?pack=street-food), or [Rice fields](https://pandhuwibowo.github.io/asia-3d-assets/?pack=rice-fields). You get one ZIP file with the models, their lighter versions, and a `CREDITS.txt` that already names what has to be named. New models are under [Newest](https://pandhuwibowo.github.io/asia-3d-assets/?new).
+
 ## Put one in your game
 
 The repository is over 1 GB, so let Git fetch only the folders you want:
@@ -116,6 +120,8 @@ The files are GLB with PBR materials. They are tested in Godot 4.8, Blender 5.3,
 > Nobody has reported a test in Unity or Unreal yet. If you try it, [tell us how it went](https://github.com/PandhuWibowo/asia-3d-assets/discussions/new?category=show-and-tell).
 
 ## Or let an assistant fetch them
+
+The quick way needs nothing installed. Open a model in the [gallery](https://pandhuwibowo.github.io/asia-3d-assets/), press **Copy for your AI**, and paste the text into Claude, Cursor, or another assistant. It holds the links, the size, which way the front faces, the lighter versions, and the credit line. The basket has the same button for several models.
 
 If your code editor or chat app speaks MCP, an AI assistant can search the pack, show you a picture, and save the model in your project. You need Node.js 20 or newer. Add this to the MCP settings of the app:
 

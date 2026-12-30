@@ -39,7 +39,7 @@
 <main id="assets">
   <div class="tools">
     <label class="find"><span class="hide">Search the assets</span><input id="find" type="search" placeholder="Search, like becak" autocomplete="off" spellcheck="false"></label>
-    <label class="sort"><span>Order</span><select id="sort"><option value="cat">By category</option><option value="light">Fewest triangles</option><option value="heavy">Most triangles</option><option value="tall">Tallest</option></select></label>
+    <label class="sort"><span>Order</span><select id="sort"><option value="cat">By category</option><option value="new">Newest</option><option value="light">Fewest triangles</option><option value="heavy">Most triangles</option><option value="tall">Tallest</option></select></label>
     <label class="grey"><input type="checkbox" id="mono"> Black and white</label>
     <label class="grey" id="only-row" hidden><input type="checkbox" id="only"> 8K only</label>
   </div>
@@ -59,6 +59,8 @@
     <div class="bar"><button id="v-prev" type="button">Previous</button><button id="v-next" type="button">Next</button><button id="v-close" type="button">Close</button></div>
     <h2 id="v-title" tabindex="-1" autofocus></h2>
     <p id="v-style"></p>
+    <div class="pair"><button id="v-put" type="button"></button><button id="v-brief" type="button" aria-describedby="v-brief-hint">Copy for your AI</button></div>
+    <p class="hint" id="v-brief-hint">The text has the links, size, front, lighter versions, and credit. Paste it into Claude, Cursor, or another assistant.</p>
     <fieldset id="v-steps"><legend>Level of detail</legend></fieldset>
     <div class="paint" id="v-paint" role="group" aria-labelledby="v-paint-title" hidden>
       <h3 id="v-paint-title">Colours</h3>
@@ -68,6 +70,7 @@
     </div>
     <a class="mix" id="v-mix" href="mix.html">Mix with other models</a>
     <dl id="v-facts"></dl>
+    <div class="used" id="v-used" hidden><h3>Used in these games</h3><ul id="v-games"></ul><details class="rest" id="v-rest"><summary></summary><ul id="v-others"></ul></details></div>
     <div class="set"><label><input type="checkbox" id="v-mono"> Black and white</label><label><input type="checkbox" id="v-wire"> Show the mesh</label><label id="v-lid-row" hidden><input type="checkbox" id="v-lid"> Close the ceiling</label><label><input type="checkbox" id="v-kerb" checked> <span id="v-kerb-text">Kerb for scale</span></label></div>
     <div class="set" id="v-act"><label>Motion <select id="v-motion"></select></label><label>Face <select id="v-face"></select></label></div>
     <fieldset id="v-sizes" hidden><legend>Texture size</legend></fieldset>
@@ -76,6 +79,20 @@
     <p id="v-note"></p>
     <div class="take"><p id="v-making" role="status"></p><div id="v-main"></div></div>
   </aside>
+</dialog>
+<div class="carry" id="b-bar" hidden><p id="b-sum" role="status"></p><button id="b-open" type="button" aria-label="Open the basket">Open</button></div>
+<dialog id="bag" aria-labelledby="b-title">
+  <div class="bar"><h2 id="b-title" tabindex="-1" autofocus></h2><button id="b-close" type="button">Close</button></div>
+  <p id="b-about"></p>
+  <ul id="b-list"></ul>
+  <div class="row" id="b-row"><button id="b-credit" type="button">Copy the credits</button><button id="b-brief" type="button">Copy for your AI</button><button id="b-link" type="button">Copy a link to this list</button></div>
+  <button id="b-other" type="button"></button>
+  <div class="take" id="b-tools">
+    <label class="grey"><input type="checkbox" id="b-light" checked> With the lighter versions</label>
+    <p class="hint">Normal versions, in their own colours. The 8K ones are a download of their own on the page of each model.</p>
+    <p class="hint" id="b-much" hidden>That is a lot for one file. <a href="https://github.com/PandhuWibowo/asia-3d-assets/wiki/Use-an-asset">Git can fetch whole folders</a> without your browser holding them.</p>
+    <p id="b-making" role="status"></p><button id="b-zip" type="button" class="main"></button>
+  </div>
 </dialog>
 </body>
 </html>

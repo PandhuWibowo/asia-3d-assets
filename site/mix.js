@@ -8,7 +8,7 @@ import { Viewer } from './viewer.js'
 import { Paint, plain, save } from './colours.js'
 import { read, recolour, join } from './glb.js'
 import { place, fixed, helmet, sit, SEATS } from './fit.js'
-import { $, make, count, size, long, assets, views, url, theme, swatches } from './common.js'
+import { $, make, count, size, long, assets, views, url, theme, credit as line, copy, swatches } from './common.js'
 
 const V3 = THREE.Vector3, RAD = Math.PI / 180, ALIVE = ['characters', 'heads', 'hair', 'clothing'], BARE = { ojol_rider: 'ojol_rider_no_jacket.glb' }, FIRST = ['becak', 'angkot', 'ojol_rider', 'bakso_cart', 'wooden_table', 'plastic_stool', 'coconut_palm', 'warung', 'downhill_bike']
 const EXAMPLES = [['A becak with two people', 'becak:0,0,25;farmer::::0.seat0;balinese_woman::::0.seat1'], ['An ojol rider at work', 'underbone_motorcycle:0,0,20;ojol_rider::::0.seat0;delivery_bag::::0.box'], ['Lunch on plastic stools', 'wooden_table:0,0,0;plastic_stool:-0.35,0.8,180;plastic_stool:0.4,-0.8,0;iced_tea_glass:-0.3,0.1,0,0.75;chili_sauce:0.1,0.05,20,0.75;instant_noodle_cup:0.35,-0.1,0,0.75']]
@@ -220,7 +220,7 @@ function colours(e, t) {
 function pick(id) { if (now.chosen === id) return; now.chosen = id ?? null; const e = chosen(); if (e && live.has(e.id)) tint(e); mark(); panel(); stage.dirty = true }
 
 // ---------------------------------------------------------------- the file
-const plains = new Map(), credit = () => { const used = [...new Set(now.list.map(asset))], people = [...new Set(used.map(a => a.author).filter(Boolean))], also = [...new Set(used.map(a => a.also).filter(Boolean))]; return `Made with Asia 3D Assets by PandhuWibowo${people.length ? ' and ' + people.join(', ') : ''}, ${data.hub}, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): ${used.map(a => a.title).join(', ')}.${also.length ? ' ' + also.join(' ') : ''}` }
+const plains = new Map(), credit = () => line([...new Set(now.list.map(asset))], data.hub)
 /** The whole scene as one file. People keep their motions while they stand; whoever sits keeps the pose. */
 async function scene() {
   const things = [], painted = new Map(), names = new Map(), index = new Map(now.list.map((e, i) => [e.id, i]))
@@ -236,7 +236,6 @@ async function download() {
   const b = $('m-save'); b.disabled = true; $('v-making').textContent = 'Making the file'; await new Promise(r => setTimeout(r, 30))
   try { const f = await scene(); save(f, 'my_scene.glb'); $('v-making').textContent = `my_scene.glb is in your downloads, ${size(f.bin.length + JSON.stringify(f.json).length)}` } catch (error) { console.error(error); $('v-making').textContent = 'The file could not be made. Remove the model you added last and try again.' } b.disabled = !now.list.length
 }
-async function copy(button, text) { const was = button.textContent; try { await navigator.clipboard.writeText(text); button.textContent = 'Copied' } catch { prompt('Copy this:', text) } setTimeout(() => button.textContent = was, 1600) }
 
 // ---------------------------------------------------------------- keys and buttons
 function key(e) {

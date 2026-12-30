@@ -5,7 +5,7 @@ You can use, change, and sell the assets, also in commercial games. In return, n
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 ```
 
-Put it where your credits are. The button in the [gallery]({{gallery}}) copies the line for one asset, with its author and everything else you have to name.
+Put it where your credits are. The button in the [gallery]({{gallery}}) copies the line for one asset, with its author and everything else you have to name. A ZIP file from the basket has a `CREDITS.txt` with the same for all its models.
 
 | Part | Licence | What to do |
 |---|---|---|

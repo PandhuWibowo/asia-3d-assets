@@ -20,14 +20,23 @@ TURN = dict(landmarks="borobudur_stupa_open", buildings="split_gate", instrument
 # ---------------------------------------------------------------- data
 def glb_json(path):
     with open(path, "rb") as f: f.read(12); n, _ = struct.unpack("<II", f.read(8)); return json.loads(f.read(n))
+def since():
+    """The day on which each asset came into the repository. A model that moved to another folder keeps its first day. Empty in a copy without the history, where every file would look as old as the last commit."""
+    def git(*a): r = subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True); return r.stdout if r.returncode == 0 else ""
+    if git("rev-parse", "--is-shallow-repository").strip() != "false": return {}
+    days = {}; day = ""
+    for line in git("log", "-m", "--diff-filter=A", "--no-renames", "--format=@%cs", "--name-only", "--", "assets/*/*/info.json").splitlines():
+        if line.startswith("@"): day = line[1:]
+        elif line: n = line.split("/")[2]; days[n] = min(day, days.get(n, day))
+    return days
 def load():
-    items = []
+    items = []; days = since(); games = [(g["name"], g["link"], set(g["uses"])) for g in json.loads((ROOT / "site/made.json").read_text())["games"]]
     for f in offered():
         d = json.loads(f.read_text()); here = f.parent; name = d["name"]; sizes = {p.name: p.stat().st_size for p in sorted(here.glob("*.glb"))}; s = d.get("size_m") or {}
         steps = [(name + x + ".glb", d.get("triangles" + x)) for x in ("", "_lod1", "_lod2") if name + x + ".glb" in sizes]
         h = here / "hero.json"; h = json.loads(h.read_text()) if h.exists() else None; hero = h and dict(tri=h["triangles"], files=h["files"], release=h["release"], web=h["web"] if (HERO / f"{name}_hero_web.glb").exists() else 0)
         items.append(dict(name=name, title=d["title"], cat=here.parent.name, hero=hero, style=d.get("style", ""), size=[s.get("width"), s.get("height"), s.get("length")] if s else None, steps=[dict(file=n, tri=t, bytes=sizes[n]) for n, t in steps],
-            blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), rights=d.get("rights"), notes=d.get("rights") or d.get("notes") or "", also=" ".join(t for t, on in (("Outlines and position from OpenStreetMap contributors, ODbL.", d.get("location")), ("Contains parts of Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt).", "Rocketbox" in d.get("based_on", "")), ("The hero version contains the face shape of ICT-FaceKit, MIT (see LICENSE-ICT-FaceKit.txt).", hero and here.parent.name in ("heads", "characters"))) if on), **{k: d[k] for k in ("mounts", "inside") if k in d}, **(dict(fits=d["fits"]) if here.parent.name == "hair" and "fits" in d else {})))
+            blend=(here / f"{name}.blend").exists(), place=d.get("location"), region=d.get("region"), author=d.get("author"), rights=d.get("rights"), notes=d.get("rights") or d.get("notes") or "", also=" ".join(t for t, on in (("Outlines and position from OpenStreetMap contributors, ODbL.", d.get("location")), ("Contains parts of Microsoft Rocketbox, MIT (see LICENSE-Rocketbox.txt).", "Rocketbox" in d.get("based_on", "")), ("The hero version contains the face shape of ICT-FaceKit, MIT (see LICENSE-ICT-FaceKit.txt).", hero and here.parent.name in ("heads", "characters"))) if on), **{k: d[k] for k in ("mounts", "inside", "motion") if k in d}, **{k: v for k, v in dict(added=days.get(name), used=[g[:2] for g in games if name in g[2]], parts=d["parts"] if len(d.get("parts", [])) > 1 else None, speed=d.get("speed_m_per_s"), faces=d.get("expressions")).items() if v}, **(dict(fits=d["fits"]) if here.parent.name == "hair" and "fits" in d else {})))
     return items
 def category(name):
     p = ROOT / f"wiki/category/{name}.md"; text = p.read_text().strip() if p.exists() else ""; text, _, notes = text.partition("<!-- below the models -->"); first, _, rest = text.partition("\n"); return dict(id=name, title=name.capitalize(), about=first.strip(), more=rest.strip(), notes=notes.strip())
@@ -176,6 +185,11 @@ def made(out, items):
     def post(p): day = date.fromisoformat(p["date"]); return f'<li><time datetime="{day}">{day.day} {day:%b %Y}</time><span><a href="{escape(p["link"])}">{escape(p["who"])}</a> on {escape(p["where"])}</span><p>{escape(p["about"])}</p></li>'
     words = dict(games="\n".join(map(game, d["games"])), videos="\n".join(map(film, d["videos"])), posts="\n".join(map(post, sorted(d["posts"], key=lambda p: p["date"], reverse=True))), games_count=len(d["games"]), videos_count=len(d["videos"]), models=len({n for e in d["games"] + d["videos"] for n in e["uses"]}))
     (out / "made.html").write_text(re.sub(r"\{\{(\w+)\}\}", lambda m: str(words[m[1]]), page))
+def packs(items):
+    """Models that belong together, from site/packs.json. A name that is not in the pack of assets stops the build."""
+    d = json.loads((ROOT / "site/packs.json").read_text()); wrong = {n for p in d for n in p["models"]} - {a["name"] for a in items}
+    if wrong: sys.exit(f"site/packs.json names models that are not there: {', '.join(sorted(wrong))}")
+    return d
 def build_gallery(out, items, cats):
     for d in ("thumbs", "models"): (out / d).mkdir(parents=True, exist_ok=True)
     for f in (ROOT / "site").iterdir():
@@ -194,7 +208,7 @@ def build_gallery(out, items, cats):
         for i, s in enumerate(a["steps"]):  # one light version is served here: that of the hero, or else the lighter normal ones. The rest comes from the repository, because GitHub Pages has room for 1 GB
             if not (a["hero"] and a["hero"]["web"]) and (i or len(a["steps"]) == 1): shutil.copy(ROOT / folder(a) / s["file"], out / "models" / s["file"]); s["here"] = True
     with ThreadPoolExecutor() as pool: list(pool.map(one, items))
-    (out / "data.json").write_text(json.dumps(dict(hub=HUB, raw=RAW, categories=[{k: c[k] for k in ("id", "title", "about")} for c in cats], assets=items), ensure_ascii=False, separators=(",", ":"))); play.stamp(out)
+    (out / "data.json").write_text(json.dumps(dict(hub=HUB, raw=RAW, home=GALLERY + "/", packs=packs(items), categories=[{k: c[k] for k in ("id", "title", "about")} for c in cats], assets=items), ensure_ascii=False, separators=(",", ":"))); play.stamp(out)
 if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1]); items = load(); names = {a["cat"] for a in items}; cats = [category(c) for c in [c for c in ORDER if c in names] + sorted(names - set(ORDER))]; items.sort(key=lambda a: ([c["id"] for c in cats].index(a["cat"]), a["title"]))
     build_gallery(out / "gallery", items, cats); build_wiki(out / "wiki", items, cats); print(len(items), "assets,", len(cats), "categories,", megabytes(sum(p.stat().st_size for p in (out / "gallery").rglob("*") if p.is_file())), "gallery,", len(list((out / "wiki").iterdir())), "wiki pages")
