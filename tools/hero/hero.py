@@ -47,7 +47,7 @@ def look(name, out, photos=True):
     glb = lambda k: out / f"{name}_hero_{k}.glb"; to = out / "look" / name; to.mkdir(parents=True, exist_ok=True); best = lambda *a: next(glb(k) for k in a if glb(k).exists()); glb("web").exists() or blender("web.py", best("2k", "1k"), glb("web"))
     files = {k: glb(k).stat().st_size for k in ("8k", "4k", "2k", "1k") if glb(k).exists()}; (to / "hero.json").write_text(json.dumps(dict(triangles=count(best("1k", "2k", "4k")), release="hero", files=files, web=glb("web").stat().st_size), indent=1) + "\n")
     normal = next(ROOT.glob(f"assets/*/{name}/{name}.glb"), None)
-    if normal and photos: blender("photo.py", name, normal, best("4k", "2k", "1k"), to)
+    if normal and photos: blender("photo.py", name, normal, best(*(["8k"] if lives(name) else []), "4k", "2k", "1k"), to)
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("names", nargs="+"); p.add_argument("--size", type=int, default=8192); p.add_argument("--out", default="dist/hero"); p.add_argument("--work", help="keep the steps in between in this folder"); p.add_argument("--look", action="store_true"); p.add_argument("--photos", action="store_true"); p.add_argument("--web", action="store_true"); p.add_argument("--check", action="store_true"); a = p.parse_args()
     wrong = [n for n in a.names if n not in MADE and not script(n)]

@@ -1,7 +1,7 @@
 """The dense faces of the hero people. Bends the face model ICT-FaceKit (MIT, see LICENSE-ICT-FaceKit.txt) until it is one of our heads: the same person, but with real lids, lips, nostrils, ears, and teeth.
 blender -b --factory-startup -P tools/heads/faces.py -- ICT_FOLDER ASSETS tools/heads/faces.npz [NAME ...]
 ICT_FOLDER = the folder FaceXModel of github.com/USC-ICT/ICT-FaceKit. The finished faces.npz is in the repository, so this runs only when a head changes.
-1. The 100 shapes that real faces differ by are mixed until the face lies on ours. 2. A smooth movement brings it closer, more on the neck, which has to meet the body, less on the skull. 3. Eyes, teeth, and lashes follow the skin around them."""
+1. The 100 shapes that real faces differ by are mixed until the face lies on ours. 2. A smooth movement brings it closer, more on the neck, which has to meet the body, less on the skull. 3. Eyes, teeth, and lashes follow the skin around them. 4. Every face gets features of its own (OWN), because the normal heads resemble each other."""
 import bpy, bmesh, glob, math, os, sys, time, numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -108,9 +108,27 @@ def fit(name):
     n = normals(W); hair = (W[:HEAD_N, 2] > .05) & (W[:HEAD_N, 1] > .02); q = W[:HEAD_N][hair][::9]; a, m, d, _ = o.near(q); off = ((q - a) * m).sum(1) * 1000; print("FACES", name, "neck moved by", (wide * 1000).round(1)[::6], "mm; the skull against the old one", np.percentile(off, (2, 25, 50, 75, 98)).round(1), "mm", flush=True)
     neck = np.zeros(N_); neck[:HEAD_N] = o.near(W[:HEAD_N])[3]; eyes = [ball(W[a:a + 770][np.linalg.norm(W[a:a + 770] - W[a:b].mean(0), axis=1) > -1]) for a, b in (GROUPS["eye_l"], GROUPS["eye_r"])]; print("FACES", name, "size", round(s, 3), "furthest from an average face", round(float(np.abs(beta).max()), 2), flush=True)
     return W - o.origin, neck, s, R, o.origin, rim
+# ---------------------------------------------------------------- features of their own
+OWN = {  # how many millimetres longer (+) or shorter (-) a distance becomes
+    "head_man_01": dict(jaw=2, cheek=2, nose_wide=2, bridge=-1, lip_up=.6, lip_low=.8, eye_open=.2, brow_out=.5),
+    "head_man_02": dict(jaw=-4, chin=-3, cheek=-1, face_long=2, nose_wide=-1, bridge=-1, nose_out=-.5, eye_open=-.7, slant=1.2, eye_gap=1, brow_out=-1.2, lip_up=.2, lip_low=.4),
+    "head_man_03": dict(jaw=4, cheek=0, chin=2, face_long=4, nose_wide=0, nose_long=3, nose_out=2.5, bridge=2.5, eye_open=.7, slant=-.6, eye_gap=-1.5, brow_out=2, brow_high=-1.2, lip_low=.5),
+    "head_man_04": dict(jaw=1, cheek=4, chin=1, face_long=0, nose_wide=4, nose_long=2, nose_out=.5, bridge=-1, eye_open=-.6, slant=-1, brow_out=1.2, lip_up=-1, lip_low=-1, mouth_wide=2),
+    "head_man_05": dict(jaw=-3, cheek=-3, chin=-1, face_long=5, nose_wide=2, nose_long=5, nose_out=3, bridge=2.5, eye_open=-.9, slant=-1.6, brow_out=2.5, brow_high=-1.5, lip_up=-1.5, lip_low=-1.5, mouth_wide=2, chin_out=1.5),
+    "head_woman_01": dict(jaw=-6, cheek=0, chin=-4, face_long=-5, chin_high=-1.5, nose_wide=-1, nose_long=-2, nose_out=-.8, bridge=-.5, eye_open=1.5, eye_wide=1.2, brow_out=-2, brow_high=.8, lip_up=1, lip_low=1.4, mouth_wide=-2),
+    "head_woman_02": dict(jaw=-8, cheek=-2, chin=-5, face_long=-3, chin_high=-1.5, nose_wide=-3, nose_long=-2, nose_out=-.6, bridge=0, eye_open=.8, eye_wide=1, slant=1, eye_gap=.5, brow_out=-2.2, brow_high=1, lip_up=.6, lip_low=1, mouth_wide=-3),
+    "head_woman_03": dict(jaw=-5, cheek=0, chin=-3, face_long=-1, chin_high=-1, nose_wide=-2, nose_long=1.5, nose_out=1.5, bridge=2, eye_open=2, eye_wide=1.8, slant=.4, eye_gap=-.6, brow_out=-.8, brow_high=.4, lip_up=1.2, lip_low=1.8, mouth_wide=0),
+    "head_woman_04": dict(jaw=-1, cheek=3, chin=-1, face_long=-4, nose_wide=2, nose_long=0, nose_out=-.5, bridge=-1, eye_open=-.4, slant=-.8, brow_out=-.8, lip_up=-.8, lip_low=-.6, mouth_wide=1)}
+def features(P):
+    """The distances in a face, from its 68 marks."""
+    g = lambda i, a: P[..., i, a]; m = lambda ids, a: P[..., ids, a].mean(-1); x, y, z = 0, 1, 2
+    return dict(jaw=g(12, x) - g(4, x), cheek=g(15, x) - g(1, x), chin=g(10, x) - g(6, x), chin_high=g(57, z) - g(8, z), face_long=g(27, z) - g(8, z), nose_wide=g(35, x) - g(31, x), nose_long=g(27, z) - g(33, z), nose_out=g(33, y) - g(30, y), bridge=m([39, 42], y) - g(28, y), mouth_wide=g(54, x) - g(48, x), lip_up=g(51, z) - g(62, z), lip_low=g(66, z) - g(57, z), eye_wide=(g(45, x) - g(42, x) + g(39, x) - g(36, x)) / 2, eye_open=(m([43, 44], z) - m([47, 46], z) + m([37, 38], z) - m([41, 40], z)) / 2, slant=(g(45, z) - g(42, z) + g(36, z) - g(39, z)) / 2, eye_gap=g(42, x) - g(39, x), brow_out=(m([43, 44], y) - m([23, 24], y) + m([37, 38], y) - m([19, 20], y)) / 2, brow_high=(m([23, 24], z) - m([43, 44], z) + m([19, 20], z) - m([37, 38], z)) / 2, chin_out=g(57, y) - g(8, y), even=m(list(range(8)), x) + m(list(range(9, 17)), x))
+def own(name, W, s, R):
+    """The mix of the 100 shapes, as close to an average face as possible, that gives the face these features. The skull, the ears, and the neck stay, so that hair and bodies still fit."""
+    want = OWN.get(name, {}); G = np.einsum("kij,lj->kil", B, s * R); J = features(G[:, LM] * 1000); keys = list(J); J = np.stack([J[k] for k in keys]); w = np.array([1. if k in want or k == "even" else .35 for k in keys]); A = J * w[:, None]; c = A.T @ np.linalg.solve(A @ A.T + .55 ** 2 * np.eye(len(keys)), np.array([want.get(k, 0.) for k in keys]) * w); f = lambda v, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1)); return W + np.tensordot(c, G, 1) * ((1 - f(W[:, 1], .030, .085)) * (1 - f(W[:, 2], .055, .105)) * f(W[:, 2], -.150, -.112))[:, None]
 out, t0 = {}, time.time()
 for n in names:
-    W, neck, s, R, origin, rim = fit(n); out[n + "_rim"] = rim.astype(np.float32); out[n] = np.round(W / UNIT).astype(np.int16); out[n + "_neck"] = np.round(np.clip(neck, 0, 1) * 255).astype(np.uint8); out[n + "_size"] = np.r_[s, R.ravel(), origin].astype(np.float32)
+    W, neck, s, R, origin, rim = fit(n); W = own(n, W + origin, s, R) - origin; out[n + "_rim"] = rim.astype(np.float32); out[n] = np.round(W / UNIT).astype(np.int16); out[n + "_neck"] = np.round(np.clip(neck, 0, 1) * 255).astype(np.uint8); out[n + "_size"] = np.r_[s, R.ravel(), origin].astype(np.float32)
     assert np.abs(W).max() < 32767 * UNIT, "too large for the stored numbers"
 for n, r in SHAPES.items():
     d = turn(sum(w * delta(k).astype(float) for k, w in r.items())); d[np.linalg.norm(d, axis=1) < 2e-5] = 0; k = np.abs(d).max() / 32000; out["shape_" + n], out["shape_" + n + "_unit"] = np.round(d / k).astype(np.int16), np.float32(k)
