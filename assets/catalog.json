@@ -10289,6 +10289,50 @@
     }
   },
   {
+    "name": "motorcycle_mudguard_front",
+    "title": "Motorcycle front mudguard",
+    "category": "parts",
+    "style": "Painted, with a raised middle",
+    "size_m": {
+      "length": 0.589,
+      "width": 0.121,
+      "height": 0.204
+    },
+    "triangles": 9430,
+    "parts": [
+      "mudguard"
+    ],
+    "material": [
+      "paint",
+      "paint_silver",
+      "plastic_grain"
+    ],
+    "mounts": [
+      {
+        "on": "underbone_motorcycle",
+        "position": [
+          0.0,
+          0.38997,
+          0.60721
+        ],
+        "rotation": [
+          -0.060069,
+          0.0,
+          0.0,
+          0.998194
+        ]
+      }
+    ],
+    "triangles_lod1": 618,
+    "triangles_lod2": 278,
+    "folder": "assets/parts/motorcycle_mudguard_front",
+    "files": {
+      "motorcycle_mudguard_front.glb": 282692,
+      "motorcycle_mudguard_front_lod1.glb": 26476,
+      "motorcycle_mudguard_front_lod2.glb": 15568
+    }
+  },
+  {
     "name": "motorcycle_side_covers",
     "title": "Motorcycle side covers",
     "category": "parts",
