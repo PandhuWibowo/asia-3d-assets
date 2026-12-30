@@ -3235,9 +3235,9 @@
       "width": 0.329,
       "height": 0.05
     },
-    "triangles": 2460,
-    "triangles_lod1": 1032,
-    "triangles_lod2": 343,
+    "triangles": 2676,
+    "triangles_lod1": 1122,
+    "triangles_lod2": 374,
     "parts": [
       "belt"
     ],
@@ -3247,9 +3247,9 @@
     ],
     "folder": "assets/clothing/belt_service",
     "files": {
-      "belt_service.glb": 1972460,
-      "belt_service_lod1.glb": 226400,
-      "belt_service_lod2.glb": 87088
+      "belt_service.glb": 1978280,
+      "belt_service_lod1.glb": 230748,
+      "belt_service_lod2.glb": 88956
     }
   },
   {
