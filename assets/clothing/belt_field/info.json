@@ -2,15 +2,15 @@
   "name": "belt_field",
   "title": "Field belt, green",
   "category": "clothing",
-  "style": "wide, with a dark plate buckle",
+  "style": "wide, with a plate buckle of painted steel",
   "size_m": {
     "length": 0.242,
     "width": 0.329,
     "height": 0.052
   },
-  "triangles": 2460,
-  "triangles_lod1": 1032,
-  "triangles_lod2": 344,
+  "triangles": 2676,
+  "triangles_lod1": 1123,
+  "triangles_lod2": 374,
   "parts": [
     "belt"
   ],
