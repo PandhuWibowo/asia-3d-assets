@@ -10042,6 +10042,52 @@
     }
   },
   {
+    "name": "motorcycle_tyre",
+    "title": "Motorcycle tyre",
+    "category": "parts",
+    "style": "80/90-17, invented make",
+    "size_m": {
+      "length": 0.082,
+      "width": 0.576,
+      "height": 0.576
+    },
+    "triangles": 17550,
+    "parts": [
+      "tyre"
+    ],
+    "material": [
+      "tyre"
+    ],
+    "mounts": [
+      {
+        "on": "underbone_motorcycle",
+        "spot": "rear",
+        "position": [
+          -0.0,
+          0.00011,
+          -0.62
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "inside": [
+      "motorcycle_wheel_rear"
+    ],
+    "triangles_lod1": 5400,
+    "triangles_lod2": 1754,
+    "folder": "assets/parts/motorcycle_tyre",
+    "files": {
+      "motorcycle_tyre.glb": 677680,
+      "motorcycle_tyre_lod1.glb": 306052,
+      "motorcycle_tyre_lod2.glb": 73008
+    }
+  },
+  {
     "name": "motorcycle_wheel_front",
     "title": "Motorcycle front wheel",
     "category": "parts",
