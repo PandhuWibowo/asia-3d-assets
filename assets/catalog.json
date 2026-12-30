@@ -9894,6 +9894,59 @@
     }
   },
   {
+    "name": "motorcycle_fairing",
+    "title": "Motorcycle fairing",
+    "category": "parts",
+    "style": "Leg shields, nose, inner cover, and tunnel as separate objects",
+    "size_m": {
+      "length": 0.618,
+      "width": 0.401,
+      "height": 0.676
+    },
+    "triangles": 51162,
+    "parts": [
+      "shields",
+      "nose",
+      "inner",
+      "tunnel"
+    ],
+    "material": [
+      "bolt",
+      "chrome",
+      "paint",
+      "paint_black",
+      "paint_silver",
+      "plastic",
+      "plastic_grain",
+      "rubber",
+      "steel_black"
+    ],
+    "mounts": [
+      {
+        "on": "underbone_motorcycle",
+        "position": [
+          0.0,
+          0.23946,
+          0.20796
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 10248,
+    "triangles_lod2": 5186,
+    "folder": "assets/parts/motorcycle_fairing",
+    "files": {
+      "motorcycle_fairing.glb": 1697064,
+      "motorcycle_fairing_lod1.glb": 499568,
+      "motorcycle_fairing_lod2.glb": 248428
+    }
+  },
+  {
     "name": "motorcycle_frame",
     "title": "Motorcycle frame",
     "category": "parts",
