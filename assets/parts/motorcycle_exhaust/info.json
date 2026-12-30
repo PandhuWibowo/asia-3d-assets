@@ -1,0 +1,42 @@
+{
+  "name": "motorcycle_exhaust",
+  "title": "Motorcycle exhaust",
+  "category": "parts",
+  "style": "Bent pipe and silencer with a heat guard",
+  "size_m": {
+    "length": 1.172,
+    "width": 0.274,
+    "height": 0.165
+  },
+  "triangles": 19361,
+  "parts": [
+    "exhaust"
+  ],
+  "material": [
+    "bolt",
+    "cast_silver",
+    "chrome",
+    "exhaust_black",
+    "steel",
+    "steel_black",
+    "zinc"
+  ],
+  "mounts": [
+    {
+      "on": "underbone_motorcycle",
+      "position": [
+        -0.0494,
+        0.30738,
+        -0.33399
+      ],
+      "rotation": [
+        0.021837,
+        0.0377,
+        0.864499,
+        0.500742
+      ]
+    }
+  ],
+  "triangles_lod1": 2842,
+  "triangles_lod2": 1251
+}
