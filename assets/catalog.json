@@ -3636,6 +3636,18 @@
       "rubber_sandals.glb": 840092,
       "rubber_sandals_lod1.glb": 231848,
       "rubber_sandals_lod2.glb": 117664
+    },
+    "hero": {
+      "triangles": 21888,
+      "release": "hero-2",
+      "files": {
+        "8k": 17278880,
+        "4k": 6562236,
+        "2k": 2767504,
+        "1k": 1364384
+      },
+      "web": 427536,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/rubber_sandals_hero_{size}.glb"
     }
   },
   {
@@ -4451,6 +4463,18 @@
       "paper_scroll_rod.glb": 2198664,
       "paper_scroll_rod_lod1.glb": 373756,
       "paper_scroll_rod_lod2.glb": 113624
+    },
+    "hero": {
+      "triangles": 103329,
+      "release": "hero-2",
+      "files": {
+        "8k": 56992524,
+        "4k": 20295100,
+        "2k": 8325524,
+        "1k": 4794812
+      },
+      "web": 798784,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/paper_scroll_rod_hero_{size}.glb"
     }
   },
   {
@@ -4478,6 +4502,18 @@
       "paper_scroll_tied.glb": 2405668,
       "paper_scroll_tied_lod1.glb": 492000,
       "paper_scroll_tied_lod2.glb": 270832
+    },
+    "hero": {
+      "triangles": 135141,
+      "release": "hero-2",
+      "files": {
+        "8k": 56392408,
+        "4k": 23412580,
+        "2k": 11845468,
+        "1k": 8279092
+      },
+      "web": 1270020,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/paper_scroll_tied_hero_{size}.glb"
     }
   },
   {
