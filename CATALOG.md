@@ -95,7 +95,7 @@
 | | Name | Triangles | File |
 |---|---|---|---|
 | <img src="assets/clothing/belt_black/preview.png" width="220"> | Leather belt, black | 1,792 | [belt_black.glb](assets/clothing/belt_black/belt_black.glb) (1.9 MB) |
-| <img src="assets/clothing/belt_brown/preview.png" width="220"> | Leather belt, brown | 1,576 | [belt_brown.glb](assets/clothing/belt_brown/belt_brown.glb) (2.0 MB) |
+| <img src="assets/clothing/belt_brown/preview.png" width="220"> | Leather belt, brown | 1,792 | [belt_brown.glb](assets/clothing/belt_brown/belt_brown.glb) (2.0 MB) |
 | <img src="assets/clothing/belt_field/preview.png" width="220"> | Field belt, green | 2,244 | [belt_field.glb](assets/clothing/belt_field/belt_field.glb) (1.8 MB) |
 | <img src="assets/clothing/belt_service/preview.png" width="220"> | Service belt with plate buckle | 2,460 | [belt_service.glb](assets/clothing/belt_service/belt_service.glb) (2.0 MB) |
 | <img src="assets/clothing/beret/preview.png" width="220"> | Beret, green | 5,908 | [beret.glb](assets/clothing/beret/beret.glb) (1.7 MB) |

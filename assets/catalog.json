@@ -3181,9 +3181,9 @@
       "width": 0.329,
       "height": 0.052
     },
-    "triangles": 1576,
-    "triangles_lod1": 661,
-    "triangles_lod2": 220,
+    "triangles": 1792,
+    "triangles_lod1": 751,
+    "triangles_lod2": 250,
     "parts": [
       "belt"
     ],
@@ -3193,9 +3193,9 @@
     ],
     "folder": "assets/clothing/belt_brown",
     "files": {
-      "belt_brown.glb": 1969472,
-      "belt_brown_lod1.glb": 199552,
-      "belt_brown_lod2.glb": 45344
+      "belt_brown.glb": 1976628,
+      "belt_brown_lod1.glb": 203480,
+      "belt_brown_lod2.glb": 46948
     }
   },
   {
