@@ -1,0 +1,31 @@
+{
+  "name": "peaked_cap",
+  "title": "Peaked cap",
+  "category": "clothing",
+  "style": "service cap with visor and cord, the badge is invented",
+  "size_m": {
+    "length": 0.276,
+    "width": 0.225,
+    "height": 0.134
+  },
+  "triangles": 8168,
+  "triangles_lod1": 3430,
+  "triangles_lod2": 1142,
+  "parts": [
+    "cap"
+  ],
+  "material": [
+    "cap_badge",
+    "cap_band",
+    "cap_button",
+    "cap_cord",
+    "cap_lining",
+    "cap_piping",
+    "cap_side",
+    "cap_top",
+    "cap_visor",
+    "cap_visor_edge",
+    "satin_side",
+    "satin_top"
+  ]
+}

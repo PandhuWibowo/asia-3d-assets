@@ -1,12 +1,12 @@
 # Catalog
 
-243 models in 17 categories, all of them GLB files at real size. 206 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+244 models in 17 categories, all of them GLB files at real size. 206 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
 | [Buildings](#buildings) | 34 | 34 |
 | [Characters](#characters) | 23 | 1 |
-| [Clothing](#clothing) | 8 | 0 |
+| [Clothing](#clothing) | 9 | 0 |
 | [Furniture](#furniture) | 9 | 9 |
 | [Gear](#gear) | 10 | 10 |
 | [Hair](#hair) | 11 | 11 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **243** | **206** |
+| **Total** | **244** | **206** |
 
 ## Buildings
 
@@ -102,6 +102,7 @@
 | <img src="assets/clothing/ojol_jacket_night/preview.png" width="220"> | Ojol jacket, black with white trim | 38,568 | [ojol_jacket_night.glb](assets/clothing/ojol_jacket_night/ojol_jacket_night.glb) (2.6 MB) |
 | <img src="assets/clothing/ojol_jacket_panel/preview.png" width="220"> | Ojol jacket, black with green panels | 38,568 | [ojol_jacket_panel.glb](assets/clothing/ojol_jacket_panel/ojol_jacket_panel.glb) (2.6 MB) |
 | <img src="assets/clothing/ojol_jacket_windbreaker/preview.png" width="220"> | Ojol jacket, windbreaker | 38,568 | [ojol_jacket_windbreaker.glb](assets/clothing/ojol_jacket_windbreaker/ojol_jacket_windbreaker.glb) (2.5 MB) |
+| <img src="assets/clothing/peaked_cap/preview.png" width="220"> | Peaked cap | 8,168 | [peaked_cap.glb](assets/clothing/peaked_cap/peaked_cap.glb) (1.9 MB) |
 
 ## Furniture
 

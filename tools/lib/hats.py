@@ -27,7 +27,7 @@ def bolt(colour, w, h, twill=True, thread=.55, seed=5, fuzz=0., rows=(), rough=.
 class Hat:
     """The line around the head on which a hat sits. front, back = its height over the forehead and at the back of the head, room = how far hair and lining keep it from the skin."""
     def __init__(s, V, T, front=.040, back=.020, room=.0040, keep=7):
-        s.front, s.back = front, back; tree = BVHTree.FromPolygons(V.tolist(), T.tolist()); s.mid = np.array((0, .068, 0.)); n = s.n = 128 if LEVEL[0] == 0 else 48; s.a = np.arange(n) / n * 2 * math.pi; s.d = np.stack([np.sin(s.a), -np.cos(s.a), np.zeros(n)], 1); r = np.empty(n)
+        s.front, s.back = front, back; tree = BVHTree.FromPolygons(V.tolist(), T.tolist()); s.mid = np.array((0, .068, 0.)); n = s.n = 128 if LEVEL[0] == 0 else 80; s.a = np.arange(n) / n * 2 * math.pi; s.d = np.stack([np.sin(s.a), -np.cos(s.a), np.zeros(n)], 1); r = np.empty(n)
         for i in range(n):
             o = .16
             for _ in range(4): p = s.mid + s.d[i] * o; hit = tree.ray_cast(Vector(s.mid + s.d[i] * .30 + (0, 0, s.rim(p[1]))), Vector(-s.d[i]), .30)[0]; o = float(np.linalg.norm(np.array(hit)[:2] - s.mid[:2])) if hit is not None else o
@@ -88,7 +88,7 @@ class Beret(Hat):
         s.sheet("beret_top", rings[-1], bulge=.0075, more=crease)
         for k in (-1, 1):  # the two ends of the ribbon that runs through the edge
             q = np.linspace(0, 1, 12); b = s.mid + s.d[s.n // 2] * (r[s.n // 2] + .0030) + (0, 0, s.z[s.n // 2] + .006); C = b + np.column_stack([k * (.002 + .012 * q + .003 * np.sin(q * 4)), .0010 + .004 * np.sin(q * 3), -.046 * q]); side = np.array((1., 0, 0)); X = np.stack([C - side * .0040, C + side * .0040], 1).reshape(-1, 3); G = grid(12, 2, closed=False); gg = np.cross(X[G[:, 1]] - X[G[:, 0]], X[G[:, 2]] - X[G[:, 0]])[:, 1].sum(); G = G if gg > 0 else G[:, ::-1]; U = np.column_stack([np.tile((.02, .98), 12), np.repeat(q, 2)]); s.out += [("beret_ribbon", X, G, U[G]), ("beret_ribbon", X - (0, .0004, 0), G[:, ::-1], U[G[:, ::-1]])]
-        if badge: A = math.radians(27); d = np.array((math.sin(A), -math.cos(A), 0.)); R = float(np.interp(A, a, r)); at = s.mid + d * (R + .0075) + (0, 0, float(s.rim((s.mid + d * R)[1])) + .041); n_ = unit(d + (0, 0, .10)); tangent_plate(s, (at + n_ * .0022, n_), (0, 0, 1), .034, .040, "beret_badge", .0035)
+        if badge: A = math.radians(27); d = np.array((math.sin(A), -math.cos(A), 0.)); R = float(np.interp(A, a, r)); at = s.mid + d * (R + .0075) + (0, 0, float(s.rim((s.mid + d * R)[1])) + .041); P = next(x[1] for x in s.out if x[0] == "beret_side"); h = np.array((math.cos(A), math.sin(A), 0.)); Q = P[(np.abs((P - at) @ h) < .020) & (np.abs(P[:, 2] - at[2]) < .024) & ((P - at) @ d > -.03)]; c = Q.mean(0); n_ = np.linalg.svd(Q - c)[2][2]; n_ = n_ * np.sign(n_ @ d); up_ = unit(np.array((0, 0, 1.)) - n_ * n_[2]); q = P - c; far = np.hypot(q @ np.cross(up_, n_) / .0185, (q @ up_) / .0215); w_ = ss(far, 2.2, .9) * (q @ d > -.03) * np.repeat((0, .3, 1, 1, 1, 1, .5, 0), s.n); P -= n_ * ((q @ n_) * w_)[:, None]; tangent_plate(s, (c + n_ * .0008, n_), (0, 0, 1), .034, .040, "beret_badge", .0035)  # a stiff backing keeps the felt flat behind the badge
     def pictures(s):
         from kit import drawn
         from person import plain

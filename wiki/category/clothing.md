@@ -9,3 +9,7 @@ To print your own logo on one, build it with `LOGO=/path/logo.png tools/build.sh
 ## Shoes
 
 Every pair is two objects, `left` and `right`, with a lining and an insole, so they can stand empty in a hallway or a shop. They have no skeleton.
+
+## Hats
+
+`peaked_cap`, `beret`, and `songkok` lie on the ground the way a hat lies on a table, and they are lined, so they can lie upside down too. They fit a head of the people in this pack. The badges are invented and belong to no real service.
