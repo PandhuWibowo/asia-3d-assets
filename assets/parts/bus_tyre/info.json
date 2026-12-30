@@ -1,0 +1,86 @@
+{
+  "name": "bus_tyre",
+  "title": "Bus tyre",
+  "category": "parts",
+  "style": "Tubeless tyre, 275/70 R22.5, invented make",
+  "size_m": {
+    "length": 0.278,
+    "width": 1.0,
+    "height": 1.0
+  },
+  "triangles": 50984,
+  "parts": [
+    "tyre"
+  ],
+  "material": [
+    "tyre"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "spot": "left_front",
+      "position": [
+        1.06,
+        0.0,
+        3.35
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_front",
+      "position": [
+        -1.06,
+        0.0,
+        3.35
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "left_front",
+      "position": [
+        1.06,
+        0.0,
+        3.2
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "right_front",
+      "position": [
+        -1.06,
+        0.0,
+        3.2
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "inside": [
+    "bus_wheel_front",
+    "bus_wheel_rear"
+  ],
+  "triangles_lod1": 25308,
+  "triangles_lod2": 7696
+}
