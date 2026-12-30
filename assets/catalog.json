@@ -10240,6 +10240,18 @@
       "motorcycle_footrests.glb": 687580,
       "motorcycle_footrests_lod1.glb": 352904,
       "motorcycle_footrests_lod2.glb": 215664
+    },
+    "hero": {
+      "triangles": 142452,
+      "release": "hero-2",
+      "files": {
+        "8k": 35239524,
+        "4k": 15891144,
+        "2k": 10076204,
+        "1k": 8325516
+      },
+      "web": 888116,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_footrests_hero_{size}.glb"
     }
   },
   {
@@ -10793,6 +10805,18 @@
       "motorcycle_side_covers.glb": 1221872,
       "motorcycle_side_covers_lod1.glb": 68552,
       "motorcycle_side_covers_lod2.glb": 38280
+    },
+    "hero": {
+      "triangles": 149318,
+      "release": "hero-2",
+      "files": {
+        "8k": 27740840,
+        "4k": 11474416,
+        "2k": 7012292,
+        "1k": 5767312
+      },
+      "web": 357912,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_side_covers_hero_{size}.glb"
     }
   },
   {
@@ -10946,6 +10970,18 @@
       "motorcycle_tyre.glb": 677680,
       "motorcycle_tyre_lod1.glb": 306052,
       "motorcycle_tyre_lod2.glb": 73008
+    },
+    "hero": {
+      "triangles": 258994,
+      "release": "hero-2",
+      "files": {
+        "8k": 44195720,
+        "4k": 23785500,
+        "2k": 17719352,
+        "1k": 15871700
+      },
+      "web": 1752072,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_tyre_hero_{size}.glb"
     }
   },
   {
