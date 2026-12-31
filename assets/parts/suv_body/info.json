@@ -24,7 +24,7 @@
     "width": 1.85,
     "height": 1.461
   },
-  "triangles": 225318,
+  "triangles": 229254,
   "parts": [
     "bodywork",
     "cabin",
@@ -66,6 +66,6 @@
     "trim_dark",
     "trim_soft"
   ],
-  "triangles_lod1": 78355,
-  "triangles_lod2": 26806
+  "triangles_lod1": 79617,
+  "triangles_lod2": 27238
 }

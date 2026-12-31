@@ -11255,7 +11255,7 @@
       "width": 1.85,
       "height": 1.461
     },
-    "triangles": 225318,
+    "triangles": 229254,
     "parts": [
       "bodywork",
       "cabin",
@@ -11297,13 +11297,13 @@
       "trim_dark",
       "trim_soft"
     ],
-    "triangles_lod1": 78355,
-    "triangles_lod2": 26806,
+    "triangles_lod1": 79617,
+    "triangles_lod2": 27238,
     "folder": "assets/parts/suv_body",
     "files": {
-      "suv_body.glb": 7598948,
-      "suv_body_lod1.glb": 3007116,
-      "suv_body_lod2.glb": 1194068
+      "suv_body.glb": 7672996,
+      "suv_body_lod1.glb": 3032092,
+      "suv_body_lod2.glb": 1215272
     }
   },
   {

@@ -65,7 +65,7 @@ O.append(cut("glass_front", both([(0, 1.548), (.38, 1.543), (.545, 1.522), (.602
 glass = {(w, m): cut(f"glass_{w}", GLASS[w], "x", *side(m), "glass" if w == "front" else "glass_dark", .003, sharp=tuple(range(len(GLASS[w])))) for w in GLASS for m in (1, -1)}
 O += [glass["back", 1], glass["back", -1], cut("glass_roof", [(.09, .46), (.05, .50), (-1.16, .50), (-1.20, .46), (-1.20, -.46), (-1.16, -.50), (.05, -.50), (.09, -.46)], "z", 1.45, 1.75, "glass_dark", .003, rough=True)]
 rear_glass = cut("glass_rear", both([(0, 1.492), (.50, 1.482), (.585, 1.455), (.668, 1.180), (.640, 1.128), (0, 1.120)]), "s", -2.5, -1.6, "glass_dark", .003, sharp=())
-PILLAR = [(-1.02, 1.045), (-1.02, 1.30), (-.93, 1.532), (-1.08, 1.530), (-1.20, 1.045)]
+PILLAR = [(-1.02, 1.045), (-1.02, 1.30), (-.93, 1.532), (-1.08, 1.530), (-1.16, 1.0572) if os.environ.get("PART") else (-1.20, 1.045)]  # beside the spare door the post ends at the opening
 # --- Doors ---
 moving = []
 def hinged(name, parts, at):
@@ -82,6 +82,7 @@ def door_trim(w, m):
     o += [panel("armrest", [(a - .10, .775, .030), (mid, .765, .038), (e + .05, .770, .036), (e + .05, .715, .034), (mid, .700, .036), (a - .06, .735, .026)], "seat_leather", cx=m * .800, border=.6, r=.024, res=.016), tube("pull", [(a - .13, m * .803, .955), (a - .17, m * .782, .925), (a - .24, m * .782, .895), (a - .27, m * .803, .885)], .0085, "silver", 10, flatten_z=.8), panel("pocket", [(a - .12, .55, .022), (e + .22, .55, .022), (e + .25, .42, .020), (a - .10, .42, .020)], "plastic", cx=m * .800, border=.7, r=.02, res=.02), box("window_switch", (a - .20, m * .797, .806), (.13 if w == "front" and m < 0 else .06, .036, .008), "plastic_smooth", .002)]
     return o
 for w, (line, (hs, hx)) in DOORS.items():
+    if os.environ.get("PART") == "suv_body": import cardoor; line = cardoor.rounded2(cardoor.Door(w).line, .045, 8)  # exactly the outline of the spare door and of the folded steel around it
     for m in (1, -1):
         d = cut("door", line, "x", *side(m, .45), "paint", .0032, sharp=tuple(range(len(line)))); fr = extract(d, "door_frame", [(1.2, 1.043), (1.2, 1.8), (-1.4, 1.8), (-1.4, 1.043)], "x", *side(m), "plastic_smooth", .0008, rough=True); parts = [d, fr, glass[w, m], *handle(-.07 if w == "front" else -.90, m), *door_trim(w, m)]
         if w == "rear": parts.append(extract(glass[w, m], "window_bar", [(-.842, 1.0), (-.834, 1.6), (-.854, 1.6), (-.862, 1.0)], "x", *side(m), "plastic_smooth", .0004, rough=True))
