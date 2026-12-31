@@ -8108,6 +8108,18 @@
       "angkot_bench_long.glb": 997696,
       "angkot_bench_long_lod1.glb": 304924,
       "angkot_bench_long_lod2.glb": 146828
+    },
+    "hero": {
+      "triangles": 392405,
+      "release": "hero-2",
+      "files": {
+        "8k": 54151900,
+        "4k": 28380920,
+        "2k": 21051976,
+        "1k": 18888360
+      },
+      "web": 1070112,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_bench_long_hero_{size}.glb"
     }
   },
   {
@@ -8262,6 +8274,18 @@
       "angkot_chassis.glb": 3387436,
       "angkot_chassis_lod1.glb": 1908104,
       "angkot_chassis_lod2.glb": 948336
+    },
+    "hero": {
+      "triangles": 856825,
+      "release": "hero-2",
+      "files": {
+        "8k": 72971800,
+        "4k": 50259384,
+        "2k": 42850792,
+        "1k": 40116940
+      },
+      "web": 1974020,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_chassis_hero_{size}.glb"
     }
   },
   {
@@ -8312,6 +8336,18 @@
       "angkot_dashboard.glb": 1580720,
       "angkot_dashboard_lod1.glb": 388644,
       "angkot_dashboard_lod2.glb": 180616
+    },
+    "hero": {
+      "triangles": 335639,
+      "release": "hero-2",
+      "files": {
+        "8k": 91555792,
+        "4k": 31388652,
+        "2k": 18017608,
+        "1k": 15531504
+      },
+      "web": 656592,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_dashboard_hero_{size}.glb"
     }
   },
   {
@@ -8511,6 +8547,18 @@
       "angkot_headlight.glb": 906036,
       "angkot_headlight_lod1.glb": 372440,
       "angkot_headlight_lod2.glb": 112476
+    },
+    "hero": {
+      "triangles": 393552,
+      "release": "hero-2",
+      "files": {
+        "8k": 43092728,
+        "4k": 23661332,
+        "2k": 18047100,
+        "1k": 16533952
+      },
+      "web": 757700,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_headlight_hero_{size}.glb"
     }
   },
   {
@@ -8641,6 +8689,18 @@
       "angkot_seat_front.glb": 993888,
       "angkot_seat_front_lod1.glb": 342752,
       "angkot_seat_front_lod2.glb": 150620
+    },
+    "hero": {
+      "triangles": 419526,
+      "release": "hero-2",
+      "files": {
+        "8k": 66402736,
+        "4k": 31535760,
+        "2k": 22203436,
+        "1k": 19863424
+      },
+      "web": 1064060,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_seat_front_hero_{size}.glb"
     }
   },
   {
@@ -8816,6 +8876,18 @@
       "angkot_tailgate.glb": 2659700,
       "angkot_tailgate_lod1.glb": 977876,
       "angkot_tailgate_lod2.glb": 316892
+    },
+    "hero": {
+      "triangles": 619763,
+      "release": "hero-2",
+      "files": {
+        "8k": 57295620,
+        "4k": 35586704,
+        "2k": 30099872,
+        "1k": 28409588
+      },
+      "web": 711300,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tailgate_hero_{size}.glb"
     }
   },
   {
@@ -9253,6 +9325,18 @@
       "angkot_windscreen.glb": 551736,
       "angkot_windscreen_lod1.glb": 411412,
       "angkot_windscreen_lod2.glb": 139128
+    },
+    "hero": {
+      "triangles": 143748,
+      "release": "hero-2",
+      "files": {
+        "8k": 37411368,
+        "4k": 14637184,
+        "2k": 8206732,
+        "1k": 6556844
+      },
+      "web": 394992,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_windscreen_hero_{size}.glb"
     }
   },
   {
