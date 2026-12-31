@@ -2397,6 +2397,18 @@
     "folder": "assets/characters/javanese_man",
     "files": {
       "javanese_man.glb": 6453312
+    },
+    "hero": {
+      "triangles": 788943,
+      "release": "hero-2",
+      "files": {
+        "8k": 528048060,
+        "4k": 190128872,
+        "2k": 88841800,
+        "1k": 63915328
+      },
+      "web": 15919900,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/javanese_man_hero_{size}.glb"
     }
   },
   {
