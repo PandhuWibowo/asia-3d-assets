@@ -28,16 +28,30 @@
     <button id="theme" type="button">Dark</button>
   </nav>
   <div class="lead">
-    <h1>Where the models went</h1>
-    <p>People took {{models}} of the models into {{games_count}} games and {{videos_count}} videos. Everything here links to the person who made it.</p>
-    <a class="play" href="https://github.com/PandhuWibowo/asia-3d-assets/discussions/new?category=show-and-tell">Show what you made</a>
+    <div>
+      <h1>Where the models went</h1>
+      <p>People took {{models}} of the models into games and videos of their own. Everything here links to the person who made it.</p>
+      <a class="play" href="https://github.com/PandhuWibowo/asia-3d-assets/discussions/new?category=show-and-tell">Show what you made</a>
+    </div>
+    <ul class="signs">
+      <li><a href="#games">Games <span>{{games_count}}</span></a></li>
+      <li><a href="#videos">Videos <span>{{videos_count}}</span></a></li>
+      <li><a href="#posts">Posts <span>{{posts_count}}</span></a></li>
+    </ul>
   </div>
 </header>
 <main>
+  <div class="tools" id="tools" hidden>
+    <label class="find"><span class="hide">Search the games, videos, and posts</span><input id="find" type="search" placeholder="Search a name or a model, like becak" autocomplete="off" spellcheck="false"></label>
+    <p id="found" role="status"></p>
+  </div>
+  <p id="nothing" hidden>Nothing here has “<span></span>” in it. Try the name of a game, of its maker, or of one model.</p>
   <section id="games">
     <h2>Games</h2>
-    <p>Most of them run in the browser, and each one lists the models it uses. Where there is nothing to play online, the link goes to the code.</p>
+    <p>Most of them run in the browser. The picture is the game's own where its maker gives one out, and otherwise one of our models that is in the game.</p>
+    <div class="games">
 {{games}}
+    </div>
   </section>
   <section id="videos">
     <h2>Videos</h2>

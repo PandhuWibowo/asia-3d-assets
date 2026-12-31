@@ -19,4 +19,12 @@ for (const reel of document.querySelectorAll('.reel')) {
   reel.after(make('div', { className: 'turn' }, told, turn(-1, '←', 'Previous picture'), turn(1, '→', 'Next picture')))
   reel.addEventListener('scroll', () => { const text = `${at() + 1} / ${n}`; if (told.textContent !== text) told.textContent = text; clearTimeout(rest); rest = setTimeout(() => { now = at() }, 150) }, { passive: true })
 }
+// The search looks at everything a card says, and at the names of its models. Each typed word has to begin a word there.
+const plain = t => ' ' + t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim(), kinds = [['games', 'game', '.game'], ['videos', 'video', '.film'], ['posts', 'post', '.posts li']].map(([id, one, all]) => ({ part: $(id), one, cards: [...document.querySelectorAll(all)].map(e => ({ e, text: plain([e.textContent, ...[...e.querySelectorAll('a[href^="./#"]')].map(a => a.hash)].join(' ')) })) }))
+$('find').oninput = () => {
+  const typed = plain($('find').value).split(' ').filter(Boolean), told = []
+  for (const { part, one, cards } of kinds) { let n = 0; for (const c of cards) n += !(c.e.hidden = !typed.every(w => c.text.includes(' ' + w))); part.hidden = !n; if (n) told.push(`${n} ${one}${n > 1 ? 's' : ''}`) }
+  $('found').textContent = typed.length ? told.join(', ') : ''; $('nothing').hidden = told.length > 0; $('nothing').querySelector('span').textContent = $('find').value.trim()
+}
+$('tools').hidden = false; if ($('find').value) $('find').oninput() // a browser may bring back what was typed before
 theme($('theme'))

@@ -230,51 +230,77 @@ aside .pick:hover { background: none; color: inherit }
 .start button { min-height: 48px; padding: 0 1.1rem; background: var(--paper); border: 2px solid var(--text); border-radius: var(--round); font-weight: 600; cursor: pointer; pointer-events: auto }
 .start button:hover { background: var(--text); color: var(--paper) }
 
-/* What other people made: the names of their games are the largest words after the title */
+/* What other people made: a direction sign, a shelf of games with a sheet for each, and the videos below it */
 .top [aria-current] { text-decoration: underline; text-decoration-thickness: 2px }
 .made .hero { border-bottom: 16px solid; border-image: repeating-linear-gradient(90deg, #141414 0 64px, #fff 64px 128px) 16 }
-.made .lead { padding-bottom: clamp(2.25rem, 7vh, 5rem) }
-.made main { padding-top: clamp(2.5rem, 7vh, 4.5rem) }
-.made section { margin-bottom: clamp(3.5rem, 9vh, 6rem) }
-.game { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(1.5rem, 5vw, 5rem); padding: 2rem 0 2.75rem; border-top: 2px solid var(--text) }
-.game h3 { margin: 0; font-size: clamp(2.1rem, 4.6vw, 3.75rem); font-weight: 800; line-height: 1; letter-spacing: -.045em }
-.game p { max-width: 42ch; margin: .8rem 0 0 }
-.game .by { color: var(--soft) }
-.go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.25rem; padding: 0 1.25rem; background: var(--text); color: var(--paper); border-radius: var(--round); font-weight: 700; text-decoration: none }
-.go:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em }
-.watch { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.25rem; font-weight: 700; text-underline-offset: .2em }
-.go:has(+ .watch) { margin-right: 1.25rem }
+.made .lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem); gap: 1.5rem clamp(1.5rem, 6vw, 6rem); align-items: end; padding-bottom: clamp(2rem, 6vh, 3.5rem) }
+.signs { margin: 0; padding: 0; list-style: none; border-bottom: 2px solid }
+.signs a { display: flex; justify-content: space-between; align-items: baseline; padding: .55rem 0; border-top: 2px solid; font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 800; line-height: 1.2; letter-spacing: -.03em; text-decoration: none }
+.signs a:hover { text-decoration: underline; text-decoration-thickness: 3px }
+.signs span { font-variant-numeric: tabular-nums }
+.made main { padding-top: .75rem }
+.made .tools { top: 0; flex-wrap: nowrap }
+.made .find { flex: 0 1 30rem }
+#found { margin: 0; font-weight: 600 }
+#found:empty { display: none }
+#nothing { margin: 2rem 0 6rem; max-width: 42ch; font-size: 1.2rem }
+.made section { margin: 1.75rem 0 clamp(3.5rem, 9vh, 6rem) }
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 2.75rem 1.5rem; margin-top: 1.75rem }
+.game { display: flex; flex-direction: column; min-width: 0 }
+.face img { display: block; width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; background: var(--stage); border-radius: 4px }
+.game > h3 { margin: .85rem 0 0; font-size: 1.5rem; font-weight: 800; line-height: 1.12; letter-spacing: -.03em; overflow-wrap: break-word }
+.game > p { max-width: 46ch; margin: .6rem 0 0 }
+.game > .by { margin-top: .2rem; color: var(--soft) }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.1rem; margin-top: auto; padding-top: 1rem }
+.do a, .do button { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: .2em }
+.do button { padding: 0; background: none; border: 0; text-decoration: underline; text-decoration-thickness: 1px; cursor: pointer }
+.do button:hover { text-decoration-thickness: 2px }
+.do .go { padding: 0 1.1rem; background: var(--text); color: var(--paper); border-radius: var(--round); text-decoration: none }
+.do .go:hover { text-decoration: underline; text-decoration-thickness: 2px }
+@media (min-width: 821px) { /* the first game opens the shelf: a wide picture, and its name as large as a shop sign */
+  .game:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(1.5rem, 4vw, 3.5rem); padding-bottom: 2.75rem; border-bottom: 2px solid var(--text) }
+  .game:first-child .face { grid-row: 1 / -1 }
+  .game:first-child > :not(.face) { grid-column: 2 }
+  .game:first-child > h3 { margin: 0; font-size: clamp(2.2rem, 4.4vw, 3.75rem); line-height: 1; letter-spacing: -.045em }
+  .game:first-child > p { font-size: 1.075rem }
+  .game:first-child .do { align-self: start; margin: 0 }
+}
+/* One game in full: its pictures and every model in it */
+.sheet { width: min(100vw, 34rem); height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 1rem 1.5rem 2.5rem; border: 0; background: var(--paper); color: var(--text); overflow: auto; overscroll-behavior: contain }
+.sheet::backdrop { background: rgb(0 0 0 / .5) }
+.sheet .bar { position: sticky; top: -1rem; z-index: 1; align-items: center; margin: -1rem -1.5rem 1rem; padding: 1rem 1.5rem .75rem; background: var(--paper) }
+.sheet h4 { flex: 1; margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.12 }
+.sheet .bar button { flex: none; min-height: 44px; padding: 0 .9rem; background: none; border: 2px solid var(--text); border-radius: var(--round); font-weight: 600; cursor: pointer }
+.sheet .bar button:hover { background: var(--text); color: var(--paper) }
 .shots { position: relative; margin-bottom: 1.75rem }
 .reel { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain }
 .reel:has(+ .turn) { scrollbar-width: none }
 .reel:has(+ .turn)::-webkit-scrollbar { display: none }
 .reel figure { margin: 0; scroll-snap-align: start }
 .reel img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; background: var(--stage); border-radius: 4px }
-.cover { display: block }
-.cover img { display: block; width: 100%; height: auto; aspect-ratio: 1200/630; object-fit: cover; background: var(--stage); border-radius: 4px }
+.cover { display: block; width: 100%; height: auto; aspect-ratio: 1200/630; object-fit: cover; background: var(--stage); border-radius: 4px }
 .reel figcaption { margin-top: .7rem; font-weight: 500; line-height: 1.4 }
 .reel:has(+ .turn) figcaption { min-height: 44px; padding-right: 11rem }
 .turn { position: absolute; top: 0; right: 0; display: flex; align-items: center; gap: .4rem; margin-top: calc(66.667% + .7rem) }
 .turn span { margin-right: .5rem; color: var(--soft); font-variant-numeric: tabular-nums }
 .turn button { width: 48px; height: 44px; padding: 0; background: none; border: 2px solid var(--text); border-radius: var(--round); font-size: 1.3rem; font-weight: 700; line-height: 1; cursor: pointer }
 .turn button:hover { background: var(--text); color: var(--paper) }
-.game .rights { max-width: none; margin: .35rem 0 0; color: var(--soft); font-size: .88rem }
-.game .uses { max-width: none; margin: 0 0 .75rem; font-weight: 700 }
+.rights { margin: .35rem 0 0; color: var(--soft); font-size: .88rem }
+.uses { margin: 0 0 .75rem; font-weight: 700 }
 .cast { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem .9rem; margin: 0; padding: 0; list-style: none; font-size: .88rem; font-weight: 600; line-height: 1.35 }
 .cast a { display: block; text-decoration: none; hyphens: auto; overflow-wrap: break-word }
 .cast a:hover { text-decoration: underline }
 .cast img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; object-position: top; margin-bottom: .4rem; background: var(--stage); border-radius: 4px }
-.shots ~ .cast { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem .7rem; font-size: .84rem }
-.rest { margin-top: .6rem; color: var(--soft) }
+.also { display: flex; flex-wrap: wrap; gap: 0 1.1rem; font-size: .92rem }
+.rest { margin-top: .2rem; color: var(--soft) }
 .rest summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer }
 .rest summary:hover { color: var(--text) }
 .rest p { max-width: none; margin: 0; font-size: .92rem }
-.films { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(13.5rem, 1fr); gap: 1.25rem; margin: 0 -4px; padding: 4px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain }
-.film { scroll-snap-align: start; scroll-margin-left: 4px }
-.film > p { margin: .8rem 0 }
-.film .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); font-weight: 500 }
-.poster { display: flex; flex-direction: column; aspect-ratio: 9/14; padding: 1.1rem; background: #141414; color: #fff; border-radius: var(--round); text-decoration: none }
-.poster h3 { margin: auto 0; font-size: 1.5rem; font-weight: 800; line-height: 1.14; letter-spacing: -.03em; overflow-wrap: break-word }
+.films { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 2rem 1.25rem; margin-top: 1.5rem }
+.film > p { margin: .7rem 0 0; font-size: .92rem; line-height: 1.5 }
+.film > .using { margin-top: .35rem; color: var(--soft) }
+.poster { display: flex; flex-direction: column; aspect-ratio: 4/5; padding: 1rem; background: #141414; color: #fff; border-radius: var(--round); text-decoration: none }
+.poster h3 { margin: auto 0; padding: .6rem 0; font-size: 1.25rem; font-weight: 800; line-height: 1.14; letter-spacing: -.03em; overflow-wrap: break-word }
 .press { align-self: start; display: inline-flex; align-items: center; min-height: 40px; padding: 0 1.1rem; background: var(--sign); color: var(--ink); border-radius: var(--round); font-weight: 700 }
 .poster:hover .press { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em }
 .posts { margin: 1.25rem 0 0; padding: 0; list-style: none }
@@ -294,8 +320,20 @@ aside .pick:hover { background: none; color: inherit }
 .screen.wide iframe { width: 100%; height: auto; aspect-ratio: 16/9 }
 
 @media (max-width: 820px) {
-  .game { grid-template-columns: minmax(0, 1fr); padding: 1.5rem 0 2.25rem }
-  .shots ~ .cast { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .made .lead { grid-template-columns: minmax(0, 1fr) }
+  .made .tools { flex-wrap: wrap }
+  .made .find { flex: 1 0 100% }
+  .games { grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 0 1.5rem }
+  .game { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; column-gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--line) } /* a row per game: small picture, name beside it */
+  .game > .face { grid-row: 1 / 3 }
+  .face img { aspect-ratio: 4/3 }
+  .game > h3 { margin: 0; font-size: 1.3rem }
+  .game > .about, .game > .do, .game > .also { grid-column: 1 / -1 }
+  .do { padding-top: .6rem }
+  .films { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 13.5rem; margin-inline: -4px; padding: 4px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain }
+  .film { scroll-snap-align: start; scroll-margin-left: 4px }
+  .sheet { padding-inline: 1rem }
+  .sheet .bar { margin-inline: -1rem; padding-inline: 1rem }
   .reel:has(+ .turn) figcaption { min-height: 0; margin-top: calc(44px + 1.3rem); padding-right: 0 }
   .turn { left: 0 }
   .turn span { margin-right: auto }
