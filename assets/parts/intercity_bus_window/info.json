@@ -1,0 +1,235 @@
+{
+  "name": "intercity_bus_window",
+  "title": "Intercity bus side window",
+  "category": "parts",
+  "style": "Tinted pane, glued in, with a flap above that tilts inwards; mirror it for the left side",
+  "size_m": {
+    "length": 0.07,
+    "width": 1.447,
+    "height": 1.115
+  },
+  "triangles": 39231,
+  "parts": [
+    "window"
+  ],
+  "material": [
+    "bus_dark",
+    "bus_glass",
+    "bus_print",
+    "van_rubber"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "spot": "right_1",
+      "position": [
+        -1.21994,
+        1.75225,
+        2.87328
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_2",
+      "position": [
+        -1.21994,
+        1.75225,
+        1.42328
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_3",
+      "position": [
+        -1.21994,
+        1.75225,
+        -0.02672
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_4",
+      "position": [
+        -1.21994,
+        1.75225,
+        -1.47672
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_5",
+      "position": [
+        -1.21994,
+        1.75225,
+        -2.92672
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_6",
+      "position": [
+        -1.21994,
+        1.75225,
+        -4.37672
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_1",
+      "position": [
+        1.21994,
+        1.75225,
+        2.87328
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_2",
+      "position": [
+        1.21994,
+        1.75225,
+        1.42328
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_3",
+      "position": [
+        1.21994,
+        1.75225,
+        -0.02672
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_4",
+      "position": [
+        1.21994,
+        1.75225,
+        -1.47672
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_5",
+      "position": [
+        1.21994,
+        1.75225,
+        -2.92672
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_6",
+      "position": [
+        1.21994,
+        1.75225,
+        -4.37672
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 14324,
+  "triangles_lod2": 2309
+}

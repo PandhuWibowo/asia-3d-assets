@@ -1,0 +1,41 @@
+{
+  "name": "intercity_bus_sign",
+  "title": "Intercity bus destination sign",
+  "category": "parts",
+  "style": "Board with amber lamps behind a dark pane; it reads ANTARKOTA - DESA",
+  "size_m": {
+    "length": 0.148,
+    "width": 1.758,
+    "height": 0.237
+  },
+  "triangles": 30248,
+  "parts": [
+    "sign"
+  ],
+  "material": [
+    "bus_board",
+    "bus_grey",
+    "bus_led",
+    "bus_print",
+    "bus_smoke",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "position": [
+        0.0,
+        2.96066,
+        5.83468
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 14016,
+  "triangles_lod2": 1060
+}

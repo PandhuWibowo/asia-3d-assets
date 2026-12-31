@@ -1,0 +1,40 @@
+{
+  "name": "intercity_bus_windscreen",
+  "title": "Intercity bus windscreen",
+  "category": "parts",
+  "style": "Tall laminated glass around both corners, with printed edge, shaded band, and two long wipers",
+  "size_m": {
+    "length": 0.731,
+    "width": 2.503,
+    "height": 1.811
+  },
+  "triangles": 48400,
+  "parts": [
+    "windscreen"
+  ],
+  "material": [
+    "bus_clear",
+    "bus_dark",
+    "bus_print",
+    "bus_tint",
+    "van_rubber"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "position": [
+        -0.0,
+        1.12966,
+        5.83119
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 31464,
+  "triangles_lod2": 2936
+}

@@ -1,0 +1,63 @@
+{
+  "name": "intercity_bus_headlight",
+  "title": "Intercity bus headlight",
+  "category": "parts",
+  "style": "Two square reflectors and an indicator behind one clear lens; mirror it for the right side",
+  "size_m": {
+    "length": 0.475,
+    "width": 0.539,
+    "height": 0.273
+  },
+  "triangles": 52198,
+  "parts": [
+    "headlight"
+  ],
+  "material": [
+    "bus_bulb",
+    "bus_dark",
+    "glass_lamp",
+    "lamp_chrome",
+    "orange",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "spot": "left",
+      "position": [
+        0.97633,
+        0.63658,
+        5.87108
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right",
+      "position": [
+        -0.97633,
+        0.63658,
+        5.87108
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 8558,
+  "triangles_lod2": 1756
+}

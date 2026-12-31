@@ -1,0 +1,37 @@
+{
+  "name": "intercity_bus_window_rear",
+  "title": "Intercity bus rear window",
+  "category": "parts",
+  "style": "Curved tinted pane with a printed edge",
+  "size_m": {
+    "length": 0.147,
+    "width": 2.107,
+    "height": 0.692
+  },
+  "triangles": 14620,
+  "parts": [
+    "window"
+  ],
+  "material": [
+    "bus_glass",
+    "bus_print"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "position": [
+        0.0,
+        2.04232,
+        -5.95837
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 5132,
+  "triangles_lod2": 410
+}

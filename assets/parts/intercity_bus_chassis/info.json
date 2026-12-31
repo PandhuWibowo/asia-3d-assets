@@ -1,0 +1,50 @@
+{
+  "name": "intercity_bus_chassis",
+  "title": "Intercity bus chassis",
+  "category": "parts",
+  "style": "Frame, axles on air springs with disc brakes, engine, gearbox, radiator, tanks, exhaust, and the shaft of the steering",
+  "size_m": {
+    "length": 11.482,
+    "width": 2.35,
+    "height": 0.722
+  },
+  "triangles": 157778,
+  "parts": [
+    "chassis"
+  ],
+  "material": [
+    "bolt",
+    "bus_air",
+    "bus_cast",
+    "bus_core",
+    "bus_dark",
+    "bus_engine",
+    "bus_filter",
+    "bus_hose",
+    "bus_paint",
+    "bus_pipe",
+    "bus_tank",
+    "van_key",
+    "van_plastic",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "position": [
+        0.0,
+        0.19507,
+        -0.03107
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 68542,
+  "triangles_lod2": 26048
+}

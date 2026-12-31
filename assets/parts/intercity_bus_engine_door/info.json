@@ -1,0 +1,41 @@
+{
+  "name": "intercity_bus_engine_door",
+  "title": "Intercity bus engine door",
+  "category": "parts",
+  "style": "Rear lid with two fields of slats, latch, hinges, and gas struts",
+  "size_m": {
+    "length": 0.118,
+    "width": 1.844,
+    "height": 1.218
+  },
+  "triangles": 34439,
+  "parts": [
+    "engine_door"
+  ],
+  "material": [
+    "bus_dark",
+    "bus_under",
+    "bus_yellow",
+    "coach_teal",
+    "van_alloy",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "position": [
+        -0.0,
+        0.64423,
+        -6.01091
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 13364,
+  "triangles_lod2": 3202
+}

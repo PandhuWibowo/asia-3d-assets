@@ -1,0 +1,43 @@
+{
+  "name": "intercity_bus_door",
+  "title": "Intercity bus door",
+  "category": "parts",
+  "style": "Two tall glazed leaves that turn on posts, with rubber where they meet and a yellow handle on each",
+  "size_m": {
+    "length": 0.11,
+    "width": 0.927,
+    "height": 2.424
+  },
+  "triangles": 75264,
+  "parts": [
+    "leaf_front",
+    "leaf_rear"
+  ],
+  "material": [
+    "bus_black",
+    "bus_dark",
+    "bus_glass",
+    "bus_grey",
+    "bus_rail",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "position": [
+        1.19359,
+        0.40173,
+        5.03941
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 25794,
+  "triangles_lod2": 7112
+}

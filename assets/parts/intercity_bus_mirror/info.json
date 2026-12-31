@@ -1,0 +1,61 @@
+{
+  "name": "intercity_bus_mirror",
+  "title": "Intercity bus mirror",
+  "category": "parts",
+  "style": "Large mirror with a wide-angle pane below, on a bent arm; mirror it for the right side",
+  "size_m": {
+    "length": 0.546,
+    "width": 0.591,
+    "height": 1.046
+  },
+  "triangles": 11222,
+  "parts": [
+    "mirror"
+  ],
+  "material": [
+    "bolt",
+    "bus_black",
+    "bus_dark",
+    "mirror",
+    "van_key"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "spot": "left",
+      "position": [
+        1.37646,
+        2.0979,
+        5.8815
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right",
+      "position": [
+        -1.37646,
+        2.0979,
+        5.8815
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 3804,
+  "triangles_lod2": 1252
+}

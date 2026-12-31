@@ -12524,6 +12524,1757 @@
     }
   },
   {
+    "name": "intercity_bus_body",
+    "title": "Intercity bus body",
+    "category": "parts",
+    "style": "Bare body of a coach with high floor, steps, luggage hold, lining, and roof hatches, without doors, flaps, seats, and opening windows",
+    "size_m": {
+      "length": 12.214,
+      "width": 2.525,
+      "height": 3.26
+    },
+    "triangles": 582747,
+    "parts": [
+      "body"
+    ],
+    "material": [
+      "bus_black",
+      "bus_dark",
+      "bus_floor",
+      "bus_glass",
+      "bus_grey",
+      "bus_lining",
+      "bus_print",
+      "bus_rail",
+      "bus_under",
+      "bus_white",
+      "coach_rack",
+      "coach_red",
+      "coach_teal",
+      "coach_yellow",
+      "orange",
+      "van_rubber"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "position": [
+          0.0,
+          0.35364,
+          0.05959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 168388,
+    "triangles_lod2": 30621,
+    "folder": "assets/parts/intercity_bus_body",
+    "files": {
+      "intercity_bus_body.glb": 18629604,
+      "intercity_bus_body_lod1.glb": 5130868,
+      "intercity_bus_body_lod2.glb": 1211792
+    }
+  },
+  {
+    "name": "intercity_bus_bumper_front",
+    "title": "Intercity bus front bumper",
+    "category": "parts",
+    "style": "Moulded bumper around both corners, with the number plate",
+    "size_m": {
+      "length": 0.587,
+      "width": 2.551,
+      "height": 0.227
+    },
+    "triangles": 3518,
+    "parts": [
+      "bumper"
+    ],
+    "material": [
+      "bolt",
+      "bus_black",
+      "bus_dark",
+      "bus_grey",
+      "van_ink",
+      "van_yellow"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "position": [
+          -0.0,
+          0.345,
+          5.91221
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 2132,
+    "triangles_lod2": 498,
+    "folder": "assets/parts/intercity_bus_bumper_front",
+    "files": {
+      "intercity_bus_bumper_front.glb": 146624,
+      "intercity_bus_bumper_front_lod1.glb": 98736,
+      "intercity_bus_bumper_front_lod2.glb": 28772
+    }
+  },
+  {
+    "name": "intercity_bus_bumper_rear",
+    "title": "Intercity bus rear bumper",
+    "category": "parts",
+    "style": "Moulded bumper around both corners, with the number plate",
+    "size_m": {
+      "length": 0.436,
+      "width": 2.52,
+      "height": 0.191
+    },
+    "triangles": 3518,
+    "parts": [
+      "bumper"
+    ],
+    "material": [
+      "bolt",
+      "bus_black",
+      "bus_dark",
+      "bus_grey",
+      "van_ink",
+      "van_yellow"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "position": [
+          0.0,
+          0.345,
+          -5.87668
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 2132,
+    "triangles_lod2": 498,
+    "folder": "assets/parts/intercity_bus_bumper_rear",
+    "files": {
+      "intercity_bus_bumper_rear.glb": 146812,
+      "intercity_bus_bumper_rear_lod1.glb": 98856,
+      "intercity_bus_bumper_rear_lod2.glb": 28896
+    }
+  },
+  {
+    "name": "intercity_bus_chassis",
+    "title": "Intercity bus chassis",
+    "category": "parts",
+    "style": "Frame, axles on air springs with disc brakes, engine, gearbox, radiator, tanks, exhaust, and the shaft of the steering",
+    "size_m": {
+      "length": 11.482,
+      "width": 2.35,
+      "height": 0.722
+    },
+    "triangles": 157778,
+    "parts": [
+      "chassis"
+    ],
+    "material": [
+      "bolt",
+      "bus_air",
+      "bus_cast",
+      "bus_core",
+      "bus_dark",
+      "bus_engine",
+      "bus_filter",
+      "bus_hose",
+      "bus_paint",
+      "bus_pipe",
+      "bus_tank",
+      "van_key",
+      "van_plastic",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "position": [
+          0.0,
+          0.19507,
+          -0.03107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 68542,
+    "triangles_lod2": 26048,
+    "folder": "assets/parts/intercity_bus_chassis",
+    "files": {
+      "intercity_bus_chassis.glb": 5418700,
+      "intercity_bus_chassis_lod1.glb": 2912300,
+      "intercity_bus_chassis_lod2.glb": 1326024
+    }
+  },
+  {
+    "name": "intercity_bus_dashboard",
+    "title": "Intercity bus dashboard",
+    "category": "parts",
+    "style": "Desk of the driver with dials, switches, door buttons, radio, microphone, parking brake, and pedals",
+    "size_m": {
+      "length": 0.842,
+      "width": 2.26,
+      "height": 0.83
+    },
+    "triangles": 43552,
+    "parts": [
+      "dashboard"
+    ],
+    "material": [
+      "bus_button",
+      "bus_dark",
+      "bus_dash",
+      "bus_frame",
+      "bus_go",
+      "glass_meter",
+      "van_dash",
+      "van_dial",
+      "van_face",
+      "van_needle",
+      "van_plastic",
+      "van_rubber",
+      "van_steel",
+      "van_white"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "position": [
+          0.0,
+          0.95491,
+          5.64926
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 14716,
+    "triangles_lod2": 5394,
+    "folder": "assets/parts/intercity_bus_dashboard",
+    "files": {
+      "intercity_bus_dashboard.glb": 1362752,
+      "intercity_bus_dashboard_lod1.glb": 581036,
+      "intercity_bus_dashboard_lod2.glb": 269576
+    }
+  },
+  {
+    "name": "intercity_bus_door",
+    "title": "Intercity bus door",
+    "category": "parts",
+    "style": "Two tall glazed leaves that turn on posts, with rubber where they meet and a yellow handle on each",
+    "size_m": {
+      "length": 0.11,
+      "width": 0.927,
+      "height": 2.424
+    },
+    "triangles": 75264,
+    "parts": [
+      "leaf_front",
+      "leaf_rear"
+    ],
+    "material": [
+      "bus_black",
+      "bus_dark",
+      "bus_glass",
+      "bus_grey",
+      "bus_rail",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "position": [
+          1.19359,
+          0.40173,
+          5.03941
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 25794,
+    "triangles_lod2": 7112,
+    "folder": "assets/parts/intercity_bus_door",
+    "files": {
+      "intercity_bus_door.glb": 2334884,
+      "intercity_bus_door_lod1.glb": 837268,
+      "intercity_bus_door_lod2.glb": 289600
+    }
+  },
+  {
+    "name": "intercity_bus_engine_door",
+    "title": "Intercity bus engine door",
+    "category": "parts",
+    "style": "Rear lid with two fields of slats, latch, hinges, and gas struts",
+    "size_m": {
+      "length": 0.118,
+      "width": 1.844,
+      "height": 1.218
+    },
+    "triangles": 34439,
+    "parts": [
+      "engine_door"
+    ],
+    "material": [
+      "bus_dark",
+      "bus_under",
+      "bus_yellow",
+      "coach_teal",
+      "van_alloy",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "position": [
+          -0.0,
+          0.64423,
+          -6.01091
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 13364,
+    "triangles_lod2": 3202,
+    "folder": "assets/parts/intercity_bus_engine_door",
+    "files": {
+      "intercity_bus_engine_door.glb": 1054724,
+      "intercity_bus_engine_door_lod1.glb": 458940,
+      "intercity_bus_engine_door_lod2.glb": 146820
+    }
+  },
+  {
+    "name": "intercity_bus_headlight",
+    "title": "Intercity bus headlight",
+    "category": "parts",
+    "style": "Two square reflectors and an indicator behind one clear lens; mirror it for the right side",
+    "size_m": {
+      "length": 0.475,
+      "width": 0.539,
+      "height": 0.273
+    },
+    "triangles": 52198,
+    "parts": [
+      "headlight"
+    ],
+    "material": [
+      "bus_bulb",
+      "bus_dark",
+      "glass_lamp",
+      "lamp_chrome",
+      "orange",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "spot": "left",
+        "position": [
+          0.97633,
+          0.63658,
+          5.87108
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right",
+        "position": [
+          -0.97633,
+          0.63658,
+          5.87108
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 8558,
+    "triangles_lod2": 1756,
+    "folder": "assets/parts/intercity_bus_headlight",
+    "files": {
+      "intercity_bus_headlight.glb": 1414316,
+      "intercity_bus_headlight_lod1.glb": 288368,
+      "intercity_bus_headlight_lod2.glb": 84948
+    }
+  },
+  {
+    "name": "intercity_bus_luggage_door",
+    "title": "Intercity bus luggage door",
+    "category": "parts",
+    "style": "Flap of the luggage hold with sunk latch, hinges, and gas struts; eight of them fit, mirrored on the right side",
+    "size_m": {
+      "length": 0.078,
+      "width": 1.178,
+      "height": 0.618
+    },
+    "triangles": 14662,
+    "parts": [
+      "flap"
+    ],
+    "material": [
+      "bolt",
+      "bus_dark",
+      "bus_grey",
+      "coach_teal",
+      "van_alloy",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "spot": "left_1",
+        "position": [
+          1.22263,
+          0.42889,
+          2.10056
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_2",
+        "position": [
+          1.22263,
+          0.42889,
+          0.89556
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_3",
+        "position": [
+          1.22263,
+          0.42889,
+          -0.30944
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_4",
+        "position": [
+          1.22263,
+          0.42889,
+          -1.51444
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_1",
+        "position": [
+          -1.22263,
+          0.42889,
+          2.10056
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_2",
+        "position": [
+          -1.22263,
+          0.42889,
+          0.89556
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_3",
+        "position": [
+          -1.22263,
+          0.42889,
+          -0.30944
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_4",
+        "position": [
+          -1.22263,
+          0.42889,
+          -1.51444
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 5404,
+    "triangles_lod2": 1120,
+    "folder": "assets/parts/intercity_bus_luggage_door",
+    "files": {
+      "intercity_bus_luggage_door.glb": 454584,
+      "intercity_bus_luggage_door_lod1.glb": 210696,
+      "intercity_bus_luggage_door_lod2.glb": 68684
+    }
+  },
+  {
+    "name": "intercity_bus_luggage_rack",
+    "title": "Intercity bus luggage rack",
+    "category": "parts",
+    "style": "Shelf above the seats of one side with a rail, reading lamps, vents, and call buttons, shown lying on its rear edge; mirror it for the right side",
+    "size_m": {
+      "length": 0.199,
+      "width": 9.45,
+      "height": 0.412
+    },
+    "triangles": 35946,
+    "parts": [
+      "rack"
+    ],
+    "material": [
+      "bus_bulb",
+      "bus_button",
+      "bus_dark",
+      "bus_grey",
+      "bus_lining",
+      "coach_rack",
+      "van_alloy",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "spot": "left",
+        "position": [
+          1.17316,
+          3.00923,
+          -0.625
+        ],
+        "rotation": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right",
+        "position": [
+          -1.17316,
+          3.00923,
+          -0.625
+        ],
+        "rotation": [
+          0.5,
+          0.5,
+          -0.5,
+          0.5
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 18956,
+    "triangles_lod2": 8332,
+    "folder": "assets/parts/intercity_bus_luggage_rack",
+    "files": {
+      "intercity_bus_luggage_rack.glb": 1441212,
+      "intercity_bus_luggage_rack_lod1.glb": 967244,
+      "intercity_bus_luggage_rack_lod2.glb": 446536
+    }
+  },
+  {
+    "name": "intercity_bus_mirror",
+    "title": "Intercity bus mirror",
+    "category": "parts",
+    "style": "Large mirror with a wide-angle pane below, on a bent arm; mirror it for the right side",
+    "size_m": {
+      "length": 0.546,
+      "width": 0.591,
+      "height": 1.046
+    },
+    "triangles": 11222,
+    "parts": [
+      "mirror"
+    ],
+    "material": [
+      "bolt",
+      "bus_black",
+      "bus_dark",
+      "mirror",
+      "van_key"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "spot": "left",
+        "position": [
+          1.37646,
+          2.0979,
+          5.8815
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right",
+        "position": [
+          -1.37646,
+          2.0979,
+          5.8815
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 3804,
+    "triangles_lod2": 1252,
+    "folder": "assets/parts/intercity_bus_mirror",
+    "files": {
+      "intercity_bus_mirror.glb": 326144,
+      "intercity_bus_mirror_lod1.glb": 157600,
+      "intercity_bus_mirror_lod2.glb": 57908
+    }
+  },
+  {
+    "name": "intercity_bus_seat_pair",
+    "title": "Intercity bus double seat",
+    "category": "parts",
+    "style": "Two reclining seats with headrests, armrests, belts, nets, and foot rests for the row behind",
+    "size_m": {
+      "length": 0.737,
+      "width": 0.983,
+      "height": 1.274
+    },
+    "triangles": 112660,
+    "parts": [
+      "seats"
+    ],
+    "material": [
+      "bolt",
+      "bus_button",
+      "bus_dark",
+      "bus_frame",
+      "bus_grey",
+      "bus_rail",
+      "bus_strap",
+      "coach_cloth",
+      "coach_head",
+      "van_piping",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "spot": "left_1",
+        "position": [
+          0.752,
+          1.25,
+          3.46642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_2",
+        "position": [
+          0.752,
+          1.25,
+          2.69142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_3",
+        "position": [
+          0.752,
+          1.25,
+          1.91642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_4",
+        "position": [
+          0.752,
+          1.25,
+          1.14142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_5",
+        "position": [
+          0.752,
+          1.25,
+          0.36642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_6",
+        "position": [
+          0.752,
+          1.25,
+          -0.40858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_7",
+        "position": [
+          0.752,
+          1.25,
+          -1.18358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_8",
+        "position": [
+          0.752,
+          1.25,
+          -1.95858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_9",
+        "position": [
+          0.752,
+          1.25,
+          -2.73358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_10",
+        "position": [
+          0.752,
+          1.25,
+          -3.50858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_11",
+        "position": [
+          0.752,
+          1.25,
+          -4.28358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_12",
+        "position": [
+          0.752,
+          1.25,
+          -5.05858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_1",
+        "position": [
+          -0.752,
+          1.25,
+          3.46642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_2",
+        "position": [
+          -0.752,
+          1.25,
+          2.69142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_3",
+        "position": [
+          -0.752,
+          1.25,
+          1.91642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_4",
+        "position": [
+          -0.752,
+          1.25,
+          1.14142
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_5",
+        "position": [
+          -0.752,
+          1.25,
+          0.36642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_6",
+        "position": [
+          -0.752,
+          1.25,
+          -0.40858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_7",
+        "position": [
+          -0.752,
+          1.25,
+          -1.18358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_8",
+        "position": [
+          -0.752,
+          1.25,
+          -1.95858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_9",
+        "position": [
+          -0.752,
+          1.25,
+          -2.73358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_10",
+        "position": [
+          -0.752,
+          1.25,
+          -3.50858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_11",
+        "position": [
+          -0.752,
+          1.25,
+          -4.28358
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_12",
+        "position": [
+          -0.752,
+          1.25,
+          -5.05858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 36540,
+    "triangles_lod2": 13126,
+    "folder": "assets/parts/intercity_bus_seat_pair",
+    "files": {
+      "intercity_bus_seat_pair.glb": 3010288,
+      "intercity_bus_seat_pair_lod1.glb": 1103964,
+      "intercity_bus_seat_pair_lod2.glb": 455876
+    }
+  },
+  {
+    "name": "intercity_bus_sign",
+    "title": "Intercity bus destination sign",
+    "category": "parts",
+    "style": "Board with amber lamps behind a dark pane; it reads ANTARKOTA - DESA",
+    "size_m": {
+      "length": 0.148,
+      "width": 1.758,
+      "height": 0.237
+    },
+    "triangles": 30248,
+    "parts": [
+      "sign"
+    ],
+    "material": [
+      "bus_board",
+      "bus_grey",
+      "bus_led",
+      "bus_print",
+      "bus_smoke",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "position": [
+          0.0,
+          2.96066,
+          5.83468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 14016,
+    "triangles_lod2": 1060,
+    "folder": "assets/parts/intercity_bus_sign",
+    "files": {
+      "intercity_bus_sign.glb": 1470016,
+      "intercity_bus_sign_lod1.glb": 396852,
+      "intercity_bus_sign_lod2.glb": 60508
+    }
+  },
+  {
+    "name": "intercity_bus_tail_light",
+    "title": "Intercity bus tail light",
+    "category": "parts",
+    "style": "Two brake lights and an indicator on a dark base; mirror it for the right side",
+    "size_m": {
+      "length": 0.078,
+      "width": 0.305,
+      "height": 0.77
+    },
+    "triangles": 26849,
+    "parts": [
+      "tail_light"
+    ],
+    "material": [
+      "bolt",
+      "bus_dark",
+      "orange",
+      "red",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "spot": "left",
+        "position": [
+          1.096,
+          0.8974,
+          -5.90906
+        ],
+        "rotation": [
+          0.0,
+          0.948683,
+          0.0,
+          0.316228
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right",
+        "position": [
+          -1.096,
+          0.8974,
+          -5.90906
+        ],
+        "rotation": [
+          -0.0,
+          -0.948683,
+          -0.0,
+          0.316228
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 4666,
+    "triangles_lod2": 1196,
+    "folder": "assets/parts/intercity_bus_tail_light",
+    "files": {
+      "intercity_bus_tail_light.glb": 783652,
+      "intercity_bus_tail_light_lod1.glb": 169296,
+      "intercity_bus_tail_light_lod2.glb": 63324
+    }
+  },
+  {
+    "name": "intercity_bus_window",
+    "title": "Intercity bus side window",
+    "category": "parts",
+    "style": "Tinted pane, glued in, with a flap above that tilts inwards; mirror it for the left side",
+    "size_m": {
+      "length": 0.07,
+      "width": 1.447,
+      "height": 1.115
+    },
+    "triangles": 39231,
+    "parts": [
+      "window"
+    ],
+    "material": [
+      "bus_dark",
+      "bus_glass",
+      "bus_print",
+      "van_rubber"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "spot": "right_1",
+        "position": [
+          -1.21994,
+          1.75225,
+          2.87328
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_2",
+        "position": [
+          -1.21994,
+          1.75225,
+          1.42328
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_3",
+        "position": [
+          -1.21994,
+          1.75225,
+          -0.02672
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_4",
+        "position": [
+          -1.21994,
+          1.75225,
+          -1.47672
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_5",
+        "position": [
+          -1.21994,
+          1.75225,
+          -2.92672
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right_6",
+        "position": [
+          -1.21994,
+          1.75225,
+          -4.37672
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_1",
+        "position": [
+          1.21994,
+          1.75225,
+          2.87328
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_2",
+        "position": [
+          1.21994,
+          1.75225,
+          1.42328
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_3",
+        "position": [
+          1.21994,
+          1.75225,
+          -0.02672
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_4",
+        "position": [
+          1.21994,
+          1.75225,
+          -1.47672
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_5",
+        "position": [
+          1.21994,
+          1.75225,
+          -2.92672
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "left_6",
+        "position": [
+          1.21994,
+          1.75225,
+          -4.37672
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 14324,
+    "triangles_lod2": 2309,
+    "folder": "assets/parts/intercity_bus_window",
+    "files": {
+      "intercity_bus_window.glb": 1111772,
+      "intercity_bus_window_lod1.glb": 433864,
+      "intercity_bus_window_lod2.glb": 90724
+    }
+  },
+  {
+    "name": "intercity_bus_window_corner",
+    "title": "Intercity bus corner window",
+    "category": "parts",
+    "style": "Tinted pane that bends around the rear corner; mirror it for the right side",
+    "size_m": {
+      "length": 0.217,
+      "width": 0.861,
+      "height": 1.115
+    },
+    "triangles": 11358,
+    "parts": [
+      "window"
+    ],
+    "material": [
+      "bus_glass",
+      "bus_print"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "spot": "left",
+        "position": [
+          1.14627,
+          1.75225,
+          -5.50707
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "spot": "right",
+        "position": [
+          -1.14627,
+          1.75225,
+          -5.50707
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 3646,
+    "triangles_lod2": 248,
+    "folder": "assets/parts/intercity_bus_window_corner",
+    "files": {
+      "intercity_bus_window_corner.glb": 310024,
+      "intercity_bus_window_corner_lod1.glb": 105084,
+      "intercity_bus_window_corner_lod2.glb": 11608
+    }
+  },
+  {
+    "name": "intercity_bus_window_driver",
+    "title": "Intercity bus driver window",
+    "category": "parts",
+    "style": "Tinted pane with a small sliding window for the driver",
+    "size_m": {
+      "length": 0.051,
+      "width": 1.989,
+      "height": 1.115
+    },
+    "triangles": 39084,
+    "parts": [
+      "window"
+    ],
+    "material": [
+      "bus_dark",
+      "bus_glass",
+      "bus_print",
+      "van_rubber"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "position": [
+          -1.2304,
+          1.75225,
+          4.58269
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 12501,
+    "triangles_lod2": 1883,
+    "folder": "assets/parts/intercity_bus_window_driver",
+    "files": {
+      "intercity_bus_window_driver.glb": 1106696,
+      "intercity_bus_window_driver_lod1.glb": 366644,
+      "intercity_bus_window_driver_lod2.glb": 73520
+    }
+  },
+  {
+    "name": "intercity_bus_window_rear",
+    "title": "Intercity bus rear window",
+    "category": "parts",
+    "style": "Curved tinted pane with a printed edge",
+    "size_m": {
+      "length": 0.147,
+      "width": 2.107,
+      "height": 0.692
+    },
+    "triangles": 14620,
+    "parts": [
+      "window"
+    ],
+    "material": [
+      "bus_glass",
+      "bus_print"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "position": [
+          0.0,
+          2.04232,
+          -5.95837
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 5132,
+    "triangles_lod2": 410,
+    "folder": "assets/parts/intercity_bus_window_rear",
+    "files": {
+      "intercity_bus_window_rear.glb": 393740,
+      "intercity_bus_window_rear_lod1.glb": 146084,
+      "intercity_bus_window_rear_lod2.glb": 17060
+    }
+  },
+  {
+    "name": "intercity_bus_windscreen",
+    "title": "Intercity bus windscreen",
+    "category": "parts",
+    "style": "Tall laminated glass around both corners, with printed edge, shaded band, and two long wipers",
+    "size_m": {
+      "length": 0.731,
+      "width": 2.503,
+      "height": 1.811
+    },
+    "triangles": 48400,
+    "parts": [
+      "windscreen"
+    ],
+    "material": [
+      "bus_clear",
+      "bus_dark",
+      "bus_print",
+      "bus_tint",
+      "van_rubber"
+    ],
+    "mounts": [
+      {
+        "on": "intercity_bus",
+        "position": [
+          -0.0,
+          1.12966,
+          5.83119
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 31464,
+    "triangles_lod2": 2936,
+    "folder": "assets/parts/intercity_bus_windscreen",
+    "files": {
+      "intercity_bus_windscreen.glb": 1319152,
+      "intercity_bus_windscreen_lod1.glb": 843648,
+      "intercity_bus_windscreen_lod2.glb": 124288
+    }
+  },
+  {
     "name": "motorcycle_brake_caliper",
     "title": "Motorcycle brake caliper",
     "category": "parts",

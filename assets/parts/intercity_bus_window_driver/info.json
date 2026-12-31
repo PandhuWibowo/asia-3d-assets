@@ -1,0 +1,39 @@
+{
+  "name": "intercity_bus_window_driver",
+  "title": "Intercity bus driver window",
+  "category": "parts",
+  "style": "Tinted pane with a small sliding window for the driver",
+  "size_m": {
+    "length": 0.051,
+    "width": 1.989,
+    "height": 1.115
+  },
+  "triangles": 39084,
+  "parts": [
+    "window"
+  ],
+  "material": [
+    "bus_dark",
+    "bus_glass",
+    "bus_print",
+    "van_rubber"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "position": [
+        -1.2304,
+        1.75225,
+        4.58269
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 12501,
+  "triangles_lod2": 1883
+}

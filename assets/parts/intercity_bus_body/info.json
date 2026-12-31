@@ -1,0 +1,51 @@
+{
+  "name": "intercity_bus_body",
+  "title": "Intercity bus body",
+  "category": "parts",
+  "style": "Bare body of a coach with high floor, steps, luggage hold, lining, and roof hatches, without doors, flaps, seats, and opening windows",
+  "size_m": {
+    "length": 12.214,
+    "width": 2.525,
+    "height": 3.26
+  },
+  "triangles": 582747,
+  "parts": [
+    "body"
+  ],
+  "material": [
+    "bus_black",
+    "bus_dark",
+    "bus_floor",
+    "bus_glass",
+    "bus_grey",
+    "bus_lining",
+    "bus_print",
+    "bus_rail",
+    "bus_under",
+    "bus_white",
+    "coach_rack",
+    "coach_red",
+    "coach_teal",
+    "coach_yellow",
+    "orange",
+    "van_rubber"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "position": [
+        0.0,
+        0.35364,
+        0.05959
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 168388,
+  "triangles_lod2": 30621
+}

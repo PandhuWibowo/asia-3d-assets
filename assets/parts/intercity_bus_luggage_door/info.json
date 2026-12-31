@@ -1,0 +1,168 @@
+{
+  "name": "intercity_bus_luggage_door",
+  "title": "Intercity bus luggage door",
+  "category": "parts",
+  "style": "Flap of the luggage hold with sunk latch, hinges, and gas struts; eight of them fit, mirrored on the right side",
+  "size_m": {
+    "length": 0.078,
+    "width": 1.178,
+    "height": 0.618
+  },
+  "triangles": 14662,
+  "parts": [
+    "flap"
+  ],
+  "material": [
+    "bolt",
+    "bus_dark",
+    "bus_grey",
+    "coach_teal",
+    "van_alloy",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "spot": "left_1",
+      "position": [
+        1.22263,
+        0.42889,
+        2.10056
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_2",
+      "position": [
+        1.22263,
+        0.42889,
+        0.89556
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_3",
+      "position": [
+        1.22263,
+        0.42889,
+        -0.30944
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_4",
+      "position": [
+        1.22263,
+        0.42889,
+        -1.51444
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_1",
+      "position": [
+        -1.22263,
+        0.42889,
+        2.10056
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_2",
+      "position": [
+        -1.22263,
+        0.42889,
+        0.89556
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_3",
+      "position": [
+        -1.22263,
+        0.42889,
+        -0.30944
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_4",
+      "position": [
+        -1.22263,
+        0.42889,
+        -1.51444
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 5404,
+  "triangles_lod2": 1120
+}

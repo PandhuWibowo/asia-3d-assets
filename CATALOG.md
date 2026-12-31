@@ -1,6 +1,6 @@
 # Catalog
 
-330 models in 17 categories, all of them GLB files at real size. 266 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 266 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 91 | 58 |
+| [Parts](#parts) | 110 | 58 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **330** | **266** |
+| **Total** | **349** | **266** |
 
 ## Buildings
 
@@ -325,6 +325,25 @@
 | <img src="assets/parts/city_bus_window_driver/preview.png" width="220"> | City bus driver window | 40,240 | [city_bus_window_driver.glb](assets/parts/city_bus_window_driver/city_bus_window_driver.glb) (1.1 MB) |
 | <img src="assets/parts/city_bus_window_rear/preview.png" width="220"> | City bus rear window | 13,802 | [city_bus_window_rear.glb](assets/parts/city_bus_window_rear/city_bus_window_rear.glb) (0.4 MB) |
 | <img src="assets/parts/city_bus_windscreen/preview.png" width="220"> | City bus windscreen | 47,164 | [city_bus_windscreen.glb](assets/parts/city_bus_windscreen/city_bus_windscreen.glb) (1.3 MB) |
+| <img src="assets/parts/intercity_bus_body/preview.png" width="220"> | Intercity bus body | 582,747 | [intercity_bus_body.glb](assets/parts/intercity_bus_body/intercity_bus_body.glb) (18.6 MB) |
+| <img src="assets/parts/intercity_bus_bumper_front/preview.png" width="220"> | Intercity bus front bumper | 3,518 | [intercity_bus_bumper_front.glb](assets/parts/intercity_bus_bumper_front/intercity_bus_bumper_front.glb) (0.1 MB) |
+| <img src="assets/parts/intercity_bus_bumper_rear/preview.png" width="220"> | Intercity bus rear bumper | 3,518 | [intercity_bus_bumper_rear.glb](assets/parts/intercity_bus_bumper_rear/intercity_bus_bumper_rear.glb) (0.1 MB) |
+| <img src="assets/parts/intercity_bus_chassis/preview.png" width="220"> | Intercity bus chassis | 157,778 | [intercity_bus_chassis.glb](assets/parts/intercity_bus_chassis/intercity_bus_chassis.glb) (5.4 MB) |
+| <img src="assets/parts/intercity_bus_dashboard/preview.png" width="220"> | Intercity bus dashboard | 43,552 | [intercity_bus_dashboard.glb](assets/parts/intercity_bus_dashboard/intercity_bus_dashboard.glb) (1.4 MB) |
+| <img src="assets/parts/intercity_bus_door/preview.png" width="220"> | Intercity bus door | 75,264 | [intercity_bus_door.glb](assets/parts/intercity_bus_door/intercity_bus_door.glb) (2.3 MB) |
+| <img src="assets/parts/intercity_bus_engine_door/preview.png" width="220"> | Intercity bus engine door | 34,439 | [intercity_bus_engine_door.glb](assets/parts/intercity_bus_engine_door/intercity_bus_engine_door.glb) (1.1 MB) |
+| <img src="assets/parts/intercity_bus_headlight/preview.png" width="220"> | Intercity bus headlight | 52,198 | [intercity_bus_headlight.glb](assets/parts/intercity_bus_headlight/intercity_bus_headlight.glb) (1.4 MB) |
+| <img src="assets/parts/intercity_bus_luggage_door/preview.png" width="220"> | Intercity bus luggage door | 14,662 | [intercity_bus_luggage_door.glb](assets/parts/intercity_bus_luggage_door/intercity_bus_luggage_door.glb) (0.5 MB) |
+| <img src="assets/parts/intercity_bus_luggage_rack/preview.png" width="220"> | Intercity bus luggage rack | 35,946 | [intercity_bus_luggage_rack.glb](assets/parts/intercity_bus_luggage_rack/intercity_bus_luggage_rack.glb) (1.4 MB) |
+| <img src="assets/parts/intercity_bus_mirror/preview.png" width="220"> | Intercity bus mirror | 11,222 | [intercity_bus_mirror.glb](assets/parts/intercity_bus_mirror/intercity_bus_mirror.glb) (0.3 MB) |
+| <img src="assets/parts/intercity_bus_seat_pair/preview.png" width="220"> | Intercity bus double seat | 112,660 | [intercity_bus_seat_pair.glb](assets/parts/intercity_bus_seat_pair/intercity_bus_seat_pair.glb) (3.0 MB) |
+| <img src="assets/parts/intercity_bus_sign/preview.png" width="220"> | Intercity bus destination sign | 30,248 | [intercity_bus_sign.glb](assets/parts/intercity_bus_sign/intercity_bus_sign.glb) (1.5 MB) |
+| <img src="assets/parts/intercity_bus_tail_light/preview.png" width="220"> | Intercity bus tail light | 26,849 | [intercity_bus_tail_light.glb](assets/parts/intercity_bus_tail_light/intercity_bus_tail_light.glb) (0.8 MB) |
+| <img src="assets/parts/intercity_bus_window/preview.png" width="220"> | Intercity bus side window | 39,231 | [intercity_bus_window.glb](assets/parts/intercity_bus_window/intercity_bus_window.glb) (1.1 MB) |
+| <img src="assets/parts/intercity_bus_window_corner/preview.png" width="220"> | Intercity bus corner window | 11,358 | [intercity_bus_window_corner.glb](assets/parts/intercity_bus_window_corner/intercity_bus_window_corner.glb) (0.3 MB) |
+| <img src="assets/parts/intercity_bus_window_driver/preview.png" width="220"> | Intercity bus driver window | 39,084 | [intercity_bus_window_driver.glb](assets/parts/intercity_bus_window_driver/intercity_bus_window_driver.glb) (1.1 MB) |
+| <img src="assets/parts/intercity_bus_window_rear/preview.png" width="220"> | Intercity bus rear window | 14,620 | [intercity_bus_window_rear.glb](assets/parts/intercity_bus_window_rear/intercity_bus_window_rear.glb) (0.4 MB) |
+| <img src="assets/parts/intercity_bus_windscreen/preview.png" width="220"> | Intercity bus windscreen | 48,400 | [intercity_bus_windscreen.glb](assets/parts/intercity_bus_windscreen/intercity_bus_windscreen.glb) (1.3 MB) |
 | <img src="assets/parts/motorcycle_brake_caliper/preview.png" width="220"> | Motorcycle brake caliper | 4,948 | [motorcycle_brake_caliper.glb](assets/parts/motorcycle_brake_caliper/motorcycle_brake_caliper.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_1k.glb) |
 | <img src="assets/parts/motorcycle_brake_disc/preview.png" width="220"> | Motorcycle brake disc | 5,720 | [motorcycle_brake_disc.glb](assets/parts/motorcycle_brake_disc/motorcycle_brake_disc.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_1k.glb) |
 | <img src="assets/parts/motorcycle_carburettor/preview.png" width="220"> | Carburettor | 5,112 | [motorcycle_carburettor.glb](assets/parts/motorcycle_carburettor/motorcycle_carburettor.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_1k.glb) |

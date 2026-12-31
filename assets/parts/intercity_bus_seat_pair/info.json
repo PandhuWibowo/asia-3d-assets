@@ -1,0 +1,453 @@
+{
+  "name": "intercity_bus_seat_pair",
+  "title": "Intercity bus double seat",
+  "category": "parts",
+  "style": "Two reclining seats with headrests, armrests, belts, nets, and foot rests for the row behind",
+  "size_m": {
+    "length": 0.737,
+    "width": 0.983,
+    "height": 1.274
+  },
+  "triangles": 112660,
+  "parts": [
+    "seats"
+  ],
+  "material": [
+    "bolt",
+    "bus_button",
+    "bus_dark",
+    "bus_frame",
+    "bus_grey",
+    "bus_rail",
+    "bus_strap",
+    "coach_cloth",
+    "coach_head",
+    "van_piping",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "spot": "left_1",
+      "position": [
+        0.752,
+        1.25,
+        3.46642
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_2",
+      "position": [
+        0.752,
+        1.25,
+        2.69142
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_3",
+      "position": [
+        0.752,
+        1.25,
+        1.91642
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_4",
+      "position": [
+        0.752,
+        1.25,
+        1.14142
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_5",
+      "position": [
+        0.752,
+        1.25,
+        0.36642
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_6",
+      "position": [
+        0.752,
+        1.25,
+        -0.40858
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_7",
+      "position": [
+        0.752,
+        1.25,
+        -1.18358
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_8",
+      "position": [
+        0.752,
+        1.25,
+        -1.95858
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_9",
+      "position": [
+        0.752,
+        1.25,
+        -2.73358
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_10",
+      "position": [
+        0.752,
+        1.25,
+        -3.50858
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_11",
+      "position": [
+        0.752,
+        1.25,
+        -4.28358
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "left_12",
+      "position": [
+        0.752,
+        1.25,
+        -5.05858
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_1",
+      "position": [
+        -0.752,
+        1.25,
+        3.46642
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_2",
+      "position": [
+        -0.752,
+        1.25,
+        2.69142
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_3",
+      "position": [
+        -0.752,
+        1.25,
+        1.91642
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_4",
+      "position": [
+        -0.752,
+        1.25,
+        1.14142
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_5",
+      "position": [
+        -0.752,
+        1.25,
+        0.36642
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_6",
+      "position": [
+        -0.752,
+        1.25,
+        -0.40858
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_7",
+      "position": [
+        -0.752,
+        1.25,
+        -1.18358
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_8",
+      "position": [
+        -0.752,
+        1.25,
+        -1.95858
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_9",
+      "position": [
+        -0.752,
+        1.25,
+        -2.73358
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_10",
+      "position": [
+        -0.752,
+        1.25,
+        -3.50858
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_11",
+      "position": [
+        -0.752,
+        1.25,
+        -4.28358
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right_12",
+      "position": [
+        -0.752,
+        1.25,
+        -5.05858
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 36540,
+  "triangles_lod2": 13126
+}

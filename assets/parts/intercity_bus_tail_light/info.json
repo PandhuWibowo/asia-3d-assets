@@ -1,0 +1,62 @@
+{
+  "name": "intercity_bus_tail_light",
+  "title": "Intercity bus tail light",
+  "category": "parts",
+  "style": "Two brake lights and an indicator on a dark base; mirror it for the right side",
+  "size_m": {
+    "length": 0.078,
+    "width": 0.305,
+    "height": 0.77
+  },
+  "triangles": 26849,
+  "parts": [
+    "tail_light"
+  ],
+  "material": [
+    "bolt",
+    "bus_dark",
+    "orange",
+    "red",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "spot": "left",
+      "position": [
+        1.096,
+        0.8974,
+        -5.90906
+      ],
+      "rotation": [
+        0.0,
+        0.948683,
+        0.0,
+        0.316228
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right",
+      "position": [
+        -1.096,
+        0.8974,
+        -5.90906
+      ],
+      "rotation": [
+        -0.0,
+        -0.948683,
+        -0.0,
+        0.316228
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 4666,
+  "triangles_lod2": 1196
+}

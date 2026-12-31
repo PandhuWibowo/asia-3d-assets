@@ -1,0 +1,58 @@
+{
+  "name": "intercity_bus_window_corner",
+  "title": "Intercity bus corner window",
+  "category": "parts",
+  "style": "Tinted pane that bends around the rear corner; mirror it for the right side",
+  "size_m": {
+    "length": 0.217,
+    "width": 0.861,
+    "height": 1.115
+  },
+  "triangles": 11358,
+  "parts": [
+    "window"
+  ],
+  "material": [
+    "bus_glass",
+    "bus_print"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "spot": "left",
+      "position": [
+        1.14627,
+        1.75225,
+        -5.50707
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "spot": "right",
+      "position": [
+        -1.14627,
+        1.75225,
+        -5.50707
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 3646,
+  "triangles_lod2": 248
+}

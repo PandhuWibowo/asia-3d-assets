@@ -1,0 +1,49 @@
+{
+  "name": "intercity_bus_dashboard",
+  "title": "Intercity bus dashboard",
+  "category": "parts",
+  "style": "Desk of the driver with dials, switches, door buttons, radio, microphone, parking brake, and pedals",
+  "size_m": {
+    "length": 0.842,
+    "width": 2.26,
+    "height": 0.83
+  },
+  "triangles": 43552,
+  "parts": [
+    "dashboard"
+  ],
+  "material": [
+    "bus_button",
+    "bus_dark",
+    "bus_dash",
+    "bus_frame",
+    "bus_go",
+    "glass_meter",
+    "van_dash",
+    "van_dial",
+    "van_face",
+    "van_needle",
+    "van_plastic",
+    "van_rubber",
+    "van_steel",
+    "van_white"
+  ],
+  "mounts": [
+    {
+      "on": "intercity_bus",
+      "position": [
+        0.0,
+        0.95491,
+        5.64926
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 14716,
+  "triangles_lod2": 5394
+}
