@@ -2657,6 +2657,18 @@
     "files": {
       "ojol_rider.glb": 6051456,
       "ojol_rider_no_jacket.glb": 5963100
+    },
+    "hero": {
+      "triangles": 778279,
+      "release": "hero-2",
+      "files": {
+        "8k": 458985160,
+        "4k": 170949580,
+        "2k": 92243592,
+        "1k": 73297812
+      },
+      "web": 14373220,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/ojol_rider_hero_{size}.glb"
     }
   },
   {

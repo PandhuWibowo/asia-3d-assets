@@ -1,11 +1,11 @@
 # Catalog
 
-349 models in 17 categories, all of them GLB files at real size. 306 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 307 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
 | [Buildings](#buildings) | 34 | 34 |
-| [Characters](#characters) | 23 | 7 |
+| [Characters](#characters) | 23 | 8 |
 | [Clothing](#clothing) | 19 | 14 |
 | [Furniture](#furniture) | 9 | 9 |
 | [Gear](#gear) | 15 | 15 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **349** | **306** |
+| **Total** | **349** | **307** |
 
 ## Buildings
 
@@ -79,7 +79,7 @@
 | <img src="assets/characters/melayu_man/preview.png" width="220"> | Malay man, teluk belanga and songket samping | 29,370 | [melayu_man.glb](assets/characters/melayu_man/melayu_man.glb) (5.7 MB) |
 | <img src="assets/characters/minang_man/preview.png" width="220"> | Minangkabau groom, embroidered jacket and saluak | 30,910 | [minang_man.glb](assets/characters/minang_man/minang_man.glb) (6.1 MB) |
 | <img src="assets/characters/minang_woman/preview.png" width="220"> | Minangkabau bride, suntiang crown | 56,531 | [minang_woman.glb](assets/characters/minang_woman/minang_woman.glb) (9.9 MB) |
-| <img src="assets/characters/ojol_rider/preview.png" width="220"> | Ojol rider | 30,032 | [ojol_rider.glb](assets/characters/ojol_rider/ojol_rider.glb) (6.1 MB) |
+| <img src="assets/characters/ojol_rider/preview.png" width="220"> | Ojol rider | 30,032 | [ojol_rider.glb](assets/characters/ojol_rider/ojol_rider.glb) (6.1 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/ojol_rider_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/ojol_rider_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/ojol_rider_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/ojol_rider_hero_1k.glb) |
 | <img src="assets/characters/pilot/preview.png" width="220"> | Airline pilot, navy uniform and cap | 25,286 | [pilot.glb](assets/characters/pilot/pilot.glb) (5.5 MB) |
 | <img src="assets/characters/police_officer/preview.png" width="220"> | Police officer, daily service uniform | 25,006 | [police_officer.glb](assets/characters/police_officer/police_officer.glb) (5.9 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/police_officer_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/police_officer_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/police_officer_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/police_officer_hero_1k.glb) |
 | <img src="assets/characters/shopkeeper/preview.png" width="220"> | Shopkeeper | 12,188 | [shopkeeper.glb](assets/characters/shopkeeper/shopkeeper.glb) (5.6 MB) |
