@@ -8,7 +8,7 @@ from kit import Cloth, drawn, leather, metal, rounded, twilled, webbing
 from limbs import Map
 from shoes import Shoes
 from solid import LEVEL
-from tailor import cleared, coat, drape_coat, ironed, lapels
+from tailor import cleared, coat, drape_coat, ironed, lapels, without_sleeves
 from wardrobe import drape_shirt, drape_trousers, filled, folded_in, four, hull, shirt, ss, trousers
 def crest(c, light, dark, ground=None):
     """An invented emblem: a rising sun over three waves, inside a ring."""
@@ -67,9 +67,9 @@ class Uniform:
         t = np.linspace(0, 2 * math.pi, 49)[:-1] if LEVEL[0] == 0 else np.linspace(0, 2 * math.pi, 21)[:-1]; s = [x for x in u.top_["g"].pieces if x.name == f"sleeve_{side}"][0]; top = max(e[:, 1].max() for e in s.edges); e = lambda v: np.sign(v) * np.abs(v) ** .62; O = np.column_stack([e(np.cos(t)) * size[0], e(np.sin(t)) * size[1]]) / 2 if shape is None else shape; a = kit.patch(u.p, Cloth(u.top_), f"sleeve_{side}", 0., top - down, O, "badge", .0016); return u.add(f"badge_{side}", [a], {"badge": drawn(draw, round(size[0] * 4000), round(size[1] * 4000), .82, 0., .25, 0., mm=size[0] * 1000, thread=1)})
     def card(u, ribbon, name, role, stripes=((.5, .10, "#e9e4d6"),), long=.36):
         parts = kit.card(u.p, u.top_, long=long); return u.add("staff_card", parts, dict(ribbon=webbing(ribbon, stripes), hook=lambda n: metal("hook", "#a9a69e", .30), card=drawn(staff_face(ribbon, name, role), 224, 352, .22, 0., 0., .7, mm=56.)))
-    def coat(u, colour, twill=False, pockets=(), buttons=(), button="#e8e4da", closed=False, thread=.50, wide_lapel=.074, stitched=True, rough=.86, seed=15, **how):
-        """A coat over everything that is worn so far. pockets = [(side, x0, x1, y0, y1)] on the fronts, metres from the middle and from the hem; buttons = heights from the hem; closed = the first of them holds the fronts together."""
-        p, f = u.p, u.f; worn = list(p.cloth); P, S = coat(f, **how); g = drape_coat(f, P, S, worn, closed=buttons[:1] if closed else ()); e = g.step; net = lambda v: round(v / e) * e; band, lines = [], []
+    def coat(u, colour, twill=False, pockets=(), buttons=(), button="#e8e4da", closed=False, thread=.50, wide_lapel=.074, stitched=True, rough=.86, seed=15, over_short=False, **how):
+        """A coat over everything that is worn so far. pockets = [(side, x0, x1, y0, y1)] on the fronts, metres from the middle and from the hem; buttons = heights from the hem; closed = the first of them holds the fronts together. over_short = the shirt below has short sleeves, which the coat hides."""
+        p, f = u.p, u.f; worn = list(p.cloth); [without_sleeves(c) for c in worn if over_short and c["name"] == "shirt"]; P, S = coat(f, **how); g = drape_coat(f, P, S, worn, closed=buttons[:1] if closed else ()); e = g.step; net = lambda v: round(v / e) * e; band, lines = [], []
         for side, x0, x1, y0, y1 in pockets: q = "front_l" if side > 0 else "front_r"; a, b = sorted((side * net(x0), side * net(x1))); y0, y1 = net(y0), net(y1); band.append((q, a, b, .0014, y0, y1)); lines += [(q, [(a + .003, y1), (a + .003, y0 + .003), (b - .003, y0 + .003), (b - .003, y1)]), (q, [(a + .003, y1 - .022), (b - .003, y1 - .022)])]
         at = [("front_l", 0., y) for y in buttons]; edge = [("front_l", "open", .055), ("front_r", "open", .055), ("front_l", "vee", .055), ("front_r", "vee", .055)]; c = p.wear(g, "coat", arms=("sleeve",), turned=[("front_l", "hem"), ("front_r", "hem"), ("back", "hem"), ("sleeve_l", "hem"), ("sleeve_r", "hem"), *edge], strips=band, buttons=at, hem=.030, thick=.0012); c["paint"] = dict(pattern=cloths.even_colour(colour), thread=thread, twill=twill, slub=.2, crumple=.12, rough=rough, seed=seed, stitches=lines, holes=[(q, x, y, .018, False) for q, x, y in at]); c["button"], c["button_lift"] = button, .0026; u.over = c
         return u.add("lapels", lapels(p, c, worn, wide=wide_lapel), dict(coat_trim=twilled(colour, 80., 520., stitched=stitched, seed=seed, thread=thread)))

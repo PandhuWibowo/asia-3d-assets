@@ -36,6 +36,14 @@ def cleared(g, f, parts, gap=.0024, steps=120, top=.34, hold=()):
         P = np.concatenate([np.vstack([v, v[t].mean(1)]) if len(v) > 400 else np.concatenate([v + o for o in stout]) for (v, t), s in zip(parts, side) if s == q]); c = f.b.j[f.at["foot_l" if q else "foot_r"]][:2]; solids.append(filled(P, c, 200, .004))
     X = g.X[g.X[:, 2] < top]; R = around_all(solids, .004, (np.r_[X[:, :2].min(0) - .05, X[:, 2].min() - .05], np.r_[X[:, :2].max(0) + .05, top + .03]), .025); fixed = np.union1d(np.flatnonzero(g.X[:, 2] > top - .02), np.asarray(hold, int)); inside = int((R(g.X[g.X[:, 2] < top - .02])[0] < 0).sum()); pressed(g, fixed, lambda: g.settle([(R, gap, None)], steps, 2, soft=.022, start=.004, calm=.97)); g.V[:] = 0
     print("FOLK hems in the shoes, before and after:", inside, int((R(g.X[g.X[:, 2] < top - .02])[0] < 0).sum()), flush=True); return g
+def sleeveless(c):
+    """The triangles of a worn garment without its sleeves, as numbers of the points of its cloth."""
+    g = c["g"]; T = g.who[g.T]
+    if not c.get("bare_arms"): return T
+    names = np.array([p.name for p in g.pieces]); return T[~np.char.startswith(names[g.piece[g.T[:, 0]]].astype(str), "sleeve")]
+def without_sleeves(c):
+    """Short sleeves that a coat hides are left out: their wide hems would hold up the sleeves of the coat, and nobody sees them."""
+    g = c["g"]; names = np.array([p.name for p in g.pieces]); arm = np.char.startswith(names[g.piece].astype(str), "sleeve"); body = np.zeros(g.n, bool); body[g.who[~arm]] = True; k = body[c["who"]][c["T"]].any(1); c["T"], c["uv"] = c["T"][k], c["uv"][k]; c["bare_arms"] = True
 def coat(f, ease=.24, long=.80, sleeve=1.03, wide=.29, fit=.35, deep=.30, lap=.018, away=.0, neck=.012, drop=.016, room=.014):
     """The pieces of a coat. deep = from the shoulder down to where the lapels break and the first button sits, lap = how far a front reaches over the middle, away = how far the fronts are cut back at the hem, room = how far from the body it begins to fall."""
     pieces, seams = shirt(f, ease=ease, long=long, sleeve=sleeve, wide=wide, fit=fit, stand=0, neck=neck, drop=drop); front, back = pieces[:2]; E = dict(zip(front.names, front.edges)); L = front.L; N = float(E["shoulder_a"][-1, 0]); W = float(E["hem"][-1, 0]); yb = L - deep; cx, cy = f.J("neck_01")[:2]
@@ -50,11 +58,11 @@ def coat(f, ease=.24, long=.80, sleeve=1.03, wide=.29, fit=.35, deep=.30, lap=.0
     return pieces, seams
 def drape_coat(f, pieces, seams, worn, size=.020, soft=.026, gap=.0022, closed=(), say=0):
     """Lets a coat fall over the clothes `worn` (what Folk.wear gives). closed = the heights of the buttons that hold the fronts together."""
-    inner = [(c["g"].X.astype(float), c["g"].who[c["g"].T]) for c in worn]; own = hashlib.md5(open(__file__, "rb").read()).hexdigest()[:6]; cut = [float(np.linalg.norm(np.diff(np.vstack(p.edges), axis=0), axis=1).sum()) for p in pieces]
+    inner = [(c["g"].X.astype(float), sleeveless(c)) for c in worn]; own = hashlib.md5(open(__file__, "rb").read()).hexdigest()[:6]; cut = [float(np.linalg.norm(np.diff(np.vstack(p.edges), axis=0), axis=1).sum()) for p in pieces]
     return kept(f.b.name + "_coat" + tag(*cut, soft, *closed) + "_" + own + mark(f, inner), lambda: Garment(pieces, seams, size), lambda g: _drop_coat(f, g, worn, soft, gap, closed, say))
 def _drop_coat(f, g, worn, soft, gap, closed, say):
     b = f.b; low = float(g.X[:, 2].min()) - .10; below = []
-    for c in worn: bone, share = four(c["W"]); below.append((b.back(c["g"].X.astype(float), bone, share), c["g"].who[c["g"].T], bone, share))
+    for c in worn: bone, share = four(c["W"]); below.append((b.back(c["g"].X.astype(float), bone, share), sleeveless(c), bone, share))
     def room(t, h):
         E, j = f.posed(t); V = bent(b.V, b.bone, b.share, E, b.J, j); k = f.head[b.Q].mean(1) < .6; lo, hi = V[f.head < .5].min(0) - .08, V[f.head < .5].max(0) + .08; lo[2] = max(lo[2], low); hi[2] = f.top + .12; return around_all([(V, b.Q[k]), *((bent(X, bone, share, E, b.J, j), T) for X, T, bone, share in below)], h, (lo, hi)), (E, j)
     names = [p.name for p in g.pieces]; outer = g.points("front_l"); L_ = names.index("front_l"); wide = np.full(g.n, gap, F32)
