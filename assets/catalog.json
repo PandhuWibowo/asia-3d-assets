@@ -11374,6 +11374,18 @@
       "motorcycle_frame.glb": 773308,
       "motorcycle_frame_lod1.glb": 398396,
       "motorcycle_frame_lod2.glb": 170036
+    },
+    "hero": {
+      "triangles": 193262,
+      "release": "hero-2",
+      "files": {
+        "8k": 31801348,
+        "4k": 15870240,
+        "2k": 11044856,
+        "1k": 9605852
+      },
+      "web": 979608,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_frame_hero_{size}.glb"
     }
   },
   {
@@ -11494,6 +11506,18 @@
       "motorcycle_headlight.glb": 1644856,
       "motorcycle_headlight_lod1.glb": 371460,
       "motorcycle_headlight_lod2.glb": 226044
+    },
+    "hero": {
+      "triangles": 250112,
+      "release": "hero-2",
+      "files": {
+        "8k": 38647236,
+        "4k": 18060948,
+        "2k": 12112076,
+        "1k": 10365060
+      },
+      "web": 1026132,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_headlight_hero_{size}.glb"
     }
   },
   {
@@ -11903,6 +11927,18 @@
       "motorcycle_swingarm.glb": 466180,
       "motorcycle_swingarm_lod1.glb": 234756,
       "motorcycle_swingarm_lod2.glb": 105124
+    },
+    "hero": {
+      "triangles": 170156,
+      "release": "hero-2",
+      "files": {
+        "8k": 28954556,
+        "4k": 14315392,
+        "2k": 9847012,
+        "1k": 8545720
+      },
+      "web": 876716,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_swingarm_hero_{size}.glb"
     }
   },
   {
@@ -12070,6 +12106,18 @@
       "motorcycle_wheel_front.glb": 1875112,
       "motorcycle_wheel_front_lod1.glb": 859440,
       "motorcycle_wheel_front_lod2.glb": 258736
+    },
+    "hero": {
+      "triangles": 574198,
+      "release": "hero-2",
+      "files": {
+        "8k": 67368416,
+        "4k": 45718156,
+        "2k": 39149096,
+        "1k": 36989340
+      },
+      "web": 3389600,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_front_hero_{size}.glb"
     }
   },
   {
