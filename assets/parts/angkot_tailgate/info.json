@@ -1,0 +1,49 @@
+{
+  "name": "angkot_tailgate",
+  "title": "Angkot tailgate",
+  "category": "parts",
+  "style": "Rear door with window, number plate and its lamps, handle, lock, hinges, and gas struts",
+  "size_m": {
+    "length": 0.126,
+    "width": 1.118,
+    "height": 1.225
+  },
+  "triangles": 92487,
+  "parts": [
+    "tailgate"
+  ],
+  "material": [
+    "bolt",
+    "glass_lamp",
+    "van_alloy",
+    "van_black",
+    "van_cream",
+    "van_glass",
+    "van_green",
+    "van_ink",
+    "van_key",
+    "van_plastic",
+    "van_rubber",
+    "van_steel",
+    "van_trim",
+    "van_yellow"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "position": [
+        0.0,
+        0.34835,
+        -1.87976
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 28790,
+  "triangles_lod2": 7543
+}

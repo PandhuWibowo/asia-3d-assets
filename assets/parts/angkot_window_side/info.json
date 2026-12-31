@@ -1,0 +1,61 @@
+{
+  "name": "angkot_window_side",
+  "title": "Angkot side window",
+  "category": "parts",
+  "style": "Sliding window in an aluminium frame with its rubber; mirror it for the right side",
+  "size_m": {
+    "length": 0.049,
+    "width": 0.558,
+    "height": 0.6
+  },
+  "triangles": 17664,
+  "parts": [
+    "window"
+  ],
+  "material": [
+    "van_alloy",
+    "van_black",
+    "van_glass",
+    "van_plastic",
+    "van_rubber"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "spot": "left",
+      "position": [
+        0.72922,
+        0.97243,
+        -0.74801
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "angkot",
+      "spot": "right",
+      "position": [
+        -0.72922,
+        0.97243,
+        -0.74801
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 9316,
+  "triangles_lod2": 1290
+}

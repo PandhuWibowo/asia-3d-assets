@@ -1,0 +1,42 @@
+{
+  "name": "angkot_steering_wheel",
+  "title": "Angkot steering wheel",
+  "category": "parts",
+  "style": "Three-spoke wheel that turns, on its column with stalks and ignition lock",
+  "size_m": {
+    "length": 0.533,
+    "width": 0.396,
+    "height": 0.68
+  },
+  "triangles": 12208,
+  "parts": [
+    "column",
+    "wheel"
+  ],
+  "material": [
+    "van_frame",
+    "van_grip",
+    "van_key",
+    "van_plastic",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "position": [
+        -0.36,
+        0.35612,
+        1.26778
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 4456,
+  "triangles_lod2": 1626
+}

@@ -1,0 +1,47 @@
+{
+  "name": "angkot_body",
+  "title": "Angkot body",
+  "category": "parts",
+  "style": "Bare body with folded door openings, lining, floor, step, and grille, without doors, windows, and seats",
+  "size_m": {
+    "length": 3.907,
+    "width": 1.514,
+    "height": 1.843
+  },
+  "triangles": 238888,
+  "parts": [
+    "body"
+  ],
+  "material": [
+    "van_alloy",
+    "van_black",
+    "van_cream",
+    "van_glass",
+    "van_green",
+    "van_ink",
+    "van_lining",
+    "van_mat",
+    "van_rubber",
+    "van_steel",
+    "van_under",
+    "van_yellow"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "position": [
+        0.0064,
+        0.19854,
+        0.03726
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 65419,
+  "triangles_lod2": 21169
+}

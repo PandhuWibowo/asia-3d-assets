@@ -1,0 +1,39 @@
+{
+  "name": "angkot_bench_long",
+  "title": "Angkot long bench",
+  "category": "parts",
+  "style": "Bench of the right side for seven, vinyl on a steel frame that goes around the wheel box",
+  "size_m": {
+    "length": 0.31,
+    "width": 2.108,
+    "height": 0.741
+  },
+  "triangles": 33920,
+  "parts": [
+    "bench"
+  ],
+  "material": [
+    "bolt",
+    "van_frame",
+    "van_piping",
+    "van_vinyl"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "position": [
+        -0.553,
+        0.3724,
+        -0.6
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 8470,
+  "triangles_lod2": 3473
+}

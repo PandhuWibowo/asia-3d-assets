@@ -1,0 +1,61 @@
+{
+  "name": "angkot_window_rear",
+  "title": "Angkot rear side window",
+  "category": "parts",
+  "style": "Sliding window behind the rear wheels, in an aluminium frame; mirror it for the right side",
+  "size_m": {
+    "length": 0.049,
+    "width": 0.557,
+    "height": 0.6
+  },
+  "triangles": 17634,
+  "parts": [
+    "window"
+  ],
+  "material": [
+    "van_alloy",
+    "van_black",
+    "van_glass",
+    "van_plastic",
+    "van_rubber"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "spot": "left",
+      "position": [
+        0.72922,
+        0.97243,
+        -1.3469
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "angkot",
+      "spot": "right",
+      "position": [
+        -0.72922,
+        0.97243,
+        -1.3469
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 9316,
+  "triangles_lod2": 1290
+}

@@ -1,0 +1,60 @@
+{
+  "name": "angkot_mirror",
+  "title": "Angkot mirror",
+  "category": "parts",
+  "style": "Large mirror on two bent tubes; mirror it for the right side",
+  "size_m": {
+    "length": 0.173,
+    "width": 0.245,
+    "height": 0.608
+  },
+  "triangles": 11336,
+  "parts": [
+    "mirror"
+  ],
+  "material": [
+    "bolt",
+    "mirror",
+    "van_black",
+    "van_key"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "spot": "left",
+      "position": [
+        0.86463,
+        0.769,
+        1.67935
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "on": "angkot",
+      "spot": "right",
+      "position": [
+        -0.86463,
+        0.769,
+        1.67935
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 3836,
+  "triangles_lod2": 1318
+}

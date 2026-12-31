@@ -1,0 +1,50 @@
+{
+  "name": "angkot_chassis",
+  "title": "Angkot chassis",
+  "category": "parts",
+  "style": "Ladder frame with engine, gearbox, both axles on leaf springs, steering, exhaust, and fuel tank",
+  "size_m": {
+    "length": 3.617,
+    "width": 1.352,
+    "height": 0.6
+  },
+  "triangles": 93559,
+  "parts": [
+    "chassis"
+  ],
+  "material": [
+    "bolt",
+    "cable_black",
+    "van_black",
+    "van_core",
+    "van_engine",
+    "van_frame",
+    "van_key",
+    "van_orange",
+    "van_pipe",
+    "van_plastic",
+    "van_rubber",
+    "van_steel",
+    "van_steelleaf",
+    "van_sump",
+    "van_tank"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "position": [
+        0.0,
+        0.16,
+        -0.06693
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 42140,
+  "triangles_lod2": 17734
+}

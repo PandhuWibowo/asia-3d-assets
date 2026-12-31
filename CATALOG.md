@@ -1,6 +1,6 @@
 # Catalog
 
-291 models in 17 categories, all of them GLB files at real size. 251 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+308 models in 17 categories, all of them GLB files at real size. 251 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 52 | 43 |
+| [Parts](#parts) | 69 | 43 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **291** | **251** |
+| **Total** | **308** | **251** |
 
 ## Buildings
 
@@ -261,8 +261,25 @@
 
 | | Name | Triangles | File |
 |---|---|---|---|
+| <img src="assets/parts/angkot_bench_long/preview.png" width="220"> | Angkot long bench | 33,920 | [angkot_bench_long.glb](assets/parts/angkot_bench_long/angkot_bench_long.glb) (1.0 MB) |
+| <img src="assets/parts/angkot_bench_short/preview.png" width="220"> | Angkot short bench | 25,662 | [angkot_bench_short.glb](assets/parts/angkot_bench_short/angkot_bench_short.glb) (0.7 MB) |
+| <img src="assets/parts/angkot_body/preview.png" width="220"> | Angkot body | 238,888 | [angkot_body.glb](assets/parts/angkot_body/angkot_body.glb) (7.3 MB) |
+| <img src="assets/parts/angkot_chassis/preview.png" width="220"> | Angkot chassis | 93,559 | [angkot_chassis.glb](assets/parts/angkot_chassis/angkot_chassis.glb) (3.4 MB) |
+| <img src="assets/parts/angkot_dashboard/preview.png" width="220"> | Angkot dashboard | 49,696 | [angkot_dashboard.glb](assets/parts/angkot_dashboard/angkot_dashboard.glb) (1.6 MB) |
+| <img src="assets/parts/angkot_door_front/preview.png" width="220"> | Angkot front door | 72,892 | [angkot_door_front.glb](assets/parts/angkot_door_front/angkot_door_front.glb) (2.2 MB) |
+| <img src="assets/parts/angkot_door_sliding/preview.png" width="220"> | Angkot sliding door | 65,014 | [angkot_door_sliding.glb](assets/parts/angkot_door_sliding/angkot_door_sliding.glb) (1.9 MB) |
+| <img src="assets/parts/angkot_headlight/preview.png" width="220"> | Angkot headlight | 30,835 | [angkot_headlight.glb](assets/parts/angkot_headlight/angkot_headlight.glb) (0.9 MB) |
+| <img src="assets/parts/angkot_mirror/preview.png" width="220"> | Angkot mirror | 11,336 | [angkot_mirror.glb](assets/parts/angkot_mirror/angkot_mirror.glb) (0.3 MB) |
+| <img src="assets/parts/angkot_seat_front/preview.png" width="220"> | Angkot front seat | 33,499 | [angkot_seat_front.glb](assets/parts/angkot_seat_front/angkot_seat_front.glb) (1.0 MB) |
+| <img src="assets/parts/angkot_steering_wheel/preview.png" width="220"> | Angkot steering wheel | 12,208 | [angkot_steering_wheel.glb](assets/parts/angkot_steering_wheel/angkot_steering_wheel.glb) (0.4 MB) |
+| <img src="assets/parts/angkot_tail_light/preview.png" width="220"> | Angkot tail light | 40,385 | [angkot_tail_light.glb](assets/parts/angkot_tail_light/angkot_tail_light.glb) (1.2 MB) |
+| <img src="assets/parts/angkot_tailgate/preview.png" width="220"> | Angkot tailgate | 92,487 | [angkot_tailgate.glb](assets/parts/angkot_tailgate/angkot_tailgate.glb) (2.7 MB) |
 | <img src="assets/parts/angkot_tyre/preview.png" width="220"> | Angkot tyre | 39,504 | [angkot_tyre.glb](assets/parts/angkot_tyre/angkot_tyre.glb) (1.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_1k.glb) |
 | <img src="assets/parts/angkot_wheel/preview.png" width="220"> | Angkot wheel | 62,942 | [angkot_wheel.glb](assets/parts/angkot_wheel/angkot_wheel.glb) (2.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_1k.glb) |
+| <img src="assets/parts/angkot_window_long/preview.png" width="220"> | Angkot long side window | 23,828 | [angkot_window_long.glb](assets/parts/angkot_window_long/angkot_window_long.glb) (0.7 MB) |
+| <img src="assets/parts/angkot_window_rear/preview.png" width="220"> | Angkot rear side window | 17,634 | [angkot_window_rear.glb](assets/parts/angkot_window_rear/angkot_window_rear.glb) (0.5 MB) |
+| <img src="assets/parts/angkot_window_side/preview.png" width="220"> | Angkot side window | 17,664 | [angkot_window_side.glb](assets/parts/angkot_window_side/angkot_window_side.glb) (0.5 MB) |
+| <img src="assets/parts/angkot_windscreen/preview.png" width="220"> | Angkot windscreen | 18,598 | [angkot_windscreen.glb](assets/parts/angkot_windscreen/angkot_windscreen.glb) (0.6 MB) |
 | <img src="assets/parts/bike_brake_disc/preview.png" width="220"> | Brake disc | 3,658 | [bike_brake_disc.glb](assets/parts/bike_brake_disc/bike_brake_disc.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_1k.glb) |
 | <img src="assets/parts/bike_brake_front/preview.png" width="220"> | Front disc brake | 22,107 | [bike_brake_front.glb](assets/parts/bike_brake_front/bike_brake_front.glb) (0.9 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_1k.glb) |
 | <img src="assets/parts/bike_brake_rear/preview.png" width="220"> | Rear disc brake | 27,947 | [bike_brake_rear.glb](assets/parts/bike_brake_rear/bike_brake_rear.glb) (1.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_rear_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_rear_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_rear_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_rear_hero_1k.glb) |

@@ -1,0 +1,58 @@
+{
+  "name": "angkot_seat_front",
+  "title": "Angkot front seat",
+  "category": "parts",
+  "style": "Vinyl seat with sewn channels on a steel frame, with slide and recliner",
+  "size_m": {
+    "length": 0.567,
+    "width": 0.515,
+    "height": 0.909
+  },
+  "triangles": 33499,
+  "parts": [
+    "seat"
+  ],
+  "material": [
+    "bolt",
+    "van_frame",
+    "van_piping",
+    "van_plastic",
+    "van_steel",
+    "van_trim",
+    "van_vinyl"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "spot": "driver",
+      "position": [
+        -0.34961,
+        0.3724,
+        0.72416
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "angkot",
+      "spot": "passenger",
+      "position": [
+        0.37039,
+        0.3724,
+        0.72416
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 9418,
+  "triangles_lod2": 3647
+}

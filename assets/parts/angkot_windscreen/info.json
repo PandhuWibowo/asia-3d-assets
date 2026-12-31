@@ -1,0 +1,40 @@
+{
+  "name": "angkot_windscreen",
+  "title": "Angkot windscreen",
+  "category": "parts",
+  "style": "Curved glass with a shaded band, its rubber, and two wipers",
+  "size_m": {
+    "length": 0.52,
+    "width": 1.483,
+    "height": 0.739
+  },
+  "triangles": 18598,
+  "parts": [
+    "windscreen"
+  ],
+  "material": [
+    "van_black",
+    "van_glass",
+    "van_rubber",
+    "van_shade",
+    "van_tint"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "position": [
+        -0.0,
+        0.86458,
+        1.69647
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 13498,
+  "triangles_lod2": 3692
+}

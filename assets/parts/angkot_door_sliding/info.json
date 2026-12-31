@@ -1,0 +1,48 @@
+{
+  "name": "angkot_door_sliding",
+  "title": "Angkot sliding door",
+  "category": "parts",
+  "style": "Side door with sliding window, handles, lock, and the rollers it hangs on",
+  "size_m": {
+    "length": 0.112,
+    "width": 0.873,
+    "height": 1.361
+  },
+  "triangles": 65014,
+  "parts": [
+    "door"
+  ],
+  "material": [
+    "bolt",
+    "van_alloy",
+    "van_black",
+    "van_cream",
+    "van_glass",
+    "van_green",
+    "van_key",
+    "van_pad",
+    "van_plastic",
+    "van_rubber",
+    "van_steel",
+    "van_trim",
+    "van_yellow"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "position": [
+        0.70903,
+        0.23643,
+        -0.06055
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 26184,
+  "triangles_lod2": 7404
+}

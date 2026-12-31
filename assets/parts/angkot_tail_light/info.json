@@ -1,0 +1,66 @@
+{
+  "name": "angkot_tail_light",
+  "title": "Angkot tail light",
+  "category": "parts",
+  "style": "Brake light, indicator, reversing light, and reflector in one lamp; mirror it for the right side",
+  "size_m": {
+    "length": 0.088,
+    "width": 0.187,
+    "height": 0.483
+  },
+  "triangles": 40385,
+  "parts": [
+    "tail_light"
+  ],
+  "material": [
+    "bolt",
+    "glass_lamp",
+    "lamp_chrome",
+    "orange",
+    "red",
+    "van_black",
+    "van_bulb",
+    "van_key",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "spot": "left",
+      "position": [
+        0.65454,
+        0.86693,
+        -1.83693
+      ],
+      "rotation": [
+        0.0,
+        0.948683,
+        0.0,
+        0.316228
+      ]
+    },
+    {
+      "on": "angkot",
+      "spot": "right",
+      "position": [
+        -0.65454,
+        0.86693,
+        -1.83693
+      ],
+      "rotation": [
+        -0.0,
+        -0.948683,
+        -0.0,
+        0.316228
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 12074,
+  "triangles_lod2": 1776
+}

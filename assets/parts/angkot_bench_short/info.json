@@ -1,0 +1,39 @@
+{
+  "name": "angkot_bench_short",
+  "title": "Angkot short bench",
+  "category": "parts",
+  "style": "Bench of the door side for four, vinyl on a steel frame that goes around the wheel box",
+  "size_m": {
+    "length": 0.31,
+    "width": 1.088,
+    "height": 0.741
+  },
+  "triangles": 25662,
+  "parts": [
+    "bench"
+  ],
+  "material": [
+    "bolt",
+    "van_frame",
+    "van_piping",
+    "van_vinyl"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "position": [
+        0.553,
+        0.3724,
+        -1.11
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 7320,
+  "triangles_lod2": 2755
+}

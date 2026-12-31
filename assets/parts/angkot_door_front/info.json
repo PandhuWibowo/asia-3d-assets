@@ -1,0 +1,69 @@
+{
+  "name": "angkot_door_front",
+  "title": "Angkot front door",
+  "category": "parts",
+  "style": "Left front door with quarter window, winder, padded trim, lock, and hinges; mirror it for the right side",
+  "size_m": {
+    "length": 0.12,
+    "width": 1.044,
+    "height": 1.356
+  },
+  "triangles": 72892,
+  "parts": [
+    "door"
+  ],
+  "material": [
+    "bolt",
+    "van_alloy",
+    "van_black",
+    "van_cream",
+    "van_glass",
+    "van_green",
+    "van_key",
+    "van_pad",
+    "van_plastic",
+    "van_rubber",
+    "van_steel",
+    "van_trim",
+    "van_yellow"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "spot": "left",
+      "position": [
+        0.705,
+        0.2434,
+        1.10914
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "angkot",
+      "spot": "right",
+      "position": [
+        -0.705,
+        0.2434,
+        1.10914
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 29551,
+  "triangles_lod2": 8503
+}

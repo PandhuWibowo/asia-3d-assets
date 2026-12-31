@@ -1,0 +1,40 @@
+{
+  "name": "angkot_window_long",
+  "title": "Angkot long side window",
+  "category": "parts",
+  "style": "Wide sliding window of the right side, in an aluminium frame with its rubber",
+  "size_m": {
+    "length": 0.049,
+    "width": 0.994,
+    "height": 0.6
+  },
+  "triangles": 23828,
+  "parts": [
+    "window"
+  ],
+  "material": [
+    "van_alloy",
+    "van_black",
+    "van_glass",
+    "van_plastic",
+    "van_rubber"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "position": [
+        -0.72922,
+        0.97243,
+        0.05996
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 12284,
+  "triangles_lod2": 1770
+}

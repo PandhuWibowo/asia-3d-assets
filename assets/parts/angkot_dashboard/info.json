@@ -1,0 +1,44 @@
+{
+  "name": "angkot_dashboard",
+  "title": "Angkot dashboard",
+  "category": "parts",
+  "style": "Dials, radio, heater, vents, switches, and glove box in a moulded dashboard",
+  "size_m": {
+    "length": 0.521,
+    "width": 1.378,
+    "height": 0.307
+  },
+  "triangles": 49696,
+  "parts": [
+    "dashboard"
+  ],
+  "material": [
+    "glass_meter",
+    "van_dash",
+    "van_dashlow",
+    "van_dial",
+    "van_face",
+    "van_needle",
+    "van_plastic",
+    "van_steel",
+    "van_white"
+  ],
+  "mounts": [
+    {
+      "on": "angkot",
+      "position": [
+        0.0,
+        0.6677,
+        1.62953
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 9125,
+  "triangles_lod2": 3765
+}

@@ -8066,6 +8066,759 @@
     }
   },
   {
+    "name": "angkot_bench_long",
+    "title": "Angkot long bench",
+    "category": "parts",
+    "style": "Bench of the right side for seven, vinyl on a steel frame that goes around the wheel box",
+    "size_m": {
+      "length": 0.31,
+      "width": 2.108,
+      "height": 0.741
+    },
+    "triangles": 33920,
+    "parts": [
+      "bench"
+    ],
+    "material": [
+      "bolt",
+      "van_frame",
+      "van_piping",
+      "van_vinyl"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "position": [
+          -0.553,
+          0.3724,
+          -0.6
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 8470,
+    "triangles_lod2": 3473,
+    "folder": "assets/parts/angkot_bench_long",
+    "files": {
+      "angkot_bench_long.glb": 997696,
+      "angkot_bench_long_lod1.glb": 304924,
+      "angkot_bench_long_lod2.glb": 146828
+    }
+  },
+  {
+    "name": "angkot_bench_short",
+    "title": "Angkot short bench",
+    "category": "parts",
+    "style": "Bench of the door side for four, vinyl on a steel frame that goes around the wheel box",
+    "size_m": {
+      "length": 0.31,
+      "width": 1.088,
+      "height": 0.741
+    },
+    "triangles": 25662,
+    "parts": [
+      "bench"
+    ],
+    "material": [
+      "bolt",
+      "van_frame",
+      "van_piping",
+      "van_vinyl"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "position": [
+          0.553,
+          0.3724,
+          -1.11
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 7320,
+    "triangles_lod2": 2755,
+    "folder": "assets/parts/angkot_bench_short",
+    "files": {
+      "angkot_bench_short.glb": 740016,
+      "angkot_bench_short_lod1.glb": 244480,
+      "angkot_bench_short_lod2.glb": 110932
+    }
+  },
+  {
+    "name": "angkot_body",
+    "title": "Angkot body",
+    "category": "parts",
+    "style": "Bare body with folded door openings, lining, floor, step, and grille, without doors, windows, and seats",
+    "size_m": {
+      "length": 3.907,
+      "width": 1.514,
+      "height": 1.843
+    },
+    "triangles": 238888,
+    "parts": [
+      "body"
+    ],
+    "material": [
+      "van_alloy",
+      "van_black",
+      "van_cream",
+      "van_glass",
+      "van_green",
+      "van_ink",
+      "van_lining",
+      "van_mat",
+      "van_rubber",
+      "van_steel",
+      "van_under",
+      "van_yellow"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "position": [
+          0.0064,
+          0.19854,
+          0.03726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 65419,
+    "triangles_lod2": 21169,
+    "folder": "assets/parts/angkot_body",
+    "files": {
+      "angkot_body.glb": 7343840,
+      "angkot_body_lod1.glb": 2088488,
+      "angkot_body_lod2.glb": 807376
+    }
+  },
+  {
+    "name": "angkot_chassis",
+    "title": "Angkot chassis",
+    "category": "parts",
+    "style": "Ladder frame with engine, gearbox, both axles on leaf springs, steering, exhaust, and fuel tank",
+    "size_m": {
+      "length": 3.617,
+      "width": 1.352,
+      "height": 0.6
+    },
+    "triangles": 93559,
+    "parts": [
+      "chassis"
+    ],
+    "material": [
+      "bolt",
+      "cable_black",
+      "van_black",
+      "van_core",
+      "van_engine",
+      "van_frame",
+      "van_key",
+      "van_orange",
+      "van_pipe",
+      "van_plastic",
+      "van_rubber",
+      "van_steel",
+      "van_steelleaf",
+      "van_sump",
+      "van_tank"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "position": [
+          0.0,
+          0.16,
+          -0.06693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 42140,
+    "triangles_lod2": 17734,
+    "folder": "assets/parts/angkot_chassis",
+    "files": {
+      "angkot_chassis.glb": 3387436,
+      "angkot_chassis_lod1.glb": 1908104,
+      "angkot_chassis_lod2.glb": 948336
+    }
+  },
+  {
+    "name": "angkot_dashboard",
+    "title": "Angkot dashboard",
+    "category": "parts",
+    "style": "Dials, radio, heater, vents, switches, and glove box in a moulded dashboard",
+    "size_m": {
+      "length": 0.521,
+      "width": 1.378,
+      "height": 0.307
+    },
+    "triangles": 49696,
+    "parts": [
+      "dashboard"
+    ],
+    "material": [
+      "glass_meter",
+      "van_dash",
+      "van_dashlow",
+      "van_dial",
+      "van_face",
+      "van_needle",
+      "van_plastic",
+      "van_steel",
+      "van_white"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "position": [
+          0.0,
+          0.6677,
+          1.62953
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 9125,
+    "triangles_lod2": 3765,
+    "folder": "assets/parts/angkot_dashboard",
+    "files": {
+      "angkot_dashboard.glb": 1580720,
+      "angkot_dashboard_lod1.glb": 388644,
+      "angkot_dashboard_lod2.glb": 180616
+    }
+  },
+  {
+    "name": "angkot_door_front",
+    "title": "Angkot front door",
+    "category": "parts",
+    "style": "Left front door with quarter window, winder, padded trim, lock, and hinges; mirror it for the right side",
+    "size_m": {
+      "length": 0.12,
+      "width": 1.044,
+      "height": 1.356
+    },
+    "triangles": 72892,
+    "parts": [
+      "door"
+    ],
+    "material": [
+      "bolt",
+      "van_alloy",
+      "van_black",
+      "van_cream",
+      "van_glass",
+      "van_green",
+      "van_key",
+      "van_pad",
+      "van_plastic",
+      "van_rubber",
+      "van_steel",
+      "van_trim",
+      "van_yellow"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "spot": "left",
+        "position": [
+          0.705,
+          0.2434,
+          1.10914
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "angkot",
+        "spot": "right",
+        "position": [
+          -0.705,
+          0.2434,
+          1.10914
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 29551,
+    "triangles_lod2": 8503,
+    "folder": "assets/parts/angkot_door_front",
+    "files": {
+      "angkot_door_front.glb": 2172084,
+      "angkot_door_front_lod1.glb": 944272,
+      "angkot_door_front_lod2.glb": 337360
+    }
+  },
+  {
+    "name": "angkot_door_sliding",
+    "title": "Angkot sliding door",
+    "category": "parts",
+    "style": "Side door with sliding window, handles, lock, and the rollers it hangs on",
+    "size_m": {
+      "length": 0.112,
+      "width": 0.873,
+      "height": 1.361
+    },
+    "triangles": 65014,
+    "parts": [
+      "door"
+    ],
+    "material": [
+      "bolt",
+      "van_alloy",
+      "van_black",
+      "van_cream",
+      "van_glass",
+      "van_green",
+      "van_key",
+      "van_pad",
+      "van_plastic",
+      "van_rubber",
+      "van_steel",
+      "van_trim",
+      "van_yellow"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "position": [
+          0.70903,
+          0.23643,
+          -0.06055
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 26184,
+    "triangles_lod2": 7404,
+    "folder": "assets/parts/angkot_door_sliding",
+    "files": {
+      "angkot_door_sliding.glb": 1906880,
+      "angkot_door_sliding_lod1.glb": 840360,
+      "angkot_door_sliding_lod2.glb": 294396
+    }
+  },
+  {
+    "name": "angkot_headlight",
+    "title": "Angkot headlight",
+    "category": "parts",
+    "style": "Two reflectors and an indicator behind one fluted lens; mirror it for the right side",
+    "size_m": {
+      "length": 0.268,
+      "width": 0.314,
+      "height": 0.143
+    },
+    "triangles": 30835,
+    "parts": [
+      "headlight"
+    ],
+    "material": [
+      "glass_lamp",
+      "lamp_chrome",
+      "orange",
+      "van_black",
+      "van_bulb",
+      "van_lamp",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "spot": "left",
+        "position": [
+          0.59312,
+          0.38337,
+          1.81959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "angkot",
+        "spot": "right",
+        "position": [
+          -0.59312,
+          0.38337,
+          1.81959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 11042,
+    "triangles_lod2": 2279,
+    "folder": "assets/parts/angkot_headlight",
+    "files": {
+      "angkot_headlight.glb": 906036,
+      "angkot_headlight_lod1.glb": 372440,
+      "angkot_headlight_lod2.glb": 112476
+    }
+  },
+  {
+    "name": "angkot_mirror",
+    "title": "Angkot mirror",
+    "category": "parts",
+    "style": "Large mirror on two bent tubes; mirror it for the right side",
+    "size_m": {
+      "length": 0.173,
+      "width": 0.245,
+      "height": 0.608
+    },
+    "triangles": 11336,
+    "parts": [
+      "mirror"
+    ],
+    "material": [
+      "bolt",
+      "mirror",
+      "van_black",
+      "van_key"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "spot": "left",
+        "position": [
+          0.86463,
+          0.769,
+          1.67935
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "on": "angkot",
+        "spot": "right",
+        "position": [
+          -0.86463,
+          0.769,
+          1.67935
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 3836,
+    "triangles_lod2": 1318,
+    "folder": "assets/parts/angkot_mirror",
+    "files": {
+      "angkot_mirror.glb": 340004,
+      "angkot_mirror_lod1.glb": 158640,
+      "angkot_mirror_lod2.glb": 62620
+    }
+  },
+  {
+    "name": "angkot_seat_front",
+    "title": "Angkot front seat",
+    "category": "parts",
+    "style": "Vinyl seat with sewn channels on a steel frame, with slide and recliner",
+    "size_m": {
+      "length": 0.567,
+      "width": 0.515,
+      "height": 0.909
+    },
+    "triangles": 33499,
+    "parts": [
+      "seat"
+    ],
+    "material": [
+      "bolt",
+      "van_frame",
+      "van_piping",
+      "van_plastic",
+      "van_steel",
+      "van_trim",
+      "van_vinyl"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "spot": "driver",
+        "position": [
+          -0.34961,
+          0.3724,
+          0.72416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "angkot",
+        "spot": "passenger",
+        "position": [
+          0.37039,
+          0.3724,
+          0.72416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 9418,
+    "triangles_lod2": 3647,
+    "folder": "assets/parts/angkot_seat_front",
+    "files": {
+      "angkot_seat_front.glb": 993888,
+      "angkot_seat_front_lod1.glb": 342752,
+      "angkot_seat_front_lod2.glb": 150620
+    }
+  },
+  {
+    "name": "angkot_steering_wheel",
+    "title": "Angkot steering wheel",
+    "category": "parts",
+    "style": "Three-spoke wheel that turns, on its column with stalks and ignition lock",
+    "size_m": {
+      "length": 0.533,
+      "width": 0.396,
+      "height": 0.68
+    },
+    "triangles": 12208,
+    "parts": [
+      "column",
+      "wheel"
+    ],
+    "material": [
+      "van_frame",
+      "van_grip",
+      "van_key",
+      "van_plastic",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "position": [
+          -0.36,
+          0.35612,
+          1.26778
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 4456,
+    "triangles_lod2": 1626,
+    "folder": "assets/parts/angkot_steering_wheel",
+    "files": {
+      "angkot_steering_wheel.glb": 357736,
+      "angkot_steering_wheel_lod1.glb": 180840,
+      "angkot_steering_wheel_lod2.glb": 86648
+    }
+  },
+  {
+    "name": "angkot_tail_light",
+    "title": "Angkot tail light",
+    "category": "parts",
+    "style": "Brake light, indicator, reversing light, and reflector in one lamp; mirror it for the right side",
+    "size_m": {
+      "length": 0.088,
+      "width": 0.187,
+      "height": 0.483
+    },
+    "triangles": 40385,
+    "parts": [
+      "tail_light"
+    ],
+    "material": [
+      "bolt",
+      "glass_lamp",
+      "lamp_chrome",
+      "orange",
+      "red",
+      "van_black",
+      "van_bulb",
+      "van_key",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "spot": "left",
+        "position": [
+          0.65454,
+          0.86693,
+          -1.83693
+        ],
+        "rotation": [
+          0.0,
+          0.948683,
+          0.0,
+          0.316228
+        ]
+      },
+      {
+        "on": "angkot",
+        "spot": "right",
+        "position": [
+          -0.65454,
+          0.86693,
+          -1.83693
+        ],
+        "rotation": [
+          -0.0,
+          -0.948683,
+          -0.0,
+          0.316228
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 12074,
+    "triangles_lod2": 1776,
+    "folder": "assets/parts/angkot_tail_light",
+    "files": {
+      "angkot_tail_light.glb": 1163836,
+      "angkot_tail_light_lod1.glb": 383596,
+      "angkot_tail_light_lod2.glb": 89312
+    }
+  },
+  {
+    "name": "angkot_tailgate",
+    "title": "Angkot tailgate",
+    "category": "parts",
+    "style": "Rear door with window, number plate and its lamps, handle, lock, hinges, and gas struts",
+    "size_m": {
+      "length": 0.126,
+      "width": 1.118,
+      "height": 1.225
+    },
+    "triangles": 92487,
+    "parts": [
+      "tailgate"
+    ],
+    "material": [
+      "bolt",
+      "glass_lamp",
+      "van_alloy",
+      "van_black",
+      "van_cream",
+      "van_glass",
+      "van_green",
+      "van_ink",
+      "van_key",
+      "van_plastic",
+      "van_rubber",
+      "van_steel",
+      "van_trim",
+      "van_yellow"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "position": [
+          0.0,
+          0.34835,
+          -1.87976
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 28790,
+    "triangles_lod2": 7543,
+    "folder": "assets/parts/angkot_tailgate",
+    "files": {
+      "angkot_tailgate.glb": 2659700,
+      "angkot_tailgate_lod1.glb": 977876,
+      "angkot_tailgate_lod2.glb": 316892
+    }
+  },
+  {
     "name": "angkot_tyre",
     "title": "Angkot tyre",
     "category": "parts",
@@ -8274,6 +9027,232 @@
       },
       "web": 1638940,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_{size}.glb"
+    }
+  },
+  {
+    "name": "angkot_window_long",
+    "title": "Angkot long side window",
+    "category": "parts",
+    "style": "Wide sliding window of the right side, in an aluminium frame with its rubber",
+    "size_m": {
+      "length": 0.049,
+      "width": 0.994,
+      "height": 0.6
+    },
+    "triangles": 23828,
+    "parts": [
+      "window"
+    ],
+    "material": [
+      "van_alloy",
+      "van_black",
+      "van_glass",
+      "van_plastic",
+      "van_rubber"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "position": [
+          -0.72922,
+          0.97243,
+          0.05996
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 12284,
+    "triangles_lod2": 1770,
+    "folder": "assets/parts/angkot_window_long",
+    "files": {
+      "angkot_window_long.glb": 699724,
+      "angkot_window_long_lod1.glb": 379088,
+      "angkot_window_long_lod2.glb": 65356
+    }
+  },
+  {
+    "name": "angkot_window_rear",
+    "title": "Angkot rear side window",
+    "category": "parts",
+    "style": "Sliding window behind the rear wheels, in an aluminium frame; mirror it for the right side",
+    "size_m": {
+      "length": 0.049,
+      "width": 0.557,
+      "height": 0.6
+    },
+    "triangles": 17634,
+    "parts": [
+      "window"
+    ],
+    "material": [
+      "van_alloy",
+      "van_black",
+      "van_glass",
+      "van_plastic",
+      "van_rubber"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "spot": "left",
+        "position": [
+          0.72922,
+          0.97243,
+          -1.3469
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "angkot",
+        "spot": "right",
+        "position": [
+          -0.72922,
+          0.97243,
+          -1.3469
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 9316,
+    "triangles_lod2": 1290,
+    "folder": "assets/parts/angkot_window_rear",
+    "files": {
+      "angkot_window_rear.glb": 538136,
+      "angkot_window_rear_lod1.glb": 296316,
+      "angkot_window_rear_lod2.glb": 51532
+    }
+  },
+  {
+    "name": "angkot_window_side",
+    "title": "Angkot side window",
+    "category": "parts",
+    "style": "Sliding window in an aluminium frame with its rubber; mirror it for the right side",
+    "size_m": {
+      "length": 0.049,
+      "width": 0.558,
+      "height": 0.6
+    },
+    "triangles": 17664,
+    "parts": [
+      "window"
+    ],
+    "material": [
+      "van_alloy",
+      "van_black",
+      "van_glass",
+      "van_plastic",
+      "van_rubber"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "spot": "left",
+        "position": [
+          0.72922,
+          0.97243,
+          -0.74801
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "angkot",
+        "spot": "right",
+        "position": [
+          -0.72922,
+          0.97243,
+          -0.74801
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 9316,
+    "triangles_lod2": 1290,
+    "folder": "assets/parts/angkot_window_side",
+    "files": {
+      "angkot_window_side.glb": 529360,
+      "angkot_window_side_lod1.glb": 292412,
+      "angkot_window_side_lod2.glb": 51308
+    }
+  },
+  {
+    "name": "angkot_windscreen",
+    "title": "Angkot windscreen",
+    "category": "parts",
+    "style": "Curved glass with a shaded band, its rubber, and two wipers",
+    "size_m": {
+      "length": 0.52,
+      "width": 1.483,
+      "height": 0.739
+    },
+    "triangles": 18598,
+    "parts": [
+      "windscreen"
+    ],
+    "material": [
+      "van_black",
+      "van_glass",
+      "van_rubber",
+      "van_shade",
+      "van_tint"
+    ],
+    "mounts": [
+      {
+        "on": "angkot",
+        "position": [
+          -0.0,
+          0.86458,
+          1.69647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 13498,
+    "triangles_lod2": 3692,
+    "folder": "assets/parts/angkot_windscreen",
+    "files": {
+      "angkot_windscreen.glb": 551736,
+      "angkot_windscreen_lod1.glb": 411412,
+      "angkot_windscreen_lod2.glb": 139128
     }
   },
   {
