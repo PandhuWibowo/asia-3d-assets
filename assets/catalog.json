@@ -13252,6 +13252,18 @@
       "intercity_bus_door.glb": 2334884,
       "intercity_bus_door_lod1.glb": 837268,
       "intercity_bus_door_lod2.glb": 289600
+    },
+    "hero": {
+      "triangles": 518969,
+      "release": "hero-2",
+      "files": {
+        "8k": 61970412,
+        "4k": 34902416,
+        "2k": 27304796,
+        "1k": 24856624
+      },
+      "web": 798952,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_door_hero_{size}.glb"
     }
   },
   {
@@ -13299,6 +13311,18 @@
       "intercity_bus_engine_door.glb": 1054724,
       "intercity_bus_engine_door_lod1.glb": 458940,
       "intercity_bus_engine_door_lod2.glb": 146820
+    },
+    "hero": {
+      "triangles": 325051,
+      "release": "hero-2",
+      "files": {
+        "8k": 45996752,
+        "4k": 22909816,
+        "2k": 17125280,
+        "1k": 15486612
+      },
+      "web": 402880,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_engine_door_hero_{size}.glb"
     }
   },
   {
@@ -14174,6 +14198,18 @@
       "intercity_bus_seat_pair.glb": 3010288,
       "intercity_bus_seat_pair_lod1.glb": 1103964,
       "intercity_bus_seat_pair_lod2.glb": 455876
+    },
+    "hero": {
+      "triangles": 1035478,
+      "release": "hero-2",
+      "files": {
+        "8k": 114533912,
+        "4k": 62020140,
+        "2k": 47778448,
+        "1k": 44233744
+      },
+      "web": 1713196,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_seat_pair_hero_{size}.glb"
     }
   },
   {
