@@ -2267,6 +2267,18 @@
     "folder": "assets/characters/doctor",
     "files": {
       "doctor.glb": 9202172
+    },
+    "hero": {
+      "triangles": 1181597,
+      "release": "hero-2",
+      "files": {
+        "8k": 541541224,
+        "4k": 199661436,
+        "2k": 111643324,
+        "1k": 92179436
+      },
+      "web": 16860252,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/doctor_hero_{size}.glb"
     }
   },
   {
