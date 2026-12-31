@@ -222,7 +222,11 @@ def spread_out(f, chart, r, n, dense, least=0.):
     return np.concatenate(out)[:n]
 def combed(f, q, way, L, stand, k, r, bend=.6):
     """Hairs that start at places in the picture of the face and lie along `way` there: points in space from root to tip, and the same for every expression. L in millimetres, stand = how steeply they rise (0..1)."""
-    s = np.linspace(0, 1, k); Q = q[:, None] + unit(way)[:, None] * (s[None] * (L * np.sqrt(1 - stand ** 2))[:, None] / f.mm)[..., None]; held = f.on_skin(Q); up = (L * stand)[:, None] / 1000 * (s + bend * s * (1 - s)); P = f.at(f.V, held) + f.at(f.N, held) * (up + 2e-5)[..., None]; first = (held[0][:, 0], held[1][:, 0]); return P, unit(f.at(f.N, first)), {m: f.at(f.moved[m], held) for m in NAMES}
+    s = np.linspace(0, 1, k); Q = q[:, None] + unit(way)[:, None] * (s[None] * (L * np.sqrt(1 - stand ** 2))[:, None] / f.mm)[..., None]; held = f.on_skin(Q); up = (L * stand)[:, None] / 1000 * (s + bend * s * (1 - s)); P = f.at(f.V, held) + f.at(f.N, held) * (up + 2e-5)[..., None]; first = (held[0][:, 0], held[1][:, 0]); N, D = unit(f.at(f.N, first)), {m: f.at(f.moved[m], held) for m in NAMES}
+    lost = np.linalg.norm(np.diff(P, axis=1), axis=2).max(1) * 1000 > 1.5 * L / (len(s) - 1) + 1.5  # the tip fell beside the picture and landed elsewhere on the head: such a hair stands straight up
+    P[lost] = P[lost, :1] + N[lost, None] * (L[lost, None] * s * .0004)[..., None]
+    for d in D.values(): d[lost] = d[lost, :1]
+    return P, N, D
 def down(f, look, r, chart):
     """The short, thin, pale hairs that stand all over a face, on the neck, and on the ears."""
     def dense(a, v, k, q):
