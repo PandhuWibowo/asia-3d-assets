@@ -56,7 +56,9 @@ function build(e, f) {
   const stand = Object.fromEntries(Object.entries(bones).map(([n, b]) => [n, b.quaternion.clone()])); return { id: e.id, f, node, model, bones, stand, code: '' }
 }
 function drop(t) { for (const o of [...live.values()]) if (o !== t && holder(o.node.parent) === t) o.node.removeFromParent(); t.node.removeFromParent(); t.model.traverse(m => { if (m.isMesh) for (const x of [m.material].flat()) x.dispose(); if (m.isSkinnedMesh) m.skeleton.dispose() }); live.delete(t.id) }
-const mount = (a, spot) => { const m = a.mounts.find(m => (m.spot ?? '') === spot) ?? a.mounts[0]; return new THREE.Matrix4().compose(new V3(...m.position), new THREE.Quaternion(...m.rotation), new V3(...(m.scale ?? [1, 1, 1]))) }
+/** What two spare parts both belong to. A part can fit several vehicles, each time in another place. */
+const shared = (a, b) => a.mounts.find(m => b.mounts.some(o => o.on === m.on))?.on
+const mount = (a, spot, of) => { const here = a.mounts.filter(m => m.on === of), m = [...here, ...a.mounts].find(m => (m.spot ?? '') === spot) ?? here[0] ?? a.mounts[0]; return new THREE.Matrix4().compose(new V3(...m.position), new THREE.Quaternion(...m.rotation), new V3(...(m.scale ?? [1, 1, 1]))) }
 /** Puts a model where its entry says: on the ground, or into its place on another one. */
 function settle(e) {
   const t = live.get(e.id), n = t.node, on = e.on && live.get(e.on), put = (parent, m) => { parent.add(n); m.decompose(n.position, n.quaternion, n.scale) }; n.scale.setScalar(1); for (const b in t.bones) t.bones[b].quaternion.copy(t.stand[b])
@@ -65,7 +67,7 @@ function settle(e) {
   else if (e.slot.startsWith('seat')) { on.node.add(n); sit(n, t.bones, t.f.rest, SEATS[on.name][+e.slot.slice(4)]) }
   else if (e.slot === 'helmet') put(on.bones.head ?? on.node, helmet(on.f.rest.head?.at ?? new THREE.Matrix4()))
   else if (e.slot === 'jacket') { put(on.node, new THREE.Matrix4()); for (const b in t.bones) if (on.bones[b]) { t.bones[b].quaternion.copy(on.bones[b].quaternion); t.bones[b].position.copy(on.bones[b].position) } }
-  else if (e.slot.startsWith('mount')) { const [, mine, theirs] = e.slot.split('.'); put(on.node, mount(byName.get(on.name), theirs ?? '').invert().multiply(mount(asset(e), mine ?? ''))) }
+  else if (e.slot.startsWith('mount')) { const [, mine, theirs] = e.slot.split('.'), a = byName.get(on.name), of = shared(a, asset(e)); put(on.node, mount(a, theirs ?? '', of).invert().multiply(mount(asset(e), mine ?? '', of))) }
   else { const { at, turn, size: s } = fixed[e.slot](on.name); on.node.add(n); n.position.set(...at); n.rotation.set(0, turn, 0); n.scale.setScalar(s) }
   t.name = e.name; n.updateWorldMatrix(true, true); t.model.traverse(m => { if (m.isSkinnedMesh) m.boundingBox = m.boundingSphere = null })
 }
@@ -155,7 +157,7 @@ function top(on, box, cat) {
 /** Where a model goes on the chosen one: {on, slot, title}, or null. Spare parts of the same thing find their places among each other. */
 function fits(a, e = chosen()) {
   if (!e) return null; const on = asset(e), taken = now.list.filter(o => o.on === e.id).map(o => o.slot)
-  if (a.mounts && on.mounts && a !== on && !a.inside?.includes(on.name) && !on.inside?.includes(a.name)) { if (!a.mounts.some(m => on.mounts.some(o => o.on === m.on))) return null; const root = base(e), r = asset(root), kin = family(root), theirs = r.mounts?.[0].spot; if (!r.mounts || kin.some(o => a.inside?.includes(o.name))) return null; const free = a.mounts.find(m => !kin.some(o => o.name === a.name && ((o.slot ?? '').split('.')[1] ?? '') === (m.spot ?? ''))); return free && root.name !== a.name ? { on: root.id, slot: ['mount', free.spot ?? '', theirs ?? ''].join('.').replace(/\.+$/, ''), title: free.spot ? `${free.spot[0].toUpperCase()}${free.spot.slice(1)} place` : 'In its place' } : null }
+  if (a.mounts && on.mounts && a !== on && !a.inside?.includes(on.name) && !on.inside?.includes(a.name)) { if (!shared(on, a)) return null; const root = base(e), r = asset(root), kin = family(root), of = r.mounts && shared(r, a); if (!of || kin.some(o => a.inside?.includes(o.name))) return null; const theirs = r.mounts.find(m => m.on === of).spot, free = a.mounts.find(m => m.on === of && !kin.some(o => o.name === a.name && ((o.slot ?? '').split('.')[1] ?? '') === (m.spot ?? ''))); return free && root.name !== a.name ? { on: root.id, slot: ['mount', free.spot ?? '', theirs ?? ''].join('.').replace(/\.+$/, ''), title: free.spot ? `${free.spot[0].toUpperCase()}${free.spot.slice(1)} place` : 'In its place' } : null }
   const p = place(on, a, taken); if (p && !p.full) return { on: e.id, ...p }
   return e.on && !p ? fits(a, entry(e.on)) : null
 }
@@ -176,8 +178,8 @@ function gone(e) {
 /** The spare parts that make up a whole thing. First the largest one that stands in it the way it stands alone, like a frame: all others hang on that one. */
 const upright = a => new V3(0, 1, 0).applyQuaternion(new THREE.Quaternion(...a.mounts[0].rotation)).y > .999, spares = name => data.assets.filter(a => !a.inside && a.mounts?.some(m => m.on === name)).sort((p, q) => upright(q) - upright(p) || q.size[0] * q.size[1] * q.size[2] - p.size[0] * p.size[1] * p.size[2])
 function apart(e) {
-  const [frame_, ...rest] = spares(e.name), m = new THREE.Matrix4().compose(new V3(e.x, e.y, e.z), new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), e.turn * RAD), new V3(1, 1, 1)).multiply(mount(frame_, '')), p = new V3(), q = new THREE.Quaternion(); m.decompose(p, q, new V3()); const f = new V3(0, 0, 1).applyQuaternion(q), id = serial++
-  const list = [{ id, name: frame_.name, x: p.x, y: p.y, z: p.z, turn: (Math.atan2(f.x, f.z) / RAD + 360) % 360, code: e.code }, ...rest.flatMap(a => a.mounts.map(m => ({ id: serial++, name: a.name, x: 0, y: 0, z: 0, turn: 0, code: e.code, on: id, slot: ['mount', m.spot ?? ''].join('.').replace(/\.$/, '') })))]; go([...now.list.filter(o => o.id !== e.id && o.on !== e.id), ...list], { pick: id })
+  const [frame_, ...rest] = spares(e.name), m = new THREE.Matrix4().compose(new V3(e.x, e.y, e.z), new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), e.turn * RAD), new V3(1, 1, 1)).multiply(mount(frame_, '', e.name)), p = new V3(), q = new THREE.Quaternion(); m.decompose(p, q, new V3()); const f = new V3(0, 0, 1).applyQuaternion(q), id = serial++
+  const list = [{ id, name: frame_.name, x: p.x, y: p.y, z: p.z, turn: (Math.atan2(f.x, f.z) / RAD + 360) % 360, code: e.code }, ...rest.flatMap(a => a.mounts.filter(m => m.on === e.name).map(m => ({ id: serial++, name: a.name, x: 0, y: 0, z: 0, turn: 0, code: e.code, on: id, slot: ['mount', m.spot ?? ''].join('.').replace(/\.$/, '') })))]; go([...now.list.filter(o => o.id !== e.id && o.on !== e.id), ...list], { pick: id })
 }
 /** Lays a thing and all its spare parts out on the ground, in rows, with the tall ones behind. */
 const kit = e => family(base(e)).filter(o => asset(o).mounts)

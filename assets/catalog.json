@@ -8447,7 +8447,7 @@
       "width": 0.873,
       "height": 1.361
     },
-    "triangles": 65014,
+    "triangles": 66938,
     "parts": [
       "door"
     ],
@@ -8486,7 +8486,7 @@
     "triangles_lod2": 7404,
     "folder": "assets/parts/angkot_door_sliding",
     "files": {
-      "angkot_door_sliding.glb": 1906880,
+      "angkot_door_sliding.glb": 1956952,
       "angkot_door_sliding_lod1.glb": 840360,
       "angkot_door_sliding_lod2.glb": 294396
     }
