@@ -14692,6 +14692,18 @@
       "intercity_bus_windscreen.glb": 1319152,
       "intercity_bus_windscreen_lod1.glb": 843648,
       "intercity_bus_windscreen_lod2.glb": 124288
+    },
+    "hero": {
+      "triangles": 271267,
+      "release": "hero-2",
+      "files": {
+        "8k": 41525628,
+        "4k": 18979408,
+        "2k": 13118236,
+        "1k": 11524704
+      },
+      "web": 521532,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_windscreen_hero_{size}.glb"
     }
   },
   {

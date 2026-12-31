@@ -1,6 +1,6 @@
 # Catalog
 
-349 models in 17 categories, all of them GLB files at real size. 303 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 304 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 110 | 94 |
+| [Parts](#parts) | 110 | 95 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **349** | **303** |
+| **Total** | **349** | **304** |
 
 ## Buildings
 
@@ -343,7 +343,7 @@
 | <img src="assets/parts/intercity_bus_window_corner/preview.png" width="220"> | Intercity bus corner window | 11,358 | [intercity_bus_window_corner.glb](assets/parts/intercity_bus_window_corner/intercity_bus_window_corner.glb) (0.3 MB) |
 | <img src="assets/parts/intercity_bus_window_driver/preview.png" width="220"> | Intercity bus driver window | 39,084 | [intercity_bus_window_driver.glb](assets/parts/intercity_bus_window_driver/intercity_bus_window_driver.glb) (1.1 MB) |
 | <img src="assets/parts/intercity_bus_window_rear/preview.png" width="220"> | Intercity bus rear window | 14,620 | [intercity_bus_window_rear.glb](assets/parts/intercity_bus_window_rear/intercity_bus_window_rear.glb) (0.4 MB) |
-| <img src="assets/parts/intercity_bus_windscreen/preview.png" width="220"> | Intercity bus windscreen | 48,400 | [intercity_bus_windscreen.glb](assets/parts/intercity_bus_windscreen/intercity_bus_windscreen.glb) (1.3 MB) |
+| <img src="assets/parts/intercity_bus_windscreen/preview.png" width="220"> | Intercity bus windscreen | 48,400 | [intercity_bus_windscreen.glb](assets/parts/intercity_bus_windscreen/intercity_bus_windscreen.glb) (1.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_windscreen_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_windscreen_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_windscreen_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_windscreen_hero_1k.glb) |
 | <img src="assets/parts/motorcycle_brake_caliper/preview.png" width="220"> | Motorcycle brake caliper | 4,948 | [motorcycle_brake_caliper.glb](assets/parts/motorcycle_brake_caliper/motorcycle_brake_caliper.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_caliper_hero_1k.glb) |
 | <img src="assets/parts/motorcycle_brake_disc/preview.png" width="220"> | Motorcycle brake disc | 5,720 | [motorcycle_brake_disc.glb](assets/parts/motorcycle_brake_disc/motorcycle_brake_disc.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_brake_disc_hero_1k.glb) |
 | <img src="assets/parts/motorcycle_carburettor/preview.png" width="220"> | Carburettor | 5,112 | [motorcycle_carburettor.glb](assets/parts/motorcycle_carburettor/motorcycle_carburettor.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_carburettor_hero_1k.glb) |
