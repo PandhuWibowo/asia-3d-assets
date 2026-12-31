@@ -1,0 +1,40 @@
+{
+  "name": "city_bus_windscreen",
+  "title": "City bus windscreen",
+  "category": "parts",
+  "style": "Laminated glass around both corners, with printed edge, shaded band, and two long wipers",
+  "size_m": {
+    "length": 0.624,
+    "width": 2.51,
+    "height": 1.646
+  },
+  "triangles": 47164,
+  "parts": [
+    "windscreen"
+  ],
+  "material": [
+    "bus_clear",
+    "bus_dark",
+    "bus_print",
+    "bus_tint",
+    "van_rubber"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        0.0,
+        0.89503,
+        5.88995
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 32356,
+  "triangles_lod2": 2862
+}

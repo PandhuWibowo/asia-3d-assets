@@ -1,0 +1,40 @@
+{
+  "name": "city_bus_handrails",
+  "title": "City bus handrails",
+  "category": "parts",
+  "style": "Yellow posts and rails with hanging straps, panels at the doors, and the pane behind the driver",
+  "size_m": {
+    "length": 9.916,
+    "width": 2.386,
+    "height": 2.637
+  },
+  "triangles": 46580,
+  "parts": [
+    "handrails"
+  ],
+  "material": [
+    "bus_dark",
+    "bus_glass",
+    "bus_lining",
+    "bus_rail",
+    "bus_strap"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        0.003,
+        0.42189,
+        -0.5825
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 20776,
+  "triangles_lod2": 14388
+}

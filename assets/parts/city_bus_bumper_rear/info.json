@@ -1,0 +1,41 @@
+{
+  "name": "city_bus_bumper_rear",
+  "title": "City bus rear bumper",
+  "category": "parts",
+  "style": "Moulded bumper around both corners, with the number plate",
+  "size_m": {
+    "length": 0.383,
+    "width": 2.535,
+    "height": 0.191
+  },
+  "triangles": 3518,
+  "parts": [
+    "bumper"
+  ],
+  "material": [
+    "bolt",
+    "bus_black",
+    "bus_dark",
+    "bus_grey",
+    "van_ink",
+    "van_yellow"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        0.0,
+        0.285,
+        -5.89473
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 2132,
+  "triangles_lod2": 498
+}

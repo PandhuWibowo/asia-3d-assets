@@ -1,0 +1,39 @@
+{
+  "name": "city_bus_window_driver",
+  "title": "City bus driver window",
+  "category": "parts",
+  "style": "Tinted pane with a small sliding window for the driver",
+  "size_m": {
+    "length": 0.051,
+    "width": 1.957,
+    "height": 1.325
+  },
+  "triangles": 40240,
+  "parts": [
+    "window"
+  ],
+  "material": [
+    "bus_dark",
+    "bus_glass",
+    "bus_print",
+    "van_rubber"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        -1.2304,
+        1.22225,
+        4.6631
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 15315,
+  "triangles_lod2": 2226
+}

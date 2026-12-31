@@ -10534,6 +10534,179 @@
     }
   },
   {
+    "name": "bus_air_conditioner",
+    "title": "Bus air conditioner",
+    "category": "parts",
+    "style": "Roof unit with a moulded cover, two fans under grids, and slats along its sides",
+    "size_m": {
+      "length": 2.901,
+      "width": 1.7,
+      "height": 0.221
+    },
+    "triangles": 35904,
+    "parts": [
+      "air_conditioner"
+    ],
+    "material": [
+      "bolt",
+      "bus_dark",
+      "bus_grey",
+      "bus_under",
+      "bus_white"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          -0.0,
+          3.09893,
+          0.6
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 12748,
+    "triangles_lod2": 3666,
+    "folder": "assets/parts/bus_air_conditioner",
+    "files": {
+      "bus_air_conditioner.glb": 1448704,
+      "bus_air_conditioner_lod1.glb": 672732,
+      "bus_air_conditioner_lod2.glb": 220684
+    }
+  },
+  {
+    "name": "bus_seat_driver",
+    "title": "Bus driver seat",
+    "category": "parts",
+    "style": "High cloth seat with headrest and belt on an air-sprung base with bellows",
+    "size_m": {
+      "length": 0.69,
+      "width": 0.568,
+      "height": 1.328
+    },
+    "triangles": 50870,
+    "parts": [
+      "seat"
+    ],
+    "material": [
+      "bolt",
+      "bus_button",
+      "bus_cloth",
+      "bus_dark",
+      "bus_frame",
+      "bus_strap",
+      "van_piping",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          -0.62289,
+          0.424,
+          4.59502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "position": [
+          -0.62289,
+          0.954,
+          4.59502
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 17978,
+    "triangles_lod2": 6034,
+    "folder": "assets/parts/bus_seat_driver",
+    "files": {
+      "bus_seat_driver.glb": 1364752,
+      "bus_seat_driver_lod1.glb": 556000,
+      "bus_seat_driver_lod2.glb": 221328
+    }
+  },
+  {
+    "name": "bus_steering_wheel",
+    "title": "Bus steering wheel",
+    "category": "parts",
+    "style": "Large four-spoke wheel that turns, on its column with stalks and ignition lock",
+    "size_m": {
+      "length": 0.573,
+      "width": 0.492,
+      "height": 0.834
+    },
+    "triangles": 13444,
+    "parts": [
+      "column",
+      "wheel"
+    ],
+    "material": [
+      "bus_dark",
+      "bus_frame",
+      "van_grip",
+      "van_key",
+      "van_plastic",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          -0.62,
+          0.39844,
+          5.12152
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "on": "intercity_bus",
+        "position": [
+          -0.62,
+          0.92844,
+          5.12152
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 4836,
+    "triangles_lod2": 1754,
+    "folder": "assets/parts/bus_steering_wheel",
+    "files": {
+      "bus_steering_wheel.glb": 416680,
+      "bus_steering_wheel_lod1.glb": 192344,
+      "bus_steering_wheel_lod2.glb": 95924
+    }
+  },
+  {
     "name": "bus_tyre",
     "title": "Bus tyre",
     "category": "parts",
@@ -10851,6 +11024,1393 @@
       },
       "web": 2698332,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_{size}.glb"
+    }
+  },
+  {
+    "name": "city_bus_body",
+    "title": "City bus body",
+    "category": "parts",
+    "style": "Bare body of a low-floor bus with roof, hatches, lining, floor, and engine platform, without doors, seats, and opening windows",
+    "size_m": {
+      "length": 12.214,
+      "width": 2.525,
+      "height": 2.866
+    },
+    "triangles": 464644,
+    "parts": [
+      "body"
+    ],
+    "material": [
+      "bus_black",
+      "bus_dark",
+      "bus_floor",
+      "bus_glass",
+      "bus_green",
+      "bus_grey",
+      "bus_lining",
+      "bus_orange",
+      "bus_print",
+      "bus_rail",
+      "bus_under",
+      "bus_white",
+      "bus_yellow",
+      "orange",
+      "van_alloy",
+      "van_rubber"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          0.0,
+          0.2992,
+          0.05959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 162698,
+    "triangles_lod2": 25617,
+    "folder": "assets/parts/city_bus_body",
+    "files": {
+      "city_bus_body.glb": 13579208,
+      "city_bus_body_lod1.glb": 4749956,
+      "city_bus_body_lod2.glb": 984968
+    }
+  },
+  {
+    "name": "city_bus_bumper_front",
+    "title": "City bus front bumper",
+    "category": "parts",
+    "style": "Moulded bumper around both corners, with the number plate",
+    "size_m": {
+      "length": 0.534,
+      "width": 2.557,
+      "height": 0.227
+    },
+    "triangles": 3518,
+    "parts": [
+      "bumper"
+    ],
+    "material": [
+      "bolt",
+      "bus_black",
+      "bus_dark",
+      "bus_grey",
+      "van_ink",
+      "van_yellow"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          -0.0,
+          0.285,
+          5.93072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 2132,
+    "triangles_lod2": 498,
+    "folder": "assets/parts/city_bus_bumper_front",
+    "files": {
+      "city_bus_bumper_front.glb": 146836,
+      "city_bus_bumper_front_lod1.glb": 99008,
+      "city_bus_bumper_front_lod2.glb": 29176
+    }
+  },
+  {
+    "name": "city_bus_bumper_rear",
+    "title": "City bus rear bumper",
+    "category": "parts",
+    "style": "Moulded bumper around both corners, with the number plate",
+    "size_m": {
+      "length": 0.383,
+      "width": 2.535,
+      "height": 0.191
+    },
+    "triangles": 3518,
+    "parts": [
+      "bumper"
+    ],
+    "material": [
+      "bolt",
+      "bus_black",
+      "bus_dark",
+      "bus_grey",
+      "van_ink",
+      "van_yellow"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          0.0,
+          0.285,
+          -5.89473
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 2132,
+    "triangles_lod2": 498,
+    "folder": "assets/parts/city_bus_bumper_rear",
+    "files": {
+      "city_bus_bumper_rear.glb": 147024,
+      "city_bus_bumper_rear_lod1.glb": 98688,
+      "city_bus_bumper_rear_lod2.glb": 28820
+    }
+  },
+  {
+    "name": "city_bus_chassis",
+    "title": "City bus chassis",
+    "category": "parts",
+    "style": "Frame below a low floor, axles on air springs with disc brakes, engine, gearbox, radiator, tanks, and exhaust",
+    "size_m": {
+      "length": 11.482,
+      "width": 2.35,
+      "height": 0.71
+    },
+    "triangles": 157454,
+    "parts": [
+      "chassis"
+    ],
+    "material": [
+      "bolt",
+      "bus_air",
+      "bus_cast",
+      "bus_core",
+      "bus_dark",
+      "bus_engine",
+      "bus_filter",
+      "bus_hose",
+      "bus_paint",
+      "bus_pipe",
+      "bus_tank",
+      "van_key",
+      "van_plastic",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          0.0,
+          0.1951,
+          -0.03107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 68354,
+    "triangles_lod2": 25940,
+    "folder": "assets/parts/city_bus_chassis",
+    "files": {
+      "city_bus_chassis.glb": 5398832,
+      "city_bus_chassis_lod1.glb": 2899424,
+      "city_bus_chassis_lod2.glb": 1321752
+    }
+  },
+  {
+    "name": "city_bus_dashboard",
+    "title": "City bus dashboard",
+    "category": "parts",
+    "style": "Desk of the driver with dials, switches, door buttons, radio, microphone, parking brake, and pedals",
+    "size_m": {
+      "length": 0.874,
+      "width": 2.26,
+      "height": 0.83
+    },
+    "triangles": 43552,
+    "parts": [
+      "dashboard"
+    ],
+    "material": [
+      "bus_button",
+      "bus_dark",
+      "bus_dash",
+      "bus_frame",
+      "bus_go",
+      "glass_meter",
+      "van_dash",
+      "van_dial",
+      "van_face",
+      "van_needle",
+      "van_plastic",
+      "van_rubber",
+      "van_steel",
+      "van_white"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          0.0,
+          0.42491,
+          5.66525
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 14714,
+    "triangles_lod2": 5396,
+    "folder": "assets/parts/city_bus_dashboard",
+    "files": {
+      "city_bus_dashboard.glb": 1361344,
+      "city_bus_dashboard_lod1.glb": 582984,
+      "city_bus_dashboard_lod2.glb": 269820
+    }
+  },
+  {
+    "name": "city_bus_door_front",
+    "title": "City bus front door",
+    "category": "parts",
+    "style": "Two glazed leaves that turn on posts, with rubber where they meet and a yellow handle on each",
+    "size_m": {
+      "length": 0.116,
+      "width": 1.161,
+      "height": 2.184
+    },
+    "triangles": 71742,
+    "parts": [
+      "leaf_front",
+      "leaf_rear"
+    ],
+    "material": [
+      "bus_black",
+      "bus_dark",
+      "bus_glass",
+      "bus_grey",
+      "bus_rail",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          1.19033,
+          0.34206,
+          4.98674
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 24310,
+    "triangles_lod2": 7128,
+    "folder": "assets/parts/city_bus_door_front",
+    "files": {
+      "city_bus_door_front.glb": 2210036,
+      "city_bus_door_front_lod1.glb": 831368,
+      "city_bus_door_front_lod2.glb": 301960
+    }
+  },
+  {
+    "name": "city_bus_door_middle",
+    "title": "City bus middle door",
+    "category": "parts",
+    "style": "Two wide glazed leaves that turn on posts, with rubber where they meet and a yellow handle on each",
+    "size_m": {
+      "length": 0.116,
+      "width": 1.338,
+      "height": 2.184
+    },
+    "triangles": 100749,
+    "parts": [
+      "leaf_front",
+      "leaf_rear"
+    ],
+    "material": [
+      "bus_black",
+      "bus_dark",
+      "bus_glass",
+      "bus_grey",
+      "bus_rail",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          1.19033,
+          0.34206,
+          0.09954
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 24318,
+    "triangles_lod2": 7234,
+    "folder": "assets/parts/city_bus_door_middle",
+    "files": {
+      "city_bus_door_middle.glb": 2851072,
+      "city_bus_door_middle_lod1.glb": 807628,
+      "city_bus_door_middle_lod2.glb": 297976
+    }
+  },
+  {
+    "name": "city_bus_engine_door",
+    "title": "City bus engine door",
+    "category": "parts",
+    "style": "Rear lid with two fields of slats, latch, hinges, and gas struts",
+    "size_m": {
+      "length": 0.133,
+      "width": 1.848,
+      "height": 1.218
+    },
+    "triangles": 34180,
+    "parts": [
+      "engine_door"
+    ],
+    "material": [
+      "bus_dark",
+      "bus_under",
+      "bus_white",
+      "bus_yellow",
+      "van_alloy",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          -0.0,
+          0.64423,
+          -6.00372
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 13072,
+    "triangles_lod2": 3182,
+    "folder": "assets/parts/city_bus_engine_door",
+    "files": {
+      "city_bus_engine_door.glb": 1045548,
+      "city_bus_engine_door_lod1.glb": 445716,
+      "city_bus_engine_door_lod2.glb": 145412
+    }
+  },
+  {
+    "name": "city_bus_handrails",
+    "title": "City bus handrails",
+    "category": "parts",
+    "style": "Yellow posts and rails with hanging straps, panels at the doors, and the pane behind the driver",
+    "size_m": {
+      "length": 9.916,
+      "width": 2.386,
+      "height": 2.637
+    },
+    "triangles": 46580,
+    "parts": [
+      "handrails"
+    ],
+    "material": [
+      "bus_dark",
+      "bus_glass",
+      "bus_lining",
+      "bus_rail",
+      "bus_strap"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          0.003,
+          0.42189,
+          -0.5825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 20776,
+    "triangles_lod2": 14388,
+    "folder": "assets/parts/city_bus_handrails",
+    "files": {
+      "city_bus_handrails.glb": 2017236,
+      "city_bus_handrails_lod1.glb": 1016176,
+      "city_bus_handrails_lod2.glb": 748648
+    }
+  },
+  {
+    "name": "city_bus_headlight",
+    "title": "City bus headlight",
+    "category": "parts",
+    "style": "Two square reflectors and an indicator behind one clear lens; mirror it for the right side",
+    "size_m": {
+      "length": 0.41,
+      "width": 0.547,
+      "height": 0.273
+    },
+    "triangles": 49468,
+    "parts": [
+      "headlight"
+    ],
+    "material": [
+      "bus_bulb",
+      "bus_dark",
+      "glass_lamp",
+      "lamp_chrome",
+      "orange",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "spot": "left",
+        "position": [
+          0.97903,
+          0.57867,
+          5.90203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right",
+        "position": [
+          -0.97903,
+          0.57867,
+          5.90203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 8565,
+    "triangles_lod2": 1761,
+    "folder": "assets/parts/city_bus_headlight",
+    "files": {
+      "city_bus_headlight.glb": 1359596,
+      "city_bus_headlight_lod1.glb": 289236,
+      "city_bus_headlight_lod2.glb": 85864
+    }
+  },
+  {
+    "name": "city_bus_mirror",
+    "title": "City bus mirror",
+    "category": "parts",
+    "style": "Large mirror with a wide-angle pane below, on a bent arm; mirror it for the right side",
+    "size_m": {
+      "length": 0.289,
+      "width": 0.576,
+      "height": 0.904
+    },
+    "triangles": 11222,
+    "parts": [
+      "mirror"
+    ],
+    "material": [
+      "bolt",
+      "bus_black",
+      "bus_dark",
+      "mirror",
+      "van_key"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "spot": "left",
+        "position": [
+          1.36954,
+          1.7529,
+          5.96532
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right",
+        "position": [
+          -1.36954,
+          1.7529,
+          5.96532
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 3804,
+    "triangles_lod2": 1252,
+    "folder": "assets/parts/city_bus_mirror",
+    "files": {
+      "city_bus_mirror.glb": 327388,
+      "city_bus_mirror_lod1.glb": 156952,
+      "city_bus_mirror_lod2.glb": 58256
+    }
+  },
+  {
+    "name": "city_bus_seat_pair",
+    "title": "City bus double seat",
+    "category": "parts",
+    "style": "Two moulded shells with cloth cushions on a steel frame, with a yellow handle on the backrest",
+    "size_m": {
+      "length": 0.573,
+      "width": 0.918,
+      "height": 1.099
+    },
+    "triangles": 50952,
+    "parts": [
+      "seats"
+    ],
+    "material": [
+      "bolt",
+      "bus_frame",
+      "bus_rail",
+      "bus_seat",
+      "bus_seatred",
+      "bus_shell",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "spot": "right_1",
+        "position": [
+          -0.74187,
+          0.42,
+          2.0864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_2",
+        "position": [
+          -0.74187,
+          0.42,
+          1.3064
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_3",
+        "position": [
+          -0.74187,
+          0.42,
+          0.5264
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_4",
+        "position": [
+          -0.74187,
+          0.42,
+          -0.2536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_5",
+        "position": [
+          -0.74187,
+          0.42,
+          -1.0336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_6",
+        "position": [
+          -0.74187,
+          0.42,
+          -1.8136
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_7",
+        "position": [
+          -0.74187,
+          0.42,
+          -3.9936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_8",
+        "position": [
+          -0.74187,
+          0.96,
+          -4.9236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_9",
+        "position": [
+          -0.74187,
+          0.96,
+          -5.5036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "left_1",
+        "position": [
+          0.74187,
+          0.42,
+          2.0864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "left_2",
+        "position": [
+          0.74187,
+          0.42,
+          1.3364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "left_3",
+        "position": [
+          0.74187,
+          0.42,
+          -1.0936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "left_4",
+        "position": [
+          0.74187,
+          0.42,
+          -1.8336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "left_5",
+        "position": [
+          0.74187,
+          0.42,
+          -3.9936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "left_6",
+        "position": [
+          0.74187,
+          0.96,
+          -4.9236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "left_7",
+        "position": [
+          0.74187,
+          0.96,
+          -5.5036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 4990,
+    "triangles_lod2": 1968,
+    "folder": "assets/parts/city_bus_seat_pair",
+    "files": {
+      "city_bus_seat_pair.glb": 1475780,
+      "city_bus_seat_pair_lod1.glb": 223000,
+      "city_bus_seat_pair_lod2.glb": 109084
+    }
+  },
+  {
+    "name": "city_bus_sign",
+    "title": "City bus destination sign",
+    "category": "parts",
+    "style": "Board with amber lamps behind a dark pane; it reads 01 PASAR-TERMINAL",
+    "size_m": {
+      "length": 0.137,
+      "width": 1.754,
+      "height": 0.236
+    },
+    "triangles": 30264,
+    "parts": [
+      "sign"
+    ],
+    "material": [
+      "bus_board",
+      "bus_grey",
+      "bus_led",
+      "bus_print",
+      "bus_smoke",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          0.0,
+          2.54542,
+          5.98746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 14026,
+    "triangles_lod2": 1094,
+    "folder": "assets/parts/city_bus_sign",
+    "files": {
+      "city_bus_sign.glb": 1470592,
+      "city_bus_sign_lod1.glb": 399080,
+      "city_bus_sign_lod2.glb": 63104
+    }
+  },
+  {
+    "name": "city_bus_tail_light",
+    "title": "City bus tail light",
+    "category": "parts",
+    "style": "Two brake lights and an indicator on a dark base; mirror it for the right side",
+    "size_m": {
+      "length": 0.088,
+      "width": 0.302,
+      "height": 0.771
+    },
+    "triangles": 26904,
+    "parts": [
+      "tail_light"
+    ],
+    "material": [
+      "bolt",
+      "bus_dark",
+      "orange",
+      "red",
+      "van_rubber",
+      "van_steel"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "spot": "left",
+        "position": [
+          1.10662,
+          0.8374,
+          -5.95181
+        ],
+        "rotation": [
+          0.0,
+          0.948683,
+          0.0,
+          0.316228
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right",
+        "position": [
+          -1.10662,
+          0.8374,
+          -5.95181
+        ],
+        "rotation": [
+          -0.0,
+          -0.948683,
+          -0.0,
+          0.316228
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 4645,
+    "triangles_lod2": 1185,
+    "folder": "assets/parts/city_bus_tail_light",
+    "files": {
+      "city_bus_tail_light.glb": 787784,
+      "city_bus_tail_light_lod1.glb": 169328,
+      "city_bus_tail_light_lod2.glb": 62868
+    }
+  },
+  {
+    "name": "city_bus_window",
+    "title": "City bus side window",
+    "category": "parts",
+    "style": "Tinted pane, glued in, with a flap above that tilts inwards; mirror it for the left side",
+    "size_m": {
+      "length": 0.074,
+      "width": 1.745,
+      "height": 1.325
+    },
+    "triangles": 46692,
+    "parts": [
+      "window"
+    ],
+    "material": [
+      "bus_dark",
+      "bus_glass",
+      "bus_print",
+      "van_rubber"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "spot": "right_1",
+        "position": [
+          -1.21749,
+          1.22225,
+          2.82425
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_2",
+        "position": [
+          -1.21749,
+          1.22225,
+          1.07425
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_3",
+        "position": [
+          -1.21749,
+          1.22225,
+          -0.67575
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_4",
+        "position": [
+          -1.21749,
+          1.22225,
+          -2.42575
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right_5",
+        "position": [
+          -1.21749,
+          1.22225,
+          -4.17575
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "left_1",
+        "position": [
+          1.21749,
+          1.22225,
+          2.82425
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "left_2",
+        "position": [
+          1.21749,
+          1.22225,
+          -2.42575
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "left_3",
+        "position": [
+          1.21749,
+          1.22225,
+          -4.17575
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 16999,
+    "triangles_lod2": 2622,
+    "folder": "assets/parts/city_bus_window",
+    "files": {
+      "city_bus_window.glb": 1314716,
+      "city_bus_window_lod1.glb": 507804,
+      "city_bus_window_lod2.glb": 101240
+    }
+  },
+  {
+    "name": "city_bus_window_corner",
+    "title": "City bus corner window",
+    "category": "parts",
+    "style": "Tinted pane that bends around the rear corner; mirror it for the right side",
+    "size_m": {
+      "length": 0.212,
+      "width": 0.963,
+      "height": 1.325
+    },
+    "triangles": 12746,
+    "parts": [
+      "window"
+    ],
+    "material": [
+      "bus_glass",
+      "bus_print"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "spot": "left",
+        "position": [
+          1.14884,
+          1.22225,
+          -5.50711
+        ],
+        "rotation": [
+          0.0,
+          0.707107,
+          0.0,
+          0.707107
+        ]
+      },
+      {
+        "on": "city_bus",
+        "spot": "right",
+        "position": [
+          -1.14884,
+          1.22225,
+          -5.50711
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ],
+        "scale": [
+          -1,
+          1,
+          1
+        ]
+      }
+    ],
+    "triangles_lod1": 4500,
+    "triangles_lod2": 352,
+    "folder": "assets/parts/city_bus_window_corner",
+    "files": {
+      "city_bus_window_corner.glb": 343344,
+      "city_bus_window_corner_lod1.glb": 128484,
+      "city_bus_window_corner_lod2.glb": 15088
+    }
+  },
+  {
+    "name": "city_bus_window_driver",
+    "title": "City bus driver window",
+    "category": "parts",
+    "style": "Tinted pane with a small sliding window for the driver",
+    "size_m": {
+      "length": 0.051,
+      "width": 1.957,
+      "height": 1.325
+    },
+    "triangles": 40240,
+    "parts": [
+      "window"
+    ],
+    "material": [
+      "bus_dark",
+      "bus_glass",
+      "bus_print",
+      "van_rubber"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          -1.2304,
+          1.22225,
+          4.6631
+        ],
+        "rotation": [
+          0.0,
+          -0.707107,
+          0.0,
+          0.707107
+        ]
+      }
+    ],
+    "triangles_lod1": 15315,
+    "triangles_lod2": 2226,
+    "folder": "assets/parts/city_bus_window_driver",
+    "files": {
+      "city_bus_window_driver.glb": 1134940,
+      "city_bus_window_driver_lod1.glb": 452744,
+      "city_bus_window_driver_lod2.glb": 85880
+    }
+  },
+  {
+    "name": "city_bus_window_rear",
+    "title": "City bus rear window",
+    "category": "parts",
+    "style": "Curved tinted pane with a printed edge",
+    "size_m": {
+      "length": 0.094,
+      "width": 2.105,
+      "height": 0.442
+    },
+    "triangles": 13802,
+    "parts": [
+      "window"
+    ],
+    "material": [
+      "bus_glass",
+      "bus_print"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          0.0,
+          2.01734,
+          -5.96599
+        ],
+        "rotation": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "triangles_lod1": 4610,
+    "triangles_lod2": 346,
+    "folder": "assets/parts/city_bus_window_rear",
+    "files": {
+      "city_bus_window_rear.glb": 377084,
+      "city_bus_window_rear_lod1.glb": 132036,
+      "city_bus_window_rear_lod2.glb": 15004
+    }
+  },
+  {
+    "name": "city_bus_windscreen",
+    "title": "City bus windscreen",
+    "category": "parts",
+    "style": "Laminated glass around both corners, with printed edge, shaded band, and two long wipers",
+    "size_m": {
+      "length": 0.624,
+      "width": 2.51,
+      "height": 1.646
+    },
+    "triangles": 47164,
+    "parts": [
+      "windscreen"
+    ],
+    "material": [
+      "bus_clear",
+      "bus_dark",
+      "bus_print",
+      "bus_tint",
+      "van_rubber"
+    ],
+    "mounts": [
+      {
+        "on": "city_bus",
+        "position": [
+          0.0,
+          0.89503,
+          5.88995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ],
+    "triangles_lod1": 32356,
+    "triangles_lod2": 2862,
+    "folder": "assets/parts/city_bus_windscreen",
+    "files": {
+      "city_bus_windscreen.glb": 1285780,
+      "city_bus_windscreen_lod1.glb": 860724,
+      "city_bus_windscreen_lod2.glb": 123068
     }
   },
   {
@@ -12391,7 +13951,7 @@
       "width": 1.072,
       "height": 1.228
     },
-    "triangles": 136167,
+    "triangles": 136820,
     "parts": [
       "door",
       "glass",
@@ -12423,9 +13983,9 @@
         "on": "electric_suv",
         "spot": "left_front",
         "position": [
-          0.85788,
-          0.33596,
-          0.33979
+          0.85776,
+          0.33605,
+          0.34047
         ],
         "rotation": [
           0.0,
@@ -12438,9 +13998,9 @@
         "on": "electric_suv",
         "spot": "right_front",
         "position": [
-          -0.85788,
-          0.33596,
-          0.33979
+          -0.85776,
+          0.33605,
+          0.34047
         ],
         "rotation": [
           0.0,
@@ -12455,13 +14015,13 @@
         ]
       }
     ],
-    "triangles_lod1": 35320,
-    "triangles_lod2": 17835,
+    "triangles_lod1": 35756,
+    "triangles_lod2": 18064,
     "folder": "assets/parts/suv_door_front",
     "files": {
-      "suv_door_front.glb": 4192996,
-      "suv_door_front_lod1.glb": 1265388,
-      "suv_door_front_lod2.glb": 695888
+      "suv_door_front.glb": 4075796,
+      "suv_door_front_lod1.glb": 1278604,
+      "suv_door_front_lod2.glb": 701972
     }
   },
   {
@@ -12474,7 +14034,7 @@
       "width": 0.991,
       "height": 1.229
     },
-    "triangles": 108845,
+    "triangles": 107940,
     "parts": [
       "door",
       "glass",
@@ -12502,9 +14062,9 @@
         "on": "electric_suv",
         "spot": "left_rear",
         "position": [
-          0.76376,
-          0.33524,
-          -0.61515
+          0.76389,
+          0.33605,
+          -0.61481
         ],
         "rotation": [
           0.0,
@@ -12517,9 +14077,9 @@
         "on": "electric_suv",
         "spot": "right_rear",
         "position": [
-          -0.76376,
-          0.33524,
-          -0.61515
+          -0.76389,
+          0.33605,
+          -0.61481
         ],
         "rotation": [
           0.0,
@@ -12534,13 +14094,13 @@
         ]
       }
     ],
-    "triangles_lod1": 29180,
-    "triangles_lod2": 14980,
+    "triangles_lod1": 29362,
+    "triangles_lod2": 15010,
     "folder": "assets/parts/suv_door_rear",
     "files": {
-      "suv_door_rear.glb": 3292232,
-      "suv_door_rear_lod1.glb": 1016092,
-      "suv_door_rear_lod2.glb": 568924
+      "suv_door_rear.glb": 3186004,
+      "suv_door_rear_lod1.glb": 1022008,
+      "suv_door_rear_lod2.glb": 568592
     }
   },
   {

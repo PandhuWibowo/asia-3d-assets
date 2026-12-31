@@ -1,0 +1,41 @@
+{
+  "name": "city_bus_sign",
+  "title": "City bus destination sign",
+  "category": "parts",
+  "style": "Board with amber lamps behind a dark pane; it reads 01 PASAR-TERMINAL",
+  "size_m": {
+    "length": 0.137,
+    "width": 1.754,
+    "height": 0.236
+  },
+  "triangles": 30264,
+  "parts": [
+    "sign"
+  ],
+  "material": [
+    "bus_board",
+    "bus_grey",
+    "bus_led",
+    "bus_print",
+    "bus_smoke",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        0.0,
+        2.54542,
+        5.98746
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 14026,
+  "triangles_lod2": 1094
+}

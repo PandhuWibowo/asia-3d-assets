@@ -1,6 +1,6 @@
 """The bare body of the city bus as a spare part: painted sheet with all openings, folded edges, roof with its hatches, lining, floor with the boxes over the wheels, and the cover over the engine."""
 from busshape import *
-ROWS = (.62, .70, .955, 1.22); NAME = [("LINTARAYA", U(1.70), .865, .200), ("LINTARAYA", -U(1.70), .865, .200)]; DOTS = [(-3.90, "bus_green"), (-4.24, "bus_yellow"), (-4.58, "bus_orange")]
+ROWS = (.62, .70, .955, 1.22); NAME = [("LINTARAYA", NAME_AT, .865, .200), ("LINTARAYA", -NAME_AT, .865, .200)]; DOTS = [(-3.90, "bus_green"), (-4.24, "bus_yellow"), (-4.58, "bus_orange")]
 def livery(p):
     """The paint as marks: green below, a yellow band, black around the windows, the name, and three dots."""
     band = lambda a, b: Flat(lambda u, z: np.maximum(a - z, z - b), (-99, a), (99, b)); out = [(band(-1, .62), "bus_green"), (band(.62, .70), "bus_yellow")]
@@ -72,5 +72,5 @@ def small_lamps():
 def panes(): return bag(*(bonded(glass(a, b, k)) for k, a, b in FIXED))
 def bonded(g, vent=None, r=.030, deep=-.0048, step=0.):
     """A pane that is glued onto the skin, with the black print along its edge that hides the glue."""
-    f = poly(g, r); p = Skin(f.lo[0] - .01, f.hi[0] + .01, f.lo[1] - .01, f.hi[1] + .01, deep); clear = f.grow(-.052); edge = Flat(lambda u, z: -clear(u, z), f.lo, f.hi); edge.fine = .010; return panel(p, "bus_glass", p.inside(f)[0], holes=p.inside(vent) if vent else (), marks=[(p.inside(edge)[0], "bus_print")], thick=.0056, turn=(.0010, .0050), h=pick(.045, .065, .055, .040), fine=pick(.010, .024, .020, .018), back=True)
+    f = poly(g, r); p = Skin(f.lo[0] - .01, f.hi[0] + .01, f.lo[1] - .01, f.hi[1] + .01, deep); clear = f.grow(-.052); edge = Flat(lambda u, z: -clear(u, z), f.lo, f.hi); edge.fine = pick(.010, .010, .036); return panel(p, "bus_glass", p.inside(f)[0], holes=p.inside(vent) if vent else (), marks=[(p.inside(edge)[0], "bus_print")], thick=.0056, turn=(.0010, .0050), h=pick(.045, .065, .055, .040), fine=pick(.010, .024, .020, .018), back=True)
 def body(): city(); return [("body", None, bag(outer(), roof(0., "bus_white"), hatch(3.55), hatch(-3.35), folds(), panes(), lining(), floor(), front_grille(), small_lamps()), np.zeros(3))]

@@ -1,0 +1,40 @@
+{
+  "name": "bus_air_conditioner",
+  "title": "Bus air conditioner",
+  "category": "parts",
+  "style": "Roof unit with a moulded cover, two fans under grids, and slats along its sides",
+  "size_m": {
+    "length": 2.901,
+    "width": 1.7,
+    "height": 0.221
+  },
+  "triangles": 35904,
+  "parts": [
+    "air_conditioner"
+  ],
+  "material": [
+    "bolt",
+    "bus_dark",
+    "bus_grey",
+    "bus_under",
+    "bus_white"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        -0.0,
+        3.09893,
+        0.6
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 12748,
+  "triangles_lod2": 3666
+}

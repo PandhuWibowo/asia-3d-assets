@@ -1,0 +1,313 @@
+{
+  "name": "city_bus_seat_pair",
+  "title": "City bus double seat",
+  "category": "parts",
+  "style": "Two moulded shells with cloth cushions on a steel frame, with a yellow handle on the backrest",
+  "size_m": {
+    "length": 0.573,
+    "width": 0.918,
+    "height": 1.099
+  },
+  "triangles": 50952,
+  "parts": [
+    "seats"
+  ],
+  "material": [
+    "bolt",
+    "bus_frame",
+    "bus_rail",
+    "bus_seat",
+    "bus_seatred",
+    "bus_shell",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "spot": "right_1",
+      "position": [
+        -0.74187,
+        0.42,
+        2.0864
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "right_2",
+      "position": [
+        -0.74187,
+        0.42,
+        1.3064
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "right_3",
+      "position": [
+        -0.74187,
+        0.42,
+        0.5264
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "right_4",
+      "position": [
+        -0.74187,
+        0.42,
+        -0.2536
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "right_5",
+      "position": [
+        -0.74187,
+        0.42,
+        -1.0336
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "right_6",
+      "position": [
+        -0.74187,
+        0.42,
+        -1.8136
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "right_7",
+      "position": [
+        -0.74187,
+        0.42,
+        -3.9936
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "right_8",
+      "position": [
+        -0.74187,
+        0.96,
+        -4.9236
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "right_9",
+      "position": [
+        -0.74187,
+        0.96,
+        -5.5036
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "left_1",
+      "position": [
+        0.74187,
+        0.42,
+        2.0864
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "left_2",
+      "position": [
+        0.74187,
+        0.42,
+        1.3364
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "left_3",
+      "position": [
+        0.74187,
+        0.42,
+        -1.0936
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "left_4",
+      "position": [
+        0.74187,
+        0.42,
+        -1.8336
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "left_5",
+      "position": [
+        0.74187,
+        0.42,
+        -3.9936
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "left_6",
+      "position": [
+        0.74187,
+        0.96,
+        -4.9236
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "left_7",
+      "position": [
+        0.74187,
+        0.96,
+        -5.5036
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 4990,
+  "triangles_lod2": 1968
+}

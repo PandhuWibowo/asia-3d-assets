@@ -1,0 +1,58 @@
+{
+  "name": "bus_seat_driver",
+  "title": "Bus driver seat",
+  "category": "parts",
+  "style": "High cloth seat with headrest and belt on an air-sprung base with bellows",
+  "size_m": {
+    "length": 0.69,
+    "width": 0.568,
+    "height": 1.328
+  },
+  "triangles": 50870,
+  "parts": [
+    "seat"
+  ],
+  "material": [
+    "bolt",
+    "bus_button",
+    "bus_cloth",
+    "bus_dark",
+    "bus_frame",
+    "bus_strap",
+    "van_piping",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        -0.62289,
+        0.424,
+        4.59502
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "position": [
+        -0.62289,
+        0.954,
+        4.59502
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 17978,
+  "triangles_lod2": 6034
+}

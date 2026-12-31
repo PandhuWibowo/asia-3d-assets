@@ -1,0 +1,37 @@
+{
+  "name": "city_bus_window_rear",
+  "title": "City bus rear window",
+  "category": "parts",
+  "style": "Curved tinted pane with a printed edge",
+  "size_m": {
+    "length": 0.094,
+    "width": 2.105,
+    "height": 0.442
+  },
+  "triangles": 13802,
+  "parts": [
+    "window"
+  ],
+  "material": [
+    "bus_glass",
+    "bus_print"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        0.0,
+        2.01734,
+        -5.96599
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 4610,
+  "triangles_lod2": 346
+}

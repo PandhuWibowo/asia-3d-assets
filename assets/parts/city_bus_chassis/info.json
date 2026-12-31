@@ -1,0 +1,50 @@
+{
+  "name": "city_bus_chassis",
+  "title": "City bus chassis",
+  "category": "parts",
+  "style": "Frame below a low floor, axles on air springs with disc brakes, engine, gearbox, radiator, tanks, and exhaust",
+  "size_m": {
+    "length": 11.482,
+    "width": 2.35,
+    "height": 0.71
+  },
+  "triangles": 157454,
+  "parts": [
+    "chassis"
+  ],
+  "material": [
+    "bolt",
+    "bus_air",
+    "bus_cast",
+    "bus_core",
+    "bus_dark",
+    "bus_engine",
+    "bus_filter",
+    "bus_hose",
+    "bus_paint",
+    "bus_pipe",
+    "bus_tank",
+    "van_key",
+    "van_plastic",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        0.0,
+        0.1951,
+        -0.03107
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 68354,
+  "triangles_lod2": 25940
+}

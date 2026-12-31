@@ -1,8 +1,8 @@
-"""Spare parts of the angkot, the cars, and the buses, each one an asset of its own. Shapes: roadwheel.py, alloywheel.py, cardoor.py, angkot*.py, and bus*.py; pose, levels of detail, and photos: make() in downhill/spares.py.
+"""Spare parts of the angkot, the cars, and the buses, each one an asset of its own. Shapes: roadwheel.py, alloywheel.py, cardoor.py, angkot*.py, bus*.py, and coach.py; pose, levels of detail, and photos: make() in downhill/spares.py.
 `mounts` in info.json says where a part sits on the vehicle: position and rotation (x, y, z, w) along the axes of the GLB."""
 import numpy as np
 from downhill import spares
-import alloywheel as A, angkotbody as B, angkotcabin as I, angkotdoors as D, angkotframe as F, busbody as H, buscabin as K, busdoors as G, busframe as J, cardoor as C, roadwheel as W
+import alloywheel as A, angkotbody as B, angkotcabin as I, angkotdoors as D, angkotframe as F, busbody as H, buscabin as K, busdoors as G, busframe as J, cardoor as C, coach as N, roadwheel as W
 OUT, UP = (0, 1, 0), (0, 0, 1)  # the outside of a wheel looks at the camera
 TURN = np.diag([-1., -1., 1.])  # a wheel of the left side, turned for the right one
 def corners(vehicle, wide, front, rear, R):
@@ -16,6 +16,7 @@ AHEAD, BACK, RIGHT = (1, 0, 0), (-1, 0, 0), (0, -1, 0)
 VAN = [("", np.eye(3), np.zeros(3), "angkot")]; PAIR = [("left", np.eye(3), np.zeros(3), "angkot"), ("right", np.diag([1., -1., 1.]), np.zeros(3), "angkot")]  # the parts of the angkot are built where it has them, too
 DOOR = [(28, 10), (205, 10), (0, 4), (152, 14)]
 BUS = [("", np.eye(3), np.zeros(3), "city_bus")]; BOTH = [("left", np.eye(3), np.zeros(3), "city_bus"), ("right", np.diag([1., -1., 1.]), np.zeros(3), "city_bus")]  # the same for the city bus
+COACH, SIDES = [("", np.eye(3), np.zeros(3), "intercity_bus")], [(k, np.diag([1., m, 1.]), np.zeros(3), "intercity_bus") for k, m in (("left", 1.), ("right", -1.))]  # and for the intercity bus
 spares.INSIDE.update(angkot_tyre=["angkot_wheel"], bus_tyre=["bus_wheel_front", "bus_wheel_rear"])
 WHEEL = [(28, 12), (62, 14), (0, 4), (205, 16)]
 CARPARTS = {
@@ -63,9 +64,28 @@ CARPARTS = {
     "city_bus_seat_pair": ("City bus double seat", "Two moulded shells with cloth cushions on a steel frame, with a yellow handle on the backrest", K.seat_pair, UP, AHEAD, False, K.seat_places(), [(34, 14), (205, 14), (0, 6), (90, 8)]),
     "city_bus_dashboard": ("City bus dashboard", "Desk of the driver with dials, switches, door buttons, radio, microphone, parking brake, and pedals", K.dashboard, UP, BACK, False, BUS, [(22, 20), (0, 10), (-34, 26), (200, 30)]),
     "city_bus_handrails": ("City bus handrails", "Yellow posts and rails with hanging straps, panels at the doors, and the pane behind the driver", K.handrails, UP, AHEAD, False, BUS, [(40, 14), (-135, 14), (0, 8), (90, 6)]),
-    "bus_seat_driver": ("Bus driver seat", "High cloth seat with headrest and belt on an air-sprung base with bellows", K.seat_driver, UP, AHEAD, False, [("", np.eye(3), np.zeros(3), "city_bus"), ("", np.eye(3), np.array((0, 0, .83)), "intercity_bus")], [(34, 14), (205, 14), (0, 6), (90, 8)]),
-    "bus_steering_wheel": ("Bus steering wheel", "Large four-spoke wheel that turns, on its column with stalks and ignition lock", K.steering_wheel, UP, BACK, False, [("", np.eye(3), np.zeros(3), "city_bus"), ("", np.eye(3), np.array((0, 0, .83)), "intercity_bus")], [(26, 30), (90, 8), (0, 44), (205, 20)]),
-    "bus_air_conditioner": ("Bus air conditioner", "Roof unit with a moulded cover, two fans under grids, and slats along its sides", K.air_conditioner, UP, AHEAD, False, BUS, [(34, 24), (-140, 20), (90, 8), (0, 60)]),
+    "intercity_bus_body": ("Intercity bus body", "Bare body of a coach with high floor, steps, luggage hold, lining, and roof hatches, without doors, flaps, seats, and opening windows", N.body, UP, AHEAD, False, COACH, [(38, 12), (-142, 14), (90, 4), (30, 34)]),
+    "intercity_bus_chassis": ("Intercity bus chassis", "Frame, axles on air springs with disc brakes, engine, gearbox, radiator, tanks, exhaust, and the shaft of the steering", N.chassis_, UP, AHEAD, False, COACH, [(44, 30), (-135, 24), (90, 10), (0, 18)]),
+    "intercity_bus_door": ("Intercity bus door", "Two tall glazed leaves that turn on posts, with rubber where they meet and a yellow handle on each", N.door_entry, UP, OUT, False, COACH, DOOR),
+    "intercity_bus_luggage_door": ("Intercity bus luggage door", "Flap of the luggage hold with sunk latch, hinges, and gas struts; eight of them fit, mirrored on the right side", N.flap_, UP, OUT, False, N.flap_places(), DOOR),
+    "intercity_bus_windscreen": ("Intercity bus windscreen", "Tall laminated glass around both corners, with printed edge, shaded band, and two long wipers", N.windscreen_, UP, AHEAD, False, COACH, [(30, 12), (0, 5), (62, 10), (205, 14)]),
+    "intercity_bus_sign": ("Intercity bus destination sign", "Board with amber lamps behind a dark pane; it reads ANTARKOTA - DESA", N.sign_, UP, AHEAD, False, COACH, [(24, 10), (0, 4), (-30, 14), (200, 14)]),
+    "intercity_bus_window": ("Intercity bus side window", "Tinted pane, glued in, with a flap above that tilts inwards; mirror it for the left side", N.window_, UP, RIGHT, False, N.window_places_(), DOOR),
+    "intercity_bus_window_driver": ("Intercity bus driver window", "Tinted pane with a small sliding window for the driver", N.window_driver_, UP, RIGHT, False, COACH, DOOR),
+    "intercity_bus_window_corner": ("Intercity bus corner window", "Tinted pane that bends around the rear corner; mirror it for the right side", N.window_corner_, UP, OUT, False, SIDES, [(28, 10), (205, 10), (0, 4), (-40, 12)]),
+    "intercity_bus_window_rear": ("Intercity bus rear window", "Curved tinted pane with a printed edge", N.window_rear_, UP, BACK, False, COACH, DOOR),
+    "intercity_bus_engine_door": ("Intercity bus engine door", "Rear lid with two fields of slats, latch, hinges, and gas struts", N.engine_door_, UP, BACK, False, COACH, DOOR),
+    "intercity_bus_headlight": ("Intercity bus headlight", "Two square reflectors and an indicator behind one clear lens; mirror it for the right side", N.headlight_, UP, AHEAD, False, SIDES, [(24, 12), (0, 4), (60, 14), (208, 18)]),
+    "intercity_bus_tail_light": ("Intercity bus tail light", "Two brake lights and an indicator on a dark base; mirror it for the right side", N.tail_light_, UP, (-.8, .6, 0), False, SIDES, [(30, 10), (0, 4), (-50, 10), (160, 12)]),
+    "intercity_bus_bumper_front": ("Intercity bus front bumper", "Moulded bumper around both corners, with the number plate", N.bumper_front_, UP, AHEAD, False, COACH, [(28, 16), (0, 6), (62, 14), (205, 24)]),
+    "intercity_bus_bumper_rear": ("Intercity bus rear bumper", "Moulded bumper around both corners, with the number plate", N.bumper_rear_, UP, BACK, False, COACH, [(28, 16), (0, 6), (62, 14), (205, 24)]),
+    "intercity_bus_mirror": ("Intercity bus mirror", "Large mirror with a wide-angle pane below, on a bent arm; mirror it for the right side", N.mirror_, UP, BACK, False, SIDES, [(24, 10), (-140, 12), (0, 4), (90, 10)]),
+    "intercity_bus_seat_pair": ("Intercity bus double seat", "Two reclining seats with headrests, armrests, belts, nets, and foot rests for the row behind", N.seat_pair, UP, AHEAD, False, N.seat_places(), [(34, 14), (205, 14), (0, 6), (90, 8)]),
+    "intercity_bus_dashboard": ("Intercity bus dashboard", "Desk of the driver with dials, switches, door buttons, radio, microphone, parking brake, and pedals", N.dashboard_, UP, BACK, False, COACH, [(22, 20), (0, 10), (-34, 26), (200, 30)]),
+    "intercity_bus_luggage_rack": ("Intercity bus luggage rack", "Shelf above the seats of one side with a rail, reading lamps, vents, and call buttons, shown lying on its rear edge; mirror it for the right side", N.rack, RIGHT, (0, 0, -1), False, SIDES, [(34, 14), (0, 8), (-32, 20), (205, 24)]),
+    "bus_seat_driver": ("Bus driver seat", "High cloth seat with headrest and belt on an air-sprung base with bellows", K.seat_driver, UP, AHEAD, False, [("", np.eye(3), np.zeros(3), "city_bus"), ("", np.eye(3), np.array((0, 0, N.LIFT)), "intercity_bus")], [(34, 14), (205, 14), (0, 6), (90, 8)]),
+    "bus_steering_wheel": ("Bus steering wheel", "Large four-spoke wheel that turns, on its column with stalks and ignition lock", K.steering_wheel, UP, BACK, False, [("", np.eye(3), np.zeros(3), "city_bus"), ("", np.eye(3), np.array((0, 0, N.LIFT)), "intercity_bus")], [(26, 30), (90, 8), (0, 44), (205, 20)]),
+    "bus_air_conditioner": ("Bus air conditioner", "Roof unit with a moulded cover, two fans under grids, and slats along its sides", K.air_conditioner, UP, AHEAD, False, [*BUS, ("", np.eye(3), np.array((0, 0, .45)), "intercity_bus")], [(34, 24), (-140, 20), (90, 8), (0, 60)]),
     "bus_tyre": ("Bus tyre", "Tubeless tyre, 275/70 R22.5, invented make", W.bus_tyre, UP, OUT, False, FRONT, WHEEL),
 }
 def make(name): spares.make(name, CARPARTS)

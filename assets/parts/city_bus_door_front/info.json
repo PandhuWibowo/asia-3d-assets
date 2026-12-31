@@ -1,0 +1,43 @@
+{
+  "name": "city_bus_door_front",
+  "title": "City bus front door",
+  "category": "parts",
+  "style": "Two glazed leaves that turn on posts, with rubber where they meet and a yellow handle on each",
+  "size_m": {
+    "length": 0.116,
+    "width": 1.161,
+    "height": 2.184
+  },
+  "triangles": 71742,
+  "parts": [
+    "leaf_front",
+    "leaf_rear"
+  ],
+  "material": [
+    "bus_black",
+    "bus_dark",
+    "bus_glass",
+    "bus_grey",
+    "bus_rail",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        1.19033,
+        0.34206,
+        4.98674
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 24310,
+  "triangles_lod2": 7128
+}

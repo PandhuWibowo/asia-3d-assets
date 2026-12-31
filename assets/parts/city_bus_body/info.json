@@ -1,0 +1,51 @@
+{
+  "name": "city_bus_body",
+  "title": "City bus body",
+  "category": "parts",
+  "style": "Bare body of a low-floor bus with roof, hatches, lining, floor, and engine platform, without doors, seats, and opening windows",
+  "size_m": {
+    "length": 12.214,
+    "width": 2.525,
+    "height": 2.866
+  },
+  "triangles": 464644,
+  "parts": [
+    "body"
+  ],
+  "material": [
+    "bus_black",
+    "bus_dark",
+    "bus_floor",
+    "bus_glass",
+    "bus_green",
+    "bus_grey",
+    "bus_lining",
+    "bus_orange",
+    "bus_print",
+    "bus_rail",
+    "bus_under",
+    "bus_white",
+    "bus_yellow",
+    "orange",
+    "van_alloy",
+    "van_rubber"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        0.0,
+        0.2992,
+        0.05959
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "triangles_lod1": 162698,
+  "triangles_lod2": 25617
+}

@@ -1,0 +1,41 @@
+{
+  "name": "city_bus_engine_door",
+  "title": "City bus engine door",
+  "category": "parts",
+  "style": "Rear lid with two fields of slats, latch, hinges, and gas struts",
+  "size_m": {
+    "length": 0.133,
+    "width": 1.848,
+    "height": 1.218
+  },
+  "triangles": 34180,
+  "parts": [
+    "engine_door"
+  ],
+  "material": [
+    "bus_dark",
+    "bus_under",
+    "bus_white",
+    "bus_yellow",
+    "van_alloy",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        -0.0,
+        0.64423,
+        -6.00372
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 13072,
+  "triangles_lod2": 3182
+}

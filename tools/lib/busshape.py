@@ -21,7 +21,7 @@ CORNER = [(U(-5.054), LOW), (HALF - 1.074, LOW), (HALF - 1.074, TOP), (U(-5.054)
 def glass(s0, s1, k=1):
     """The outline of a glued window from s0 back to s1; k = 1 left, -1 right."""
     g = box(U(s0), U(s1), LOW, TOP); return g if k > 0 else mirror_points(g)
-REAR_PAINT, SIGN_TEXT, MIRROR_AT, DESK = ("bus_white", (.62, .70)), "01 PASAR-TERMINAL", ((1.16, 2.600), (6.02, 1.545, 1.985)), 1.030  # paint of the engine door and its yellow band, where the mirror hangs, how high the desk of the driver is
+REAR_PAINT, SIGN_TEXT, MIRROR_AT, DESK, DROP = ("bus_white", (.62, .70)), "01 PASAR-TERMINAL", ((1.16, 2.600), (6.02, 1.545, 1.985)), 1.030, 0.  # paint of the engine door and its yellow band, where the mirror hangs, how high the desk of the driver is, and how much further down its front goes
 def opening(g, d=.042): return shrink(np.array(g), d)
 def sides():
     """All openings of the sides as (outline, radius)."""
@@ -38,4 +38,5 @@ def wider(g, a, b=None):
 def on(piece, u, z, deep=0., out=1):
     """Puts a piece that was made flat (s along u, x outwards, z up) onto the skin; out = -1: it looks into the cabin."""
     n = leaning(u, z) * out; o = under([(u, z)], deep)[0]; e = unit(place(u + .002, z) - place(u - .002, z)); k = unit(np.cross(e, n)); return piece.to(o, e, n, k if k[2] > 0 else -k)
+NAME_AT = U(1.70)  # where the name stands on the sides
 skin.measures()  # the angkot again, for its own parts

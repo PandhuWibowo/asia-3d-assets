@@ -1,0 +1,57 @@
+{
+  "name": "bus_steering_wheel",
+  "title": "Bus steering wheel",
+  "category": "parts",
+  "style": "Large four-spoke wheel that turns, on its column with stalks and ignition lock",
+  "size_m": {
+    "length": 0.573,
+    "width": 0.492,
+    "height": 0.834
+  },
+  "triangles": 13444,
+  "parts": [
+    "column",
+    "wheel"
+  ],
+  "material": [
+    "bus_dark",
+    "bus_frame",
+    "van_grip",
+    "van_key",
+    "van_plastic",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        -0.62,
+        0.39844,
+        5.12152
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "on": "intercity_bus",
+      "position": [
+        -0.62,
+        0.92844,
+        5.12152
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "triangles_lod1": 4836,
+  "triangles_lod2": 1754
+}

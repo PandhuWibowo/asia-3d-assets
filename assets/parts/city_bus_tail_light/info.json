@@ -1,0 +1,62 @@
+{
+  "name": "city_bus_tail_light",
+  "title": "City bus tail light",
+  "category": "parts",
+  "style": "Two brake lights and an indicator on a dark base; mirror it for the right side",
+  "size_m": {
+    "length": 0.088,
+    "width": 0.302,
+    "height": 0.771
+  },
+  "triangles": 26904,
+  "parts": [
+    "tail_light"
+  ],
+  "material": [
+    "bolt",
+    "bus_dark",
+    "orange",
+    "red",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "spot": "left",
+      "position": [
+        1.10662,
+        0.8374,
+        -5.95181
+      ],
+      "rotation": [
+        0.0,
+        0.948683,
+        0.0,
+        0.316228
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "right",
+      "position": [
+        -1.10662,
+        0.8374,
+        -5.95181
+      ],
+      "rotation": [
+        -0.0,
+        -0.948683,
+        -0.0,
+        0.316228
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 4645,
+  "triangles_lod2": 1185
+}

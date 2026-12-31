@@ -1,0 +1,58 @@
+{
+  "name": "city_bus_window_corner",
+  "title": "City bus corner window",
+  "category": "parts",
+  "style": "Tinted pane that bends around the rear corner; mirror it for the right side",
+  "size_m": {
+    "length": 0.212,
+    "width": 0.963,
+    "height": 1.325
+  },
+  "triangles": 12746,
+  "parts": [
+    "window"
+  ],
+  "material": [
+    "bus_glass",
+    "bus_print"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "spot": "left",
+      "position": [
+        1.14884,
+        1.22225,
+        -5.50711
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    },
+    {
+      "on": "city_bus",
+      "spot": "right",
+      "position": [
+        -1.14884,
+        1.22225,
+        -5.50711
+      ],
+      "rotation": [
+        0.0,
+        -0.707107,
+        0.0,
+        0.707107
+      ],
+      "scale": [
+        -1,
+        1,
+        1
+      ]
+    }
+  ],
+  "triangles_lod1": 4500,
+  "triangles_lod2": 352
+}

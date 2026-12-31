@@ -1,0 +1,43 @@
+{
+  "name": "city_bus_door_middle",
+  "title": "City bus middle door",
+  "category": "parts",
+  "style": "Two wide glazed leaves that turn on posts, with rubber where they meet and a yellow handle on each",
+  "size_m": {
+    "length": 0.116,
+    "width": 1.338,
+    "height": 2.184
+  },
+  "triangles": 100749,
+  "parts": [
+    "leaf_front",
+    "leaf_rear"
+  ],
+  "material": [
+    "bus_black",
+    "bus_dark",
+    "bus_glass",
+    "bus_grey",
+    "bus_rail",
+    "van_rubber",
+    "van_steel"
+  ],
+  "mounts": [
+    {
+      "on": "city_bus",
+      "position": [
+        1.19033,
+        0.34206,
+        0.09954
+      ],
+      "rotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ]
+    }
+  ],
+  "triangles_lod1": 24318,
+  "triangles_lod2": 7234
+}
