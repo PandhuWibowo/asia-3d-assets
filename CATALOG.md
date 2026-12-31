@@ -1,6 +1,6 @@
 # Catalog
 
-349 models in 17 categories, all of them GLB files at real size. 295 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 298 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 110 | 86 |
+| [Parts](#parts) | 110 | 89 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **349** | **295** |
+| **Total** | **349** | **298** |
 
 ## Buildings
 
@@ -277,8 +277,8 @@
 | <img src="assets/parts/angkot_tyre/preview.png" width="220"> | Angkot tyre | 39,504 | [angkot_tyre.glb](assets/parts/angkot_tyre/angkot_tyre.glb) (1.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_1k.glb) |
 | <img src="assets/parts/angkot_wheel/preview.png" width="220"> | Angkot wheel | 62,942 | [angkot_wheel.glb](assets/parts/angkot_wheel/angkot_wheel.glb) (2.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_wheel_hero_1k.glb) |
 | <img src="assets/parts/angkot_window_long/preview.png" width="220"> | Angkot long side window | 23,828 | [angkot_window_long.glb](assets/parts/angkot_window_long/angkot_window_long.glb) (0.7 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_long_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_long_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_long_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_long_hero_1k.glb) |
-| <img src="assets/parts/angkot_window_rear/preview.png" width="220"> | Angkot rear side window | 17,634 | [angkot_window_rear.glb](assets/parts/angkot_window_rear/angkot_window_rear.glb) (0.5 MB) |
-| <img src="assets/parts/angkot_window_side/preview.png" width="220"> | Angkot side window | 17,664 | [angkot_window_side.glb](assets/parts/angkot_window_side/angkot_window_side.glb) (0.5 MB) |
+| <img src="assets/parts/angkot_window_rear/preview.png" width="220"> | Angkot rear side window | 17,634 | [angkot_window_rear.glb](assets/parts/angkot_window_rear/angkot_window_rear.glb) (0.5 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_rear_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_rear_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_rear_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_rear_hero_1k.glb) |
+| <img src="assets/parts/angkot_window_side/preview.png" width="220"> | Angkot side window | 17,664 | [angkot_window_side.glb](assets/parts/angkot_window_side/angkot_window_side.glb) (0.5 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_side_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_side_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_side_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_side_hero_1k.glb) |
 | <img src="assets/parts/angkot_windscreen/preview.png" width="220"> | Angkot windscreen | 18,598 | [angkot_windscreen.glb](assets/parts/angkot_windscreen/angkot_windscreen.glb) (0.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_windscreen_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_windscreen_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_windscreen_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_windscreen_hero_1k.glb) |
 | <img src="assets/parts/bike_brake_disc/preview.png" width="220"> | Brake disc | 3,658 | [bike_brake_disc.glb](assets/parts/bike_brake_disc/bike_brake_disc.glb) (0.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_disc_hero_1k.glb) |
 | <img src="assets/parts/bike_brake_front/preview.png" width="220"> | Front disc brake | 22,107 | [bike_brake_front.glb](assets/parts/bike_brake_front/bike_brake_front.glb) (0.9 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_brake_front_hero_1k.glb) |
@@ -335,7 +335,7 @@
 | <img src="assets/parts/intercity_bus_headlight/preview.png" width="220"> | Intercity bus headlight | 52,198 | [intercity_bus_headlight.glb](assets/parts/intercity_bus_headlight/intercity_bus_headlight.glb) (1.4 MB) |
 | <img src="assets/parts/intercity_bus_luggage_door/preview.png" width="220"> | Intercity bus luggage door | 14,662 | [intercity_bus_luggage_door.glb](assets/parts/intercity_bus_luggage_door/intercity_bus_luggage_door.glb) (0.5 MB) |
 | <img src="assets/parts/intercity_bus_luggage_rack/preview.png" width="220"> | Intercity bus luggage rack | 35,946 | [intercity_bus_luggage_rack.glb](assets/parts/intercity_bus_luggage_rack/intercity_bus_luggage_rack.glb) (1.4 MB) |
-| <img src="assets/parts/intercity_bus_mirror/preview.png" width="220"> | Intercity bus mirror | 11,222 | [intercity_bus_mirror.glb](assets/parts/intercity_bus_mirror/intercity_bus_mirror.glb) (0.3 MB) |
+| <img src="assets/parts/intercity_bus_mirror/preview.png" width="220"> | Intercity bus mirror | 11,222 | [intercity_bus_mirror.glb](assets/parts/intercity_bus_mirror/intercity_bus_mirror.glb) (0.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_mirror_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_mirror_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_mirror_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_mirror_hero_1k.glb) |
 | <img src="assets/parts/intercity_bus_seat_pair/preview.png" width="220"> | Intercity bus double seat | 112,660 | [intercity_bus_seat_pair.glb](assets/parts/intercity_bus_seat_pair/intercity_bus_seat_pair.glb) (3.0 MB) |
 | <img src="assets/parts/intercity_bus_sign/preview.png" width="220"> | Intercity bus destination sign | 30,248 | [intercity_bus_sign.glb](assets/parts/intercity_bus_sign/intercity_bus_sign.glb) (1.5 MB) |
 | <img src="assets/parts/intercity_bus_tail_light/preview.png" width="220"> | Intercity bus tail light | 26,849 | [intercity_bus_tail_light.glb](assets/parts/intercity_bus_tail_light/intercity_bus_tail_light.glb) (0.8 MB) |

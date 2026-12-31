@@ -9320,6 +9320,18 @@
       "angkot_window_rear.glb": 538136,
       "angkot_window_rear_lod1.glb": 296316,
       "angkot_window_rear_lod2.glb": 51532
+    },
+    "hero": {
+      "triangles": 166964,
+      "release": "hero-2",
+      "files": {
+        "8k": 36783156,
+        "4k": 16527328,
+        "2k": 10335908,
+        "1k": 8441660
+      },
+      "web": 457896,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_rear_hero_{size}.glb"
     }
   },
   {
@@ -9387,6 +9399,18 @@
       "angkot_window_side.glb": 529360,
       "angkot_window_side_lod1.glb": 292412,
       "angkot_window_side_lod2.glb": 51308
+    },
+    "hero": {
+      "triangles": 163434,
+      "release": "hero-2",
+      "files": {
+        "8k": 37248828,
+        "4k": 16480376,
+        "2k": 10164196,
+        "1k": 8230348
+      },
+      "web": 448900,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_window_side_hero_{size}.glb"
     }
   },
   {
@@ -13583,6 +13607,18 @@
       "intercity_bus_mirror.glb": 326144,
       "intercity_bus_mirror_lod1.glb": 157600,
       "intercity_bus_mirror_lod2.glb": 57908
+    },
+    "hero": {
+      "triangles": 137866,
+      "release": "hero-2",
+      "files": {
+        "8k": 19973652,
+        "4k": 9946876,
+        "2k": 7082888,
+        "1k": 6302568
+      },
+      "web": 391776,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_mirror_hero_{size}.glb"
     }
   },
   {
