@@ -10447,6 +10447,18 @@
       "motorcycle_handlebar.glb": 639840,
       "motorcycle_handlebar_lod1.glb": 341456,
       "motorcycle_handlebar_lod2.glb": 194540
+    },
+    "hero": {
+      "triangles": 166496,
+      "release": "hero-2",
+      "files": {
+        "8k": 34448876,
+        "4k": 15578564,
+        "2k": 10005448,
+        "1k": 8460496
+      },
+      "web": 739828,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_handlebar_hero_{size}.glb"
     }
   },
   {
@@ -10721,6 +10733,18 @@
       "motorcycle_seat.glb": 396252,
       "motorcycle_seat_lod1.glb": 191276,
       "motorcycle_seat_lod2.glb": 122612
+    },
+    "hero": {
+      "triangles": 114947,
+      "release": "hero-2",
+      "files": {
+        "8k": 53102204,
+        "4k": 17662500,
+        "2k": 7750076,
+        "1k": 5467456
+      },
+      "web": 538548,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_seat_hero_{size}.glb"
     }
   },
   {
