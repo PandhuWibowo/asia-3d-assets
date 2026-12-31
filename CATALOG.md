@@ -1,6 +1,6 @@
 # Catalog
 
-349 models in 17 categories, all of them GLB files at real size. 299 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 301 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 110 | 90 |
+| [Parts](#parts) | 110 | 92 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **349** | **299** |
+| **Total** | **349** | **301** |
 
 ## Buildings
 
@@ -300,9 +300,9 @@
 | <img src="assets/parts/bike_tyre/preview.png" width="220"> | Downhill tyre | 16,368 | [bike_tyre.glb](assets/parts/bike_tyre/bike_tyre.glb) (0.8 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_tyre_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_tyre_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_tyre_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_tyre_hero_1k.glb) |
 | <img src="assets/parts/bike_wheel_front/preview.png" width="220"> | Front bike wheel | 31,102 | [bike_wheel_front.glb](assets/parts/bike_wheel_front/bike_wheel_front.glb) (1.5 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_front_hero_1k.glb) |
 | <img src="assets/parts/bike_wheel_rear/preview.png" width="220"> | Rear bike wheel | 31,374 | [bike_wheel_rear.glb](assets/parts/bike_wheel_rear/bike_wheel_rear.glb) (1.5 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_rear_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_rear_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_rear_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/bike_wheel_rear_hero_1k.glb) |
-| <img src="assets/parts/bus_air_conditioner/preview.png" width="220"> | Bus air conditioner | 35,904 | [bus_air_conditioner.glb](assets/parts/bus_air_conditioner/bus_air_conditioner.glb) (1.4 MB) |
+| <img src="assets/parts/bus_air_conditioner/preview.png" width="220"> | Bus air conditioner | 35,904 | [bus_air_conditioner.glb](assets/parts/bus_air_conditioner/bus_air_conditioner.glb) (1.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_air_conditioner_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_air_conditioner_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_air_conditioner_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_air_conditioner_hero_1k.glb) |
 | <img src="assets/parts/bus_seat_driver/preview.png" width="220"> | Bus driver seat | 50,870 | [bus_seat_driver.glb](assets/parts/bus_seat_driver/bus_seat_driver.glb) (1.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_seat_driver_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_seat_driver_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_seat_driver_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_seat_driver_hero_1k.glb) |
-| <img src="assets/parts/bus_steering_wheel/preview.png" width="220"> | Bus steering wheel | 13,444 | [bus_steering_wheel.glb](assets/parts/bus_steering_wheel/bus_steering_wheel.glb) (0.4 MB) |
+| <img src="assets/parts/bus_steering_wheel/preview.png" width="220"> | Bus steering wheel | 13,444 | [bus_steering_wheel.glb](assets/parts/bus_steering_wheel/bus_steering_wheel.glb) (0.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_steering_wheel_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_steering_wheel_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_steering_wheel_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_steering_wheel_hero_1k.glb) |
 | <img src="assets/parts/bus_tyre/preview.png" width="220"> | Bus tyre | 50,984 | [bus_tyre.glb](assets/parts/bus_tyre/bus_tyre.glb) (2.0 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_tyre_hero_1k.glb) |
 | <img src="assets/parts/bus_wheel_front/preview.png" width="220"> | Bus front wheel | 75,742 | [bus_wheel_front.glb](assets/parts/bus_wheel_front/bus_wheel_front.glb) (2.8 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_front_hero_1k.glb) |
 | <img src="assets/parts/bus_wheel_rear/preview.png" width="220"> | Bus rear wheels | 147,208 | [bus_wheel_rear.glb](assets/parts/bus_wheel_rear/bus_wheel_rear.glb) (5.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_wheel_rear_hero_1k.glb) |

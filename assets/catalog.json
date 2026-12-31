@@ -10807,6 +10807,18 @@
       "bus_air_conditioner.glb": 1448704,
       "bus_air_conditioner_lod1.glb": 672732,
       "bus_air_conditioner_lod2.glb": 220684
+    },
+    "hero": {
+      "triangles": 404046,
+      "release": "hero-2",
+      "files": {
+        "8k": 47507540,
+        "4k": 30246524,
+        "2k": 24981824,
+        "1k": 23263976
+      },
+      "web": 1690932,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_air_conditioner_hero_{size}.glb"
     }
   },
   {
@@ -10946,6 +10958,18 @@
       "bus_steering_wheel.glb": 416680,
       "bus_steering_wheel_lod1.glb": 192344,
       "bus_steering_wheel_lod2.glb": 95924
+    },
+    "hero": {
+      "triangles": 157106,
+      "release": "hero-2",
+      "files": {
+        "8k": 74780724,
+        "4k": 23268020,
+        "2k": 10048732,
+        "1k": 7636988
+      },
+      "web": 718384,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/bus_steering_wheel_hero_{size}.glb"
     }
   },
   {
