@@ -8,7 +8,7 @@
     "width": 1.514,
     "height": 1.843
   },
-  "triangles": 238888,
+  "triangles": 238720,
   "parts": [
     "body"
   ],
@@ -42,6 +42,6 @@
       ]
     }
   ],
-  "triangles_lod1": 65419,
-  "triangles_lod2": 21169
+  "triangles_lod1": 65371,
+  "triangles_lod2": 21153
 }
