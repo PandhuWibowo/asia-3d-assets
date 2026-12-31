@@ -8165,6 +8165,18 @@
       "angkot_bench_short.glb": 740016,
       "angkot_bench_short_lod1.glb": 244480,
       "angkot_bench_short_lod2.glb": 110932
+    },
+    "hero": {
+      "triangles": 381813,
+      "release": "hero-2",
+      "files": {
+        "8k": 54675428,
+        "4k": 27067840,
+        "2k": 19440376,
+        "1k": 17435816
+      },
+      "web": 811460,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_bench_short_hero_{size}.glb"
     }
   },
   {
@@ -8489,6 +8501,18 @@
       "angkot_door_sliding.glb": 1956952,
       "angkot_door_sliding_lod1.glb": 840360,
       "angkot_door_sliding_lod2.glb": 294396
+    },
+    "hero": {
+      "triangles": 491006,
+      "release": "hero-2",
+      "files": {
+        "8k": 54672168,
+        "4k": 30967784,
+        "2k": 24618972,
+        "1k": 22726228
+      },
+      "web": 499852,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_door_sliding_hero_{size}.glb"
     }
   },
   {
@@ -8637,6 +8661,18 @@
       "angkot_mirror.glb": 340004,
       "angkot_mirror_lod1.glb": 158640,
       "angkot_mirror_lod2.glb": 62620
+    },
+    "hero": {
+      "triangles": 153608,
+      "release": "hero-2",
+      "files": {
+        "8k": 29178468,
+        "4k": 12947528,
+        "2k": 8378212,
+        "1k": 7283052
+      },
+      "web": 479712,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_mirror_hero_{size}.glb"
     }
   },
   {
@@ -8833,6 +8869,18 @@
       "angkot_tail_light.glb": 1163836,
       "angkot_tail_light_lod1.glb": 383596,
       "angkot_tail_light_lod2.glb": 89312
+    },
+    "hero": {
+      "triangles": 181666,
+      "release": "hero-2",
+      "files": {
+        "8k": 30948184,
+        "4k": 13969048,
+        "2k": 8817648,
+        "1k": 7312280
+      },
+      "web": 502608,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tail_light_hero_{size}.glb"
     }
   },
   {
