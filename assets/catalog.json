@@ -8242,6 +8242,18 @@
       "angkot_body.glb": 7336576,
       "angkot_body_lod1.glb": 2085992,
       "angkot_body_lod2.glb": 805904
+    },
+    "hero": {
+      "triangles": 1060982,
+      "release": "hero-2",
+      "files": {
+        "8k": 75723088,
+        "4k": 55316528,
+        "2k": 49026348,
+        "1k": 46899972
+      },
+      "web": 919416,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_body_hero_{size}.glb"
     }
   },
   {

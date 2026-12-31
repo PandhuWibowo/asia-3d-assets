@@ -1,6 +1,6 @@
 # Catalog
 
-349 models in 17 categories, all of them GLB files at real size. 293 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 294 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 110 | 84 |
+| [Parts](#parts) | 110 | 85 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **349** | **293** |
+| **Total** | **349** | **294** |
 
 ## Buildings
 
@@ -263,7 +263,7 @@
 |---|---|---|---|
 | <img src="assets/parts/angkot_bench_long/preview.png" width="220"> | Angkot long bench | 33,920 | [angkot_bench_long.glb](assets/parts/angkot_bench_long/angkot_bench_long.glb) (1.0 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_bench_long_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_bench_long_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_bench_long_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_bench_long_hero_1k.glb) |
 | <img src="assets/parts/angkot_bench_short/preview.png" width="220"> | Angkot short bench | 25,662 | [angkot_bench_short.glb](assets/parts/angkot_bench_short/angkot_bench_short.glb) (0.7 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_bench_short_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_bench_short_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_bench_short_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_bench_short_hero_1k.glb) |
-| <img src="assets/parts/angkot_body/preview.png" width="220"> | Angkot body | 238,720 | [angkot_body.glb](assets/parts/angkot_body/angkot_body.glb) (7.3 MB) |
+| <img src="assets/parts/angkot_body/preview.png" width="220"> | Angkot body | 238,720 | [angkot_body.glb](assets/parts/angkot_body/angkot_body.glb) (7.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_body_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_body_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_body_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_body_hero_1k.glb) |
 | <img src="assets/parts/angkot_chassis/preview.png" width="220"> | Angkot chassis | 93,559 | [angkot_chassis.glb](assets/parts/angkot_chassis/angkot_chassis.glb) (3.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_chassis_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_chassis_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_chassis_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_chassis_hero_1k.glb) |
 | <img src="assets/parts/angkot_dashboard/preview.png" width="220"> | Angkot dashboard | 49,696 | [angkot_dashboard.glb](assets/parts/angkot_dashboard/angkot_dashboard.glb) (1.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_dashboard_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_dashboard_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_dashboard_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_dashboard_hero_1k.glb) |
 | <img src="assets/parts/angkot_door_front/preview.png" width="220"> | Angkot front door | 72,892 | [angkot_door_front.glb](assets/parts/angkot_door_front/angkot_door_front.glb) (2.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_door_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_door_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_door_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_door_front_hero_1k.glb) |
