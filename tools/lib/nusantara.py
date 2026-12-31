@@ -69,6 +69,9 @@ def brocade(base, gold="#c99b45", second="#7a1c1c", long=1., high=.07):
             thread = np.sin(X * F32(2 * math.pi / .7)) * np.sin(Y * F32(2 * math.pi / .7)); lay = np.sin((X * F32(.96) + Y * F32(.28)) * F32(2 * math.pi / .55)); P = (X, Y, 0 * X); h = F32(.05) * thread * (1 - on) + on * (F32(.16) + F32(.07) * lay); C *= (1 + F32(.12) * thread * (1 - on) + F32(.12) * lay * on + F32(.09) * noise3(P, 11., 5, 3))[..., None]; return _pack(C, h, F32(.90) - on * F32(.46) + F32(.05) * lay * on, sx, sy, on * F32(.82), slice(pad, -pad))
         return (*by_rows(size, rows), {})
     return f
+def shorn(c, z):
+    """Nothing of the cloth c shows above the height z: there a belt lies on it, and folds that slipped out above the belt are left out."""
+    k = c["S"][c["T"]][..., 2].max(1) < z; c["T"], c["uv"] = c["T"][k], c["uv"][k]; return c
 def clasp(c):
     """An invented buckle: a flower in a frame of beads."""
     w, h = c.w, c.h; x, y = w / 2, h / 2; c.rect(0, 0, w, h, "#b08038"); c.rect(3, 3, w - 3, h - 3, "#e6bd66"); c.rect(6, 6, w - 6, h - 6, "#b88a40")
@@ -113,6 +116,48 @@ class Blangkon:
             shift = np.where(on > .5, fold * F32(17.3), np.where(front * (e > 0) > 0, F32(41.), np.where(wall, F32(0), np.floor(cr) * F32(23.1)))); C, _, _ = s.pattern(X + shift, Y - shift * F32(.6), None); edge = lambda q, w: np.exp(-np.maximum(q, 0) / F32(w)).astype(F32); shade = on * edge(saw * F32(8.5), .8) + front * np.where(e > 0, 0, edge(-e, .9)) + c_on * edge(cs * F32(17), .8); h = on * F32(-.55) * saw + front * F32(.45) * ss(e, -.25, .25).astype(F32) + c_on * F32(-.5) * cs; th = np.sin(X * F32(2 * math.pi / .5)) * np.sin(Y * F32(2 * math.pi / .5)); C = C * (1 - F32(.62) * np.clip(shade, 0, 1))[..., None] * (1 + F32(.05) * th)[..., None]; q = by = np.where(wall, 1., F32(500 / size) / F32(sx)); return _pack(C, (h + F32(.012) * th) / q * by, np.full_like(X, .84), sx, sy, None, slice(pad, -pad))
         return (*by_rows(size, rows), {"Sheen Weight": .08, "Sheen Roughness": .4})
 # ---------------------------------------------------------------- the blouse
+class Saluak(Hat):
+    """The head cloth of a Minangkabau man of rank: songket folded so that its pleats climb over the forehead like steps, wider at the top than at the bottom, and closed above. V, T = the skull."""
+    LONG, HIGH = .60, .150
+    def __init__(s, V, T, pattern, front=.036, back=.010, steps=6):
+        super().__init__(V, T, front, back, room=.0048); s.pattern = pattern; r, z, a = s.r, s.z, s.a; side = (a + math.pi) % (2 * math.pi) - math.pi; face = ss(-np.abs(side), -1.75, -.75); high = .076 + .014 * face * (.75 + .25 * np.cos(side * 2.2)) + .004 * bell((np.abs(side) - math.pi) / .5); rows, v = [s.ring(r - .0010, z + .0010), s.ring(r + .0010, z - .0004)], [.0, .004]
+        for q in np.linspace(0, 1, fine(97, 33)):
+            u = q * steps - .55 * (side / 1.2) ** 2 * face; k = u % 1.; fold = .0044 * (1 - k) ** .7 * ss(k, .0, .10) * ss(q, .0, .04) * ss(q, 1., .97) * face; soft = .0007 * np.sin(a * 17 + q * 5) * math.sin(math.pi * q) * (1 - face); rows.append(s.ring(r + .0022 + .0105 * q ** 1.3 + .0035 * face * q + fold + soft, z + high * q)); v.append(.01 + .60 * q)
+        wide = r + .0127 + .0035 * face; inn = [s.ring(wide + .0002, z + high + .0014), s.ring(wide - .0018, z + high + .0020), s.ring(wide - .0040, z + high + .0008), s.ring(wide - .0052, z + high - .0060)]; s.loft("saluak", rows + inn[:2], tuple(np.r_[v, .618, .630])); s.loft("saluak", inn[1:], (.630, .645, .69)); s.sheet("saluak_top", inn[-1], bulge=max(.005, float(V[:, 2].max()) + .0085 - float(inn[-1][:, 2].mean())), rows=(1., .97, .90, .80, .66, .50, .32, .14), scale=.26); s.lining("saluak_inside", .024)
+    def pictures(s):
+        from person import plain
+        return dict(saluak=spread_out(s.pattern, s.LONG, s.HIGH, .5, .80, 24), saluak_top=spread_out(s.pattern, .26, .26, .5, .80, 25), saluak_inside=lambda n: plain("saluak_inside", (.05, .012, .014), .9))
+class PeakCap(Hat):
+    """A stiff cloth cap whose wall rises to a point over the forehead, as the Batak of Lake Toba and of Simalungun wear it: a woven band below, a golden braid along the edge, and a soft crown inside. peak = how much higher the point is, pin = the radius of a golden brooch. V, T = the skull."""
+    LONG, HIGH, BAND = .60, .150, .048
+    def __init__(s, V, T, pattern, crown, braid="#d2a64c", peak=.050, wide=.62, high=.062, pin=0., front=.040, back=.012):
+        super().__init__(V, T, front, back, room=.0048); s.pattern, s.colours = pattern, (crown, braid); r, z, a = s.r, s.z, s.a; side = (a + math.pi) % (2 * math.pi) - math.pi; tall = high + peak * np.exp(-(np.abs(side) / wide) ** 1.7) + .010 * np.cos(2 * side) - .004; n = s.n; m = fine(16, 6); k = fine(34, 14); H = [np.full(n, q * s.BAND) for q in np.linspace(0, 1, m)] + [s.BAND + (tall - s.BAND) * q for q in np.linspace(0, 1, k)[1:]]; v = np.r_[np.linspace(0, 1, m) * s.BAND, s.BAND + (tall.max() - s.BAND) * np.linspace(0, 1, k)[1:]] / s.HIGH
+        out = lambda h: r + .0018 + .0075 * (h / .10) + .0013 * np.exp(-((h - s.BAND) / .0016) ** 2) * (h <= s.BAND + .003) - .010 * np.clip((h - .070) / .05, 0, 1) ** 1.6 * np.exp(-(side / .5) ** 2); rows = [s.ring(r - .0010, z + .0010), s.ring(r + .0010, z - .0004)] + [s.ring(out(h), z + h) for h in H]; e = out(H[-1]); s.loft("cap_cloth", rows, tuple(np.r_[.0, .003, .005 + v * .985])); inn = [s.ring(e, z + tall), s.ring(e - .0016, z + tall + .0006), s.ring(e - .0030, z + tall - .0008), s.ring(e - .0038, z + np.maximum(tall - .012, high * .80))]; s.loft("cap_inside", inn, (.0, .1, .2, 1.))
+        s.sheet("cap_crown", inn[-1], bulge=max(.006, float(V[:, 2].max()) + .010 - float(inn[-1][:, 2].mean())), rows=(1., .97, .90, .80, .66, .50, .32, .14), scale=.26); s.lining("cap_inside", .024); s.cord("cap_braid", s.ring(e - .0006, z + tall + .0006), .0019, 10 if LEVEL[0] == 0 else 6, closed=True); g = out(np.full(n, s.BAND)); s.cord("cap_braid", s.ring(g + .0006, z + s.BAND), .0011, 8 if LEVEL[0] == 0 else 5, closed=True)
+        if pin:
+            h = s.BAND + .022; o = s.mid + s.d[0] * (float(out(np.full(n, h))[0]) - .0004) + (0, 0, float(z[0]) + h); up = unit(np.array((0, -.075, 1.))); f = unit(np.array((0, -1., -.075)))
+            for prof in ([(1.0, 0), (1.05, .10), (1.0, .20), (.90, .22), (.84, .15), (.66, .16), (.60, .30), (.40, .46), (.18, .54), (0, .56)],): X, G = turned_([(a_ * pin, b_ * pin) for a_, b_ in prof], o, f, fine(56, 24)); s.out.append(("cap_pin", X, G, np.full((len(G), 3, 2), .5)))
+            for i in range(12): t = i / 12 * 2 * math.pi; c = o + (np.cross(up, f) * math.cos(t) + up * math.sin(t)) * pin * .75 + f * pin * .19; X, G = turned_([(pin * .085 * math.sin(q), -pin * .085 * math.cos(q)) for q in np.linspace(0, math.pi, fine(9, 6))], c, f, fine(12, 7)); s.out.append(("cap_pin", X, G, np.full((len(G), 3, 2), .5)))
+    def pictures(s):
+        from person import plain
+        from shoes import metal
+        c, g = s.colours; dark = lin(c) * .55; return dict(cap_cloth=spread_out(s.pattern, s.LONG, s.HIGH, .5, .86, 26), cap_crown=bolt(c, 300, 300, False, .5, 27, .25, soft=.40), cap_inside=lambda n: plain("cap_inside", tuple(map(float, dark)), .9), cap_braid=lambda n: metal("cap_braid", g, .42), cap_pin=lambda n: metal("cap_pin", g, .24))
+def cap_band(base="#8a1420", dark="#15100f", light="#e9e1d0", red="#a31d22", gold="#d9a941", n=600 / 21):
+    """The cloth of a cap: below a dark woven band with diamonds between light lines, above it plain cloth."""
+    def f(x, y, k):
+        q = F32(.7); X, Y = (np.floor(x / q) + F32(.5)) * q, (np.floor(y / q) + F32(.5)) * q; C = np.broadcast_to(dye(base), (*x.shape, 3)).copy(); on = np.zeros(x.shape, F32)
+        def ink(e, c, metal=0., where=True): a = np.where(where, np.clip(F32(.5) - e / F32(.4), 0, 1), 0).astype(F32); C[:] = mix(C, dye(c), a); on[:] = on + (F32(metal) - on) * a
+        ink(y - F32(48.), dark); a, b = np.abs(tile(X, n)), np.abs(Y - F32(24.)); e = a + b * F32(n / 30.); o = np.abs(tile(X + F32(n / 2), n)) + b * F32(n / 30.)
+        for at in (4., 44.): ink(np.abs(Y - F32(at)) - F32(1.0), light)
+        ink(np.abs(Y - F32(7.6)) - F32(.7), red); ink(np.abs(Y - F32(40.4)) - F32(.7), red); ink(np.abs(e - F32(11.2)) - F32(1.2), light); ink(e - F32(7.4), red); ink(e - F32(3.4), light); ink(e - F32(1.5), dark); ink(o - F32(3.6), light); ink(np.abs(tile(Y - F32(52.), 9.)) - F32(.35), gold, 1., (y > 50) & (np.abs(tile(X, n)) < 1.2)); rib = np.sin(x * F32(2 * math.pi / 1.4)); C = _aged(C * (1 + F32(.07) * rib)[..., None], x, y, 57); return C, C, on * F32(.12), on
+    return f
+def cap_lattice(base="#54301a", dark="#2c160b", gold="#d2a64c", n=600 / 21):
+    """Brown cloth with a net of golden lines, a small flower where they cross, and a golden band below."""
+    def f(x, y, k):
+        q = F32(.7); X, Y = (np.floor(x / q) + F32(.5)) * q, (np.floor(y / q) + F32(.5)) * q; C = np.broadcast_to(dye(base), (*x.shape, 3)).copy(); on = np.zeros(x.shape, F32)
+        def ink(e, c, metal=0., where=True): a = np.where(where, np.clip(F32(.5) - e / F32(.4), 0, 1), 0).astype(F32); C[:] = mix(C, dye(c), a); on[:] = on + (F32(metal) - on) * a
+        a, b = np.abs(tile(X + Y, n)), np.abs(tile(X - Y, n)); u, v = tile(X, n), tile(Y - F32(26.), n); up = y > 26; ink(np.minimum(a, b) - F32(1.7), dark, 0., up); ink(np.minimum(a, b) - F32(.7), gold, 1., up); r = np.hypot(tile(X + F32(n / 2), n), v); t = np.arctan2(v, tile(X + F32(n / 2), n)); ink(r - F32(4.4) * (F32(.6) + F32(.4) * np.abs(np.cos(2 * t))), gold, 1., up); ink(r - F32(1.0), dark, 0., up); ink(np.abs(Y - F32(13.)) - F32(13.), gold, 1.); ink(np.abs(np.abs(Y - F32(13.)) - F32(9.8)) - F32(.6), dark, 0.); e = np.abs(tile(X, n / 2)) + np.abs(Y - F32(13.)); ink(np.abs(e - F32(5.4)) - F32(.8), dark, 0.); ink(e - F32(1.8), dark, 0.); lay = np.sin((X + Y) * F32(2 * math.pi / 2.1)); C = _aged(C, x, y, 58); return C, C, on * (F32(.12) + F32(.03) * lay), on
+    return f
 class Udeng(Hat):
     """The head cloth of Balinese men: a square cloth folded to a band around the head, higher on the right side, tied to a small knot in front whose two tips stand up. V, T = the skull."""
     def __init__(s, V, T, colour="#ece8de", gold=None, front=.043, back=.014):
@@ -148,6 +193,12 @@ def sprigs(base, light, dark=None, n=52.):
             t = -.32 + .115 * k; sg = 1 if k % 2 else -1; o = .075 * math.sin(t * 5.2); u, v = a - F32(o + sg * .085), b - F32(t + .045); w = math.radians(38) * sg; p, q = u * F32(math.sin(w)) + v * F32(math.cos(w)), u * F32(math.cos(w)) - v * F32(math.sin(w)); e = np.hypot(p / F32(.088), q / (F32(.036) * (1 - F32(.45) * np.clip(p / F32(.088), -1, 1)))); _wax(C, (e - 1) * F32(n * .036), light); _wax(C, np.maximum(np.abs(q) - F32(.0035), np.abs(p) - F32(.06)) * F32(n), base)
         u, v = a - F32(.075 * math.sin(.40 * 5.2)), b - F32(.44); r = np.hypot(u, v); t = np.arctan2(v, u); _wax(C, (r - F32(.085) * (F32(.72) + F32(.28) * np.abs(np.cos(t * F32(2.5))))) * F32(n), light); _wax(C, (np.abs(r - F32(.040)) - F32(.005)) * F32(n), base); _wax(C, (r - F32(.018)) * F32(n), dark or base); C = _aged(C, x, y); lift = F32(.05) * np.clip(np.abs(C - dye(base)).sum(-1) * 3, 0, 1); return C, C, lift
     return f
+def embroidered(base, gold="#d0a24a", n=74., hem=56.):
+    """Black cloth stitched with gold thread: twigs with a flower all over it, and a border along the hem and the sleeves."""
+    twig, border = sprigs(base, gold, gold, n), songket(base, gold, None, 30., hem)
+    def f(x, y, piece):
+        A, _, _ = twig(x, y, piece); on = ss(np.abs(A - dye(base)).sum(-1), .05, .22).astype(F32); B, _, _, m = border(x, y, piece); low = y < F32(hem); C = np.where(low[..., None], B, A); on = np.where(low, m, on); lay = np.sin((x * F32(.8) + y * F32(.6)) * F32(2 * math.pi / .7)); C = C * (1 + F32(.12) * lay * on)[..., None]; return C, C, on * (F32(.16) + F32(.05) * lay), on
+    return f
 def ulos(wide, long, base="#6a141c", dark="#17110f", light="#e8dfcb", red="#a01f26", gold=None, end=.215):
     """The cloth of the Batak, spread out: in the middle fine stripes with small knotted dashes (ikat), a dark strip with thin lines along both sides, and at the ends light fields with rows of diamonds and triangles. wide, long, end = its size and the length of a field, in metres."""
     W, L, F = wide * 1000, long * 1000, end * 1000
@@ -177,21 +228,32 @@ def edged(pattern, gold, panel=None, half=50., low=13., over=()):
     return f
 def necklace(p, worn, long=.115, link=.0021, wire=.00042, pendant=.0105, name="necklace"):
     """A fine chain of golden links around the neck with a small round pendant that lies on the skin or on the cloth. long = how far below the root of the neck it hangs."""
+    from body import Room
     from kit import Cloth
     from shoes import _hoop
-    s = Cloth(*worn); V, T = p.throat(); b = p.b; neck = b.j[p.at["neck_01"]]; q = b.Q[(b.S[b.Q][..., 2].min(1) > neck[2] - .22) & (np.abs(b.S[b.Q][..., 0]).max(1) < .16)]; n0, n1 = len(b.S), len(b.S) + len(V); tree = BVHTree.FromPolygons(np.vstack([b.S, V, s.V]).tolist(), [tuple(f) for f in np.vstack([q[:, :3], q[:, [0, 2, 3]], T[:, :3] + n0, s.T[:, :3] + n1]).tolist()]); axis = np.array((0, neck[1], 0))
+    s = Cloth(*worn); V, T = p.throat(); b = p.b; J = b.j; neck = J[p.at["neck_01"]]; q = b.Q[(b.S[b.Q][..., 2].min(1) > neck[2] - .22) & (np.abs(b.S[b.Q][..., 0]).max(1) < .16)]
+    skin = BVHTree.FromPolygons(V.tolist(), T[:, :3].tolist()); far = [skin.find_nearest(Vector(c)) for c in b.S[q].mean(1)]; q = q[[(c - np.array(x)) @ np.array(m) > -.0004 or d > .040 for c, (x, m, _, d) in zip(b.S[q].mean(1), far)]]  # the neck of the body ends where that of the head begins
+    A = np.vstack([b.S, V, s.V]); n0, n1 = len(b.S), len(b.S) + len(V); F = np.vstack([q[:, :3], q[:, [0, 2, 3]], T[:, :3] + n0, s.T[:, :3] + n1]); tree = BVHTree.FromPolygons(A.tolist(), F.tolist()); R = Room(A, np.column_stack([F, F[:, 2]]), .005, .03, box=(neck - (.20, .20, long + .09), neck + (.20, .13, .13))); axis = np.array((0, neck[1], 0))
+    side = unit(((J[p.at["upperarm_l"]] - J[p.at["upperarm_r"]]) * (1, 1, 0))[None])[0]; down = J[p.at["spine_03"]] - neck
     def way(P): return unit(unit((P - axis) * (1, 1, 0)) + np.array((0, 0, 1.)) * (.12 + .45 * (1 - ss(-(P[:, 1] - neck[1]), .02, .07)))[:, None])
-    def above(P, r):
-        """The chain lies on what is seen from its side, so it never gets between the cloth and the skin."""
-        w = way(P); out = P.copy()
-        for i in range(len(P)): h = tree.ray_cast(Vector(P[i] + w[i] * .070), Vector(-w[i]), .110)[0]; out[i] += w[i] * max(0., r - float((P[i] - np.array(h)) @ w[i])) if h is not None else 0.
-        return out
-    t = np.linspace(0, 2 * math.pi, fine(420, 160), endpoint=False); r = .056 + .012 * np.cos(t) ** 2; front = .5 + .5 * np.cos(t); P = np.column_stack([np.sin(t) * r, neck[1] - np.cos(t) * (r + .004) - .05 * front ** 3, neck[2] + .028 - (long + .028) * front ** 2.6])
-    for k in range(700):
-        P = .5 * P + .25 * (np.roll(P, 1, 0) + np.roll(P, -1, 0)); P[:, 2] -= .00016 * front ** 2; P = above(P, wire * 3) if k % 2 else P
-        if k % 10 == 9: L = np.linalg.norm(np.roll(P, -1, 0) - P, axis=1); far = np.r_[0, np.cumsum(L)]; g = far[-1]; W = np.vstack([P, P[:1]]); P = np.stack([np.interp(np.linspace(0, g, len(P) + 1)[:-1], far, W[:, i]) for i in range(3)], 1); i = int(P[:, 2].argmin()); P = np.roll(P, -i, 0); P[:, 2] += np.clip(neck[2] - long - P[0, 2], -.002, .002) * np.exp(-(np.minimum(np.arange(len(P)), len(P) - np.arange(len(P))) / (.16 * len(P))) ** 2)
-    for _ in range(6): P = above(P, wire * 3); P = .5 * P + .25 * (np.roll(P, 1, 0) + np.roll(P, -1, 0))
-    P = above(P, wire * 3); far = np.r_[0, np.cumsum(np.linalg.norm(np.roll(P, -1, 0) - P, axis=1))]; m = int(far[-1] / (link * 1.52)); m -= m % 2; W = np.vstack([P, P[:1]]); C = np.stack([np.interp(np.arange(m) / m * far[-1], far, W[:, i]) for i in range(3)], 1); D = unit(np.roll(C, -1, 0) - np.roll(C, 1, 0)); N = way(C); N = unit(N - D * (N * D).sum(1, keepdims=True)); S = np.cross(D, N); a = np.linspace(0, 2 * math.pi, fine(14, 6), endpoint=False); VV, TT, w, k = [], [], [], 0; share = s_of(p, C, s, V)
+    def spread(P, n):
+        """The same loop with n places at equal distances, beginning at its lowest one."""
+        P = np.roll(P, -int(P[:, 2].argmin()), 0); W = np.vstack([P, P[:1]]); far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(W, axis=0), axis=1))]; at = np.linspace(0, far[-1], n + 1)[:-1]; return np.stack([np.interp(at, far, W[:, i]) for i in range(3)], 1), far[-1] / n
+    def off(P): e, g = R(P); return P + g * np.clip(wire * 3 - e, 0, .004)[:, None]
+    def close(P):
+        """The same against the cloth itself, not only its field: for the last tenths of a millimetre."""
+        P = P.copy()
+        for i, c in enumerate(P): x, m, _, d = tree.find_nearest(Vector(c)); m = np.array(m); e = float((c - np.array(x)) @ m); P[i] += m * max(0., wire * 3 - e) * (d < .008)
+        return P
+    t = np.linspace(0, 2 * math.pi, 56, endpoint=False); r = .074 + .012 * np.cos(t) ** 2; front = .5 + .5 * np.cos(t); P = np.column_stack([np.sin(t) * r + neck[0], neck[1] - .012 - np.cos(t) * (r + .004) - .05 * front ** 3, neck[2] + .060 - (long + .060) * front ** 2.6])
+    # it is pulled tight and sinks: first with few places, since a pull only travels from one place to the next, then finer
+    for n, rounds in ((56, 1400), (150, 900), (fine(420, 160), 300)):
+        P, step = spread(P, n); away = np.minimum(np.arange(n), n - np.arange(n)) / (.16 * n)
+        for k in range(rounds):
+            P = .5 * P + .25 * (np.roll(P, 1, 0) + np.roll(P, -1, 0)); P[:, 2] -= .25 * step * step / .11; P = off(P)
+            if k % 10 == 9: P, step = spread(P, n); P[:, 2] += np.clip(neck[2] - long - P[0, 2], -.002, .002) * np.exp(-away ** 2); mid = neck + down * (P[0, 2] - neck[2]) / down[2]; P -= side * np.clip((P[0] - mid) @ side, -.002, .002) * np.exp(-away ** 2)[:, None]
+    for _ in range(12): P = close(P); P = .5 * P + .25 * (np.roll(P, 1, 0) + np.roll(P, -1, 0))
+    P = close(P); far = np.r_[0, np.cumsum(np.linalg.norm(np.roll(P, -1, 0) - P, axis=1))]; m = int(far[-1] / (link * 1.52)); m -= m % 2; W = np.vstack([P, P[:1]]); C = np.stack([np.interp(np.arange(m) / m * far[-1], far, W[:, i]) for i in range(3)], 1); D = unit(np.roll(C, -1, 0) - np.roll(C, 1, 0)); N = way(C); N = unit(N - D * (N * D).sum(1, keepdims=True)); S = np.cross(D, N); a = np.linspace(0, 2 * math.pi, fine(14, 6), endpoint=False); VV, TT, w, k = [], [], [], 0; share = s_of(p, C, s, V)
     for i in range(m): e = unit((N[i] + S[i] * (1 if i % 2 else -1))[None])[0]; ring = C[i] + D[i] * (np.cos(a) * link)[:, None] + e * (np.sin(a) * link * .62)[:, None]; v, t_ = _hoop(ring, np.cross(D[i], e), wire); VV.append(v); TT.append(t_ + k); w.append(np.repeat(share[i: i + 1], len(v), 0)); k += len(v)
     out = [rest(p, name, np.vstack(VV), np.vstack(TT), np.full((sum(map(len, TT)), 3, 2), .5), np.vstack(w))]; c = P[0] - (0, 0, pendant + link); n_ = np.mean([(lambda m, w: m * np.sign(m @ w))(np.array(tree.ray_cast(Vector(o + w * .07), Vector(-w), .11)[1] or w), w) for o, w in zip(np.array([c, c - (0, 0, pendant)]), way(np.array([c, c - (0, 0, pendant)])))], 0); n_ = unit((n_ * (0, 1, .4))[None])[0]; ex = np.cross(n_, (0, 0, 1.)); ex /= np.linalg.norm(ex); ey = np.cross(ex, n_); need = 0.
     for i in range(-3, 4):
@@ -316,13 +378,13 @@ def spread_out(pattern, wide, long, thread=.6, rough=.88, seed=6):
     def f(size):
         sx, sy = wide * 1000 / size, long * 1000 / size
         def rows(r0, r1):
-            pad = 2; r = np.arange(r0 - pad, r1 + pad); Y = np.broadcast_to(((r + .5) * sy).astype(F32)[:, None], (len(r), size)); X = np.broadcast_to(((np.arange(size) + .5) * sx).astype(F32)[None], Y.shape); A, B, _ = pattern(X, Y, 0 * X); a, b = np.sin(X * F32(2 * math.pi / thread)), np.sin(Y * F32(2 * math.pi / thread)); up = (F32(.5) + F32(.5) * a * b)[..., None]; P = (X, Y, 0 * X); C = (A * up + B * (1 - up)) * (1 + F32(.10) * a * b + F32(.09) * noise3(P, 15., seed, 3) + F32(.06) * noise3((X * F32(.12), Y, 0 * X), 1.1, seed + 1, 2))[..., None]; d = np.minimum(X, F32(wide * 1000) - X); hem = bell((d - 6) / .5).astype(F32); return _pack(C * (1 - F32(.3) * hem)[..., None], F32(.06) * a * b - F32(.12) * hem, np.full_like(X, rough), sx, sy, None, slice(pad, -pad))
+            pad = 2; r = np.arange(r0 - pad, r1 + pad); Y = np.broadcast_to(((r + .5) * sy).astype(F32)[:, None], (len(r), size)); X = np.broadcast_to(((np.arange(size) + .5) * sx).astype(F32)[None], Y.shape); A, B, lay, *gold = pattern(X, Y, 0 * X); on = gold[0] if gold else 0 * X; a, b = np.sin(X * F32(2 * math.pi / thread)), np.sin(Y * F32(2 * math.pi / thread)); up = (F32(.5) + F32(.5) * a * b)[..., None]; P = (X, Y, 0 * X); C = (A * up + B * (1 - up)) * (1 + F32(.10) * a * b + F32(.09) * noise3(P, 15., seed, 3) + F32(.06) * noise3((X * F32(.12), Y, 0 * X), 1.1, seed + 1, 2))[..., None]; d = np.minimum(X, F32(wide * 1000) - X); hem = bell((d - 6) / .5).astype(F32); return _pack(C * (1 - F32(.3) * hem)[..., None], F32(.06) * a * b * (1 - on) - F32(.12) * hem + (lay * on if gold else 0), F32(rough) - on * F32(rough - .42), sx, sy, on * F32(.82) if gold else None, slice(pad, -pad))
         return (*by_rows(size, rows), {})
     return f
 # ---------------------------------------------------------------- the dagger in the belt
-def keris(p, s, z, x=.012, lean=.55):
-    """The keris at the back: what stands out of the belt are the wooden mouth of the sheath, shaped like a boat, and the bent handle. p.way must be there (kit.belt); s = the clothes it lies on, z = the upper edge of the belt."""
-    w = p.way; at = w["C"] / 2; o = np.r_[w["on"](np.array([at]))[0], z]; n = np.r_[w["no"](np.array([at]))[0], 0.]; o = o + n * (w["thick"] + .010) + (x, 0, 0); d = unit(np.array([[-lean, 0, 1.]]))[0]; Q, N, W = s.near((o + d * .09)[None]); d = unit((Q[0] + N[0] * .030 - o)[None])[0]; n = unit((n - d * (n @ d))[None])[0]; e = np.cross(n, d); e = e if e[0] < 0 else -e; W = s.near(o[None])[2]; out = []; m = fine(28, 10); a = np.arange(m) / m * 2 * math.pi
+def keris(p, s, z, x=.012, lean=.55, at=None):
+    """The keris at the back: what stands out of the belt are the wooden mouth of the sheath, shaped like a boat, and the bent handle. p.way must be there (kit.belt); s = the clothes it lies on, z = the upper edge of the belt, at = where along the belt, metres from the middle of the front towards the left (else at the back)."""
+    w = p.way; at = w["C"] / 2 if at is None else at; o = np.r_[w["on"](np.array([at]))[0], z]; n = np.r_[w["no"](np.array([at]))[0], 0.]; o = o + n * (w["thick"] + .010) + (x, 0, 0); d = unit(np.array([[-lean, 0, 1.]]))[0]; Q, N, W = s.near((o + d * .09)[None]); d = unit((Q[0] + N[0] * .030 - o)[None])[0]; n = unit((n - d * (n @ d))[None])[0]; e = np.cross(n, d); e = e if e[0] < 0 else -e; W = s.near(o[None])[2]; out = []; m = fine(28, 10); a = np.arange(m) / m * 2 * math.pi
     def say(name, V, T, U): out.append(rest(p, name, V, T, U, np.repeat(W, len(V), 0)))
     def wrapped(V, T, long, wide): q = V - o; U = np.column_stack([(q @ e) / long + .5, (q @ d) / wide + .3 + .12 * (q @ n) / .02]); return U[T].clip(.002, .998)
     # the sheath as far as it looks out of the belt

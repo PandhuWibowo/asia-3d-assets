@@ -29,7 +29,29 @@ def ironed(g, f, gap=.0022, turns=6):
         g.smooth(60, .6, bad * flat_); i = i[bad[i] > 0]
         for q in i: x, m, _, _ = tree.find_nearest(Vector(g.X[q].tolist())); x, m = np.array(x), np.array(m); d = float((g.X[q] - x) @ m); g.X[q] += (m * (max(gap - d, 0) - max(d - .012, 0) * .5)).astype(F32)
         g.smooth(3, .5, bad * flat_)
+    # what still stands up as a small peak is pressed down to the height of the cloth around it
+    i = np.flatnonzero(flat_ & (g.X[:, 2] > high)); near = [tree.find_nearest(Vector(x)) for x in g.X[i].tolist()]; x, m = (np.array([np.array(q[c]) for q in near]) for c in (0, 1)); nape = float(j[f.at["neck_01"]][2]); soft = np.zeros(g.n); soft[i] = np.maximum(ss(m[:, 2], .30, .55), ss(g.X[i, 2], nape - .060, nape - .035)); D = np.zeros(g.n); D[i] = ((g.X[i] - x) * m).sum(1); on = np.zeros(g.n); on[i] = 1; E = D.copy(); c = np.maximum(np.bincount(np.r_[I, J], np.r_[on[J], on[I]], g.n), 1)
+    for _ in range(max(8, round(70 * (.007 / g.step) ** 2))): E = np.where(on > 0, .4 * E + .6 * np.bincount(np.r_[I, J], np.r_[(E * on)[J], (E * on)[I]], g.n) / c, E)
+    high_ = np.maximum(D - E - .0005, 0) * soft; g.X[i] -= (m * high_[i][:, None]).astype(F32); g.smooth(5, .5, soft * flat_); print("FOLK peaks on the shoulders pressed down, millimetres:", round(float(high_.max() * 1000), 1), int((high_ > .001).sum()), flush=True)
     print("FOLK pleats on the shoulders:", count, flush=True); return g
+def righted(g, f, gap=.0022, turns=8):
+    """Where a sleeve or the trunk was caught in itself, the cloth shows its inside: such places are drawn smooth until they look outwards again. The best of the turns stays."""
+    b = f.b; j = b.j; tree = BVHTree.FromPolygons(b.S.tolist(), triangles(b.Q).tolist()); names = [p.name for p in g.pieces]; of = lambda *n: np.unique(g.who[np.isin(g.piece, [k for k, q in enumerate(names) if q.startswith(n)])]); I, J = g.edge; count = []; way = np.zeros((g.n, 3)); on = np.zeros(g.n, bool); free = np.ones(g.n, bool); free[of("collar", "fall", "cuff")] = False; armpit = min(j[f.at["upperarm_l"], 2], j[f.at["upperarm_r"], 2]) - .09; best = g.X.copy()
+    for turn in range(turns):
+        X = g.X.astype(float); on[:] = False; i = of("front", "back"); way[i] = unit((X[i] - (0, float(j[f.at["pelvis"]][1]), 0)) * (1, 1, 0)); on[i] = X[i, 2] < armpit
+        for q in "lr":
+            i = of("sleeve_" + q); A, B, C = (j[f.at[n + q]] for n in ("upperarm_", "lowerarm_", "hand_")); near = []
+            for a, e in ((A, B), (B, C)): t = np.clip(((X[i] - a) @ (e - a)) / ((e - a) @ (e - a)), 0, 1); near.append(a + t[:, None] * (e - a))
+            far = [np.linalg.norm(X[i] - c, axis=1) for c in near]; c = np.where((far[0] < far[1])[:, None], *near); way[i] = unit(X[i] - c); on[i] = (X[i] - A) @ unit((B - A)[None])[0] > .045
+        bad = ((g.normals() * way).sum(1) < -.30) & on & free; count.append(int(bad.sum()))
+        if count[-1] <= min(count): best = g.X.copy()
+        if not count[-1] or turn == turns - 1 or (len(count) > 3 and count[-1] > 1.5 * min(count)): break
+        bad = bad.astype(float)
+        for _ in range(9 + 3 * turn): bad = np.maximum(bad, .88 * (np.bincount(np.r_[I, J], np.r_[bad[J], bad[I]], g.n) > 0) * (bad < .1))  # what does not open is taken in a wider ring
+        g.smooth(90 + 60 * turn, .6, bad * free)
+        for q in np.flatnonzero(bad * free > 0): x, m, _, _ = tree.find_nearest(Vector(g.X[q].tolist())); x, m = np.array(x), np.array(m); d = float((g.X[q] - x) @ m); g.X[q] += (m * max(gap - d, 0)).astype(F32)
+        g.smooth(2, .5, bad * free)
+    g.X = best; print("FOLK cloth inside out:", count, flush=True); return g
 def cleared(g, f, parts, gap=.0024, steps=120, top=.34, hold=()):
     """The hems of trousers fall once more, over the true shape of the shoes with their laces and heels, so that nothing looks through the cloth. Laces are thinner than the threads of the cloth lie apart, so they count as thicker than they are. parts = [(points, triangles)] of the standing person; hold = points that stay where they are, because the leg hides them."""
     stout = .0024 * np.vstack([np.zeros((1, 3)), np.eye(3), -np.eye(3)]); solids = [(f.b.S, f.b.Q)]; side = [float(v[:, 0].mean()) > 0 for v, _ in parts]
@@ -188,15 +210,37 @@ def lapels(p, c, inside, wide=.078, gorge=(.90, .78), stand=.027, fall=.050, not
     m = fine(20, 9); step = fall / m; M, NN, WW = [Q], [], []; X, N, w = s.near(Q); NN.append(N); WW.append(w); turn = math.radians(notch) * ss(end, .040, .0)
     for i in range(m):
         D = unit(D - N * (D * N).sum(1, keepdims=True)); a = turn / (m * .5) * ((i + 1) / m > .5); T_ = unit(up - N * (up * N).sum(1, keepdims=True)); D = unit(D * np.cos(a)[:, None] + T_ * np.sin(a)[:, None]); X, N, w = s.near(M[-1] + D * step); X = _calm(X[:, None], 1, False)[:, 0]; N = unit(_calm(N[:, None], 4, False)[:, 0]); D = unit(X - M[-1] + 1e-9); M.append(X); NN.append(N); WW.append(w)
-    M, NN, WW = np.stack(M, 1), np.stack(NN, 1), np.stack(WW, 1); es = np.arange(m + 1) * step; h = stand * ss(end, .012, .095); r = .0024; far_ = np.sqrt(np.maximum(fall ** 2 - h ** 2, 1e-6)) - .002 * (h > .005); rows, looks, share = [], [], []
-    def put(e, z, look):
-        """The place e metres down the cloth from the neck and z metres above it."""
-        i = np.clip(e, 0, es[-1] - 1e-6) / step; j = i.astype(int); q = (i - j)[:, None]; a = np.arange(n); P = M[a, j] * (1 - q) + M[a, j + 1] * q; N = unit(NN[a, j] * (1 - q) + NN[a, j + 1] * q); w = ss(e, .0, .034)[:, None] * (z / np.maximum(h, 1e-4) < .98)[:, None] + (h < .002)[:, None]; w = np.clip(np.maximum(w, 1 - ss(h, 0, .012)[:, None]), 0, 1); A = unit(axis * (1 - w) + N * w); P = P + A * z[:, None] + O * np.minimum(e, 0)[:, None]; rows.append(P); looks.append(look(A, N)); share.append(WW[a, j] * (1 - q) + WW[a, j + 1] * q)
-    o = np.zeros(n)
-    for q in np.linspace(0, 1, fine(6, 3)): put(o - .0012 * q, h * q + .0002, lambda A, N: -O)
-    for a in np.linspace(math.pi, 0, fine(7, 4))[1:]: put(o + r * (1 + math.cos(a)) - .0012 * (a > 3), h + thick * .5 + r * math.sin(a), lambda A, N, a=a: O * math.cos(a) + A * math.sin(a))
-    for q in np.linspace(0, 1, fine(16, 7))[1:]: e = 2 * r + (far_ - 2 * r) * q; put(e, (h + thick * .5 - thick) * (1 - q) ** 1.15 * (1 - .10 * math.sin(math.pi * q)) + thick, lambda A, N: N * .7 + O * .3)
-    put(far_ + .0002, o + .0002, lambda A, N: O); H, Z, w = np.stack(rows, 1), np.stack(looks, 1), np.stack(share, 1); flat_ = H.reshape(-1, 3); X, N, _ = s.near(flat_); d = ((flat_ - X) * N).sum(1); first = fine(6, 3) + fine(6, 3); row = np.tile(np.arange(H.shape[1]), n); push = np.maximum((thick * .8) - d, 0) * ((row >= first) & (row < H.shape[1] - 1) & (np.abs(d) < .015)); flat_ = flat_ + N * push[:, None]; X, N, _ = under.near(flat_); d = ((flat_ - X) * N).sum(1); push = np.maximum(.0014 - d, 0) * (np.abs(d) < .020); H = (flat_ + N * push[:, None]).reshape(H.shape); H[1:-1, 1:-1] = _calm(H.copy(), fine(3, 1))[1:-1, 1:-1]
+    M, NN, WW = np.stack(M, 1), np.stack(NN, 1), np.stack(WW, 1); es = np.arange(m + 1) * step; h = stand * ss(end, .012, .095); r = .0024; a_ = np.arange(n); wide_ = fall - 0.006 * ss(end, .05, .15); per = (s_[1] / .00375); mild = lambda metres: max(1, round(2 * (metres / s_[1]) ** 2)); free = ss(end, .015, .060)
+    def even(P, metres):
+        """A line around the neck drawn even: how far out it runs and how high. Its places around the neck stay."""
+        R_ = P - mid; hgt = R_ @ axis; flat_ = R_ - axis * hgt[:, None]; rad = np.linalg.norm(flat_, axis=1); o = flat_ / rad[:, None]; k = mild(metres); G = np.stack([rad, hgt], 1)[:, None]; G = _calm(G.copy(), k, False)[:, 0]; new = mid + o * G[:, :1] + axis * G[:, 1:]; return P + (new - P) * free[:, None]
+    def on(e):
+        """The place e metres down the cloth from the neck: (point, outwards, shares of the bones)."""
+        i = np.clip(e, 0, es[-1] - 1e-6) / step; j = i.astype(int); q = (i - j)[:, None]; return M[a_, j] * (1 - q) + M[a_, j + 1] * q, unit(NN[a_, j] * (1 - q) + NN[a_, j + 1] * q), WW[a_, j] * (1 - q) + WW[a_, j + 1] * q
+    # the collar is stiffer than the coat: its fold and its edge are even lines around the neck, and the leaf spans the hollows between them
+    fold = even(Q, 0.034) + axis * h[:, None]; gap = np.linalg.norm(M - fold[:, None], axis=2); far_ = np.empty(n)
+    for i in range(n): j = int(np.argmax(gap[i] >= wide_[i])) if (gap[i] >= wide_[i]).any() else m; j = max(j, 1); far_[i] = es[j - 1] + step * np.clip((wide_[i] - gap[i, j - 1]) / max(gap[i, j] - gap[i, j - 1], 1e-6), 0, 1)
+    far_ = _calm(far_[:, None, None].copy(), mild(.012), False)[:, 0, 0]; L_, NL, _ = on(far_); L_ = even(L_ + NL * thick, 0.034 * .7)
+    for _ in range(4): X, N, _ = s.near(L_); d = ((L_ - X) * N).sum(1); L_ = even(L_ + N * np.maximum(thick * .9 - d, 0)[:, None], .008)
+    w = (1 - ss(h, 0, .012))[:, None]; N0 = NN[:, 0]; A = unit(axis * (1 - w) + N0 * w); down = L_ - fold; look = np.cross(np.gradient(L_ + fold, axis=0), down); look = unit(look * np.sign((look * (N0 + O)).sum(1, keepdims=True))); rows, looks, share = [], [], []
+    def put(P, N, w): rows.append(P); looks.append(N); share.append(w)
+    for q in np.linspace(0, 1, fine(6, 3)): put(Q * (1 - q) + fold * q - O * .0012 * q + A * .0002, -O, WW[:, 0])
+    for a in np.linspace(math.pi, 0, fine(7, 4))[1:]: put(fold + O * (r * (1 + math.cos(a)) - .0012 * (a > 3)) + A * (thick * .5 + r * math.sin(a)), O * math.cos(a) + A * math.sin(a), WW[:, 0])
+    top = rows[-1]; bend = (.0060 * ss(end, .03, .09))[:, None]
+    for q in np.linspace(0, 1, fine(16, 7))[1:]: e = 2 * r + np.maximum(far_ - 2 * r, 0) * q; P0, N, W0 = on(e); lying = P0 + N * thick * (1 + .6 * (1 - q)); P = top * (1 - q) + L_ * q + look * bend * math.sin(math.pi * q ** .75); k = ss(end, .020, .075)[:, None]; put(lying * (1 - k) + P * k, unit(N * (1 - k) + look * k), W0)
+    P0, N, W0 = on(far_ + .0002); put(rows[-1] - looks[-1] * (thick - .0003), O, W0); H, Z, w = np.stack(rows, 1), np.stack(looks, 1), np.stack(share, 1); first = fine(6, 3) + fine(7, 4) - 1; reach = max(1, round(.022 / s_[1])); shifts = [(k, (1 - (k / (reach + 1)) ** 2) ** 2) for k in range(-reach, reach + 1)]
+    for turn_ in range(6):  # out of the coat and of the collar below it: what is pushed takes its surroundings along
+        flat_ = H.reshape(-1, 3); push = np.zeros((len(flat_), 3)); row = np.tile(np.arange(H.shape[1]), n)
+        for c_, least, near_ in ((s, thick * .8, .018), (under, .0014, .020)): X, N, _ = c_.near(flat_); d = ((flat_ - X) * N).sum(1); far = np.linalg.norm(flat_ - X, axis=1); push = (np.maximum(least - d, 0) * ((np.abs(d) < near_) & ((np.abs(d) > .85 * far) | (far < .0012)) & (row >= first) & (row < H.shape[1] - 1)))[:, None] * N + push  # beyond the edge of the cloth is not inside it
+        push = push.reshape(H.shape); size = np.linalg.norm(push, axis=2); best = push.copy(); most = size.copy()
+        if size.max() < 2e-5: break
+        if turn_ < 5:
+            for k, f_ in shifts: j = np.clip(a_ + k, 0, n - 1); c2 = size[j] * f_; more = c2 > most; best[more] = (push[j] * f_)[more]; most = np.maximum(most, c2)
+            for _ in range(fine(3, 1)): side = np.maximum(np.pad(most, ((0, 0), (1, 1)))[:, :-2], np.pad(most, ((0, 0), (1, 1)))[:, 2:]) * .85; up_ = np.where((np.pad(most, ((0, 0), (1, 1)))[:, :-2] > np.pad(most, ((0, 0), (1, 1)))[:, 2:])[..., None], np.roll(best, 1, 1), np.roll(best, -1, 1)) * .85; more = side > most; best[more] = up_[more]; most = np.maximum(most, side)
+            best = _calm(best, fine(6, 2)); best[:, :first] = 0
+        H = H + best; H[:, -1] = H[:, -2] - Z[:, -2] * (thick - .0003)
+    print("FOLK collar: pushed out of the coat, millimetres:", round(float(size.max() * 1000), 2), flush=True)
+    H[1:-1, first + 1:-2] = _calm(H.copy(), 1)[1:-1, first + 1:-2]
     V, T = _skin(H, Z); x = np.r_[0, np.cumsum(np.linalg.norm(np.diff(H[n // 2], axis=0), axis=1))]; U = np.stack(np.broadcast_arrays((x / x[-1] * .96 + .02)[None], (np.linspace(.03, .97, n))[:, None]), -1).reshape(-1, 2); out.append(rest(p, trim, V, T, U[T].clip(.002, .998), w.reshape(len(V), -1)))
     for j in (0, n - 1):  # the narrow ends of the collar
         a = H[j]; X, N, _ = s.near(a); b_ = X + N * .0003; V = np.vstack([a, b_]); T = grid(2, len(a), closed=False); T = outwards(V, T, np.tile(H[abs(j - 3)].mean(0), (len(V), 1))); U = np.column_stack([np.tile(x / x[-1] * .96 + .02, 2), np.full(len(V), .03 if j == 0 else .97)]); out.append(rest(p, trim, V, T, U[T].clip(.002, .998), np.tile(w[j], (2, 1))))

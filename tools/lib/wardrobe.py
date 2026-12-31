@@ -139,7 +139,7 @@ def mark(f, inner=()):
     for n in ("wardrobe.py", "garb.py", "body.py"): h.update(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n), "rb").read())
     return "_" + h.hexdigest()[:10]
 def _hang_wrap(f, p, g, inner, steps, soft, gap, say):
-    body = [(f.b.S, f.b.Q[(f.arm[f.b.Q].mean(1) < .4)]), *inner]; V = np.concatenate([x[0] for x in body]); low, top = p.place(np.zeros(1), np.zeros(1))[0, 2], p.place(np.zeros(1), np.array([p.H]))[0, 2]; box = (np.r_[V[:, :2].min(0) - .10, low - .05], np.r_[V[:, :2].max(0) + .10, top + .06]); k = np.abs(f.b.S[:, 2] - top) < .02; k &= f.arm < .3; w = hull(f.b.S[k][:, :2]); mid = w.mean(0); R = around_all(body, .008, box); outer = lambda: g.flat[:, 0] > p.C - .02
+    body = [(f.b.S, f.b.Q[(f.arm[f.b.Q].mean(1) < .4)]), *inner]; V = np.concatenate([x[0] for x in body]); low, top = p.place(np.zeros(1), np.zeros(1))[0, 2], p.place(np.zeros(1), np.array([p.H]))[0, 2]; box = (np.r_[V[:, :2].min(0) - .10, low - .05], np.r_[V[:, :2].max(0) + .10, top + .06]); k = np.abs(f.b.S[:, 2] - top) < .02; k &= f.arm < .3; at = [f.b.S[k][:, :2]] + [q[(q[:, 2] < top + .001) & (q[:, 2] > top - .030)][:, :2] for q in (np.asarray(x[0]) for x in inner)]; w = hull(np.concatenate(at)); mid = w.mean(0); R = around_all(body, .008, box); outer = lambda: g.flat[:, 0] > p.C - .02
     def around(P):
         """The place on the waist in the same direction."""
         d = unit(P[:, :2] - mid); r = np.array([((w - mid) @ q).max() for q in d]); return mid + d * r[:, None]
