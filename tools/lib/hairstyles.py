@@ -18,4 +18,6 @@ STYLES = {
 NEAT = dict(cut=None, gravity=.10, blend=2.4, rows=10, steps=22, jitter=.0, tip=.4)
 STYLES_OF_PEOPLE = {
     "side_part": ("m", Style(comb="neat", part=-.034, top=[(0, 0), (52, 1), (72, 12), (100, 20), (180, 24)], length=.062, lift=.58, volume=.013, clump=.46, lock=.34, messy=.10, grade=.10, ramp=(0, 84), short=.012, wide=.0032, wisps=4600, loose=9000, **{**NEAT, "blend": 7.}), "Short side parting with tapered sides"),
+    "tied_back": ("f", Style(comb="tie", tie=(0, .178, .020), cut=None, length=.30, lift=.13, volume=.007, gravity=.0, clump=.10, edge=1500, tail=(2300, .27), wide=.0027, wisps=5200, loose=9000, blend=2.6, messy=.05), "Tied back, soft at the hairline"),
+    "low_bun": ("f", Style(comb="tie", tie=(0, .172, -.004), cut=None, length=.30, lift=.13, volume=.007, gravity=.0, clump=.10, edge=1500, bun=(.040, .030, 2600, 2.6), wide=.0027, wisps=5200, loose=9000, blend=2.6, messy=.05), "Low bun, soft at the hairline"),
 }

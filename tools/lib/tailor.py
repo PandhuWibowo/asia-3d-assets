@@ -4,6 +4,7 @@ import hashlib, math
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 from body import Room, bent, triangles, unit
 from garb import Garment, Piece, bow, line
 from ground import F32, ss
@@ -36,14 +37,85 @@ def cleared(g, f, parts, gap=.0024, steps=120, top=.34, hold=()):
         P = np.concatenate([np.vstack([v, v[t].mean(1)]) if len(v) > 400 else np.concatenate([v + o for o in stout]) for (v, t), s in zip(parts, side) if s == q]); c = f.b.j[f.at["foot_l" if q else "foot_r"]][:2]; solids.append(filled(P, c, 200, .004))
     X = g.X[g.X[:, 2] < top]; R = around_all(solids, .004, (np.r_[X[:, :2].min(0) - .05, X[:, 2].min() - .05], np.r_[X[:, :2].max(0) + .05, top + .03]), .025); fixed = np.union1d(np.flatnonzero(g.X[:, 2] > top - .02), np.asarray(hold, int)); inside = int((R(g.X[g.X[:, 2] < top - .02])[0] < 0).sum()); pressed(g, fixed, lambda: g.settle([(R, gap, None)], steps, 2, soft=.022, start=.004, calm=.97)); g.V[:] = 0
     print("FOLK hems in the shoes, before and after:", inside, int((R(g.X[g.X[:, 2] < top - .02])[0] < 0).sum()), flush=True); return g
+def even_edge(g, edges, reach=.022, rounds=60, hold=(), closed=True):
+    """Draws the edge of an opening smooth: the edges follow each other as one line, hold = numbers of edges whose first point stays where it is (the tip of a V). The cloth beside the line follows it."""
+    line = np.concatenate([g.rim[e][:-1] for e in edges]); who = g.who[line]; n = len(who); P = g.X[who].astype(float); Q = P.copy(); keep = np.ones(n); first = np.cumsum([0] + [len(g.rim[e]) - 1 for e in edges])
+    for k in hold: far = np.abs(np.arange(n) - first[k]); keep = np.minimum(keep, np.clip(np.minimum(far, n - far) / 3., 0, 1))
+    for _ in range(rounds): M = .5 * Q + .25 * (np.roll(Q, 1, 0) + np.roll(Q, -1, 0)); Q = Q + (M - Q) * keep[:, None]
+    t = _tree(P); D = Q - P
+    for i in range(g.n):
+        _, k, far = t.find(g.X[i].tolist())
+        if far < reach: g.X[i] = g.X[i] + D[k] * (1 - far / reach) ** 2 * (1 + 2 * far / reach)
+    return g
+def off_skin(g, f, throat, low, gap=.0024, rounds=5):
+    """Lifts the cloth above the height `low` out of the skin: of the body, and of the neck as it is joined to it (Folk.throat). What was pushed takes the cloth beside it along."""
+    trees = [BVHTree.FromPolygons(V.tolist(), np.asarray(T).tolist()) for V, T in ((f.b.S, triangles(f.b.Q)), throat[:2])]; who = np.flatnonzero(g.X[:, 2] > low); count = []
+    for _ in range(rounds):
+        D = np.zeros((g.n, 3))
+        for t in trees:
+            for i in who:
+                x, m, _, far = t.find_nearest(Vector((g.X[i] + D[i]).tolist()), .03)
+                if x is None: continue
+                m = np.array(m); d = float((g.X[i] + D[i] - np.array(x)) @ m)
+                if d < gap and (d > .5 * far or d < -.8 * far): D[i] += m * (gap - d)
+        count.append(int((np.linalg.norm(D, axis=1) > .0002).sum())); g.X = (g.X + _spread(g, D, 3)).astype(F32)
+        if not count[-1]: break
+    print("FOLK cloth lifted out of the skin at the neck:", count, flush=True); return g
+def hidden(c, over, keep=.040):
+    """The part of a worn garment that lies under another one is left out, down to `keep` metres above the hem of the upper one: its edge would press through."""
+    g = over["g"]; body = ~np.isin(np.array([p.name for p in g.pieces])[g.piece], [p.name for p in g.pieces if p.name.startswith(("sleeve", "cuff"))]); low = float(g.X[g.who[np.flatnonzero(body)]][:, 2].min()); k = c["S"][c["T"]][..., 2].min(1) < low + keep; c["T"], c["uv"] = c["T"][k], c["uv"][k]; return c
+def beneath(c, over, margin=.022, gap=.0014, reach=.020):
+    """What a garment that is worn below another one shows: all that is seen between the edges of the upper one, and `margin` metres more. The rest is left out, and what would look through the upper one is laid below it. Sleeves that the upper one hides are left out as a whole (without_sleeves)."""
+    g = c["g"]; X = g.X.astype(float); N = g.normals(); top = np.zeros(g.n); np.maximum.at(top, c["who"], ((c["S"] - X[c["who"]]) * N[c["who"]]).sum(1)); tree = BVHTree.FromPolygons(over["S"].tolist(), over["T"].tolist()); side = [np.zeros(3), *(.45 * np.array(q, float) for q in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)))]; low, high = over["S"].min(0) - .02, over["S"].max(0) + .02; near = ((X > low) & (X < high)).all(1); under = np.zeros(g.n, bool); deep = np.zeros(g.n)
+    for i in np.flatnonzero(near):
+        n = Vector(N[i]); o = Vector(X[i] + N[i] * top[i]); h = tree.ray_cast(o + n * .0004, -n, reach)
+        if h[0] is not None: deep[i] = h[3] + gap; continue
+        under[i] = sum(tree.ray_cast(o, Vector(unit(N[i] + d)), .08)[0] is not None for d in side) >= 6
+    for _ in range(3): I, J = g.edge; deep = np.maximum(deep, .7 * np.bincount(np.r_[I, J], np.r_[deep[J], deep[I]], g.n) / np.maximum(np.bincount(np.r_[I, J], np.r_[deep[J] > 0, deep[I] > 0].astype(float), g.n), 1) * (under | (deep > 0)))
+    c["S"] = c["S"] - (N * deep[:, None])[c["who"]]; seen = ~under & (deep == 0); keep = np.ones(g.n, bool); lost = _islands(g, seen & near, over["g"]); seen &= ~lost
+    if seen.any(): t = _tree(X[seen]); keep = np.array([t.find(x)[2] for x in X.tolist()]) < margin
+    k = keep[c["who"]][c["T"]].any(1)
+    if c.get("bare_arms"): arm = np.zeros(g.n, bool); arm[g.who[np.array([p.name.startswith(("sleeve", "cuff")) for p in g.pieces])[g.piece]]] = True; k &= ~arm[c["who"]][c["T"]].any(1)
+    print("FOLK", c["name"], "below", over["name"] + ":", int((deep > 0).sum()), "points laid deeper,", int(lost.sum()), "in patches that only poke through,", int((~k).sum()), "of", len(k), "triangles left out", flush=True); c["T"], c["uv"] = c["T"][k], c["uv"][k]; return c
+def _islands(g, seen, over, far=.035):
+    """Which of the points `seen` belong to a patch that lies nowhere near an edge of the garment above: there the lower one only pokes through a fold."""
+    T = over.who[over.T]; E, times = np.unique(np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0, return_counts=True); rim = _tree(over.X[np.unique(E[times == 1])]); I, J = g.edge; k = seen[I] & seen[J]; I, J = I[k], J[k]; name = np.arange(g.n)
+    while True:
+        new = name.copy(); np.minimum.at(new, I, name[J]); np.minimum.at(new, J, name[I]); new = new[new]
+        if (new == name).all(): break
+        name = new
+    who = np.flatnonzero(seen); fine_ = np.zeros(g.n, bool); fine_[name[who[np.array([rim.find(x)[2] for x in g.X[who].tolist()]) < far]]] = True; out = np.zeros(g.n, bool); out[who] = ~fine_[name[who]]; return out
+def _tree(P):
+    t = KDTree(len(P)); [t.insert(p, i) for i, p in enumerate(P.tolist())]; t.balance(); return t
+def _seam(g):
+    """The points where the sleeves are sewn on."""
+    arm = np.array([p.name.startswith("sleeve") for p in g.pieces])[g.piece[g.T[:, 0]]]; a, b = np.zeros(g.n, bool), np.zeros(g.n, bool); a[g.who[g.T[arm]]] = True; b[g.who[g.T[~arm]]] = True; return a & b
+def _armless(g, far=.05):
+    """The points of a garment that stay when its sleeves and the cloth around the armholes are taken away."""
+    t = _tree(g.X[_seam(g)]); arm = np.zeros(g.n, bool); arm[g.who[np.array([p.name.startswith("sleeve") for p in g.pieces])[g.piece]]] = True; return ~arm & (np.array([t.find(x)[2] for x in g.X.tolist()]) > far)
 def sleeveless(c):
     """The triangles of a worn garment without its sleeves, as numbers of the points of its cloth."""
-    g = c["g"]; T = g.who[g.T]
-    if not c.get("bare_arms"): return T
-    names = np.array([p.name for p in g.pieces]); return T[~np.char.startswith(names[g.piece[g.T[:, 0]]].astype(str), "sleeve")]
+    g = c["g"]; T = g.who[g.T]; return T[_armless(g)[T].all(1)] if c.get("bare_arms") else T
 def without_sleeves(c):
-    """Short sleeves that a coat hides are left out: their wide hems would hold up the sleeves of the coat, and nobody sees them."""
-    g = c["g"]; names = np.array([p.name for p in g.pieces]); arm = np.char.startswith(names[g.piece].astype(str), "sleeve"); body = np.zeros(g.n, bool); body[g.who[~arm]] = True; k = body[c["who"]][c["T"]].any(1); c["T"], c["uv"] = c["T"][k], c["uv"][k]; c["bare_arms"] = True
+    """Short sleeves that a coat hides are left out, with the cloth around the armholes: their wide hems would hold up the sleeves of the coat, and nobody sees them."""
+    c["bare_arms"] = True
+def unpinched(g, f, inside, gap=.004, reach=.115):
+    """Cloth that was pinched behind the armpits while the arms came down is laid out anew. A pinch is where the cloth looks elsewhere than its surroundings do: it is taken out, the cloth closes over the body like a skin, and the way over to the calm cloth is made soft. inside = [(points, triangles)] that it lies on."""
+    I, J = g.edge; T = g.who[g.T]; E, times = np.unique(np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0, return_counts=True); free = np.ones(g.n); free[E[times == 1]] = 0; t = _tree(g.X[_seam(g)]); far = np.array([t.find(x)[2] for x in g.X.tolist()]); P, M = [], []; count = []
+    for V, F in inside: F = np.asarray(F)[:, :3]; m = unit(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])); P.append(V[F].mean(1)); M.append(m)
+    P, M = np.concatenate(P), np.concatenate(M); below = _tree(P)
+    def off(who):
+        i = np.flatnonzero(who > .05); near = [below.find_n(x, 3) for x in g.X[i].tolist()]; q = np.array([[a[1] for a in n] for n in near]); d = np.array([n[0][2] for n in near]); N = g.normals()[i]; h = ((g.X[i][:, None] - P[q]) * M[q]).sum(-1).mean(1); g.X[i] += (N * (np.clip(gap - h, 0, .012) * (d < .03) * ((M[q].mean(1) * N).sum(1) > .3))[:, None]).astype(F32)
+    for _ in range(2):
+        N, X = g.normals(), g.X.copy(); g.smooth(60, .6, free); bad = ((g.normals() * N).sum(1) < .55) & (far < reach + .005) & (free > 0); g.X = X; count.append(int(bad.sum()))
+        if count[-1] < 5: break
+        ring = np.where(bad, 0, 99)
+        for k in range(24): ring = np.where((ring == 99) & (np.bincount(np.r_[I, J], np.r_[ring[J] <= k, ring[I] <= k], g.n) > 0), k + 1, ring)
+        core = np.clip((11 - ring) / 4, 0, 1) * free * np.clip((reach - far) / .03, 0, 1); wide = np.clip((24 - ring) / 14, 0, 1) * free * np.clip((reach - far) / .05, 0, 1)
+        for _ in range(6): g.smooth(40, .7, core); off(core)
+        for _ in range(4): g.smooth(12, .6, wide); off(wide)
+        g.smooth(3, .5, wide)
+    print("FOLK points in pinched cloth:", count, flush=True); return g
 def coat(f, ease=.24, long=.80, sleeve=1.03, wide=.29, fit=.35, deep=.30, lap=.018, away=.0, neck=.012, drop=.016, room=.014):
     """The pieces of a coat. deep = from the shoulder down to where the lapels break and the first button sits, lap = how far a front reaches over the middle, away = how far the fronts are cut back at the hem, room = how far from the body it begins to fall."""
     pieces, seams = shirt(f, ease=ease, long=long, sleeve=sleeve, wide=wide, fit=fit, stand=0, neck=neck, drop=drop); front, back = pieces[:2]; E = dict(zip(front.names, front.edges)); L = front.L; N = float(E["shoulder_a"][-1, 0]); W = float(E["hem"][-1, 0]); yb = L - deep; cx, cy = f.J("neck_01")[:2]
@@ -88,7 +160,7 @@ def _drop_coat(f, g, worn, soft, gap, closed, say):
     for n in (260, 140)[:2 if LEVEL[0] == 0 else 1]:
         g.finer(); caught.append(freed(f, g, own)); rooms = [(R, gap, None)]
         for part in (n // 3, n // 3, n - 2 * (n // 3)): near_, aim = points(); g.settle(rooms, part, 2, soft=soft, aim=aim, after=lambda g, i: over(i) if closed else None, say=say)
-    g.smooth(2, .4); print("FOLK coat", g.n, "points, caught in folds:", caught, "threads longer by", [round(100 * q, 2) for q in g.strain()], "%", flush=True); return g
+    E, j = f.posed(1.); unpinched(g, f, [(bent(b.V, b.bone, b.share, E, b.J, j), triangles(b.Q)), *((bent(X, bone, share, E, b.J, j), T) for X, T, bone, share in below)]); g.smooth(2, .4); print("FOLK coat", g.n, "points, caught in folds:", caught, "threads longer by", [round(100 * q, 2) for q in g.strain()], "%", flush=True); return g
 # ---------------------------------------------------------------- lapels and collar
 def _on(c, piece, P):
     """The places on the draped cloth of points of a piece: (points, outwards, shares of the bones)."""

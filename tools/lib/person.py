@@ -21,6 +21,9 @@ SKULL = {"m": np.array((0, .085, .035)), "f": np.array((0, .083, .033))}  # the 
 HAIRLINE = {"m": [(0, 21), (18, 22), (34, 24), (48, 12), (60, -6), (67, -26), (73, -36), (78, -36), (85, -25), (93, -21), (100, -26), (106, -38), (114, -45), (126, -51), (140, -54), (180, -57)], "f": [(0, 19), (18, 20), (34, 20), (48, 8), (60, -8), (68, -22), (76, -28), (84, -22), (92, -19), (100, -24), (106, -36), (114, -43), (126, -49), (140, -52), (180, -55)]}
 def _soft(table): a = np.arange(0, 181.); k = np.array(table, float); e = np.interp(a, k[:, 0], k[:, 1]); g = bell(np.arange(-15, 16) / 5.); return np.convolve(np.pad(e, 15, mode="reflect"), g / g.sum(), "valid")
 HAIRLINE = {k: _soft(v) for k, v in HAIRLINE.items()}
+def lower_hairline(group, line):
+    """The hair of one person begins lower on the forehead or on the temples than on the heads of the pack. line = [(degrees round from the front, degrees lower)]."""
+    k = np.array(line, float); HAIRLINE[group] = HAIRLINE[group] - np.interp(np.arange(0, 181.), k[:, 0], k[:, 1]); _reach.cache_clear()
 def scalp(x, y, z, group, recede=0.):
     """Degrees above the hairline for a place in millimetres: positive = hair, negative = bare skin."""
     c = SKULL[group] * 1000; a = np.degrees(np.arctan2(np.abs(x - F32(c[0])), -(y - F32(c[1])))); e = np.degrees(np.arctan2(z - F32(c[2]), np.hypot(x - F32(c[0]), y - F32(c[1])))); return (e - np.interp(a, np.arange(0, 181.), HAIRLINE[group]) - recede * bell((a - 28) / 16)).astype(F32)
@@ -409,7 +412,9 @@ def head(name, group, look, neck=None, face=None):
         for V, T, U, D in beard(f, look, r, f.chart[0]): b.add(V, T, U, "beard", D)
     origin, bones = (neck.eyes * -1, None) if neck else (f.origin, ("neck_01", "head"))
     if neck: neck.skin(b)
-    o = b.object(name, mats, origin, bones); n = max(1024, min(2048, size // 4)); c, w = atlas(n, p.hair, pepper=look.get("pepper", .50 * float(ss(p.hair.mean(), .06, .22)))); mats["scalp_hair"] = skin("scalp_hair", c, w, None, True, True, .6); cut_out(mats["scalp_hair"])
+    o = b.object(name, mats, origin, bones)
+    if "under" in look and not growth(f, look)[0].any(): say("no hair shows"); return (p, b, [o]) if neck else (skeleton(group, [o]), [o])
+    n = max(1024, min(2048, size // 4)); c, w = atlas(n, p.hair, pepper=look.get("pepper", .50 * float(ss(p.hair.mean(), .06, .22)))); mats["scalp_hair"] = skin("scalp_hair", c, w, None, True, True, .6); cut_out(mats["scalp_hair"])
     if p.hair.mean() > .10: mats["scalp_hair"].name = "scalp_hair_pale"  # light goes through it (tools/hero/thin.py)
     if HERO:  # thin hairs would vanish in small pictures, so none goes below 1K
         for x in ("scalp_hair_color", "scalp_hair_normal"):

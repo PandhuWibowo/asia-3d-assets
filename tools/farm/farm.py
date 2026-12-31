@@ -30,10 +30,11 @@ def kube(command, data=None, must=True):
     return r.stdout
 def apply(*things): kube("apply -f -", json.dumps({"apiVersion": "v1", "kind": "List", "items": things}))
 def job(role, node, command, memory):
-    """One job per server and role. It gets nearly the whole processor, but only as long as nobody else on the server wants it."""
+    """One job per server and role. It gets nearly the whole processor, but only as long as nobody else on the server wants it.
+    All jobs have the same SELinux level: with one of its own, each new job would take the tools away from the job that already runs beside it."""
     name = f"{role}-{node}"; labels = {"app": "render", "role": role}
     pod = {"restartPolicy": "Never", "nodeSelector": {"kubernetes.io/hostname": node}, "priorityClassName": "render", "serviceAccountName": "render", "automountServiceAccountToken": False, "enableServiceLinks": False, "terminationGracePeriodSeconds": 3,
-        "securityContext": {"runAsUser": 65534, "runAsGroup": 65534, "fsGroup": 65534, "runAsNonRoot": True, "seccompProfile": {"type": "RuntimeDefault"}},
+        "securityContext": {"runAsUser": 65534, "runAsGroup": 65534, "fsGroup": 65534, "runAsNonRoot": True, "seLinuxOptions": {"level": "s0:c271,c828"}, "seccompProfile": {"type": "RuntimeDefault"}},
         "containers": [{"name": "farm", "image": IMAGE, "command": ["bash", "-c", command], "workingDir": "/work",
             "env": [{"name": k, "value": v} for k, v in {"HOME": "/work/home", "TMPDIR": "/work/tmp", "LD_LIBRARY_PATH": "/tools/lib", "PATH": "/tools/blender:/tools/godot:/usr/local/bin:/usr/bin:/bin", "PYTHONUNBUFFERED": "1"}.items()],
             "resources": {"requests": {"cpu": "10m", "memory": "64Mi"}, "limits": {"cpu": "1700m", "memory": memory, "ephemeral-storage": "14Gi"}},

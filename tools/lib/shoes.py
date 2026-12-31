@@ -58,6 +58,9 @@ class Shoes:
         rows = s.rows = 40 if fine else 20; k = np.linspace(0, 1, rows)[:, None, None]; A = np.column_stack([O - N * .0022, s.top(O[:, 1])]); B = np.column_stack([C, high])
         for _ in range(12 if s.socks else 0):  # the edge stays clear of the foot at its own height, not only where the ankle was measured
             d, u = R(B); u = unit(u * (1, 1, 0)); B[:, :2] += u[:, :2] * np.maximum(.0046 + wide - d, 0)[:, None]; B[:, :2] = .5 * B[:, :2] + .25 * (np.roll(B, 1, 0) + np.roll(B, -1, 0))[:, :2]
+        if h["front"] < 0:  # the edge of an open shoe lies on the instep, not in it
+            for _ in range(140): d, _u = R(B); B[:, 2] += .0005 * ((d < .0031) & (f > .02))
+            for _ in range(5): B = .5 * B + .25 * (np.roll(B, 1, 0) + np.roll(B, -1, 0))
         P = A * (1 - k) + B * k; P[1:-1, :, 2] += (.02 * np.sin(np.pi * k))[1:-1, :, 0]; gap = .0028
         for it in range(700 if fine else 300):
             Q = .25 * (np.roll(P, 1, 1) + np.roll(P, -1, 1))[1:-1] + .25 * (P[:-2] + P[2:]); d, u = R(Q.reshape(-1, 3)); P[1:-1] = (Q.reshape(-1, 3) + u * np.maximum(gap - d, 0)[:, None]).reshape(Q.shape)

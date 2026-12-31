@@ -101,12 +101,18 @@ class Folk:
     """head: whose face (a head of tools/heads). body: one of tools/people/bodies.npz. tall = metres without shoes, lift = height of the soles."""
     def __init__(p, name, group, face, body, look, tall=None, lift=0., seat=(0, .006, 0)):
         from wardrobe import Figure
+        if look.get("hairline"): person.lower_hairline(group, look["hairline"])
         bpy.ops.wm.read_factory_settings(use_empty=True); p.name, p.group, p.face, p.look, p.seat = name, group, face, dict(man=group == "m", **look), seat; p.b = Body(body, group, tall, lift); p.f = Figure(p.b); p.cloth, p.extra, p.mats = [], [], {}; p.r = np.random.default_rng(sum(map(ord, name))); p.eyes = p.b.eyes.mean(0) + seat; p.at = p.b.rig.at; p.count = {}; p.say = lambda *a: print("FOLK", *a, flush=True)
         W = Bare(face, group, p.look.get("sculpt", ()), p.look.get("ears", .72), None, p.look.get("rest")).W; q = DATA["quads"][DATA["part"] <= 1].astype(int); T = np.concatenate([q[:, [0, 1, 2]], q[q[:, 3] != NO][:, [0, 2, 3]]]); p.skin_of_head = W, T; p.skull = W, T[(W[T][..., 2].min(1) > -.12)]
     def throat(p):
         """The neck of the head as it will be joined to the body, in the standing pose: what a collar goes around."""
         from wardrobe import four
         n = Neck(p.b, p.group, p.seat); W, T = p.skin_of_head; T = T[((W[T][..., 2] < -.055) & (W[T][..., 1] > -.050)).all(1)]; used, T = np.unique(T, return_inverse=True); T = T.reshape(-1, 3); V = n.pulled(W[used]); T = T[n.height(V[T].mean(1)) > -.002]; return p.b.there(V + n.eyes, *four(n.near(V)[2])), T
+    def upright(p):
+        """The head as it stands on the body in the standing pose: (points, triangles, and what brings any place on the head there, seen from between the eyes)."""
+        from wardrobe import four
+        n = Neck(p.b, p.group, p.seat); W, T = p.skin_of_head; V = n.pulled(W); k = ss(n.height(W), .078, .006) * (W[:, 2] < -.07); own = np.zeros((len(V), len(p.at))); own[:, p.at["head"]] = 1 - k; i = np.flatnonzero(k > 0); own[i] += n.near(V[i])[2][:, :len(p.at)] * k[i, None]; one = np.zeros((1, 1), int) + p.at["head"]
+        return p.b.there(V + n.eyes, *four(own)), T, lambda P: p.b.there(np.asarray(P, float) + n.eyes, np.repeat(one, len(P), 0), np.ones((len(P), 1)))
     def wear(p, g, name, arms=(), turned=(), double=(), strips=(), thick=.0009, rounds=30, hem=.018, buttons=(), covers=True):
         """Takes a draped garment (garb.Garment in the standing pose): gives its points their bones, its edges a hem, and remembers what it covers. arms = the pieces that follow the arms."""
         import cloths
@@ -133,10 +139,15 @@ class Folk:
             o = Vector(b.S[i] + N[i] * -.004); hit[i] = sum(t.ray_cast(o, Vector(unit(N[i] + d)), .16)[0] is not None for d in side) >= 6
         free = ~hit
         for _ in range(3): q = free[b.Q].any(1); free[np.unique(b.Q[q])] = True
-        part = parts_of(b); hand = np.char.startswith(part.astype(str), "hand"); keep = free[b.Q].any(1) | hand
-        if p.shod: keep &= ~np.char.startswith(part.astype(str), "foot")
+        part = parts_of(b); of = lambda word: np.array([str(q).startswith(word) for q in part]); hand = of("hand"); keep = free[b.Q].any(1) | hand
+        if p.shod:
+            foot = of("foot"); keep &= ~foot
+            if p.shod is not True:  # open shoes: the instep that looks out of them stays
+                V, T = (np.concatenate(x) for x in ([v for v, _ in p.shod], [np.asarray(t) + n for (_, t), n in zip(p.shod, np.cumsum([0] + [len(v) for v, _ in p.shod]))])); shoe = BVHTree.FromPolygons(V.tolist(), T.tolist()); seen = np.zeros(len(b.V), bool)
+                for i in np.unique(b.Q[foot]): o = Vector(b.S[i] - N[i] * .002); seen[i] = sum(shoe.ray_cast(o, Vector(unit(N[i] + d)), .05)[0] is not None for d in side) < 6
+                seen[np.unique(b.Q[seen[b.Q].any(1)])] = True; keep |= foot & seen[b.Q].any(1)
         return keep
-    shod, hair = False, None  # shod: the feet are inside shoes. hair: (hairstyle of hairstyles.py, colour)
+    shod, hair = False, None  # shod: the feet are inside shoes; for open shoes the shoes themselves, [(points, triangles)] on the standing person. hair: (hairstyle of hairstyles.py, colour)
     def under_hair(p):
         """The look without the short hair that nobody sees below the long hair of a hairstyle."""
         if not p.hair or "under" in p.look: return p.look
@@ -148,7 +159,7 @@ class Folk:
         """Builds the skin that shows, the head, and the meshes of the clothes. Gives the skeleton and all meshes."""
         import cloths
         from wardrobe import four
-        b, r = p.b, p.r; size = size or 1024 * SHARP; keep = p.covered(); neck = Neck(b, p.group, p.seat, keep); p.limbs = l = Limbs(b, p.look, keep, sum(map(ord, p.name))); p.say("skin that shows:", l.names, len(l.T), "triangles"); pic, bag, things = head(p.name, p.group, p.under_hair(), neck, p.face); names = b.rig.names; hang(things[0], neck.shares, names); g = things[1].vertex_groups.new(name="head"); g.add(list(range(len(things[1].data.vertices))), 1., "REPLACE")
+        b, r = p.b, p.r; size = size or 1024 * SHARP; keep = p.covered(); neck = Neck(b, p.group, p.seat, keep); p.limbs = l = Limbs(b, p.look, keep, sum(map(ord, p.name))); p.say("skin that shows:", l.names, len(l.T), "triangles"); pic, bag, things = head(p.name, p.group, p.under_hair(), neck, p.face); names = b.rig.names; hang(things[0], neck.shares, names); [o.vertex_groups.new(name="head").add(list(range(len(o.data.vertices))), 1., "REPLACE") for o in things[1:]]
         c, n, o = l.paint(size); m = skin("skin_limbs", c, n, o); del c, n, o; m["subsurface_mm"] = [float(x) * p.look.get("soft", .46 - .20 * pic.dark) for x in SOFT]; m.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.4; nail = skin("nail", *l.nail_picture(min(2048, max(512, size // 4)))); nail.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = .35; nail.node_tree.nodes["Principled BSDF"].inputs["Coat Roughness"].default_value = .18; N = l.nails(); at = np.cumsum([0, len(l.V)] + [len(x[0]) for x in N]); V = np.concatenate([l.V] + [x[0] for x in N]); T = np.concatenate([l.T] + [x[1] + a for x, a in zip(N, at[1:])]); U = np.concatenate([l.U] + [x[2] for x in N]); M = np.r_[np.zeros(len(l.T), int), np.ones(sum(len(x[1]) for x in N), int)]; W = np.concatenate([shares(l.bone, l.share, len(names))] + [np.eye(len(names))[[x[3]] * len(x[0])] for x in N]); o = mesh(f"{p.name}_skin", V, T, U, [m, nail], M); hang(o, W, names); things.append(o); h = l.hairs(r)
         if h: q = plain("body_hair", linear(hexa(p.look["hair"])) * 1.5, .45); q.use_backface_culling = False; o = mesh(f"{p.name}_body_hair", *h[:3], q); hang(o, shares(*h[3:], len(names)), names); things.append(o)
         p.say("skin painted"); solids = [(b.there(l.V, l.bone, l.share), l.T)] + [(c["S"], c["T"]) for c in p.cloth]; k = np.cumsum([0] + [len(v) for v, _ in solids]); tree = BVHTree.FromPolygons(np.concatenate([v for v, _ in solids]).tolist(), np.concatenate([t + a for (_, t), a in zip(solids, k)]).tolist())
