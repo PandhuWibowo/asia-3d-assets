@@ -14257,6 +14257,18 @@
       "intercity_bus_sign.glb": 1470016,
       "intercity_bus_sign_lod1.glb": 396852,
       "intercity_bus_sign_lod2.glb": 60508
+    },
+    "hero": {
+      "triangles": 160108,
+      "release": "hero-2",
+      "files": {
+        "8k": 40073584,
+        "4k": 18935936,
+        "2k": 12340628,
+        "1k": 10143736
+      },
+      "web": 831608,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_sign_hero_{size}.glb"
     }
   },
   {
@@ -14654,6 +14666,18 @@
       "intercity_bus_window_corner.glb": 310024,
       "intercity_bus_window_corner_lod1.glb": 105084,
       "intercity_bus_window_corner_lod2.glb": 11608
+    },
+    "hero": {
+      "triangles": 68918,
+      "release": "hero-2",
+      "files": {
+        "8k": 27521724,
+        "4k": 9138944,
+        "2k": 4202816,
+        "1k": 2974624
+      },
+      "web": 264380,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_window_corner_hero_{size}.glb"
     }
   },
   {
@@ -14699,6 +14723,18 @@
       "intercity_bus_window_driver.glb": 1106696,
       "intercity_bus_window_driver_lod1.glb": 366644,
       "intercity_bus_window_driver_lod2.glb": 73520
+    },
+    "hero": {
+      "triangles": 235605,
+      "release": "hero-2",
+      "files": {
+        "8k": 62970956,
+        "4k": 23451904,
+        "2k": 13344392,
+        "1k": 11090468
+      },
+      "web": 462328,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_window_driver_hero_{size}.glb"
     }
   },
   {
@@ -14742,6 +14778,18 @@
       "intercity_bus_window_rear.glb": 393740,
       "intercity_bus_window_rear_lod1.glb": 146084,
       "intercity_bus_window_rear_lod2.glb": 17060
+    },
+    "hero": {
+      "triangles": 85282,
+      "release": "hero-2",
+      "files": {
+        "8k": 31048256,
+        "4k": 10519080,
+        "2k": 5047800,
+        "1k": 3638240
+      },
+      "web": 311828,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_window_rear_hero_{size}.glb"
     }
   },
   {
