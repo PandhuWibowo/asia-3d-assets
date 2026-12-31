@@ -2216,6 +2216,18 @@
     "folder": "assets/characters/civil_servant_woman",
     "files": {
       "civil_servant_woman.glb": 4126472
+    },
+    "hero": {
+      "triangles": 628529,
+      "release": "hero-2",
+      "files": {
+        "8k": 432434648,
+        "4k": 138706940,
+        "2k": 65849236,
+        "1k": 49278884
+      },
+      "web": 10114504,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/civil_servant_woman_hero_{size}.glb"
     }
   },
   {
