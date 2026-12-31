@@ -20,6 +20,9 @@ def under(group):
     names = [f"head_{'man' if group == 'm' else 'woman'}_0{i}" for i in range(1, 6 if group == "m" else 5)]; F = []
     for n in names: L = look_of(n); F.append(Shell(n, group, L.get("sculpt", ()), L.get("ears", .72), None, L.get("rest", {"smile": .1})))
     Q = DATA["quads"][DATA["part"] <= 1].astype(int); k = Q[:, 3] != 65535; T = np.concatenate([Q[:, :3], Q[k][:, [0, 2, 3]]]); W = np.stack([f.W - f.origin + BONE[group] for f in F]); c = SKULL[group]; i = np.linalg.norm(W - c, axis=2).argmax(0); hull = W[i, np.arange(W.shape[1])]; k = (ss(hull[:, 1], .035, .010) * ss(hull[:, 2], .058, .034))[:, None]; V = (W[1] * k + hull * (1 - k))[: int(T.max()) + 1]; return V, T, point_normals(V, T)
+def ears_of(V):
+    """The upper edge of the ears in side view, from the front to the back: [(y, z)]."""
+    face = DATA["part"] == 0; Q = DATA["quads"][face].astype(int); u = DATA["uv"][DATA["corners"][face].astype(int)] / 9000.; a, v = np.abs(u[..., 0] - .5), u[..., 1]; k = (a > .392) & (v > .47) & (v < .69) & (Q < len(V)); E = V[np.unique(Q[k])]; ys = np.linspace(E[:, 1].min(), E[:, 1].max(), 12); w = (ys[1] - ys[0]) * .75; return np.array([(y, E[np.abs(E[:, 1] - y) < w, 2].max()) for y in ys])
 def field_of(group, V, T, N, long):
     keep = V[T].mean(1)[:, 2] > -.175; Q = T[keep]; tree = BVHTree.FromPolygons(V.tolist(), Q.tolist())
     def nearest(P):
@@ -69,7 +72,7 @@ def band(tie, r):
     n, m = 260, 8; a = np.linspace(0, 2 * np.pi * 4.3, n); b = np.linspace(0, 2 * np.pi, m, endpoint=False); R = .0122 + .0009 * np.sin(a * .73 + 1); c = np.stack([R * np.cos(a), .0042 * np.sin(a * .232 + .4) + .0012 * np.sin(a), R * np.sin(a)], -1); d = unit(np.gradient(c, axis=0)); o = unit(c * (1, 0, 1)); s = np.cross(d, o); k = .00135; V = c[:, None] + k * (np.cos(b)[None, :, None] * o[:, None] + np.sin(b)[None, :, None] * s[:, None]); i, j = np.meshgrid(np.arange(n - 1), np.arange(m), indexing="ij"); q = np.stack([i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j], -1).reshape(-1, 4); T = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]); return V.reshape(-1, 3) + np.array(tie) + (0, .002, -.001), T, np.zeros((len(T), 3, 2))
 def hairdo(name, group, S, colour="#2a201b"):
     """Grows the hairstyle S and gives it as one object."""
-    seed = sum(map(ord, name)); r = np.random.default_rng(seed); lean = LEVEL[0] > 0; long = S.length > .25; V, T, N = under(group); field = field_of(group, V, T, N, long); skull = SKULL[group]; say = lambda *a: print("HAIR", *a, flush=True); say(name, "field", field.d.shape); sets = strands.head_of_hair(S, scalp_of(group, V, T, N, r), field, skull, r, .40 if lean else 1.); b, normals, tones = Bag(), [], []
+    seed = sum(map(ord, name)); r = np.random.default_rng(seed); lean = LEVEL[0] > 0; long = S.length > .25; V, T, N = under(group); field = field_of(group, V, T, N, long); field.ears = ears_of(V) if S.comb == "tie" else None; skull = SKULL[group]; say = lambda *a: print("HAIR", *a, flush=True); say(name, "field", field.d.shape); sets = strands.head_of_hair(S, scalp_of(group, V, T, N, r), field, skull, r, .40 if lean else 1.); b, normals, tones = Bag(), [], []
     if lean and not S.curl: sets = [(C[:, np.unique(np.r_[np.arange(0, C.shape[1], 2), C.shape[1] - 1])], k) for C, k in sets]  # the light copy bends its hairs in half as many places
     for C, kind in sets:
         n = len(C)

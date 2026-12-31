@@ -84,6 +84,21 @@ def followed(S, G, R, P, r, field=None, gather=None, near=3):
     if field is not None:  # nothing goes through the skin
         for _ in range(3): far = field.far(C); C = C + field.away(C) * (np.clip(.0016 - far, 0, .02) * (far > -.03) * (np.arange(C.shape[1]) > 0))[..., None]
     return C
+def over_ears(C, field):
+    """Hair that is drawn back from the temples goes over the ears and lies behind them, never through them. field.ears = [(y, height of the upper edge of the ear there)] from the front to the back."""
+    E = getattr(field, "ears", None)
+    if E is None: return C
+    y0, y1 = E[0, 0], E[-1, 0]; t = np.linspace(0, 1, C.shape[1])[None]; y = C[..., 1]; root = C[:, :1]; before = (root[..., 1] < y0 + .012) | (root[..., 2] > np.interp(root[..., 1], E[:, 0], E[:, 1])); near = (np.abs(C[..., 0]) > .050) & before; top = np.interp(y, E[:, 0], E[:, 1]) + .0030 + .010 * np.clip(root[..., 2] + .01, 0, .05); need = np.clip(top - C[..., 2], 0, .040) * near * ss(y, y0 - .022, y0 - .001) * ss(-y, -(y1 + .030), -(y1 - .004)); up = need.copy()
+    for _ in range(5): up[:, 1:-1] = np.maximum(up[:, 1:-1], (up[:, :-2] + up[:, 2:]) / 2 * .96)
+    for _ in range(3): up[:, 1:-1] = .5 * up[:, 1:-1] + .25 * (up[:, :-2] + up[:, 2:])
+    up = np.maximum(up, need) * ss(t, 0, .06); was = field.far(C); C = C + up[..., None] * np.array((0, 0, 1.)); on = ss(up, .0005, .004)
+    for _ in range(3): far = field.far(C); C = C - field.away(C) * (np.clip(far - np.minimum(was, .010), -.004, .02) * on)[..., None]
+    return C
+def on_ears(C, field, kind):
+    """Which hairs still cross an ear: strands from the temples that did not get over it, and short hairs that would grow on it."""
+    E = getattr(field, "ears", None)
+    if E is None: return np.zeros(len(C), bool)
+    y, z, x = C[..., 1], C[..., 2], np.abs(C[..., 0]); hit = ((y > E[0, 0] - .001) & (y < E[-1, 0] + .003) & (z < np.interp(y, E[:, 0], E[:, 1]) + .0012) & (z > -.055) & (x > (.062 if kind == 3 else .066))).any(1); return hit if kind == 3 else hit & (C[:, 0, 1] < E[-1, 0] - .006)
 def waves(S, C, out, r, much=1.):
     """Curls, and the small unrest that every hair has."""
     n, m = C.shape[:2]; tan = unit(np.gradient(C, axis=1)); side = unit(np.cross(tan, out)); arc = np.concatenate([np.zeros((n, 1)), np.cumsum(np.linalg.norm(np.diff(C, axis=1), axis=-1), 1)], 1); t = np.linspace(0, 1, m)[None]
@@ -111,10 +126,10 @@ def head_of_hair(S, scalp, field, skull, r, amount=1.):
         P, above, a = scalp(max(S.guides * 14, 12000)); ok = above > table(S.top, a) + np.where(table(S.top, a) > 9, S.blend, 1.2) * r.normal(0, 1, len(P)); ok = ok & only(P, a) if only else ok; P, above, a = P[ok], above[ok], a[ok]
         if len(P) < 12: return
         i = spread(P, S.guides, r); R = P[i]; G = trimmed(S, grown(S, R, field, above[i], a[i], r, lift), cut, skull, r, S.rows, jitter)
-        n = int(S.wisps * size * amount); k = r.choice(len(P), n); C = followed(S, G, R, P[k] + r.normal(0, .0011, (n, 3)), r, field, gather); C = waves(S, C, outward(C, field, skull), r); tiny = np.linalg.norm(np.diff(C, axis=1), axis=-1).sum(1) < S.short; lost = alone(C) | tiny; few = C[lost]; seen = (tiny | (above[k] > 3.5))[lost]; C = C[~lost]; n = len(C)  # a long hair that lies on the forehead by itself starts inside the hair, not in front of it
+        n = int(S.wisps * size * amount); k = r.choice(len(P), n); C = over_ears(followed(S, G, R, P[k] + r.normal(0, .0011, (n, 3)), r, field, gather), field); C = waves(S, C, outward(C, field, skull), r); tiny = np.linalg.norm(np.diff(C, axis=1), axis=-1).sum(1) < S.short; lost = alone(C) | tiny; few = C[lost]; seen = (tiny | (above[k] > 3.5))[lost]; C = C[~lost]; n = len(C)  # a long hair that lies on the forehead by itself starts inside the hair, not in front of it
         if len(few): few = np.repeat(few, 5, 0); few = few + (unit(r.normal(0, 1, (len(few), 3))) * (.0022 * r.random(len(few)) ** .5)[:, None])[:, None] * np.linspace(.3, 1.6, few.shape[1])[None, :, None]; far = field.far(few); few = few + field.away(few) * (np.clip(.0012 - far, 0, .02) * (np.arange(few.shape[1]) > 0))[..., None]; sets.append((few[np.repeat(seen, 5)], 2))
         far = field.far(C[:, C.shape[1] // 3:]).max(1); deep = far.argsort().argsort() / max(n - 1, 1); sets.append((C[deep < .45], 0)); sets.append((C[deep >= .45], 1))
-        n = int(S.loose * size * amount); k = r.choice(len(P), n); C = followed(S, G, R, P[k], r, field, (S.clump if gather is None else gather) * .55); C = waves(S, C, outward(C, field, skull), r, 2.2); t = np.linspace(0, 1, S.rows)[None, :, None]; stray = unit(r.normal(0, 1, (n, 3)) + (0, 0, .25)) * (r.gamma(1.6, .0026, n) * (.4 + S.messy * 6))[:, None]; C = C + stray[:, None] * t ** 1.6
+        n = int(S.loose * size * amount); k = r.choice(len(P), n); C = followed(S, G, R, P[k], r, field, (S.clump if gather is None else gather) * .55); C = over_ears(C, field); C = waves(S, C, outward(C, field, skull), r, 2.2); t = np.linspace(0, 1, S.rows)[None, :, None]; stray = unit(r.normal(0, 1, (n, 3)) + (0, 0, .25)) * (r.gamma(1.6, .0026, n) * (.4 + S.messy * 6))[:, None]; C = C + stray[:, None] * t ** 1.6
         for _ in range(2): far = field.far(C); C = C + field.away(C) * (np.clip(.0014 - far, 0, .02) * (far > -.03) * (np.arange(C.shape[1]) > 0))[..., None]
         down = ((C[..., 1] < .025) & (C[..., 2] > .012) & (C[..., 2] < C[:, :1, 2] - .006)).mean(1) > .08; sets.append((C[~(down & (above[k] < 1 + 2.5 * np.random.default_rng(3).random(n)))], 2))
     if S.bangs: wide, z = S.bangs; front = lambda P, a: (a + r.normal(0, 3.2, len(a)) < wide) & (P[:, 1] + np.abs(r.normal(0, .003, len(a))) < .045); layer(S, only=lambda P, a: ~front(P, a)); B = Style(**{**S.__dict__, "comb": "front", "length": .13, "guides": S.guides // 4, "rows": 14, "clump": S.clump * .8, "gravity": .5}); layer(B, lift=.10, only=front, cut=[(0, z), (wide * .62, z - .002), (wide * .88, z - .012), (wide + 6, z - .034), (180, -.1)], size=.30, jitter=.0025)
@@ -127,4 +142,4 @@ def head_of_hair(S, scalp, field, skull, r, amount=1.):
     if S.bun:  # the hair is twisted to a rope and wound around itself at the back of the head. bun = (radius, how far it stands out, how many hairs, turns)
         R, high, n, turns = S.bun; n = int(n * amount); m = max(S.rows * 3, 40); t = np.linspace(0, 1, m)[None]; tie, axis, e1, e2 = bun_place(S, field); fat = R * .36; q = np.sqrt(r.random(n))[:, None]; a = (r.random(n) * 2 * np.pi)[:, None]; one = min(.95 / turns, .5); way = 1 - np.clip((t - one) / (.97 - one), 0, 1) ** .9; ring = (R - fat) * (.10 + .90 * way); turn = 2 * np.pi * turns * t + r.normal(0, .05, (n, 1)); lay = high * (.04 + .50 * (1 - way) ** .75); twist = a + 5.5 * turn * .42; thin = fat * (1 - .30 * (1 - way)) * (1 + .05 * r.normal(size=(n, 1))); u = q * thin * np.cos(twist); v = q * thin * np.sin(twist); out = np.cos(turn)[..., None] * e1 + np.sin(turn)[..., None] * e2; C = tie + axis * (lay + v)[..., None] + out * (ring + u)[..., None]; C = C + r.normal(0, .0005, (n, 1, 3)); far = field.far(C); C = C + field.away(C) * np.clip(.0016 - far, 0, .03)[..., None]; k = q[:, 0] > .70; sets += [(C[~k], 0), (C[k], 1)]; F = C[r.choice(n, n // 2)] + (unit(r.normal(0, 1, (n // 2, 3))) * r.gamma(1.5, .0011, n // 2)[:, None])[:, None] * np.sin(np.pi * t[..., None]); sets.append((F, 2))
     if S.tuck: sets = [(C - outward(C, field, skull) * (S.tuck * .03 * ss(np.linspace(0, 1, C.shape[1]), .7, 1.))[None, :, None], k) for C, k in sets]
-    return sets
+    return [(C[~on_ears(C, field, k)], k) for C, k in sets]

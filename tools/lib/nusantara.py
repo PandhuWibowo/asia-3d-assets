@@ -8,7 +8,7 @@ from body import unit
 from cloths import dye, even_colour
 from complexion import by_rows, noise3, srgb
 from ground import F32, mix, ss
-from hats import Hat
+from hats import Hat, bolt
 from kit import flow, rest, turned_
 from shoes import outwards, tube
 from solid import LEVEL
@@ -69,6 +69,11 @@ def brocade(base, gold="#c99b45", second="#7a1c1c", long=1., high=.07):
             thread = np.sin(X * F32(2 * math.pi / .7)) * np.sin(Y * F32(2 * math.pi / .7)); lay = np.sin((X * F32(.96) + Y * F32(.28)) * F32(2 * math.pi / .55)); P = (X, Y, 0 * X); h = F32(.05) * thread * (1 - on) + on * (F32(.16) + F32(.07) * lay); C *= (1 + F32(.12) * thread * (1 - on) + F32(.12) * lay * on + F32(.09) * noise3(P, 11., 5, 3))[..., None]; return _pack(C, h, F32(.90) - on * F32(.46) + F32(.05) * lay * on, sx, sy, on * F32(.82), slice(pad, -pad))
         return (*by_rows(size, rows), {})
     return f
+def clasp(c):
+    """An invented buckle: a flower in a frame of beads."""
+    w, h = c.w, c.h; x, y = w / 2, h / 2; c.rect(0, 0, w, h, "#b08038"); c.rect(3, 3, w - 3, h - 3, "#e6bd66"); c.rect(6, 6, w - 6, h - 6, "#b88a40")
+    for q in range(8): a = q * math.pi / 4; c.oval(x + 13 * math.cos(a), y + 13 * math.sin(a), 7.5, 4.6, "#e2b65a", math.degrees(a))
+    c.oval(x, y, 9, 9, "#b88a40"); c.oval(x, y, 6.5, 6.5, "#f0cc78"); [c.oval(q, r, 2.6, 2.6, "#e2b65a") for q in (11, w - 11) for r in (11, h - 11)]
 def timber(colour, long=160., wide=90., shine=.6, seed=3):
     """Polished wood with dark figure, as it is chosen for the sheath of a dagger."""
     def f(size):
@@ -108,6 +113,28 @@ class Blangkon:
             shift = np.where(on > .5, fold * F32(17.3), np.where(front * (e > 0) > 0, F32(41.), np.where(wall, F32(0), np.floor(cr) * F32(23.1)))); C, _, _ = s.pattern(X + shift, Y - shift * F32(.6), None); edge = lambda q, w: np.exp(-np.maximum(q, 0) / F32(w)).astype(F32); shade = on * edge(saw * F32(8.5), .8) + front * np.where(e > 0, 0, edge(-e, .9)) + c_on * edge(cs * F32(17), .8); h = on * F32(-.55) * saw + front * F32(.45) * ss(e, -.25, .25).astype(F32) + c_on * F32(-.5) * cs; th = np.sin(X * F32(2 * math.pi / .5)) * np.sin(Y * F32(2 * math.pi / .5)); C = C * (1 - F32(.62) * np.clip(shade, 0, 1))[..., None] * (1 + F32(.05) * th)[..., None]; q = by = np.where(wall, 1., F32(500 / size) / F32(sx)); return _pack(C, (h + F32(.012) * th) / q * by, np.full_like(X, .84), sx, sy, None, slice(pad, -pad))
         return (*by_rows(size, rows), {"Sheen Weight": .08, "Sheen Roughness": .4})
 # ---------------------------------------------------------------- the blouse
+class Udeng(Hat):
+    """The head cloth of Balinese men: a square cloth folded to a band around the head, higher on the right side, tied to a small knot in front whose two tips stand up. V, T = the skull."""
+    def __init__(s, V, T, colour="#ece8de", gold=None, front=.043, back=.014):
+        super().__init__(V, T, front, back, room=.0048); s.colours = colour, gold; r, z, a = s.r, s.z, s.a; w = lambda at, wide: np.exp(-(((a - at + math.pi) % (2 * math.pi) - math.pi) / wide) ** 2); high = .044 + .034 * w(-.85, .62) + .016 * w(.95, .60) + .006 * w(math.pi, .8) - .012 * w(0., .22); lean = .004 + .010 * w(-.85, .7) + .005 * w(.95, .7); t = np.linspace(0, 1, 27); rows = []
+        for q in t:  # three layers of the folded cloth: each begins with a small step over the one below it and climbs towards the knot
+            climb = .20 * (1 - np.abs((a + math.pi) % (2 * math.pi) - math.pi) / math.pi) ** 2; u = (q + climb) * 2.6; step = .0024 * (1 - (u % 1)) * ss(q, .02, .10) * ss(q, 1., .90); ply = .0009 * np.sin(a * 23 + q * 9) * np.sin(math.pi * q); rows.append(s.ring(r + .0016 + .0016 * math.sin(math.pi * min(q * 2.2, 1.) / 1.) + lean * q ** 1.5 + step + ply, z + high * q))
+        top = rows[-1]; inn = [s.ring(r + .0012 + lean, z + high + .0012), s.ring(r - .0008 + lean, z + high + .0004), s.ring(r - .0016 + lean * .8, z + high * .90), s.ring(r - .0010, z + np.minimum(high * .62, .036))]; rows = [s.ring(r - .0010, z + .0010), s.ring(r + .0008, z - .0003)] + rows; v = np.r_[.0, .01, .02 + .90 * t]; s.loft("udeng", rows + inn[:2], tuple(np.r_[v, .94, .95])); s.loft("udeng", inn[1:] + [s.ring(r - .0160, z + np.minimum(high * .55, .031))], (.95, .96, .97, .985, 1.)); s.lining("udeng_inside", .020)
+        # the knot, and the two tips that come out of it
+        o = s.mid + s.d[0] * (r[0] + .0075) + (0, 0, z[0] + .021); n = unit(np.array((0, -1, .10))); up = unit(np.array((0, .10, 1.))); side = np.cross(up, n); q = np.linspace(-1, 1, fine(40, 16)); P = o + side * (q * .0150)[:, None] + up * (.0035 * np.sin(q * 2.2))[:, None] + n * (.0020 * (1 - q * q))[:, None]; X, G = tube(P, .0078 * np.sqrt(np.clip(1.06 - q ** 2, .02, 1)) * (1 + .10 * np.cos(q * 9)), fine(28, 12), .62, n); s.out.append(("udeng_knot", X, G, s._flat(X, o, side, up)[G]))
+        P = o + up * (q * .0120)[:, None] + n * (.0036 + .0040 * (1 - q * q))[:, None] + side * (.0022 * q)[:, None]; X, G = tube(P, .0070 * np.sqrt(np.clip(1.10 - q ** 2, .02, 1)) * (1 + .22 * q ** 2), fine(24, 10), .55, n); s.out.append(("udeng_knot", X, G, s._flat(X, o, side, up)[G]))
+        for k, long, tilt in ((1, .046, 24.), (-1, .056, 15.)):
+            m, h = fine(44, 16), fine(15, 7); q = np.linspace(0, 1, m); c = np.linspace(-1, 1, h); b = math.radians(tilt) * k; way = up * math.cos(b) + side * math.sin(b); across = side * math.cos(b) - up * math.sin(b); wide = .0030 + .0120 * np.sin(math.pi * np.clip(q * .92 + .06, 0, 1)) ** .8 * (1 - q ** 4); H = o + n * .0025 + (way * (long * q)[:, None])[:, None] + across * (wide[:, None] * c)[..., None] + n * (.0050 * np.sin(q * 2.6)[:, None] + .0075 * (np.abs(c) - .5) * wide[:, None] / .015 - .0060 * q[:, None] ** 2)[..., None]
+            N = unit(np.cross(np.gradient(H, axis=1), np.gradient(H, axis=0))); N = N if (N @ n).mean() > 0 else -N; A, B = H.reshape(-1, 3), (H - N * .0011).reshape(-1, 3); G = grid(m, h, closed=False); g = np.cross(A[G[:, 1]] - A[G[:, 0]], A[G[:, 2]] - A[G[:, 0]]); G = G if (g * N.reshape(-1, 3)[G[:, 0]]).sum() > 0 else G[:, ::-1]; e = np.r_[np.arange(m) * h, (m - 1) * h + np.arange(1, h), (np.arange(m)[::-1] * h + h - 1)[1:], np.arange(h - 1)[::-1][:-1]]; j = np.roll(e, -1); K = len(A); rim = np.vstack([np.stack([e, j, j + K], 1), np.stack([e, j + K, e + K], 1)]); X = np.vstack([A, B]); G = np.vstack([G, G[:, ::-1] + K, rim, rim[:, ::-1]]); s.out.append(("udeng_knot", X, G, s._flat(X, o, side, up)[G]))
+    def under(s, P): z = P[:, 2] - s.rim(P[:, 1]); return (z > .003) & (z < .034)  # it is open above, where the hair looks out
+    def _flat(s, X, o, side, up): return np.column_stack([(X - o) @ side / .12 + .5, (X - o) @ up / .12 + .3]).clip(.002, .998)
+    def pictures(s):
+        from person import plain
+        c, gold = s.colours
+        def leaves(wide):
+            if not gold: return None
+            f = sprigs(c, gold, c, 34.); return lambda x, y: f(x * F32(1.), y, 0)[0]
+        return dict(udeng=bolt(c, 620, 90, False, .42, 21, .10, paint=leaves(620), soft=.12), udeng_knot=bolt(c, 120, 120, False, .42, 23, .10, soft=.25), udeng_inside=lambda n: plain("udeng_inside", lin(c) * .8, .9))
 def kebaya(p, inner, colour, long=.60, ease=.055, sleeve=1.04, neck=.016, vee=.85, open_=.040, pattern=None, rows=(.46, .39, .32), pin="#b98a3c", band=.012):
     """A kebaya: a blouse to the hips that is closed with small pins. band = half the width of the strip down the front, 5 cm for the kutubaru with its panel. The pattern gets the piece: 0 front, 1 back, 2 and 3 the sleeves."""
     from tailor import even_edge, ironed, off_skin
@@ -120,6 +147,26 @@ def sprigs(base, light, dark=None, n=52.):
         for k in range(6):
             t = -.32 + .115 * k; sg = 1 if k % 2 else -1; o = .075 * math.sin(t * 5.2); u, v = a - F32(o + sg * .085), b - F32(t + .045); w = math.radians(38) * sg; p, q = u * F32(math.sin(w)) + v * F32(math.cos(w)), u * F32(math.cos(w)) - v * F32(math.sin(w)); e = np.hypot(p / F32(.088), q / (F32(.036) * (1 - F32(.45) * np.clip(p / F32(.088), -1, 1)))); _wax(C, (e - 1) * F32(n * .036), light); _wax(C, np.maximum(np.abs(q) - F32(.0035), np.abs(p) - F32(.06)) * F32(n), base)
         u, v = a - F32(.075 * math.sin(.40 * 5.2)), b - F32(.44); r = np.hypot(u, v); t = np.arctan2(v, u); _wax(C, (r - F32(.085) * (F32(.72) + F32(.28) * np.abs(np.cos(t * F32(2.5))))) * F32(n), light); _wax(C, (np.abs(r - F32(.040)) - F32(.005)) * F32(n), base); _wax(C, (r - F32(.018)) * F32(n), dark or base); C = _aged(C, x, y); lift = F32(.05) * np.clip(np.abs(C - dye(base)).sum(-1) * 3, 0, 1); return C, C, lift
+    return f
+def ulos(wide, long, base="#6a141c", dark="#17110f", light="#e8dfcb", red="#a01f26", gold=None, end=.215):
+    """The cloth of the Batak, spread out: in the middle fine stripes with small knotted dashes (ikat), a dark strip with thin lines along both sides, and at the ends light fields with rows of diamonds and triangles. wide, long, end = its size and the length of a field, in metres."""
+    W, L, F = wide * 1000, long * 1000, end * 1000
+    def f(x, y, k):
+        q = F32(.9); X, Y = (np.floor(x / q) + F32(.5)) * q, (np.floor(y / q) + F32(.5)) * q; C = np.broadcast_to(dye(base), (*x.shape, 3)).copy(); off = np.abs(X - F32(W / 2)); d = np.minimum(Y, F32(L) - Y); up = np.where(Y < L / 2, F32(1), F32(-1))
+        def ink(e, c, where=True): a = np.where(where, np.clip(F32(.5) - e / F32(.4), 0, 1), 0).astype(F32); C[:] = mix(C, dye(c), a)
+        body = (d > F) & (off < W * .315); a = tile(X, 21.); row = np.floor(X / F32(21.) + F32(.5)); saw = tile(Y * up + np.abs(a) * F32(2.2) + row * F32(5.), 17.); ink(np.maximum(np.abs(a) - F32(3.0), np.abs(saw) - F32(4.2) - F32(1.1) * noise3((X * F32(.5), Y, 0 * X), 5., 71, 2)), light, body); ink(np.abs(np.abs(a) - F32(7.2)) - F32(.7), dark, body); ink(np.abs(np.abs(a) - 10.5) - F32(.9), red, body)
+        # the strips along the sides
+        rim = off > W * .315; ink(F32(W * .315) - off, dark); z = off - F32(W * .315); w = F32(W * .185)
+        for at, h, c in ((.05, .8, light), (.12, 1.8, red), (.19, .8, light), (.50, 3.2, red), (.44, .7, light), (.56, .7, light), (.80, 1.8, base), (.93, 1.0, light)): ink(np.abs(z - w * F32(at)) - F32(h), c, rim)
+        ink(np.abs(tile(Y, 12.)) + np.abs(z - w * F32(.32)) - F32(3.2), light, rim); ink(np.abs(tile(Y, 12.)) + np.abs(z - w * F32(.68)) - F32(3.2), light, rim)
+        # the fields at the ends, from the edge inwards: (from, to, ground, pattern, its colour, its length)
+        for lo, hi, ground, kind, ink_, n in ((0., .05, dark, 0, light, 0), (.05, .17, light, 1, dark, 24.), (.17, .21, red, 0, light, 0), (.21, .40, light, 2, dark, 40.), (.40, .44, dark, 0, light, 0), (.44, .66, base, 3, gold or light, 46.), (.66, .70, dark, 0, light, 0), (.70, .89, light, 2, red, 40.), (.89, 1., dark, 1, light, 24.)):
+            on = (d >= F * lo) & (d < F * hi); mid, h = F32(F * (lo + hi) / 2), F32(F * (hi - lo) / 2); v = d - mid; ink(np.full_like(x, -9.), ground, on)
+            if kind == 1: u = np.abs(tile(X, n)); ink((u / F32(n / 2) - (F32(1) - (v + h) / (2 * h))) * F32(n * .3), ink_, on)
+            if kind == 2: e = np.abs(tile(X, n)) * h / F32(n / 2) + np.abs(v); ink(np.abs(e - h * F32(.78)) - h * F32(.10), ink_, on); ink(e - h * F32(.40), base if ink_ == dark else dark, on); ink(e - h * F32(.16), light, on); o = np.abs(tile(X + F32(n / 2), n)) * h / F32(n / 2) + np.abs(v); ink(o - h * F32(.24), ink_, on)
+            if kind == 3: e = np.abs(tile(X, n)); g = np.minimum(np.abs(e - np.abs(v) * F32(.9)), np.abs(e - F32(n / 2) + np.abs(v) * F32(.9))); ink(g - F32(1.1), ink_, on); ink(e + np.abs(np.abs(v) - h * F32(.62)) - F32(3.4), ink_, on); ink(np.abs(tile(X + F32(n / 2), n)) + np.abs(v) - F32(4.6), light, on)
+            ink(np.minimum(np.abs(d - F32(F * lo)), np.abs(d - F32(F * hi))) - F32(.8), dark if ground == light else light, (d < F + 1))
+        rib = np.sin(y * F32(2 * math.pi / 1.8)); C = _aged(C * (1 + F32(.10) * rib)[..., None], x, y, 53); return C, C, F32(.03) * rib
     return f
 def edged(pattern, gold, panel=None, half=50., low=13., over=()):
     """A pattern with a woven golden border along the hem and the sleeves, and down both sides of a plain panel in front."""
@@ -164,8 +211,8 @@ def hair_pin(p, at=(0, .022, .002), turn=28., long=.150, name="hair_pin"):
     for k in range(7): b = k * 2 * math.pi / 7; o = x * math.cos(b) + y * math.sin(b); out.append(turned_([(0, -z * .3), (z * .30, -z * .1), (z * .36, z * .18), (z * .2, z * .40), (0, z * .46)], e + o * z * 1.0 + d * z * .3, unit((o + d * .3)[None])[0], fine(14, 7)))
     return [(name, v + p.eyes, t, np.full((len(t), 3, 2), .5), p.at["head"]) for v, t in out]
 # ---------------------------------------------------------------- a cloth over the shoulder
-def shoulder_cloth(p, worn, parts=(), side=1, front=.62, back=.70, wide=(.070, .044, .074), at=(.110, .104, .102), pleats=5, deep=.0062, cloth=.52, name="shoulder_cloth"):
-    """A long narrow cloth that lies in pleats over one shoulder and hangs down in front and behind: a selendang, an ulos. front, back = share of the height where it ends; at, wide = middle and half width in front, on the shoulder, and behind; cloth = width when it is spread out. side = 1 for the left shoulder. Gives the parts and how long it is."""
+def shoulder_cloth(p, worn, parts=(), side=1, front=.62, back=.70, wide=(.070, .044, .074), at=(.110, .104, .102), pleats=5, deep=.0062, cloth=.52, name="shoulder_cloth", fringe=0.):
+    """A long narrow cloth that lies in pleats over one shoulder and hangs down in front and behind: a selendang, an ulos. front, back = share of the height where it ends; at, wide = middle and half width in front, on the shoulder, and behind; cloth = width when it is spread out. side = 1 for the left shoulder, fringe = length of the twisted threads at both ends. Gives the parts and how long it is."""
     from body import Room
     from kit import Cloth, heaped
     from trims import flowing
@@ -175,15 +222,21 @@ def shoulder_cloth(p, worn, parts=(), side=1, front=.62, back=.70, wide=(.070, .
         a = hit(xf, zf + .10, -1); b = hit(xb, zb + .10, 1); ya = (a[1] if a else sh[1] - .10) - .010; yb = (b[1] if b else sh[1] + .10) + .010; P = np.array([(xf, ya, zf), (xf, ya - .01, (zf + zt) / 2), ((xf + xs) / 2, ya + .01, zt - .06), (xs, sh[1], zt + .012), ((xb + xs) / 2, yb - .01, zt - .06), (xb, yb + .01, (zb + zt) / 2), (xb, yb, zb)]); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; P = np.stack([np.interp(np.linspace(0, d[-1], n), d, P[:, i]) for i in range(3)], 1)
         for _ in range(420): P[1:-1] = .5 * P[1:-1] + .25 * (P[:-2] + P[2:]); e, g = R(P); P += g * np.maximum(.0040 - e, 0)[:, None] * (1, 1, 1)
         lines.append(flowing(P, 4, n))
-    return _laid(p, s, np.stack(lines, 1), c, pleats, deep, name, room=R), cloth, _long(np.stack(lines, 1))
+    return _laid(p, s, np.stack(lines, 1), c, pleats, deep, name, room=R, fringe=fringe), cloth, _long(np.stack(lines, 1))
 def _long(L): return float(np.linalg.norm(np.diff(L.mean(1), axis=0), axis=1).sum())
-def _laid(p, s, L, c, pleats, deep, name, thick=.0008, room=None):
+def _laid(p, s, L, c, pleats, deep, name, thick=.0008, room=None, fringe=0.):
     """The mesh of a loose cloth in pleats: L = its lines from end to end, c = the places across it (-1..1), deep = height of the pleats."""
     u = np.linspace(-1, 1, L.shape[1]); n, m = len(L), len(c); V = s.V; G = np.stack([np.stack([np.interp(c, u, L[i, :, k]) for k in range(3)], 1) for i in range(n)])
     for _ in range(3): G[1:-1, 1:-1] = .5 * G[1:-1, 1:-1] + .125 * (G[:-2, 1:-1] + G[2:, 1:-1] + G[1:-1, :-2] + G[1:-1, 2:])
     N = unit(np.cross(np.gradient(G, axis=1), np.gradient(G, axis=0))); mid = V[np.abs(V[:, 2] - .5 * (G[..., 2].min() + G[..., 2].max())) < .1].mean(0); N = N if (N * (G - mid)).sum() > 0 else -N; E = unit(np.gradient(G, axis=1)); t = np.linspace(0, 1, n)[:, None]; fold = c[None] * math.pi * pleats + .5 * np.sin(t * 5.1 + 1.) + .35 * np.sin(t * 11.3); swell = deep * (1 + .35 * np.sin(t * 7 + 2.)) * (1 - .35 * bell((t - .5) / .10)); edge = np.clip((1 - np.abs(c)) / .06, 0, 1)[None] ** .5; H = G + N * (swell * (1 + np.cos(fold)) * (.35 + .65 * edge))[..., None] + E * (swell * .85 * np.sin(2 * fold) * edge)[..., None]; H[..., 2] += (.0028 * np.sin(c * 2.6 + 1))[None] * (ss(t, .05, 0) + ss(t, .95, 1.))
     if room: e, g = room(H.reshape(-1, 3)); need = thick + .0010 - e; H = H + (g * (need * (need > 0) * (need < .0035))[:, None]).reshape(H.shape)  # only small steps: deeper than that the nearest cloth may be the other side of a fold
-    return [thin(p, s, H, N, c, name, thick)]
+    return [thin(p, s, H, N, c, name, thick)] + ([_fringe(p, s, H, N, end, fringe, name + "_fringe") for end in (0, -1)] if fringe else [])
+def _fringe(p, s, H, N, end, long, name, every=.0046):
+    """Twisted threads that hang from an end of a cloth: every one a cord with a knot, a little askew."""
+    E, M = H[end], N[end]; far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(E, axis=0), axis=1))]; n = max(6, int(far[-1] / (every if LEVEL[0] == 0 else every * 1.8))); at = (np.arange(n) + .5) / n * far[-1]; P = np.stack([np.interp(at, far, E[:, i]) for i in range(3)], 1); D = unit(np.stack([np.interp(at, far, M[:, i]) for i in range(3)], 1)); W = s.near(P)[2]; g = np.random.default_rng(12 + end); q = np.linspace(0, 1, fine(12, 6)); V, T, w, k = [], [], [], 0; m = fine(6, 4)
+    for i in range(n):
+        side = np.cross(D[i], UP); lean, sway = g.normal(0, .045), g.uniform(0, 6.28); L = long * g.uniform(.90, 1.06); C = P[i] + UP * .0012 + np.outer(-q * L, UP) + np.outer(lean * L * q ** 1.5 + .0010 * np.sin(q * 7 + sway), side) + np.outer(.0007 * np.sin(q * 9 + sway) - .0006, D[i]); r = .00095 * (1 + .55 * bell((q - .10) / .06) + .16 * np.sin(q * 40 + sway)) * (1 - .45 * ss(q, .82, 1.)); v, t = tube(C, r, m); V.append(v); T.append(t + k); w.append(np.repeat(W[i: i + 1], len(v), 0)); k += len(v)
+    T = np.concatenate(T); return rest(p, name, np.concatenate(V), T, np.full((len(T), 3, 2), .5), np.concatenate(w))
 def thin(p, s, H, N, c, name, thick=.0008, box=(0., 1., 0., 1.)):
     """A thin cloth from its places H (rows along it, columns across it): front, back, and edges. N = which way is out, c = the places across it (-1..1), box = the part of its picture that it shows."""
     n, m = H.shape[:2]
