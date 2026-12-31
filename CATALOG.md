@@ -1,11 +1,11 @@
 # Catalog
 
-349 models in 17 categories, all of them GLB files at real size. 287 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 288 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
 | [Buildings](#buildings) | 34 | 34 |
-| [Characters](#characters) | 23 | 4 |
+| [Characters](#characters) | 23 | 5 |
 | [Clothing](#clothing) | 19 | 14 |
 | [Furniture](#furniture) | 9 | 9 |
 | [Gear](#gear) | 15 | 15 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **349** | **287** |
+| **Total** | **349** | **288** |
 
 ## Buildings
 
@@ -87,7 +87,7 @@
 | <img src="assets/characters/simalungun_woman/preview.png" width="220"> | Simalungun woman, kebaya and folded bulang | 46,309 | [simalungun_woman.glb](assets/characters/simalungun_woman/simalungun_woman.glb) (8.7 MB) |
 | <img src="assets/characters/soldier/preview.png" width="220"> | Soldier, camouflage field uniform | 23,598 | [soldier.glb](assets/characters/soldier/soldier.glb) (5.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/soldier_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/soldier_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/soldier_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/soldier_hero_1k.glb) |
 | <img src="assets/characters/tax_officer/preview.png" width="220"> | Tax officer, navy shirt and staff card | 29,136 | [tax_officer.glb](assets/characters/tax_officer/tax_officer.glb) (6.8 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/tax_officer_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/tax_officer_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/tax_officer_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/tax_officer_hero_1k.glb) |
-| <img src="assets/characters/villager_man/preview.png" width="220"> | Village man, lurik shirt and checked sarong | 32,988 | [villager_man.glb](assets/characters/villager_man/villager_man.glb) (6.3 MB) |
+| <img src="assets/characters/villager_man/preview.png" width="220"> | Village man, lurik shirt and checked sarong | 32,988 | [villager_man.glb](assets/characters/villager_man/villager_man.glb) (6.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/villager_man_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/villager_man_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/villager_man_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/villager_man_hero_1k.glb) |
 | <img src="assets/characters/villager_woman/preview.png" width="220"> | Village woman, plain kebaya and carrying cloth | 40,420 | [villager_woman.glb](assets/characters/villager_woman/villager_woman.glb) (7.5 MB) |
 
 ## Clothing
