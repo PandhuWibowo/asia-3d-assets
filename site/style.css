@@ -309,6 +309,9 @@ aside .pick:hover { background: none; color: inherit }
 .posts time { color: var(--soft); font-variant-numeric: tabular-nums }
 .posts a { font-weight: 700 }
 .posts p { margin: 0; max-width: 60ch }
+.posts .also { grid-column: -2 / -1 }
+.posts .also a { font-weight: 400 }
+.posts li:has(.also) > :is(time, span) { grid-row: span 2 } /* a long name must not push the links away from the text */
 .screen { width: min(100vw, max(22rem, (100dvh - 4.5rem) * 9 / 16)); height: fit-content; margin: auto; background: #141414; color: #fff; --focus: #ffc61a }
 .screen.wide { width: min(100vw, 80rem, (100dvh - 4.5rem) * 16 / 9) }
 .screen[open] { display: block }
@@ -340,7 +343,8 @@ aside .pick:hover { background: none; color: inherit }
   .turn span { margin-right: auto }
   .posts li { grid-template-columns: 1fr auto }
   .posts span { order: -1 }
-  .posts p { grid-column: 1 / -1 }
+  .posts p, .posts .also { grid-column: 1 / -1 }
+  .posts li:has(.also) > :is(time, span) { grid-row: auto }
   .mixer { grid-template-columns: 1fr; grid-template-rows: 46dvh 1fr }
   .picks { height: 13.5rem }
   .top { gap: 0 clamp(.6rem, 3vw, 1.1rem); font-size: .88rem } /* five links stay on one line, down to 360 px */
