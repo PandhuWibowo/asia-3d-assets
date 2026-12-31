@@ -11323,6 +11323,18 @@
       "city_bus_body.glb": 13566744,
       "city_bus_body_lod1.glb": 4180512,
       "city_bus_body_lod2.glb": 983320
+    },
+    "hero": {
+      "triangles": 2178772,
+      "release": "hero-2",
+      "files": {
+        "8k": 158251992,
+        "4k": 136332552,
+        "2k": 129539548,
+        "1k": 127333664
+      },
+      "web": 2491096,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_body_hero_{size}.glb"
     }
   },
   {
