@@ -11341,6 +11341,18 @@
       "city_bus_chassis.glb": 5398832,
       "city_bus_chassis_lod1.glb": 2899424,
       "city_bus_chassis_lod2.glb": 1321752
+    },
+    "hero": {
+      "triangles": 1436778,
+      "release": "hero-2",
+      "files": {
+        "8k": 92604860,
+        "4k": 74933644,
+        "2k": 68928824,
+        "1k": 66755556
+      },
+      "web": 2095992,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_chassis_hero_{size}.glb"
     }
   },
   {
@@ -11445,6 +11457,18 @@
       "city_bus_door_front.glb": 2210036,
       "city_bus_door_front_lod1.glb": 831368,
       "city_bus_door_front_lod2.glb": 301960
+    },
+    "hero": {
+      "triangles": 487611,
+      "release": "hero-2",
+      "files": {
+        "8k": 60126348,
+        "4k": 33490944,
+        "2k": 26231844,
+        "1k": 23923376
+      },
+      "web": 758028,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_door_front_hero_{size}.glb"
     }
   },
   {
@@ -11587,6 +11611,18 @@
       "city_bus_handrails.glb": 2017236,
       "city_bus_handrails_lod1.glb": 1016176,
       "city_bus_handrails_lod2.glb": 748648
+    },
+    "hero": {
+      "triangles": 284982,
+      "release": "hero-2",
+      "files": {
+        "8k": 36886796,
+        "4k": 19822736,
+        "2k": 15006692,
+        "1k": 13528412
+      },
+      "web": 788300,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_handrails_hero_{size}.glb"
     }
   },
   {
@@ -12042,6 +12078,18 @@
       "city_bus_seat_pair.glb": 1475780,
       "city_bus_seat_pair_lod1.glb": 223000,
       "city_bus_seat_pair_lod2.glb": 109084
+    },
+    "hero": {
+      "triangles": 401046,
+      "release": "hero-2",
+      "files": {
+        "8k": 78498288,
+        "4k": 33278772,
+        "2k": 21836748,
+        "1k": 19086868
+      },
+      "web": 782224,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_seat_pair_hero_{size}.glb"
     }
   },
   {
@@ -12089,6 +12137,18 @@
       "city_bus_sign.glb": 1470592,
       "city_bus_sign_lod1.glb": 399080,
       "city_bus_sign_lod2.glb": 63104
+    },
+    "hero": {
+      "triangles": 159186,
+      "release": "hero-2",
+      "files": {
+        "8k": 41342648,
+        "4k": 19320840,
+        "2k": 12468164,
+        "1k": 10158296
+      },
+      "web": 853388,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_sign_hero_{size}.glb"
     }
   },
   {
@@ -12323,6 +12383,18 @@
       "city_bus_window.glb": 1314716,
       "city_bus_window_lod1.glb": 507804,
       "city_bus_window_lod2.glb": 101240
+    },
+    "hero": {
+      "triangles": 259997,
+      "release": "hero-2",
+      "files": {
+        "8k": 68864492,
+        "4k": 25025300,
+        "2k": 13953740,
+        "1k": 11585064
+      },
+      "web": 460916,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_hero_{size}.glb"
     }
   },
   {
@@ -12387,6 +12459,18 @@
       "city_bus_window_corner.glb": 343344,
       "city_bus_window_corner_lod1.glb": 128484,
       "city_bus_window_corner_lod2.glb": 15088
+    },
+    "hero": {
+      "triangles": 77860,
+      "release": "hero-2",
+      "files": {
+        "8k": 28701204,
+        "4k": 9641760,
+        "2k": 4564516,
+        "1k": 3280672
+      },
+      "web": 273144,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_corner_hero_{size}.glb"
     }
   },
   {
@@ -12432,6 +12516,18 @@
       "city_bus_window_driver.glb": 1134940,
       "city_bus_window_driver_lod1.glb": 452744,
       "city_bus_window_driver_lod2.glb": 85880
+    },
+    "hero": {
+      "triangles": 258489,
+      "release": "hero-2",
+      "files": {
+        "8k": 66891928,
+        "4k": 25033360,
+        "2k": 14444008,
+        "1k": 12134384
+      },
+      "web": 483580,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_driver_hero_{size}.glb"
     }
   },
   {
@@ -12475,6 +12571,18 @@
       "city_bus_window_rear.glb": 377084,
       "city_bus_window_rear_lod1.glb": 132036,
       "city_bus_window_rear_lod2.glb": 15004
+    },
+    "hero": {
+      "triangles": 76116,
+      "release": "hero-2",
+      "files": {
+        "8k": 31717476,
+        "4k": 10489068,
+        "2k": 4783916,
+        "1k": 3336396
+      },
+      "web": 319556,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_rear_hero_{size}.glb"
     }
   },
   {
