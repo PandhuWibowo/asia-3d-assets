@@ -8797,6 +8797,18 @@
       "angkot_steering_wheel.glb": 357736,
       "angkot_steering_wheel_lod1.glb": 180840,
       "angkot_steering_wheel_lod2.glb": 86648
+    },
+    "hero": {
+      "triangles": 144766,
+      "release": "hero-2",
+      "files": {
+        "8k": 71943220,
+        "4k": 23492488,
+        "2k": 9689152,
+        "1k": 6849632
+      },
+      "web": 768164,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_steering_wheel_hero_{size}.glb"
     }
   },
   {

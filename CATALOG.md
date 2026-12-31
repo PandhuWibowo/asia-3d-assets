@@ -1,6 +1,6 @@
 # Catalog
 
-349 models in 17 categories, all of them GLB files at real size. 285 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 286 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 110 | 77 |
+| [Parts](#parts) | 110 | 78 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **349** | **285** |
+| **Total** | **349** | **286** |
 
 ## Buildings
 
@@ -271,7 +271,7 @@
 | <img src="assets/parts/angkot_headlight/preview.png" width="220"> | Angkot headlight | 30,835 | [angkot_headlight.glb](assets/parts/angkot_headlight/angkot_headlight.glb) (0.9 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_headlight_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_headlight_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_headlight_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_headlight_hero_1k.glb) |
 | <img src="assets/parts/angkot_mirror/preview.png" width="220"> | Angkot mirror | 11,336 | [angkot_mirror.glb](assets/parts/angkot_mirror/angkot_mirror.glb) (0.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_mirror_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_mirror_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_mirror_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_mirror_hero_1k.glb) |
 | <img src="assets/parts/angkot_seat_front/preview.png" width="220"> | Angkot front seat | 33,499 | [angkot_seat_front.glb](assets/parts/angkot_seat_front/angkot_seat_front.glb) (1.0 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_seat_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_seat_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_seat_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_seat_front_hero_1k.glb) |
-| <img src="assets/parts/angkot_steering_wheel/preview.png" width="220"> | Angkot steering wheel | 12,208 | [angkot_steering_wheel.glb](assets/parts/angkot_steering_wheel/angkot_steering_wheel.glb) (0.4 MB) |
+| <img src="assets/parts/angkot_steering_wheel/preview.png" width="220"> | Angkot steering wheel | 12,208 | [angkot_steering_wheel.glb](assets/parts/angkot_steering_wheel/angkot_steering_wheel.glb) (0.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_steering_wheel_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_steering_wheel_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_steering_wheel_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_steering_wheel_hero_1k.glb) |
 | <img src="assets/parts/angkot_tail_light/preview.png" width="220"> | Angkot tail light | 40,385 | [angkot_tail_light.glb](assets/parts/angkot_tail_light/angkot_tail_light.glb) (1.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tail_light_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tail_light_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tail_light_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tail_light_hero_1k.glb) |
 | <img src="assets/parts/angkot_tailgate/preview.png" width="220"> | Angkot tailgate | 92,487 | [angkot_tailgate.glb](assets/parts/angkot_tailgate/angkot_tailgate.glb) (2.7 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tailgate_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tailgate_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tailgate_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tailgate_hero_1k.glb) |
 | <img src="assets/parts/angkot_tyre/preview.png" width="220"> | Angkot tyre | 39,504 | [angkot_tyre.glb](assets/parts/angkot_tyre/angkot_tyre.glb) (1.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_tyre_hero_1k.glb) |
