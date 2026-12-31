@@ -36,6 +36,25 @@ def kawung(base="#23150e", light="#d8b27a", dot="#7a4a26", n=44.):
         x, y = _hand(x, y, .35); a, b = tile(x, n) / n, tile(y, n) / n; p, q = np.abs(a + b) * F32(.7071), np.abs(a - b) * F32(.7071); e = np.minimum(np.hypot((p - .25) / .195, q / .112), np.hypot(p / .112, (q - .25) / .195)); C = np.broadcast_to(dye(base), (*x.shape, 3)).copy(); u = n * .12
         _wax(C, (e - 1) * u, light); _wax(C, (np.abs(e - .74) - .05) * u, dot); _wax(C, (e - .22) * u, dot); _wax(C, np.hypot(a, b) * n - n * .040, light); _wax(C, np.hypot(np.abs(a) - .5, np.abs(b) - .5) * n - n * .034, light); _wax(C, np.hypot(np.abs(a) - .5, np.abs(b) - .5) * n - n * .014, dot); C = _aged(C, x, y); return C, C, None
     return f
+def songket(base="#7a1420", gold="#d2a64c", second=None, n=54., hem=118., top=None, thread=.8):
+    """Silk with gold thread woven in: scattered eight-petalled flowers in a net of small diamonds, and along the hem the bamboo shoots, a row of tall triangles between bands. The gold follows the threads, so every slanting line is a small staircase. hem = height of the border, top = the height (millimetres) of a narrow border at the upper edge. It gives a fourth picture: where the threads are metal."""
+    def f(x, y, piece):
+        q = F32(thread); X, Y = (np.floor(x / q) + F32(.5)) * q, (np.floor(y / q) + F32(.5)) * q; C = np.broadcast_to(dye(base), (*x.shape, 3)).copy(); on = np.zeros(x.shape, F32); body = Y > hem
+        def ink(d, c, metal, where=True):
+            k = np.where(where, np.clip(F32(.5) - d / F32(.25), 0, 1), 0).astype(F32); C[:] = mix(C, dye(c), k); on[:] = on + (F32(metal) - on) * k
+        row = np.floor((Y - hem) / F32(n * .5) + F32(.5)); a, b = tile(X + F32(n * .5) * (row % 2), n), Y - hem - row * F32(n * .5); r = np.hypot(a, b); t = np.arctan2(b, a); petal = np.abs(np.cos(t * 4)); flower = r - n * .200 * (F32(.60) + F32(.40) * petal)
+        net = np.abs(tile(X + Y, n)) + np.abs(tile(X - Y, n)) * 0; net2 = np.abs(tile(X - Y, n)); dash = np.minimum(np.abs(tile(X, q * 6)), 9) - q * F32(1.6); ink(np.maximum(np.minimum(np.abs(net - n * .5), np.abs(net2 - n * .5)) - F32(.9), dash), gold, 1., body & (r > n * .23))
+        ink(flower, gold, 1., body); ink(np.abs(r - n * .118) - F32(.55), base, 0., body); ink(r - n * .060, second or base, 0., body); ink(r - n * .030, gold, 1., body); m, k = tile(X + F32(n * .25), n * .5), tile(Y - hem, n * .5); ink(np.abs(np.abs(tile(X, n)) - n * .5 * 0 - n * .5) + np.abs(tile(b, n * .5)) - n * .052, gold, 1., body & (r > n * .26))
+        # the border: bands, the bamboo shoots, a row of diamonds
+        w = F32(hem * .33); lo, hi = F32(hem * .15), F32(hem * .80); u = np.abs(tile(X, w)); up = np.clip((Y - lo) / (hi - lo), 0, 1); shoot = u - w * F32(.46) * (1 - up) ** F32(.86); inside = (Y > lo) & (Y < hi); ink(shoot, gold, 1., inside); ink(np.abs(shoot + F32(2.6)) - F32(.75), base, 0., inside); ink(np.abs(shoot + F32(6.0)) - F32(.6), base, 0., inside & (up < .62)); ink(np.abs(u + np.abs(tile(Y - lo - hem * .10, hem * .125)) - hem * .030) - F32(.5), base, 0., inside & (up < .50)); between = np.abs(tile(X + w / 2, w)) + np.abs(Y - hem * .66) * F32(.6) - hem * .026; ink(between, gold, 1., inside & (shoot > 1.6))
+        for y0, h in ((.015, .012), (.050, .008), (.115, .010), (.835, .008), (.945, .010), (.985, .006)): ink(np.abs(Y - hem * y0) - hem * h, gold, 1., Y < hem)
+        for y0 in (.082, .890): ink(np.abs(tile(X, hem * .072)) + np.abs(Y - hem * y0) - hem * .024, gold, 1., Y < hem)
+        if top:
+            ink(np.abs(Y - top + F32(16.)) - F32(17.), base, 0.)
+            for y0, h in ((3., 1.), (8., .8), (24., .8), (29., 1.)): ink(np.abs(Y - top + F32(y0)) - F32(h), gold, 1.)
+            z = np.abs(Y - top + F32(16.)); ink(np.abs(np.abs(tile(X, 14.)) + z - F32(6.0)) - F32(.9), gold, 1., z < 7); ink(np.abs(tile(X, 14.)) + z - F32(2.4), gold, 1., z < 7)
+        lay = np.sin(y * F32(2 * math.pi) / q); C *= (1 + F32(.10) * lay * on)[..., None]; C = _aged(C, x, y, 47); return C, C, on * (F32(.13) + F32(.04) * lay), on
+    return f
 # ---------------------------------------------------------------- pictures
 def _pack(C, h, rough, sx, sy, metal=None, cut=slice(None)):
     gx, gy = np.gradient(h, axis=1) / F32(sx), np.gradient(h, axis=0) / F32(sy); k = 1 / np.sqrt(1 + gx * gx + gy * gy); return srgb(np.clip(C, 0, 1)).astype(F32)[cut], np.stack([-gx * k, -gy * k, k], -1).astype(F32)[cut], np.stack([np.ones_like(rough), np.clip(rough, .08, 1), 0 * rough if metal is None else metal], -1).astype(F32)[cut]

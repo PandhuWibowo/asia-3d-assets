@@ -57,7 +57,7 @@ def packed(g, gap=.012):
 
 # ---------------------------------------------------------------- paint
 def woven(g, U, scale, size, pattern, thread=.55, ao=None, hems=(), hem=18., twill=False, slub=.5, crumple=.12, worn=.25, rough=.88, seed=3, holes=(), relief=.055, fuzz=.0, stitches=()):
-    """Colour (sRGB), normals, and occlusion, roughness, metal of a garment. hems = the edges [(piece, edge)] that are turned up and stitched `hem` millimetres from the edge. holes = [(piece, x, y, length, upright)] buttonholes, stitches = [(piece, points)] lines sewn with a thread, in metres."""
+    """Colour (sRGB), normals, and occlusion, roughness, metal of a garment. hems = the edges [(piece, edge)] that are turned up and stitched `hem` millimetres from the edge. holes = [(piece, x, y, length, upright)] buttonholes, stitches = [(piece, points)] lines sewn with a thread, in metres. pattern gives the colours of the threads along and across and how high they lie; a fourth picture says where they are metal."""
     mm = scale * size / 1000; T = g.T; f = g.flat * 1000; n = len(f); rim, seam = np.full(n, 99.), np.full(n, 99.); names = [p.name for p in g.pieces]; sewn = {e for s in g.seams for e in s[:2]}; hems = set(hems)
     for (piece, edge), (k, i) in g.at.items():
         who = np.flatnonzero(g.piece == k); L = g.pieces[k].edges[i] * 1000; d = away(f[who], L, False)
@@ -65,7 +65,7 @@ def woven(g, U, scale, size, pattern, thread=.55, ao=None, hems=(), hem=18., twi
         if (piece, edge) in hems: rim[who] = np.minimum(rim[who], d)
     own = np.zeros((n, 3)); own[:, :2] = f; c = Chart(T, U, own, np.tile((0, 0, 1.), (n, 1)), dict(ao=np.ones(n) if ao is None else ao[g.who], piece=g.piece.astype(float), rim=rim, seam=seam), min(2048, size)); clear = float(np.clip((mm * thread - 1.2) / 1.6, 0, 1))
     def rows(r0, r1):
-        w = c.rows(size, r0, r1, 1); x, y = w["x"], w["y"]; k = np.round(w["piece"]).astype(int); K = (k * 137.).astype(F32); a = x / F32(thread); b = y / F32(thread); i, j = np.floor(a), np.floor(b); u, v = a - i, b - j; A, B, lift = pattern(x, y, k); over = ((i + j) % 2 < 1) if not twill else ((i + j) % 3 < 1.5)
+        w = c.rows(size, r0, r1, 1); x, y = w["x"], w["y"]; k = np.round(w["piece"]).astype(int); K = (k * 137.).astype(F32); a = x / F32(thread); b = y / F32(thread); i, j = np.floor(a), np.floor(b); u, v = a - i, b - j; A, B, lift, *gold = pattern(x, y, k); over = ((i + j) % 2 < 1) if not twill else ((i + j) % 3 < 1.5)
         tint = noise3((i * F32(.731) + K, y / F32(38.), K), 1., seed, 1), noise3((x / F32(38.), j * F32(.717) + K, K), 1., seed + 1, 1); A, B = A * (1 + .30 * slub * tint[0])[..., None], B * (1 + .30 * slub * tint[1])[..., None]; m = np.where(over, F32(1), F32(0)); m = mix(F32(.62 if not twill else .6), m, F32(clear)); C = mix(B, A, m)
         pa, pb = 1 - (2 * u - 1) ** 2, 1 - (2 * v - 1) ** 2; h = np.where(over, pa * (.55 + .45 * pb), pb * (.55 + .45 * pa)) * F32(relief * 2 * thread) * F32(clear) * (1 + .5 * slub * np.where(over, *tint)); gap = np.clip(1 - np.where(over, pa, pb) * 1.6, 0, 1) * F32(clear); C = C * (1 - .42 * gap)[..., None]
         if lift is not None: h = h + lift
@@ -87,7 +87,7 @@ def woven(g, U, scale, size, pattern, thread=.55, ao=None, hems=(), hem=18., twi
             on = k == names.index(name)
             if not on.any(): continue
             e, o = (x - hx * 1000, y - hy * 1000) if up else (y - hy * 1000, x - hx * 1000); L = long * 500; end = np.maximum(np.abs(o) - L, 0); d = np.hypot(e, end) * on + 99 * ~on; edge = ss(d, 1.9, 1.5) * ss(d, .25, .55); thr = ss(np.abs((o / F32(.42)) % 1 - .5), .5, .2); h = h + .30 * edge * (.6 + .4 * thr); C = mix(C, C.max(-1, keepdims=True) * F32(1.15) + F32(.02), (.55 * edge).astype(F32)); C = C * (1 - .92 * ss(d, .5, .2))[..., None]; h = h - .5 * ss(d, .5, .2)
-        cave = 1 - .5 * np.clip(-(h - crumple) / .4, 0, 1); shade = w["ao"].clip(0, 1); C = C * (.80 + .20 * shade)[..., None]; N = c.tilt(h, w, size); cut = (slice(1, -1), slice(1, -1)); return srgb(np.clip(C[cut], 0, 1)).astype(F32), N.astype(F32), np.dstack([np.clip(shade * cave, 0, 1)[cut], np.clip(rough + .05 * soft - .05 * m * clear, .1, 1)[cut], np.zeros_like(x[cut])]).astype(F32)
+        cave = 1 - .5 * np.clip(-(h - crumple) / .4, 0, 1); shade = w["ao"].clip(0, 1); C = C * (.80 + .20 * shade)[..., None]; N = c.tilt(h, w, size); cut = (slice(1, -1), slice(1, -1)); return srgb(np.clip(C[cut], 0, 1)).astype(F32), N.astype(F32), np.dstack([np.clip(shade * cave, 0, 1)[cut], np.clip(rough + .05 * soft - .05 * m * clear - (.44 * gold[0] if gold else 0), .1, 1)[cut], (.84 * gold[0] if gold else np.zeros_like(x))[cut]]).astype(F32)
     return by_rows(size, rows, 48)
 
 # ---------------------------------------------------------------- from the draped cloth to a mesh

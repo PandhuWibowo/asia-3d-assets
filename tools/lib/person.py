@@ -250,6 +250,10 @@ def nostrils(f, look, r):
 def growth(f, look):
     """For every triangle of the skin: its area in square millimetres where a haircut may grow, else 0, and trim() there."""
     X = f.V[f.T].mean(1); A = np.linalg.norm(np.cross(f.V[f.T[:, 1]] - f.V[f.T[:, 0]], f.V[f.T[:, 2]] - f.V[f.T[:, 0]]), axis=1) * .5e6; ear = (f.TM == 0) & (np.abs(f.TU[..., 0].mean(1) - .5) > .385) & (f.TU[..., 1].mean(1) < .72); A = A * ~ear * (X[:, 2] > -.115); return A * ~look["under"](X) if "under" in look else A, trim(*(X.T * 1000), f.group, look)
+def hidden_hair(f, look):
+    """Is all the short hair below a cloth or a hat? Then there is less than a square centimetre left of it."""
+    if "under" not in look: return False
+    A, (_, dense, long) = growth(f, look); return bool((A * dense * ss(long, .22, .52)).sum() < 100)
 def rooted(f, W, n, r, wild):
     """n places on the skin, chosen by the weights W of its triangles, with the direction away from the skin and the way the hair lies: from the crown outwards, a little askew."""
     t = r.choice(len(W), n, p=W / W.sum()); b = r.dirichlet((1, 1, 1), n)[..., None]; P = (f.V[f.T[t]] * b).sum(1); N = unit((f.N[f.T[t]] * b).sum(1)); flat = lambda g: unit(g - N * (g * N).sum(1, keepdims=True)); g = flat(P - SKULL[f.group] - np.array((.006, .055, .085))); return P, N, flat(g + .30 * np.cross(N, g) + r.normal(0, wild, (n, 3)))
@@ -413,7 +417,7 @@ def head(name, group, look, neck=None, face=None):
     origin, bones = (neck.eyes * -1, None) if neck else (f.origin, ("neck_01", "head"))
     if neck: neck.skin(b)
     o = b.object(name, mats, origin, bones)
-    if "under" in look and not growth(f, look)[0].any(): say("no hair shows"); return (p, b, [o]) if neck else (skeleton(group, [o]), [o])
+    if hidden_hair(f, look): say("no hair shows"); return (p, b, [o]) if neck else (skeleton(group, [o]), [o])
     n = max(1024, min(2048, size // 4)); c, w = atlas(n, p.hair, pepper=look.get("pepper", .50 * float(ss(p.hair.mean(), .06, .22)))); mats["scalp_hair"] = skin("scalp_hair", c, w, None, True, True, .6); cut_out(mats["scalp_hair"])
     if p.hair.mean() > .10: mats["scalp_hair"].name = "scalp_hair_pale"  # light goes through it (tools/hero/thin.py)
     if HERO:  # thin hairs would vanish in small pictures, so none goes below 1K
