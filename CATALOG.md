@@ -1,6 +1,6 @@
 # Catalog
 
-349 models in 17 categories, all of them GLB files at real size. 286 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 287 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 110 | 78 |
+| [Parts](#parts) | 110 | 79 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **349** | **286** |
+| **Total** | **349** | **287** |
 
 ## Buildings
 
@@ -316,7 +316,7 @@
 | <img src="assets/parts/city_bus_engine_door/preview.png" width="220"> | City bus engine door | 34,180 | [city_bus_engine_door.glb](assets/parts/city_bus_engine_door/city_bus_engine_door.glb) (1.0 MB) |
 | <img src="assets/parts/city_bus_handrails/preview.png" width="220"> | City bus handrails | 46,580 | [city_bus_handrails.glb](assets/parts/city_bus_handrails/city_bus_handrails.glb) (2.0 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_handrails_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_handrails_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_handrails_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_handrails_hero_1k.glb) |
 | <img src="assets/parts/city_bus_headlight/preview.png" width="220"> | City bus headlight | 49,468 | [city_bus_headlight.glb](assets/parts/city_bus_headlight/city_bus_headlight.glb) (1.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_headlight_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_headlight_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_headlight_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_headlight_hero_1k.glb) |
-| <img src="assets/parts/city_bus_mirror/preview.png" width="220"> | City bus mirror | 11,222 | [city_bus_mirror.glb](assets/parts/city_bus_mirror/city_bus_mirror.glb) (0.3 MB) |
+| <img src="assets/parts/city_bus_mirror/preview.png" width="220"> | City bus mirror | 11,222 | [city_bus_mirror.glb](assets/parts/city_bus_mirror/city_bus_mirror.glb) (0.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_mirror_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_mirror_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_mirror_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_mirror_hero_1k.glb) |
 | <img src="assets/parts/city_bus_seat_pair/preview.png" width="220"> | City bus double seat | 50,952 | [city_bus_seat_pair.glb](assets/parts/city_bus_seat_pair/city_bus_seat_pair.glb) (1.5 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_seat_pair_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_seat_pair_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_seat_pair_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_seat_pair_hero_1k.glb) |
 | <img src="assets/parts/city_bus_sign/preview.png" width="220"> | City bus destination sign | 30,264 | [city_bus_sign.glb](assets/parts/city_bus_sign/city_bus_sign.glb) (1.5 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_sign_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_sign_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_sign_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_sign_hero_1k.glb) |
 | <img src="assets/parts/city_bus_tail_light/preview.png" width="220"> | City bus tail light | 26,904 | [city_bus_tail_light.glb](assets/parts/city_bus_tail_light/city_bus_tail_light.glb) (0.8 MB) |

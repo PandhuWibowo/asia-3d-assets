@@ -11855,6 +11855,18 @@
       "city_bus_mirror.glb": 327388,
       "city_bus_mirror_lod1.glb": 156952,
       "city_bus_mirror_lod2.glb": 58256
+    },
+    "hero": {
+      "triangles": 141844,
+      "release": "hero-2",
+      "files": {
+        "8k": 23211160,
+        "4k": 10829596,
+        "2k": 7433968,
+        "1k": 6523260
+      },
+      "web": 429560,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_mirror_hero_{size}.glb"
     }
   },
   {
