@@ -305,6 +305,7 @@ aside .pick:hover { background: none; color: inherit }
 .poster:hover .press { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em }
 .posts { margin: 1.25rem 0 0; padding: 0; list-style: none }
 .posts li { display: grid; grid-template-columns: 7rem 16rem 1fr; gap: .2rem 1.25rem; padding: 1.1rem 0; border-top: 1px solid var(--line) }
+.places li { grid-template-columns: 24.25rem 1fr } /* no date here: the name takes its room, and the text keeps the line of the posts above */
 .posts time { color: var(--soft); font-variant-numeric: tabular-nums }
 .posts a { font-weight: 700 }
 .posts p { margin: 0; max-width: 60ch }

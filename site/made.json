@@ -67,7 +67,6 @@
     {"who": "Pocket Change America", "where": "Facebook", "date": "2026-12-29", "link": "https://www.facebook.com/reel/1483122903413889/", "about": "A teenager from 1975 gets a minimum wage job today, and finds out what one shift buys at the pump and in the shop. The characters are ours in new clothes."},
     {"who": "@miniindonesiaworld", "where": "Threads", "date": "2026-12-29", "link": "https://www.threads.com/@miniindonesiaworld/post/DhhLsOziE-w", "about": "A rainy Bogor in miniature: deer on the palace lawn, umbrellas everywhere, and green minibuses in the street."},
     {"who": "@junwatu", "where": "X", "date": "2026-12-29", "link": "https://x.com/junwatu/status/2137708131442729016", "about": "Thirty seconds along a village road in Three.js, with models from the pack. The angkot, the bus, and the cars are the maker's own."},
-    {"who": "A guide to the pack", "where": "HotRepo", "date": "2026-12-28", "link": "https://hotrepo.ai/PandhuWibowo/asia-3d-assets", "about": "HotRepo follows new projects on GitHub. Its page on the pack explains how to load a model in Godot or on a web page, and what the licence asks for."},
     {"who": "@pake_ai", "where": "Instagram", "date": "2026-12-28", "link": "https://www.instagram.com/p/DheVo0EEuZ6/", "about": "Introduces the maker and the more than 200 models, from the angkot to the gamelan."},
     {"who": "@adtyyvnn", "where": "Instagram", "date": "2026-12-27", "link": "https://www.instagram.com/reel/DhcNaLkz5-y/", "about": "An animation of an SUV in the rain in Jakarta, with our Monas behind it."},
     {"who": "@aibuilders.id", "where": "Threads", "date": "2026-12-27", "link": "https://www.threads.com/@aibuilders.id/post/Dhc5ZYlCfHA", "about": "Tells game makers what is in the pack, and that they may sell what they build with it."},
@@ -75,5 +74,11 @@
     {"who": "@ibnuyahya", "where": "Threads", "date": "2026-12-26", "link": "https://www.threads.com/@ibnuyahya/post/DhaaWuwiRFF", "about": "Tries the models with balance physics and inverse kinematics, and shows the result in a video."},
     {"who": "@dymlna.s", "where": "Threads", "date": "2026-12-26", "link": "https://www.threads.com/@dymlna.s/post/DhaMdnbk8Yw", "about": "Lists what is in the pack and what the licence allows."},
     {"who": "@Shuilks", "where": "X", "date": "2026-12-26", "link": "https://x.com/Shuilks/status/2136728414761705675", "about": "Points indie developers to the landmarks, the motorbike taxis, and the food stalls."}
+  ],
+  "collections": [
+    {"name": "Emerged", "link": "https://www.emerged.app/p/asia-3d-assets", "about": "Lists new software, each with a short write-up. The pack has had a page there since 27 December 2026."},
+    {"name": "HotRepo", "link": "https://hotrepo.ai/PandhuWibowo/asia-3d-assets", "about": "Ranks projects on GitHub by the stars they gain. Its page on the pack explains how to load a model in Godot or on a web page, and what the licence asks for."},
+    {"name": "tierlist.tech", "link": "https://tierlist.tech/search/?q=pandhu", "about": "Goes through the new projects on GitHub every day and grades them from S to D. The pack got a B on 27 December 2026, which stands for “Has a spark”."},
+    {"name": "Viaport", "link": "https://viaport.dev/?app=pandhuwibowo-asia-3d-assets", "about": "A shelf of web apps and games that open in the browser. The pack has a card there."}
   ]
 }

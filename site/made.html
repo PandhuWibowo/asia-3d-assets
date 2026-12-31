@@ -37,12 +37,13 @@
       <li><a href="#games">Games <span>{{games_count}}</span></a></li>
       <li><a href="#videos">Videos <span>{{videos_count}}</span></a></li>
       <li><a href="#posts">Posts <span>{{posts_count}}</span></a></li>
+      <li><a href="#collections">Collections <span>{{collections_count}}</span></a></li>
     </ul>
   </div>
 </header>
 <main>
   <div class="tools" id="tools" hidden>
-    <label class="find"><span class="hide">Search the games, videos, and posts</span><input id="find" type="search" placeholder="Search a name or a model, like becak" autocomplete="off" spellcheck="false"></label>
+    <label class="find"><span class="hide">Search the games, videos, posts, and collections</span><input id="find" type="search" placeholder="Search a name or a model, like becak" autocomplete="off" spellcheck="false"></label>
     <p id="found" role="status"></p>
   </div>
   <p id="nothing" hidden>Nothing here has “<span></span>” in it. Try the name of a game, of its maker, or of one model.</p>
@@ -64,6 +65,13 @@
     <h2>Posts about the pack</h2>
     <ul class="posts">
 {{posts}}
+    </ul>
+  </section>
+  <section id="collections">
+    <h2>Collections</h2>
+    <p>Sites that gather projects from all over, with the pack among them.</p>
+    <ul class="posts places">
+{{collections}}
     </ul>
   </section>
 </main>
