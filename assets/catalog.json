@@ -12385,6 +12385,18 @@
       "city_bus_tail_light.glb": 787784,
       "city_bus_tail_light_lod1.glb": 169328,
       "city_bus_tail_light_lod2.glb": 62868
+    },
+    "hero": {
+      "triangles": 319925,
+      "release": "hero-2",
+      "files": {
+        "8k": 81562436,
+        "4k": 29472684,
+        "2k": 16007348,
+        "1k": 13355212
+      },
+      "web": 643920,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_tail_light_hero_{size}.glb"
     }
   },
   {
