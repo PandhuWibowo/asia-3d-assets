@@ -11310,6 +11310,18 @@
       "city_bus_bumper_front.glb": 146836,
       "city_bus_bumper_front_lod1.glb": 99008,
       "city_bus_bumper_front_lod2.glb": 29176
+    },
+    "hero": {
+      "triangles": 12692,
+      "release": "hero-2",
+      "files": {
+        "8k": 78613080,
+        "4k": 16631112,
+        "2k": 3512640,
+        "1k": 1333196
+      },
+      "web": 274756,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_bumper_front_hero_{size}.glb"
     }
   },
   {
