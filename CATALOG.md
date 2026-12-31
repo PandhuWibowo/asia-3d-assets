@@ -1,6 +1,6 @@
 # Catalog
 
-349 models in 17 categories, all of them GLB files at real size. 277 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 278 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 110 | 69 |
+| [Parts](#parts) | 110 | 70 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **349** | **277** |
+| **Total** | **349** | **278** |
 
 ## Buildings
 
@@ -310,7 +310,7 @@
 | <img src="assets/parts/city_bus_bumper_front/preview.png" width="220"> | City bus front bumper | 3,518 | [city_bus_bumper_front.glb](assets/parts/city_bus_bumper_front/city_bus_bumper_front.glb) (0.1 MB) |
 | <img src="assets/parts/city_bus_bumper_rear/preview.png" width="220"> | City bus rear bumper | 3,518 | [city_bus_bumper_rear.glb](assets/parts/city_bus_bumper_rear/city_bus_bumper_rear.glb) (0.1 MB) |
 | <img src="assets/parts/city_bus_chassis/preview.png" width="220"> | City bus chassis | 157,454 | [city_bus_chassis.glb](assets/parts/city_bus_chassis/city_bus_chassis.glb) (5.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_chassis_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_chassis_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_chassis_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_chassis_hero_1k.glb) |
-| <img src="assets/parts/city_bus_dashboard/preview.png" width="220"> | City bus dashboard | 43,552 | [city_bus_dashboard.glb](assets/parts/city_bus_dashboard/city_bus_dashboard.glb) (1.4 MB) |
+| <img src="assets/parts/city_bus_dashboard/preview.png" width="220"> | City bus dashboard | 43,552 | [city_bus_dashboard.glb](assets/parts/city_bus_dashboard/city_bus_dashboard.glb) (1.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_dashboard_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_dashboard_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_dashboard_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_dashboard_hero_1k.glb) |
 | <img src="assets/parts/city_bus_door_front/preview.png" width="220"> | City bus front door | 71,742 | [city_bus_door_front.glb](assets/parts/city_bus_door_front/city_bus_door_front.glb) (2.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_door_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_door_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_door_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_door_front_hero_1k.glb) |
 | <img src="assets/parts/city_bus_door_middle/preview.png" width="220"> | City bus middle door | 100,749 | [city_bus_door_middle.glb](assets/parts/city_bus_door_middle/city_bus_door_middle.glb) (2.9 MB) |
 | <img src="assets/parts/city_bus_engine_door/preview.png" width="220"> | City bus engine door | 34,180 | [city_bus_engine_door.glb](assets/parts/city_bus_engine_door/city_bus_engine_door.glb) (1.0 MB) |
