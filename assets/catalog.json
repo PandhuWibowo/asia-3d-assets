@@ -13939,6 +13939,18 @@
       "suv_body.glb": 7672996,
       "suv_body_lod1.glb": 3032092,
       "suv_body_lod2.glb": 1215272
+    },
+    "hero": {
+      "triangles": 441729,
+      "release": "hero-2",
+      "files": {
+        "8k": 81587888,
+        "4k": 42465836,
+        "2k": 31834428,
+        "1k": 28521844
+      },
+      "web": 1953528,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_body_hero_{size}.glb"
     }
   },
   {

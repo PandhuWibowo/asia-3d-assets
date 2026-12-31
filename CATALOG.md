@@ -1,6 +1,6 @@
 # Catalog
 
-330 models in 17 categories, all of them GLB files at real size. 257 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+330 models in 17 categories, all of them GLB files at real size. 258 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 91 | 49 |
+| [Parts](#parts) | 91 | 50 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **330** | **257** |
+| **Total** | **330** | **258** |
 
 ## Buildings
 
@@ -348,7 +348,7 @@
 | <img src="assets/parts/motorcycle_wheel_front/preview.png" width="220"> | Motorcycle front wheel | 47,770 | [motorcycle_wheel_front.glb](assets/parts/motorcycle_wheel_front/motorcycle_wheel_front.glb) (1.9 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_front_hero_1k.glb) |
 | <img src="assets/parts/motorcycle_wheel_rear/preview.png" width="220"> | Motorcycle rear wheel | 46,642 | [motorcycle_wheel_rear.glb](assets/parts/motorcycle_wheel_rear/motorcycle_wheel_rear.glb) (1.8 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_rear_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_rear_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_rear_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_rear_hero_1k.glb) |
 | <img src="assets/parts/mpv_wheel/preview.png" width="220"> | MPV wheel | 66,172 | [mpv_wheel.glb](assets/parts/mpv_wheel/mpv_wheel.glb) (2.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_1k.glb) |
-| <img src="assets/parts/suv_body/preview.png" width="220"> | SUV body | 229,254 | [suv_body.glb](assets/parts/suv_body/suv_body.glb) (7.7 MB) |
+| <img src="assets/parts/suv_body/preview.png" width="220"> | SUV body | 229,254 | [suv_body.glb](assets/parts/suv_body/suv_body.glb) (7.7 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_body_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_body_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_body_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_body_hero_1k.glb) |
 | <img src="assets/parts/suv_door_front/preview.png" width="220"> | SUV front door | 136,820 | [suv_door_front.glb](assets/parts/suv_door_front/suv_door_front.glb) (4.1 MB) |
 | <img src="assets/parts/suv_door_rear/preview.png" width="220"> | SUV rear door | 107,940 | [suv_door_rear.glb](assets/parts/suv_door_rear/suv_door_rear.glb) (3.2 MB) |
 | <img src="assets/parts/suv_wheel/preview.png" width="220"> | SUV wheel | 67,204 | [suv_wheel.glb](assets/parts/suv_wheel/suv_wheel.glb) (2.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_1k.glb) |
