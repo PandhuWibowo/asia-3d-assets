@@ -1,11 +1,11 @@
 # Catalog
 
-349 models in 17 categories, all of them GLB files at real size. 318 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 319 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
 | [Buildings](#buildings) | 34 | 34 |
-| [Characters](#characters) | 23 | 10 |
+| [Characters](#characters) | 23 | 11 |
 | [Clothing](#clothing) | 19 | 14 |
 | [Furniture](#furniture) | 9 | 9 |
 | [Gear](#gear) | 15 | 15 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **349** | **318** |
+| **Total** | **349** | **319** |
 
 ## Buildings
 
@@ -82,7 +82,7 @@
 | <img src="assets/characters/ojol_rider/preview.png" width="220"> | Ojol rider | 30,032 | [ojol_rider.glb](assets/characters/ojol_rider/ojol_rider.glb) (6.1 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/ojol_rider_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/ojol_rider_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/ojol_rider_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/ojol_rider_hero_1k.glb) |
 | <img src="assets/characters/pilot/preview.png" width="220"> | Airline pilot, navy uniform and cap | 25,286 | [pilot.glb](assets/characters/pilot/pilot.glb) (5.5 MB) |
 | <img src="assets/characters/police_officer/preview.png" width="220"> | Police officer, daily service uniform | 25,006 | [police_officer.glb](assets/characters/police_officer/police_officer.glb) (5.9 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/police_officer_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/police_officer_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/police_officer_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/police_officer_hero_1k.glb) |
-| <img src="assets/characters/shopkeeper/preview.png" width="220"> | Shopkeeper | 12,188 | [shopkeeper.glb](assets/characters/shopkeeper/shopkeeper.glb) (5.6 MB) |
+| <img src="assets/characters/shopkeeper/preview.png" width="220"> | Shopkeeper | 12,188 | [shopkeeper.glb](assets/characters/shopkeeper/shopkeeper.glb) (5.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/shopkeeper_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/shopkeeper_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/shopkeeper_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/shopkeeper_hero_1k.glb) |
 | <img src="assets/characters/simalungun_man/preview.png" width="220"> | Simalungun man, gotong cap and hiou cloth | 34,490 | [simalungun_man.glb](assets/characters/simalungun_man/simalungun_man.glb) (6.5 MB) |
 | <img src="assets/characters/simalungun_woman/preview.png" width="220"> | Simalungun woman, kebaya and folded bulang | 46,309 | [simalungun_woman.glb](assets/characters/simalungun_woman/simalungun_woman.glb) (8.7 MB) |
 | <img src="assets/characters/soldier/preview.png" width="220"> | Soldier, camouflage field uniform | 23,598 | [soldier.glb](assets/characters/soldier/soldier.glb) (5.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/soldier_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/soldier_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/soldier_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/soldier_hero_1k.glb) |

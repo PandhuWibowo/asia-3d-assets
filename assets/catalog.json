@@ -2868,6 +2868,18 @@
     "folder": "assets/characters/shopkeeper",
     "files": {
       "shopkeeper.glb": 5643416
+    },
+    "hero": {
+      "triangles": 965467,
+      "release": "hero-2",
+      "files": {
+        "8k": 611890264,
+        "4k": 214672364,
+        "2k": 101734196,
+        "1k": 75203920
+      },
+      "web": 14828008,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/shopkeeper_hero_{size}.glb"
     }
   },
   {
