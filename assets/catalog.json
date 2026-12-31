@@ -8423,6 +8423,18 @@
       "angkot_door_front.glb": 2172084,
       "angkot_door_front_lod1.glb": 944272,
       "angkot_door_front_lod2.glb": 337360
+    },
+    "hero": {
+      "triangles": 519451,
+      "release": "hero-2",
+      "files": {
+        "8k": 58566544,
+        "4k": 33411772,
+        "2k": 26505676,
+        "1k": 24423092
+      },
+      "web": 709452,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_door_front_hero_{size}.glb"
     }
   },
   {

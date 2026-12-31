@@ -1,6 +1,6 @@
 # Catalog
 
-330 models in 17 categories, all of them GLB files at real size. 265 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+330 models in 17 categories, all of them GLB files at real size. 266 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 91 | 57 |
+| [Parts](#parts) | 91 | 58 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **330** | **265** |
+| **Total** | **330** | **266** |
 
 ## Buildings
 
@@ -266,7 +266,7 @@
 | <img src="assets/parts/angkot_body/preview.png" width="220"> | Angkot body | 238,888 | [angkot_body.glb](assets/parts/angkot_body/angkot_body.glb) (7.3 MB) |
 | <img src="assets/parts/angkot_chassis/preview.png" width="220"> | Angkot chassis | 93,559 | [angkot_chassis.glb](assets/parts/angkot_chassis/angkot_chassis.glb) (3.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_chassis_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_chassis_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_chassis_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_chassis_hero_1k.glb) |
 | <img src="assets/parts/angkot_dashboard/preview.png" width="220"> | Angkot dashboard | 49,696 | [angkot_dashboard.glb](assets/parts/angkot_dashboard/angkot_dashboard.glb) (1.6 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_dashboard_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_dashboard_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_dashboard_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_dashboard_hero_1k.glb) |
-| <img src="assets/parts/angkot_door_front/preview.png" width="220"> | Angkot front door | 72,892 | [angkot_door_front.glb](assets/parts/angkot_door_front/angkot_door_front.glb) (2.2 MB) |
+| <img src="assets/parts/angkot_door_front/preview.png" width="220"> | Angkot front door | 72,892 | [angkot_door_front.glb](assets/parts/angkot_door_front/angkot_door_front.glb) (2.2 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_door_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_door_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_door_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_door_front_hero_1k.glb) |
 | <img src="assets/parts/angkot_door_sliding/preview.png" width="220"> | Angkot sliding door | 65,014 | [angkot_door_sliding.glb](assets/parts/angkot_door_sliding/angkot_door_sliding.glb) (1.9 MB) |
 | <img src="assets/parts/angkot_headlight/preview.png" width="220"> | Angkot headlight | 30,835 | [angkot_headlight.glb](assets/parts/angkot_headlight/angkot_headlight.glb) (0.9 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_headlight_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_headlight_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_headlight_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/angkot_headlight_hero_1k.glb) |
 | <img src="assets/parts/angkot_mirror/preview.png" width="220"> | Angkot mirror | 11,336 | [angkot_mirror.glb](assets/parts/angkot_mirror/angkot_mirror.glb) (0.3 MB) |
