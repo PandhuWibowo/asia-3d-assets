@@ -8177,7 +8177,7 @@
       "width": 1.514,
       "height": 1.843
     },
-    "triangles": 238888,
+    "triangles": 238720,
     "parts": [
       "body"
     ],
@@ -8211,13 +8211,13 @@
         ]
       }
     ],
-    "triangles_lod1": 65419,
-    "triangles_lod2": 21169,
+    "triangles_lod1": 65371,
+    "triangles_lod2": 21153,
     "folder": "assets/parts/angkot_body",
     "files": {
-      "angkot_body.glb": 7343840,
-      "angkot_body_lod1.glb": 2088488,
-      "angkot_body_lod2.glb": 807376
+      "angkot_body.glb": 7336576,
+      "angkot_body_lod1.glb": 2085992,
+      "angkot_body_lod2.glb": 805904
     }
   },
   {
@@ -11146,7 +11146,7 @@
       "width": 2.525,
       "height": 2.866
     },
-    "triangles": 464644,
+    "triangles": 464320,
     "parts": [
       "body"
     ],
@@ -11184,13 +11184,13 @@
         ]
       }
     ],
-    "triangles_lod1": 162698,
-    "triangles_lod2": 25617,
+    "triangles_lod1": 139248,
+    "triangles_lod2": 25593,
     "folder": "assets/parts/city_bus_body",
     "files": {
-      "city_bus_body.glb": 13579208,
-      "city_bus_body_lod1.glb": 4749956,
-      "city_bus_body_lod2.glb": 984968
+      "city_bus_body.glb": 13566744,
+      "city_bus_body_lod1.glb": 4180512,
+      "city_bus_body_lod2.glb": 983320
     }
   },
   {
@@ -12839,7 +12839,7 @@
       "width": 0.401,
       "height": 0.676
     },
-    "triangles": 51162,
+    "triangles": 47178,
     "parts": [
       "shields",
       "nose",
@@ -12863,7 +12863,7 @@
         "position": [
           0.0,
           0.23946,
-          0.20796
+          0.20826
         ],
         "rotation": [
           0.0,
@@ -12873,13 +12873,13 @@
         ]
       }
     ],
-    "triangles_lod1": 10248,
-    "triangles_lod2": 5186,
+    "triangles_lod1": 15596,
+    "triangles_lod2": 4708,
     "folder": "assets/parts/motorcycle_fairing",
     "files": {
-      "motorcycle_fairing.glb": 1697064,
-      "motorcycle_fairing_lod1.glb": 499568,
-      "motorcycle_fairing_lod2.glb": 248428
+      "motorcycle_fairing.glb": 1557568,
+      "motorcycle_fairing_lod1.glb": 482708,
+      "motorcycle_fairing_lod2.glb": 175088
     },
     "hero": {
       "triangles": 249226,

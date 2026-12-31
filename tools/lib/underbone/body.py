@@ -16,8 +16,11 @@ def shield_patch():
     return Patch(rows, (1, 1, 0), relief=lambda P: -.006 * _soft((P[:, 0] - .345 - (P[:, 2] - .52) * .34) / .030) * _soft((P[:, 2] - .535) / .30))
 VENT = [(.424, .588), (.404, .612), (.340, .520), (.316, .446), (.332, .438), (.386, .512)]
 def shields():
-    p = shield_patch(); vent = outline(VENT, .008); red = panel(p, "paint", holes=[vent], marks=[(outline(FLASH[0], .0006), "paint_silver"), (outline(FLASH[1], .0006), "paint_black")], turn=(.0045, .010), inside="plastic_grain"); ring_ = panel(p, "plastic", keep=lambda P: np.maximum(vent(P) + GAP, -(vent(P) + .0065)), turn=(.001, .012), thick=.002)
-    deep = shield_patch(); own = p.relief; deep.relief = lambda P: own(P) - .0085; F = poly(VENT, .008); edge_ = shrink(rounded2(VENT, .008, 6), -.0015); return bag(red, ring_, lay(deep, plate([edge_, *cells(F, .0098, .0022)], -.0016, 0, "plastic", .0003), (0, 0))).both()
+    p = shield_patch(); p.near = p.painted = 4; vent = outline(VENT, .008); vent.fine = .0050; marks = [(outline(FLASH[0], .0006), "paint_silver"), (outline(FLASH[1], .0006), "paint_black")] if LEVEL[0] < 3 else []; far = LEVEL[0] > 1; p.relief = None if far else p.relief
+    red = panel(p, "paint", holes=[] if far else [vent], marks=[*([(vent, "plastic")] if far else []), *marks], turn=(.0045, .010), inside="plastic_grain", fine=pick(.005, .005, .0026, .0040))
+    if far: return bag(red).both()  # from far away the vent is a black field in the paint
+    line = lambda d: shrink(rounded2(VENT, .008, 8), d); ring_ = lay(p, plate([line(GAP), line(.0065)[::-1]], -.012, 0, "plastic", .0009), (0, 0))
+    deep = shield_patch(); own = p.relief; deep.relief = lambda P: own(P) - .0085; F = poly(VENT, .008); return bag(red, ring_, lay(deep, plate([line(.0040), *cells(F, .0098, .0022)], -.0016, 0, "plastic", .0003), (0, 0))).both()
 def cells(F, d, wall, margin=.0010):
     """Six-sided holes inside a flat shape, d apart, with walls between them."""
     lo, hi = F.lo, F.hi; out = []; q = hexagon((d - wall) / math.sqrt(3), start=30)
