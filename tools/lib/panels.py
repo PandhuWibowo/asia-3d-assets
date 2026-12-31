@@ -115,11 +115,17 @@ def panel(patch, mat, keep=None, holes=(), marks=(), thick=.0024, turn=(0., 0.),
         for f, want in [(keep, True)] * (keep is not None) + [(q, False) for q in holes]: a, t = finer(patch, a, t, f, .0080 * k) if near else (a, t); a, t, inn = split(patch, a, t, f); t = t[inn == want]
         q, m = patch.look(a); c = np.cross(q[t[:, 1]] - q[t[:, 0]], q[t[:, 2]] - q[t[:, 0]]); t = t[:, ::-1] if dot(c, m[t].mean(1)).sum() < 0 else t; mid = a[t].mean(1, keepdims=True); m2 = patch.look((a[t] + (mid - a[t]) * .02).reshape(-1, 2))[1].reshape(-1, 3, 3); q = q - m * thick; out.append(Piece(q[t][:, ::-1], back_mat, N=-m2[:, ::-1]))
     if rims:
-        path = edge_path(thick, *turn)
-        for g in loops_of(T):
+        path = edge_path(thick, *turn); closed = getattr(patch, "around", False); sewn = _sewn(patch, uv, T) if closed else T
+        for g in loops_of(sewn):
+            if closed and np.isin(uv[g, 0], (0., patch.tu[-1])).all(): continue  # points that only one side of the seam has
             p, q = P[g], N[g]; L = np.linalg.norm(np.roll(p, -1, 0) - p, axis=1); at = np.r_[0, np.cumsum(L)]; full = at[-1]; w = min(.0022, full / 12); ring_ = np.vstack([p, p[:1]]); there = lambda t: np.stack([np.interp(t % full, at, ring_[:, k]) for k in range(3)], 1); t = unit(there(at[:-1] + w) - there(at[:-1] - w)); side = unit(np.cross(t, q)); q = unit(np.cross(side, t))
-            G = np.stack([p + side * a_ + q * b_ for a_, b_, *_ in path]); K = np.stack([side * c_ + q * d_ for *_, c_, d_ in path]); G, K = np.concatenate([G, G[:, :1]], 1), np.concatenate([K, K[:, :1]], 1); tri, nor = quads(G)[0], quads(K)[0]; m = np.tile(M[_edge_owner(T, g)], 2 * (len(path) - 1)); piece = Piece(tri, m, N=unit(nor)); c = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]); bad = dot(c, nor.mean(1)) < 0; piece.P[bad], piece.N[bad] = piece.P[bad][:, ::-1], piece.N[bad][:, ::-1]; out.append(piece)
+            G = np.stack([p + side * a_ + q * b_ for a_, b_, *_ in path]); K = np.stack([side * c_ + q * d_ for *_, c_, d_ in path]); G, K = np.concatenate([G, G[:, :1]], 1), np.concatenate([K, K[:, :1]], 1); tri, nor = quads(G)[0], quads(K)[0]; m = np.tile(M[_edge_owner(sewn, g)], 2 * (len(path) - 1)); piece = Piece(tri, m, N=unit(nor)); c = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]); bad = dot(c, nor.mean(1)) < 0; piece.P[bad], piece.N[bad] = piece.P[bad][:, ::-1], piece.N[bad][:, ::-1]; out.append(piece)
     return bag(*out)
+def _sewn(patch, uv, T):
+    """The triangles of a patch that goes all the way around: its beginning and its end count as the same points, so that no rim is made where they meet."""
+    a, b = np.nonzero(uv[:, 0] < 1e-7)[0], np.nonzero(uv[:, 0] > patch.tu[-1] - 1e-7)[0]; to = np.arange(len(uv))
+    if len(a) and len(b): d = np.abs(uv[b, 1][:, None] - uv[a, 1][None]); near = d.argmin(1); ok = d.min(1) < 1e-6; to[b[ok]] = a[near[ok]]
+    return to[T]
 def _edge_owner(T, g):
     """The triangle at every edge of a line of points."""
     n = int(T.max()) + 1; E = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); key = E[:, 0] * n + E[:, 1]; order = np.argsort(key); want = g * n + np.roll(g, -1); return order[np.clip(np.searchsorted(key, want, sorter=order), 0, len(key) - 1)] % len(T)

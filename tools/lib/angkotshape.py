@@ -24,7 +24,7 @@ def leaning(u, z, e=6e-4):
 class Skin(Patch):
     """A piece of the skin from u0 to u1 and from z0 to z1. deep = how far below the outside it lies; relief(u, z) = how far it stands out there; rows = heights at which a line of triangles has to begin, for painted bands."""
     near, painted = 3, 4
-    def __init__(p, u0, u1, z0, z1, deep=0., relief=None, out=1, rows=()): t = np.array([0., *(z - z0 for z in sorted(rows) if z0 + .004 < z < z1 - .004), z1 - z0]); p.o, p.tu, p.tv, p.su, p.sv, p.flip = np.array((u0, z0)), np.array((0., u1 - u0)), t, (), tuple(range(1, len(t) - 1)), out; p.more = relief; p.relief = (lambda P: 0) if deep or relief else None; p.deep = deep; p.last = None
+    def __init__(p, u0, u1, z0, z1, deep=0., relief=None, out=1, rows=()): t = np.array([0., *(z - z0 for z in sorted(rows) if z0 + .004 < z < z1 - .004), z1 - z0]); p.o, p.tu, p.tv, p.su, p.sv, p.flip = np.array((u0, z0)), np.array((0., u1 - u0)), t, (), tuple(range(1, len(t) - 1)), out; p.more = relief; p.around = u1 - u0 > HALF * 1.99; p.relief = (lambda P: 0) if deep or relief else None; p.deep = deep; p.last = None
     def plain(p, uv): u, z = (np.asarray(uv, float) + p.o).T; e = 5e-4; a, b = (place(u + e, z) - place(u - e, z)) / (2 * e), (place(u, z + e) - place(u, z - e)) / (2 * e); return place(u, z), unit(np.cross(a, b)) * p.flip, a, b
     def raw(p, uv):
         P, N, *_ = p.plain(uv); u, z = (np.asarray(uv, float) + p.o).T; p.last = ((u + HALF) % (2 * HALF) - HALF if p.tu[-1] > HALF * 1.99 else u), z; h = -p.deep * np.ones(len(u)) + (p.more(u, z) if p.more else 0); return P + N * p.flip * h[:, None] if p.relief else P

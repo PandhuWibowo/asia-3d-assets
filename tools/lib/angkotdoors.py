@@ -9,9 +9,9 @@ class Leaf:
     GAP = .0040
     def __init__(d, g, r, w, rw, text=()): d.g, d.r, d.w, d.rw, d.text = g, r, w, rw, text; d.D, d.W = poly(g, r).grow(-d.GAP), poly(w, rw); G = np.array(g); d.box = (G[:, 0].min() - .01, G[:, 0].max() + .01, G[:, 1].min() - .01, G[:, 1].max() + .01)
     def skin(d, deep=0., relief=None, out=1, box=None, rows=()): return Skin(*(box or d.box), deep, relief, out, rows)
-    def outer(d, holes=(), relief=None, h=None):
+    def outer(d, holes=(), relief=None, h=None, rows=()):
         """Painted sheet with its rims folded back."""
-        p = d.skin(relief=relief if LEVEL[0] < 2 else None, rows=ROWS); return bag(thin(d.text), panel(p, "van_green", p.inside(d.D)[0], p.inside(d.W, *holes), [*stripes(p), *ink(p, d.text)], thick=.0014, turn=(.0022, .0100), h=h or pick(.022, .024, .026, .013), fine=pick(.0055, .0130, .0110, .010), back=False))
+        p = d.skin(relief=relief if LEVEL[0] < 2 else None, rows=(*ROWS, *(rows if LEVEL[0] < 2 else ()))); return bag(thin(d.text), panel(p, "van_green", p.inside(d.D)[0], p.inside(d.W, *holes), [*stripes(p), *ink(p, d.text)], thick=.0014, turn=(.0022, .0100), h=h or pick(.022, .024, .026, .013), fine=pick(.0055, .0130, .0110, .010), back=False))
     def inner(d, cut_=()):
         """The inner sheet with the edge that closes against the rubber of the opening, and the frame of the window."""
         p = d.skin(.0330, out=-1); q = d.skin(.0215, out=-1); step = panel(q, "van_green", q.inside(d.D.grow(.0006))[0], q.inside(d.D.grow(-.0150)), thick=.0012, turn=(.0030, .0120), h=pick(.03, .03, .026, .013), fine=pick(.008, .018, .0110, .010), back=False)
@@ -62,8 +62,8 @@ def front_door():
 # --- sliding door ---
 def sliding_door():
     d = Leaf(SLIDE, .030, SLIDE_GLASS, .040); a, b = d.box[0], d.box[1]; m = (a + b) / 2; low = Flat(lambda u, z: z - .955, (0, 0), (9, .955)); B = d.D.grow(-.0300) & low
-    bead = lambda u, z: .0036 * np.clip(1 - np.abs(z - .450) / .0100, 0, 1) ** 2 * (3 - 2 * np.clip(1 - np.abs(z - .450) / .0100, 0, 1)) * np.clip(np.minimum(u - a - .05, b - .05 - u) / .03, 0, 1) - .0036 * np.clip(1 - np.abs(z - .860) / .0080, 0, 1) ** 2 * np.clip(np.minimum(u - a - .02, b - .02 - u) / .02, 0, 1)
-    side_a, side_b = (Flat(lambda u, z, k=k: k * (u - m) - .012, (a if k > 0 else m - .012, 0), (m + .012 if k > 0 else b, 9)) for k in (1, -1)); out = [d.outer(relief=bead), d.inner(), d.reveal(), d.pane(.0105, side_a), d.pane(.0175, side_b), d.post(m - .004, .0100, .0085, "van_alloy"), d.post(m + .006, .0190, .0075, "van_alloy"), d.board(B, "van_trim", .0420)]
+    fold = lambda u, z, at, half_, end: smooth_(half_ - np.abs(z - at), 0, half_) * smooth_(np.minimum(u - a - end, b - end - u), 0, .045); bead = lambda u, z: .0036 * fold(u, z, .450, .0120, .05) - .0030 * fold(u, z, .860, .0090, .03); lines = [at + k * half_ for at, half_ in ((.450, .0120), (.860, .0090)) for k in (-1, -.66, -.33, 0, .33, .66, 1)]  # rows of triangles along both folds
+    side_a, side_b = (Flat(lambda u, z, k=k: k * (u - m) - .012, (a if k > 0 else m - .012, 0), (m + .012 if k > 0 else b, 9)) for k in (1, -1)); out = [d.outer(relief=bead, rows=lines), d.inner(), d.reveal(), d.pane(.0105, side_a), d.pane(.0175, side_b), d.post(m - .004, .0100, .0085, "van_alloy"), d.post(m + .006, .0190, .0075, "van_alloy"), d.board(B, "van_trim", .0420)]
     out += [d.on(pull(), a + .080, .800), d.on(bag(plate([rounded2(np.array(box(-.020, .020, -.060, .060)), .010)], 0, .0050, "van_plastic", .0016), hose([(0, .004, -.040), (0, .030, -.036), (0, .034, 0), (0, .030, .036), (0, .004, .040)], .0075, "van_steel", 16)), a + .075, .800, .0440, -1), d.on(bag(plate([rounded2(np.array(box(-.012, .012, -.018, .018)), .004)], 0, .0040, "van_black", .001), block_grip()), m + .030, 1.262, .0195, -1)]
     pocket = poly(box(a + .16, b - .10, .500, .680), .020) & B.grow(-.02); out.append(d.board(pocket, "van_pad", .0520, .0130, .0060))
     # roller arms: above and below in front, and the one that runs in the rail behind
