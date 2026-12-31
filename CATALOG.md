@@ -1,6 +1,6 @@
 # Catalog
 
-349 models in 17 categories, all of them GLB files at real size. 275 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 277 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
@@ -16,12 +16,12 @@
 | [Landmarks](#landmarks) | 12 | 7 |
 | [Market](#market) | 3 | 3 |
 | [Nature](#nature) | 18 | 18 |
-| [Parts](#parts) | 110 | 67 |
+| [Parts](#parts) | 110 | 69 |
 | [Products](#products) | 23 | 23 |
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **349** | **275** |
+| **Total** | **349** | **277** |
 
 ## Buildings
 
@@ -324,7 +324,7 @@
 | <img src="assets/parts/city_bus_window_corner/preview.png" width="220"> | City bus corner window | 12,746 | [city_bus_window_corner.glb](assets/parts/city_bus_window_corner/city_bus_window_corner.glb) (0.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_corner_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_corner_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_corner_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_corner_hero_1k.glb) |
 | <img src="assets/parts/city_bus_window_driver/preview.png" width="220"> | City bus driver window | 40,240 | [city_bus_window_driver.glb](assets/parts/city_bus_window_driver/city_bus_window_driver.glb) (1.1 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_driver_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_driver_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_driver_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_driver_hero_1k.glb) |
 | <img src="assets/parts/city_bus_window_rear/preview.png" width="220"> | City bus rear window | 13,802 | [city_bus_window_rear.glb](assets/parts/city_bus_window_rear/city_bus_window_rear.glb) (0.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_rear_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_rear_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_rear_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_window_rear_hero_1k.glb) |
-| <img src="assets/parts/city_bus_windscreen/preview.png" width="220"> | City bus windscreen | 47,164 | [city_bus_windscreen.glb](assets/parts/city_bus_windscreen/city_bus_windscreen.glb) (1.3 MB) |
+| <img src="assets/parts/city_bus_windscreen/preview.png" width="220"> | City bus windscreen | 47,164 | [city_bus_windscreen.glb](assets/parts/city_bus_windscreen/city_bus_windscreen.glb) (1.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_windscreen_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_windscreen_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_windscreen_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_windscreen_hero_1k.glb) |
 | <img src="assets/parts/intercity_bus_body/preview.png" width="220"> | Intercity bus body | 582,747 | [intercity_bus_body.glb](assets/parts/intercity_bus_body/intercity_bus_body.glb) (18.6 MB) |
 | <img src="assets/parts/intercity_bus_bumper_front/preview.png" width="220"> | Intercity bus front bumper | 3,518 | [intercity_bus_bumper_front.glb](assets/parts/intercity_bus_bumper_front/intercity_bus_bumper_front.glb) (0.1 MB) |
 | <img src="assets/parts/intercity_bus_bumper_rear/preview.png" width="220"> | Intercity bus rear bumper | 3,518 | [intercity_bus_bumper_rear.glb](assets/parts/intercity_bus_bumper_rear/intercity_bus_bumper_rear.glb) (0.1 MB) |
@@ -368,7 +368,7 @@
 | <img src="assets/parts/motorcycle_wheel_rear/preview.png" width="220"> | Motorcycle rear wheel | 46,642 | [motorcycle_wheel_rear.glb](assets/parts/motorcycle_wheel_rear/motorcycle_wheel_rear.glb) (1.8 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_rear_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_rear_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_rear_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_rear_hero_1k.glb) |
 | <img src="assets/parts/mpv_wheel/preview.png" width="220"> | MPV wheel | 66,172 | [mpv_wheel.glb](assets/parts/mpv_wheel/mpv_wheel.glb) (2.3 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/mpv_wheel_hero_1k.glb) |
 | <img src="assets/parts/suv_body/preview.png" width="220"> | SUV body | 229,254 | [suv_body.glb](assets/parts/suv_body/suv_body.glb) (7.7 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_body_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_body_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_body_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_body_hero_1k.glb) |
-| <img src="assets/parts/suv_door_front/preview.png" width="220"> | SUV front door | 136,820 | [suv_door_front.glb](assets/parts/suv_door_front/suv_door_front.glb) (4.1 MB) |
+| <img src="assets/parts/suv_door_front/preview.png" width="220"> | SUV front door | 136,820 | [suv_door_front.glb](assets/parts/suv_door_front/suv_door_front.glb) (4.1 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_door_front_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_door_front_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_door_front_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_door_front_hero_1k.glb) |
 | <img src="assets/parts/suv_door_rear/preview.png" width="220"> | SUV rear door | 107,940 | [suv_door_rear.glb](assets/parts/suv_door_rear/suv_door_rear.glb) (3.2 MB) |
 | <img src="assets/parts/suv_wheel/preview.png" width="220"> | SUV wheel | 67,204 | [suv_wheel.glb](assets/parts/suv_wheel/suv_wheel.glb) (2.4 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_wheel_hero_1k.glb) |
 

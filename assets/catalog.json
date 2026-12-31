@@ -12629,6 +12629,18 @@
       "city_bus_windscreen.glb": 1285780,
       "city_bus_windscreen_lod1.glb": 860724,
       "city_bus_windscreen_lod2.glb": 123068
+    },
+    "hero": {
+      "triangles": 272107,
+      "release": "hero-2",
+      "files": {
+        "8k": 44469336,
+        "4k": 19682872,
+        "2k": 13294192,
+        "1k": 11600816
+      },
+      "web": 509568,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/city_bus_windscreen_hero_{size}.glb"
     }
   },
   {
@@ -16003,6 +16015,18 @@
       "suv_door_front.glb": 4075796,
       "suv_door_front_lod1.glb": 1278604,
       "suv_door_front_lod2.glb": 701972
+    },
+    "hero": {
+      "triangles": 1099327,
+      "release": "hero-2",
+      "files": {
+        "8k": 86062668,
+        "4k": 59776776,
+        "2k": 52765864,
+        "1k": 50461560
+      },
+      "web": 1781212,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/suv_door_front_hero_{size}.glb"
     }
   },
   {
