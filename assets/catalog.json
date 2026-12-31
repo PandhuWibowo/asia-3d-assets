@@ -10664,6 +10664,20 @@
           0.0,
           1.0
         ]
+      },
+      {
+        "on": "intercity_bus",
+        "position": [
+          -0.0,
+          3.54893,
+          0.6
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
       }
     ],
     "triangles_lod1": 12748,
@@ -17347,15 +17361,15 @@
       "underbone_motorcycle_lod2.glb": 439056
     },
     "hero": {
-      "triangles": 912369,
+      "triangles": 1037939,
       "release": "hero",
       "files": {
-        "8k": 111917624,
-        "4k": 69021092,
-        "2k": 55441236,
-        "1k": 50683512
+        "8k": 122509020,
+        "4k": 79709876,
+        "2k": 66144488,
+        "1k": 61383276
       },
-      "web": 4212556,
+      "web": 5144968,
       "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero/underbone_motorcycle_hero_{size}.glb"
     }
   },
