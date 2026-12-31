@@ -13332,6 +13332,18 @@
       "intercity_bus_headlight.glb": 1414316,
       "intercity_bus_headlight_lod1.glb": 288368,
       "intercity_bus_headlight_lod2.glb": 84948
+    },
+    "hero": {
+      "triangles": 385140,
+      "release": "hero-2",
+      "files": {
+        "8k": 81433324,
+        "4k": 31703024,
+        "2k": 19338856,
+        "1k": 16942244
+      },
+      "web": 613048,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_headlight_hero_{size}.glb"
     }
   },
   {
@@ -14229,6 +14241,18 @@
       "intercity_bus_tail_light.glb": 783652,
       "intercity_bus_tail_light_lod1.glb": 169296,
       "intercity_bus_tail_light_lod2.glb": 63324
+    },
+    "hero": {
+      "triangles": 319807,
+      "release": "hero-2",
+      "files": {
+        "8k": 77311748,
+        "4k": 28257084,
+        "2k": 15627704,
+        "1k": 13160492
+      },
+      "web": 598196,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/intercity_bus_tail_light_hero_{size}.glb"
     }
   },
   {
