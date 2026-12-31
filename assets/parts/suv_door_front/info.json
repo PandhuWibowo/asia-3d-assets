@@ -8,7 +8,7 @@
     "width": 1.072,
     "height": 1.228
   },
-  "triangles": 136167,
+  "triangles": 136820,
   "parts": [
     "door",
     "glass",
@@ -40,9 +40,9 @@
       "on": "electric_suv",
       "spot": "left_front",
       "position": [
-        0.85788,
-        0.33596,
-        0.33979
+        0.85776,
+        0.33605,
+        0.34047
       ],
       "rotation": [
         0.0,
@@ -55,9 +55,9 @@
       "on": "electric_suv",
       "spot": "right_front",
       "position": [
-        -0.85788,
-        0.33596,
-        0.33979
+        -0.85776,
+        0.33605,
+        0.34047
       ],
       "rotation": [
         0.0,
@@ -72,6 +72,6 @@
       ]
     }
   ],
-  "triangles_lod1": 35320,
-  "triangles_lod2": 17835
+  "triangles_lod1": 35756,
+  "triangles_lod2": 18064
 }

@@ -32,12 +32,15 @@ def padded(flat, a, b, r=.002):
     """The same for the trim."""
     return sheet(flat, a, b, r, ROOM, ROOM)
 def surface(line, z0, z1, deep=0., out=1, skin=side):
-    """The skin of the car as a patch between two heights; the shoulder below the window bends tightly and gets more rows."""
-    s = np.arange(min(p[0] for p in line) - .02, max(p[0] for p in line) + .045, .03); z = np.unique(np.round(np.concatenate([np.arange(z0, .94, .03), np.arange(.94, 1.10, .008), np.arange(1.10, 1.49, .03), np.arange(1.49, 1.572, .008)]), 4)); z = z[(z >= z0 - 1e-9) & (z <= z1 + 1e-9)]; z[0], z[-1] = z0, z1
+    """The skin of the car as a patch between two heights; the shoulder below the window bends tightly and gets more rows, and so does the post beside the windscreen, which runs across them at a slant."""
+    high = z0 > 1.; s = np.arange(min(p[0] for p in line) - .02, max(p[0] for p in line) + .045, .010 if high else .03); z = np.unique(np.round(np.concatenate([np.arange(z0, .94, .03), np.arange(.94, 1.10, .008), np.arange(1.10, 1.49, .010 if high else .03), np.arange(1.49, 1.572, .008)]), 4)); z = z[(z >= z0 - 1e-9) & (z <= z1 + 1e-9)]; z[0], z[-1] = z0, z1
     S, Z = np.meshgrid(s, z, indexing="ij"); return Patch(np.stack([S, skin(S, Z, deep) if deep else skin(S, Z), Z], -1), (0, out, 0))
 def pressed(line, flat, z0, z1, deep, mat, turn, holes=(), room=False, h=.0200, out=-1, thick=.0012):
     """A pressed sheet `deep` metres below the side of the car whose rim is folded back; out = -1: it looks into the cabin."""
     g = lambda P: flat(P[:, 0], P[:, 2]); return panel(surface(line, z0, z1, deep, out, ROOM if room else OUTSIDE), mat, g, [lambda P, q=q: q(P[:, 0], P[:, 2]) for q in holes], thick=thick, turn=turn, h=np.array(h) * pick(1, 1.0, .8, .7), fine=pick(.0060, .0140, .0140, .0140), back=False)
+def tucked(p, gap=.0035):
+    """The same piece, but nothing of it comes nearer to the outside of the car than this: at the shoulder below the window the folded rims would stick out through the paint."""
+    p = p.move(0, 0, 0); q = p.P.reshape(-1, 3).copy(); q[:, 1] = np.minimum(q[:, 1], OUTSIDE(q[:, 0], q[:, 2], gap)); p.P = q.reshape(p.P.shape); return p
 def softened(line, r=.45):
     """The outline with its shallow corners drawn as one bend; the sharp ones stay where they are."""
     G = np.array(line, float); a, b = unit(G - np.roll(G, 1, 0)), unit(np.roll(G, -1, 0) - G); turn = np.degrees(np.arccos(np.clip(dot(a, b), -1, 1))); return rounded2(G, np.where(turn < 42, r, 0.), 8)
@@ -57,7 +60,7 @@ class Door:
         c = np.array((d.grip, .905)); q = lambda P: np.hypot((P[:, 0] - c[0]) / .086, (P[:, 2] - c[1]) / .044); p = surface(d.line, .325, 1.052); p.relief = lambda P: -.0155 * (1 - smooth(q(P), .52, 1.)); keep = d.D.grow(-.0016) & below(BELT); return panel(p, "door_paint", lambda P: keep(P[:, 0], P[:, 2]), thick=.0012, turn=(.0024, .010), h=pick(.0062, .0150, .0140, .0130), fine=pick(.0045, .0100, .0140, .0140), inside="door_paint", back=False)
     def shell(d):
         """The inner side with the step on which the rubber lies."""
-        return bag(pressed(d.line, d.D.grow(-.0055) & below(1.052), .325, 1.056, .0300, "door_paint", (.0030, .0250), [d.D.grow(-.0480) & below(.990)]), pressed(d.line, d.D.grow(-.0260) & below(1.046), .325, 1.050, .0600, "door_paint", (.0050, .0270), [d.D.grow(-.0900) & below(.920)], True))
+        return tucked(bag(pressed(d.line, d.D.grow(-.0055) & below(1.052), .325, 1.056, .0300, "door_paint", (.0030, .0250), [d.D.grow(-.0480) & below(.990)]), pressed(d.line, d.D.grow(-.0260) & below(1.046), .325, 1.050, .0600, "door_paint", (.0050, .0270), [d.D.grow(-.0900) & below(.920)], True)))
     def frame(d):
         """Around the window: glossy black outside, with a step inside for the rubber."""
         up = d.D.grow(-.0016) & above(BELT - .004); ring = up - d.G.grow(.0010); inner = (d.D.grow(-.0170) & above(BELT - .004)) - d.G.grow(-.0020)
