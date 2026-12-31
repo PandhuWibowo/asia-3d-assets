@@ -11085,6 +11085,18 @@
       "motorcycle_engine.glb": 1504068,
       "motorcycle_engine_lod1.glb": 821104,
       "motorcycle_engine_lod2.glb": 339240
+    },
+    "hero": {
+      "triangles": 354442,
+      "release": "hero-2",
+      "files": {
+        "8k": 46834112,
+        "4k": 25344716,
+        "2k": 18913112,
+        "1k": 16960844
+      },
+      "web": 1385628,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_engine_hero_{size}.glb"
     }
   },
   {
@@ -12167,6 +12179,18 @@
       "motorcycle_wheel_rear.glb": 1788384,
       "motorcycle_wheel_rear_lod1.glb": 827364,
       "motorcycle_wheel_rear_lod2.glb": 267792
+    },
+    "hero": {
+      "triangles": 605224,
+      "release": "hero-2",
+      "files": {
+        "8k": 68442500,
+        "4k": 47332072,
+        "2k": 41001248,
+        "1k": 38988888
+      },
+      "web": 3556236,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/motorcycle_wheel_rear_hero_{size}.glb"
     }
   },
   {
