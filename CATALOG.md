@@ -1,11 +1,11 @@
 # Catalog
 
-349 models in 17 categories, all of them GLB files at real size. 316 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
+349 models in 17 categories, all of them GLB files at real size. 317 of them also have a [hero version](https://github.com/PandhuWibowo/asia-3d-assets/wiki/Hero-models) with textures up to 8K.
 
 | Category | Models | With a hero version |
 |---|--:|--:|
 | [Buildings](#buildings) | 34 | 34 |
-| [Characters](#characters) | 23 | 8 |
+| [Characters](#characters) | 23 | 9 |
 | [Clothing](#clothing) | 19 | 14 |
 | [Furniture](#furniture) | 9 | 9 |
 | [Gear](#gear) | 15 | 15 |
@@ -21,7 +21,7 @@
 | [Street](#street) | 19 | 19 |
 | [Vehicles](#vehicles) | 16 | 16 |
 | [Water](#water) | 7 | 7 |
-| **Total** | **349** | **316** |
+| **Total** | **349** | **317** |
 
 ## Buildings
 
@@ -75,7 +75,7 @@
 | <img src="assets/characters/doctor/preview.png" width="220"> | Doctor, white coat and stethoscope | 44,156 | [doctor.glb](assets/characters/doctor/doctor.glb) (9.2 MB) |
 | <img src="assets/characters/farmer/preview.png" width="220"> | Farmer | 8,686 | [farmer.glb](assets/characters/farmer/farmer.glb) (4.9 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/farmer_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/farmer_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/farmer_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/farmer_hero_1k.glb) |
 | <img src="assets/characters/javanese_man/preview.png" width="220"> | Javanese man, black jacket, parang batik, and blangkon | 36,486 | [javanese_man.glb](assets/characters/javanese_man/javanese_man.glb) (6.5 MB) |
-| <img src="assets/characters/javanese_woman/preview.png" width="220"> | Javanese woman, kutubaru kebaya and batik | 40,926 | [javanese_woman.glb](assets/characters/javanese_woman/javanese_woman.glb) (7.9 MB) |
+| <img src="assets/characters/javanese_woman/preview.png" width="220"> | Javanese woman, kutubaru kebaya and batik | 40,926 | [javanese_woman.glb](assets/characters/javanese_woman/javanese_woman.glb) (7.9 MB)<br>Hero: [8K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/javanese_woman_hero_8k.glb) · [4K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/javanese_woman_hero_4k.glb) · [2K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/javanese_woman_hero_2k.glb) · [1K](https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/javanese_woman_hero_1k.glb) |
 | <img src="assets/characters/melayu_man/preview.png" width="220"> | Malay man, teluk belanga and songket samping | 29,370 | [melayu_man.glb](assets/characters/melayu_man/melayu_man.glb) (5.7 MB) |
 | <img src="assets/characters/minang_man/preview.png" width="220"> | Minangkabau groom, embroidered jacket and saluak | 30,910 | [minang_man.glb](assets/characters/minang_man/minang_man.glb) (6.1 MB) |
 | <img src="assets/characters/minang_woman/preview.png" width="220"> | Minangkabau bride, suntiang crown | 56,531 | [minang_woman.glb](assets/characters/minang_woman/minang_woman.glb) (9.9 MB) |

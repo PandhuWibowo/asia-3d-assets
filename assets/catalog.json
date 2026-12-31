@@ -2439,6 +2439,18 @@
     "folder": "assets/characters/javanese_woman",
     "files": {
       "javanese_woman.glb": 7875008
+    },
+    "hero": {
+      "triangles": 1409243,
+      "release": "hero-2",
+      "files": {
+        "8k": 444920136,
+        "4k": 194531492,
+        "2k": 125768556,
+        "1k": 107920964
+      },
+      "web": 19734996,
+      "url": "https://github.com/PandhuWibowo/asia-3d-assets/releases/download/hero-2/javanese_woman_hero_{size}.glb"
     }
   },
   {
