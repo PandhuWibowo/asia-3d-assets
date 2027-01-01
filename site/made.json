@@ -104,6 +104,7 @@
   ],
   "collections": [
     {"name": "Emerged", "link": "https://www.emerged.app/p/asia-3d-assets", "about": "Lists new software, each with a short write-up. The pack has had a page there since 27 December 2026."},
+    {"name": "GitTrend", "link": "https://gittrend.io/repo/PandhuWibowo/asia-3d-assets", "about": "Follows how projects on GitHub grow. Its page on the pack shows the stars it gained day by day since 25 December 2026, and when each part of the hero models came out."},
     {"name": "HotRepo", "link": "https://hotrepo.ai/PandhuWibowo/asia-3d-assets", "about": "Ranks projects on GitHub by the stars they gain. Its page on the pack explains how to load a model in Godot or on a web page, and what the licence asks for."},
     {"name": "jsDelivr", "link": "https://www.jsdelivr.com/package/gh/PandhuWibowo/asia-3d-assets?tab=stats", "about": "A free service that delivers files of open source projects to websites and games. Its page on the pack shows how often the models are loaded, and which ones the most."},
     {"name": "Kaiyuanbang (开源榜)", "link": "https://kaiyuanbang.cn/zh-cn/repo/pandhuwibowo-asia-3d-assets.html", "about": "RepoRank for readers of Chinese. The page on the pack is there in simplified and in traditional characters."},
