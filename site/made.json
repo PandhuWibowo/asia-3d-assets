@@ -103,10 +103,11 @@
     {"who": "@Shuilks", "where": "X", "date": "2026-12-26", "link": "https://x.com/Shuilks/status/2136728414761705675", "about": "Points indie developers to the landmarks, the motorbike taxis, and the food stalls."}
   ],
   "collections": [
-    {"name": "Asset Signal", "link": "https://llmgram.app/asset-signal.html", "about": "A catalogue of free assets with the licence of each and the steps to download it. The pack has been there among the 3D models since 26 December 2026."},
     {"name": "Emerged", "link": "https://www.emerged.app/p/asia-3d-assets", "about": "Lists new software, each with a short write-up. The pack has had a page there since 27 December 2026."},
     {"name": "HotRepo", "link": "https://hotrepo.ai/PandhuWibowo/asia-3d-assets", "about": "Ranks projects on GitHub by the stars they gain. Its page on the pack explains how to load a model in Godot or on a web page, and what the licence asks for."},
+    {"name": "jsDelivr", "link": "https://www.jsdelivr.com/package/gh/PandhuWibowo/asia-3d-assets?tab=stats", "about": "A free service that delivers files of open source projects to websites and games. Its page on the pack shows how often the models are loaded, and which ones the most."},
     {"name": "Kaiyuanbang (开源榜)", "link": "https://kaiyuanbang.cn/zh-cn/repo/pandhuwibowo-asia-3d-assets.html", "about": "RepoRank for readers of Chinese. The page on the pack is there in simplified and in traditional characters."},
+    {"name": "LLMgram Asset Signal", "link": "https://llmgram.app/asset-signal.html", "about": "A catalogue of free assets with the licence of each and the steps to download it. The pack has been there among the 3D models since 26 December 2026."},
     {"name": "NeshDevTech", "link": "https://neshdevtech.com/news/pandhuwibowoasia-3d-assets-free-3d-assets-of-everyday-indonesia-ojol-riders-motorbikes-market-stalls-and-more-game-ready-glb-for-godot-unity-unreal-and-blender-lEZJ4", "about": "Tech news that also picks up what is trending on GitHub. The pack was in it on 28 December 2026."},
     {"name": "RepoRank", "link": "https://reporank.net/en/repo/pandhuwibowo-asia-3d-assets.html", "about": "Ranks and compares projects that are trending on GitHub. Its page says whom the pack suits, how to start with it, and where its limits are."},
     {"name": "tierlist.tech", "link": "https://tierlist.tech/search/?q=pandhu", "about": "Goes through the new projects on GitHub every day and grades them from S to D. The pack got a B on 27 December 2026, which stands for “Has a spark”."},
