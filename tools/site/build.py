@@ -183,9 +183,9 @@ def made(out, items):
     def who(g): return f'<p class="by">by <a href="{escape(g["home"])}">{escape(g["by"])}</a></p>' if g.get("by") else ""  # a game may keep quiet about who made it
     def also(e): return f'<p class="also">{" ".join(f"""<a href="{escape(to)}">{escape(where)}</a>""" for where, to in e["also"].items())}</p>' if e.get("also") else ""
     def game(g):
-        i = f"in-{re.sub(r'[^a-z0-9]+', '-', g['name'].lower()).strip('-')}"; word = g.get("go") or ("See the code" if g["link"].startswith("https://github.com/") else "Play"); name = escape(g["name"])
+        i = f"in-{re.sub(r'[^a-z0-9]+', '-', g['name'].lower()).strip('-')}"; word = g.get("go") or ("See the code" if g["link"].startswith("https://github.com/") else "Play"); name = escape(g["name"]); many = f'{len(g["uses"])} model{"s" if len(g["uses"]) != 1 else ""}'
         sheet = f'<div class="sheet" id="{i}" popover role="dialog" aria-labelledby="{i}-t"><div class="bar"><h4 id="{i}-t">{name}</h4><button type="button" popovertarget="{i}" popovertargetaction="hide" autofocus>Close</button></div>{reel(g)}<p class="uses">Uses {len(g["uses"])} of the models</p>{cast(g["uses"])}</div>'
-        return f'<article class="game">{face(g)}<h3>{name}</h3>{who(g)}<p class="about">{escape(g["about"])}</p><div class="do"><a class="go" href="{escape(g["link"])}" aria-label="{word}: {name}">{word}</a>{preview(g)}<button type="button" popovertarget="{i}" aria-label="{len(g["uses"])} models in {name}">{len(g["uses"])} models</button></div>{also(g)}{sheet}</article>'
+        return f'<article class="game">{face(g)}<h3>{name}</h3>{who(g)}<p class="about">{escape(g["about"])}</p><div class="do"><a class="go" href="{escape(g["link"])}" aria-label="{word}: {name}">{word}</a>{preview(g)}<button type="button" popovertarget="{i}" aria-label="{many} in {name}">{many}</button></div>{also(g)}{sheet}</article>'
     def using(names):
         few = 4 if len(names) > 6 else 6; links = [f'<a href="./#{n}">{escape(title[n])}</a>' for n in names]; rest = links[few:]
         return (f'<p class="using">With {", ".join(links[:few])}</p>' if names else "") + (f'<details class="rest"><summary>and {len(rest)} more</summary><p>{", ".join(rest)}</p></details>' if rest else "")
